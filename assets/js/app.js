@@ -21,6 +21,49 @@
   var toastEl = $('#toast');
   var toastTimer = null;
 
+  /* ------------------------------------------------------------- strings */
+
+  /* UI text set by script. The page language (<html lang>) picks the table. */
+  var STRINGS = {
+    en: {
+      themeToLight: 'Switch to light theme',
+      themeToDark: 'Switch to dark theme',
+      menuOpen: 'Open menu',
+      menuClose: 'Close menu',
+      allYears: 'All years',
+      showing: function (shown, total, label) { return 'Showing ' + shown + ' of ' + total + ' · ' + label; },
+      copied: function (email) { return 'Email address copied: ' + email; },
+      copyFailed: function (email) { return 'Could not copy — email is ' + email; },
+      labels: {
+        journal: 'journal articles',
+        review: 'preprints under review',
+        books: 'book contributions',
+        invited: 'invited talks',
+        conference: 'conference papers',
+        talks: 'oral presentations'
+      }
+    },
+    zh: {
+      themeToLight: '切换到浅色主题',
+      themeToDark: '切换到深色主题',
+      menuOpen: '打开菜单',
+      menuClose: '关闭菜单',
+      allYears: '全部年份',
+      showing: function (shown, total, label) { return '显示 ' + shown + ' / ' + total + ' · ' + label; },
+      copied: function (email) { return '邮箱地址已复制：' + email; },
+      copyFailed: function (email) { return '复制失败，邮箱为 ' + email; },
+      labels: {
+        journal: '期刊论文',
+        review: '在审论文',
+        books: '专著章节',
+        invited: '受邀报告',
+        conference: '会议论文',
+        talks: '口头报告'
+      }
+    }
+  };
+  var T = STRINGS[(root.getAttribute('lang') || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en'];
+
   /* ---------------------------------------------------------------- utils */
 
   function normalize(value) {
@@ -46,7 +89,7 @@
     var dark = theme === 'dark';
     if (themeToggle) {
       themeToggle.setAttribute('aria-pressed', String(dark));
-      themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      themeToggle.setAttribute('aria-label', dark ? T.themeToLight : T.themeToDark);
     }
     if (metaTheme) metaTheme.setAttribute('content', dark ? '#0d1211' : '#f7f6f2');
   }
@@ -71,7 +114,7 @@
     if (!nav || !menuToggle) return;
     nav.classList.toggle('is-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuToggle.setAttribute('aria-label', open ? T.menuClose : T.menuOpen);
     var use = menuToggle.querySelector('use');
     if (use) use.setAttribute('href', open ? '#i-close' : '#i-menu');
   }
@@ -238,13 +281,7 @@
   var resetBtn = $('#resetFilters');
   var activeTab = 'journal';
 
-  var labels = {
-    journal: 'journal articles',
-    review: 'preprints under review',
-    books: 'book contributions',
-    conference: 'conference papers',
-    talks: 'oral presentations'
-  };
+  var labels = T.labels;
 
   function panelFor(name) {
     return panels.filter(function (p) { return p.getAttribute('data-panel') === name; })[0] || null;
@@ -263,7 +300,11 @@
     });
     years.sort(function (a, b) { return Number(b) - Number(a); });
 
-    yearFilter.innerHTML = '<option value="">All years</option>';
+    yearFilter.innerHTML = '';
+    var allOption = document.createElement('option');
+    allOption.value = '';
+    allOption.textContent = T.allYears;
+    yearFilter.appendChild(allOption);
     years.forEach(function (year) {
       var option = document.createElement('option');
       option.value = year;
@@ -309,7 +350,7 @@
     if (empty) empty.classList.toggle('is-visible', shown === 0);
 
     if (countEl) {
-      countEl.textContent = 'Showing ' + shown + ' of ' + items.length + ' · ' + labels[activeTab];
+      countEl.textContent = T.showing(shown, items.length, labels[activeTab] || '');
     }
   }
 
@@ -431,7 +472,7 @@
       var email = copyEmailBtn.getAttribute('data-email') || 'hli@sdu.dk';
 
       function done(success) {
-        showToast(success ? 'Email address copied: ' + email : 'Could not copy — email is ' + email);
+        showToast(success ? T.copied(email) : T.copyFailed(email));
       }
 
       if (navigator.clipboard && window.isSecureContext) {
@@ -446,11 +487,39 @@
 
   /* --------------------------------------------------- small utilities */
 
+  /*
+   * In-page anchors are scrolled by script instead of relying on the browser's
+   * default fragment navigation. Sandboxed previews (sandbox="allow-scripts",
+   * opaque origin — e.g. the HTML preview inside DSH) silently drop "#section"
+   * navigations, so plain hrefs do nothing there. scrollIntoView() is a plain
+   * DOM operation and works everywhere; the hash is still updated when the
+   * environment allows it.
+   */
+  function goToAnchor(hash) {
+    var target = document.getElementById(hash.slice(1));
+    if (!target) return false;
+    target.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      block: 'start'
+    });
+    try {
+      window.history.replaceState(null, '', hash);
+    } catch (e) {
+      /* Same-document history writes may be refused in an opaque origin. */
+    }
+    return true;
+  }
+
   $$('a[href^="#"]').forEach(function (link) {
     var href = link.getAttribute('href');
-    if (href && href.length > 1 && href !== '#top' && document.getElementById(href.slice(1))) {
-      link.addEventListener('click', function () { setMenu(false); });
-    }
+    if (!href || href.length <= 1) return;
+
+    link.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      setMenu(false);
+      if (goToAnchor(href)) event.preventDefault();
+    });
   });
 
   /* Keep the current section highlighted after the page is restored from bfcache. */

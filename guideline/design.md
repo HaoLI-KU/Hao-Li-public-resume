@@ -1,0 +1,191 @@
+# Design guideline
+
+These rules describe the current look of the site, which is the approved
+baseline. Treat them as constraints: a change that breaks one of them needs
+an explicit request from the owner.
+
+All values live in [`assets/css/style.css`](../assets/css/style.css). Both
+pages (`index.html`, `zh/index.html`) share that one stylesheet.
+
+## 1. Principles
+
+- **Quiet academic.** A warm off-white paper background, one teal accent and
+  serif headings. No gradients on text, no stock illustrations, no emoji.
+- **Content first.** Decoration is limited to the hero's soft radial glow and
+  dot grid. Everything else is type, hairlines and cards.
+- **Tokens, not one-off values.** Change a CSS custom property in `:root`
+  rather than hard-coding a colour or size in a component. When you change a
+  light-theme token, update its `[data-theme="dark"]` counterpart in the same
+  commit.
+- **No new dependencies.** There is no framework, no bundler, no icon font and
+  no CSS preprocessor. Icons come from the inline SVG sprite at the top of each
+  page.
+
+## 2. Colour tokens
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--bg` | `#f7f6f2` | `#0d1211` | Page background |
+| `--bg-soft` | `#f1efe9` | `#111716` | Hover backgrounds, nav hover |
+| `--surface` | `#ffffff` | `#141b1a` | Cards, buttons, inputs |
+| `--surface-2` | `#fbfaf7` | `#111817` | Secondary surfaces |
+| `--ink` | `#16201e` | `#e9ece8` | Primary text, headings |
+| `--ink-soft` | `#46514e` | `#b3bcb8` | Body copy, descriptions |
+| `--muted` | `#6b7673` | `#8b9692` | Meta text, labels, dates |
+| `--line` | `#e2e0d8` | `#25302d` | Hairlines, card borders |
+| `--line-strong` | `#cfccc1` | `#35443f` | Button borders, hover borders |
+| `--accent` | `#0a6b60` | `#63d2bf` | Links, active nav, own name, primary button |
+| `--accent-strong` | `#07504a` | `#8ce3d3` | Hover state of accent |
+| `--accent-soft` | `#e4f1ee` | `#122e29` | Accent chip background, hero glow |
+| `--accent-ink` | `#06443e` | `#a9ebdf` | Text on `--accent-soft` |
+| `--gold` | `#a97b2f` | `#d8ae6a` | Rare highlight only; do not use for text |
+
+Rules:
+
+- The accent is a deep teal, close to the LaTeX CV's `MiniGreen`
+  (`#007373`). Do not introduce a second accent hue.
+- Accent marks interaction (links, active state) and the author's own name
+  (`.me`). Do not use it for long passages of text.
+- Text on the primary button is `#fff` in light mode and `#06211d` in dark
+  mode.
+- `theme-color` meta values: `#f7f6f2` (light) and `#0d1211` (dark). `app.js`
+  updates them when the theme toggles.
+
+## 3. Typography
+
+| Role | Family token | Stack (first choice) |
+| --- | --- | --- |
+| Headings, hero name, numbers | `--font-serif` | Source Serif 4 |
+| Body and UI | `--font-sans` | Inter |
+| Dates, indices, kickers, labels | `--font-mono` | system monospace (SF Mono, Menlo, Consolas) |
+
+The English page loads Inter (400/500/600/700) and Source Serif 4 from Google
+Fonts with `display=swap`, and falls back to local fonts offline.
+
+The Chinese page uses the same Latin fonts. CJK glyphs fall through to system
+fonts, and no CJK webfont is downloaded (see
+[chinese.md](chinese.md#fonts)):
+
+- Sans: PingFang SC → Hiragino Sans GB → Microsoft YaHei → Noto Sans CJK SC
+- Serif: Songti SC → Noto Serif CJK SC → Source Han Serif SC
+
+### Type scale
+
+| Element | Size | Weight / other |
+| --- | --- | --- |
+| Body (`body`) | `1rem`, line-height `1.65` (zh `1.75`) | 400 |
+| Hero name (`.hero__name`) | `clamp(3rem, 7.5vw, 5.2rem)` | serif 600, line-height .98, tracking −.025em |
+| Hero role (`.hero__role`) | `clamp(1.05rem, 2vw, 1.28rem)` | line-height 1.45 |
+| Section title (`.section__title`) | `clamp(1.65rem, 3.4vw, 2.2rem)` | serif 600, tracking −.015em |
+| Stat value (`.stat__value`) | `clamp(1.7rem, 3.2vw, 2.35rem)` | serif 600 |
+| Metric value (`.metric__value`) | `1.6rem` | serif 600 |
+| Lead paragraph (`.lead`) | `1.02rem` | max-width 68ch |
+| Entry title / card title | `1rem` / `.98rem` | 600 |
+| Publication title (`.pub__title`) | `.95rem` | 600 |
+| Entry org, card text | `.92rem` / `.87rem` | `--ink-soft` |
+| Publication authors / venue | `.85rem` | `--muted` / `--ink-soft` |
+| Talk title / meta | `.88rem` / `.79rem` | |
+| Nav links | `.875rem` | 500 |
+| Sub-head (`.subhead`) | `.74rem` (zh `.82rem`) | 600, uppercase, tracking .12em |
+| Eyebrow, kickers, TOC title | `.68–.72rem` | mono, uppercase, tracking .1–.16em |
+
+Rules:
+
+- Keep headings in the serif and everything else in the sans. Use mono only
+  for dates, numbering (`[43]`, `01`), kickers and small labels.
+- Uppercase and wide letter-spacing apply to Latin labels only. The `:lang(zh)`
+  rules switch them off on the Chinese page; keep it that way.
+- Use `em` with `font-style: normal` plus the accent colour for the family
+  name in the hero (`Hao <em>Li</em>`, `<em>李</em>昊`).
+
+## 4. Layout and spacing
+
+| Token / rule | Value |
+| --- | --- |
+| `--wrap` (max content width) | `1180px`; side gutter 3rem (2rem under 640px) |
+| `--header-h` (sticky header) | `68px` |
+| `--radius` / `--radius-lg` | `14px` / `22px`; buttons and icon buttons `10px`; chips are pills |
+| Body grid | `210px` TOC column + content, gap `clamp(2rem, 5vw, 4.5rem)` |
+| Section padding | `clamp(2.2rem, 4vw, 3.4rem) 0`, 1px `--line` top border |
+| Card padding | `1.25rem` |
+| Buttons | min-height `44px` (touch target), padding `.7rem 1.15rem` |
+| Icon buttons | `38 × 38px` |
+| Publication row | `46px` number column + body |
+
+### Breakpoints
+
+| Width | What changes |
+| --- | --- |
+| ≤ 1060px | TOC sidebar hidden, single content column |
+| ≤ 900px | Hero becomes one column, portrait hidden, stats become 2 × 2 |
+| ≤ 860px | Top nav collapses into the menu button |
+| ≤ 820px | Card, teaching, collaborator and contact grids become one column |
+| ≤ 760px | Skill and peer-review grids become one column |
+| ≤ 700px | Metrics drop to 2 columns, section notes move under titles |
+| ≤ 640px | Narrower page gutters |
+| ≤ 620px | Entry date column stacks above the entry |
+| ≤ 480px | Tighter stat padding |
+
+### Shadows
+
+Three levels only: `--shadow-sm` (resting), `--shadow-md` (hover, menus,
+toasts) and `--shadow-lg` (portrait). Cards rise by `3px` on hover.
+
+## 5. Components
+
+Use the existing component that fits; do not invent a new class for content
+that one of these can hold. See
+[workflow/editing-recipes.md](../workflow/editing-recipes.md) for copy-paste
+markup.
+
+| Component | Class | Used for |
+| --- | --- | --- |
+| Section | `section.section#id` + `.section__head`, `.section__index`, `.section__title`, `.section__note` | Each numbered block (01–11) |
+| Sub-head | `h3.subhead` | Sub-sections inside a section |
+| Entry | `.entry-list > article.entry` (`.entry__when`, `.entry__title`, `.entry__org`, `.entry__desc`, `ul.bullets`) | Positions, education, contributor grants, supervision, memberships |
+| Card | `.card-grid--2/3 > article.card` (`.card__kicker`, `.card__title`, `.card__text`, `.card__amount`, `.card__foot`) | Profile highlights, PI grants, awards, philosophy notes |
+| Publication | `ul.pub-list > li.pub` (`.pub__num`, `.pub__title`, `.pub__badge`, `.pub__authors`, `.pub__venue`, `.pub__note`, `.pub__links`) | Journal, under review, books, invited talks, conference papers |
+| Talk | `.talk-year[data-group] > ul > li.talk` | Oral presentations, grouped by year |
+| Teaching | `article.teach-card > ul.teach-list` | Courses |
+| Skill | `.skill-grid > article.skill` | Scientific skills, with an icon from the sprite |
+| Collaborator | `.collab-grid > article.collab` (`.collab__avatar` initials) | International collaborations |
+| Chip | `.tag-row > span.chip` (`.chip--accent` for the first or key item) | Keywords, toolbox |
+| Stats / metrics | `.stats > .stat[data-count]`, `.metrics > .metric` | Hero counters, bibliometrics |
+| Journal grid | `ul.journal-grid > li` + `span.count` | Peer-review counts |
+| Contact | `.contact-card`, `.contact-list` | Contact section |
+
+## 6. Motion
+
+- Use the shared `--ease` curve (`cubic-bezier(.22, .61, .36, 1)`) and keep
+  durations between .2s and .7s.
+- `.reveal` fades elements in on scroll. Hero counters count up once on first
+  view.
+- Honour `prefers-reduced-motion`: animations and smooth scrolling are already
+  switched off by the reduced-motion block. Any new animation must be covered
+  by it.
+
+## 7. Print (A4)
+
+The `@media print` block turns either page into a clean paper CV:
+
+- white background, black ink, accent kept for links
+- `9.2pt` body text, `14mm × 15mm` margins
+- header, TOC, toolbar, buttons and portrait hidden
+- every publication panel expanded
+- the hero counters show their final values
+
+Check `make print` after layout changes. The print-only contact line
+(`.print-contact`) must follow the privacy rules (no phone number).
+
+## 8. Accessibility
+
+- Keep the skip link, the semantic heading order (h1 → h2 per section → h3/h4)
+  and `aria-labelledby` on every section.
+- Publication tabs follow the ARIA tabs pattern: arrow keys, Home and End.
+  Keep the `role`, `aria-selected` and `aria-controls` attributes in step when
+  adding a tab.
+- Every `<img>` has an `alt` (`make check` enforces this). Decorative SVGs get
+  `aria-hidden="true"`.
+- Visible focus uses a 2px accent outline. Do not remove `:focus-visible`
+  styles.
+- External links: `target="_blank" rel="noopener"`.

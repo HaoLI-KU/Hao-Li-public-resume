@@ -3,8 +3,11 @@
 #
 #   make            show help
 #   make serve      local preview at http://localhost:8000
-#   make check      validate links, anchors and required files
+#   make check      validate both pages (links, anchors, privacy)
+#   make tex tex-cn rebuild both PDFs from the private LaTeX repository
 #   make deploy     commit and push (GitHub Pages publishes from main)
+#
+#   See workflow/update-site.md for the full update procedure.
 # ---------------------------------------------------------------------------
 
 SHELL := /bin/bash
@@ -13,28 +16,34 @@ PORT ?= 8000
 
 SITE := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 PRIVATE ?= $(SITE)/../LI-Hao-Resume
+BUILD := $(SITE)/.cache
 PDF_SRC ?= $(SITE)/CV_HaoLi_EN.pdf
 PDF_ALT := $(PRIVATE)/CV_HaoLi_EN.pdf
 PDF_DEST := assets/files/CV_HaoLi_EN.pdf
+PDF_CN_SRC ?= $(SITE)/CV_HaoLi_CN.pdf
+PDF_CN_ALT := $(PRIVATE)/CV_HaoLi_CN.pdf
+PDF_CN_DEST := assets/files/CV_HaoLi_CN.pdf
 PRINT_PDF := CV_HaoLi_web_print.pdf
+PRINT_PDF_ZH := CV_HaoLi_web_print_zh.pdf
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 SITE_URL ?= http://localhost:$(PORT)
 MSG ?= Update web CV
 
 .DEFAULT_GOAL := help
-.PHONY: help serve open build check pdf tex print clean rebuild package deploy status
+.PHONY: help serve open build check pdf tex tex-cn print clean rebuild package deploy status
 
 help:
 	@echo ""
 	@echo "  Web CV — available targets"
 	@echo ""
-	@echo "  make serve      Local preview at $(SITE_URL)"
+	@echo "  make serve      Local preview at $(SITE_URL) (Chinese page: $(SITE_URL)/zh/)"
 	@echo "  make open       Open the local site in a browser"
 	@echo "  make build      Validate the site"
-	@echo "  make check      Check HTML, links, anchors and assets"
-	@echo "  make pdf        Copy a compiled PDF into assets/files"
-	@echo "  make tex        Compile the private LaTeX source, then sync the PDF"
-	@echo "  make print      Render an A4 print-to-PDF preview"
+	@echo "  make check      Check both pages: HTML, links, anchors, assets, privacy"
+	@echo "  make pdf        Copy already-compiled EN + CN PDFs into assets/files"
+	@echo "  make tex        Compile the English LaTeX CV (pdfLaTeX) and sync the PDF"
+	@echo "  make tex-cn     Compile the Chinese LaTeX CV (XeLaTeX) and sync the PDF"
+	@echo "  make print      Render A4 print-to-PDF previews of both pages"
 	@echo "  make clean      Remove caches and generated files"
 	@echo "  make rebuild    clean + build"
 	@echo "  make package    Create dist/web-cv.zip for drag-and-drop hosting"
@@ -53,42 +62,68 @@ check:
 
 build: check
 
+# Copy PDFs that were compiled elsewhere: the repository root first, then the
+# copies committed in the private repository.
 pdf:
 	@if [ -f "$(PDF_SRC)" ]; then src="$(PDF_SRC)"; \
 	elif [ -f "$(PDF_ALT)" ]; then src="$(PDF_ALT)"; \
-	else echo "!! No compiled PDF found. Put it at $(PDF_SRC) or run 'make tex'."; exit 1; fi; \
+	else echo "!! No English PDF found. Put it at $(PDF_SRC) or run 'make tex'."; exit 1; fi; \
 	cp "$$src" "$(PDF_DEST)"; \
-	echo "✓ PDF synced from $$src"
+	echo "✓ English PDF synced from $$src"
+	@if [ -f "$(PDF_CN_SRC)" ]; then src="$(PDF_CN_SRC)"; \
+	elif [ -f "$(PDF_CN_ALT)" ]; then src="$(PDF_CN_ALT)"; \
+	else echo "!! No Chinese PDF found. Put it at $(PDF_CN_SRC) or run 'make tex-cn'."; exit 1; fi; \
+	cp "$$src" "$(PDF_CN_DEST)"; \
+	echo "✓ Chinese PDF synced from $$src"
 
+# Compile from the private LaTeX repository. All build output goes to .cache/
+# in this repository, so the private repository is never modified.
 tex:
 	@if [ ! -d "$(PRIVATE)/CV_EN" ]; then \
 		echo "!! LaTeX source not found at $(PRIVATE)/CV_EN"; \
 		echo "   Set PRIVATE=/path/to/LI-Hao-Resume or copy the PDF and run 'make pdf'."; \
 		exit 1; \
 	fi
-	@cd "$(PRIVATE)/CV_EN" && latexmk -pdf -interaction=nonstopmode -halt-on-error CV_HaoLi_EN.tex
-	@cp "$(PRIVATE)/CV_HaoLi_EN.pdf" "$(PDF_DEST)"
-	@echo "✓ LaTeX compiled and PDF synced"
+	@mkdir -p "$(BUILD)/en"
+	@cd "$(PRIVATE)/CV_EN" && latexmk -pdf -interaction=nonstopmode -halt-on-error \
+		-outdir="$(BUILD)/en" CV_HaoLi_EN.tex
+	@cp "$(BUILD)/en/CV_HaoLi_EN.pdf" "$(PDF_DEST)"
+	@echo "✓ English LaTeX compiled and PDF synced"
+
+tex-cn:
+	@if [ ! -d "$(PRIVATE)/CV_CN" ]; then \
+		echo "!! LaTeX source not found at $(PRIVATE)/CV_CN"; \
+		echo "   Set PRIVATE=/path/to/LI-Hao-Resume or copy the PDF and run 'make pdf'."; \
+		exit 1; \
+	fi
+	@mkdir -p "$(BUILD)/cn"
+	@cd "$(PRIVATE)/CV_CN" && latexmk -xelatex -interaction=nonstopmode -halt-on-error \
+		-outdir="$(BUILD)/cn" CV_HaoLi_CN.tex
+	@cp "$(BUILD)/cn/CV_HaoLi_CN.pdf" "$(PDF_CN_DEST)"
+	@echo "✓ Chinese LaTeX compiled and PDF synced"
 
 print:
-	@"$(CHROME)" --headless=new --no-sandbox --disable-gpu \
-		--disable-crash-reporter --disable-breakpad --no-first-run \
-		--user-data-dir="$${TMPDIR:-/tmp}/cv-print-profile" \
-		--no-pdf-header-footer --virtual-time-budget=10000 \
-		--print-to-pdf="$(PRINT_PDF)" "file://$(SITE)/index.html"
-	@echo "✓ Print preview: $(PRINT_PDF)"
+	@for page in index.html zh/index.html; do \
+		out="$(PRINT_PDF)"; [ "$$page" = "zh/index.html" ] && out="$(PRINT_PDF_ZH)"; \
+		"$(CHROME)" --headless=new --no-sandbox --disable-gpu \
+			--disable-crash-reporter --disable-breakpad --no-first-run \
+			--user-data-dir="$${TMPDIR:-/tmp}/cv-print-profile" \
+			--no-pdf-header-footer --virtual-time-budget=10000 \
+			--print-to-pdf="$$out" "file://$(SITE)/$$page" 2>/dev/null; \
+	done
+	@echo "✓ Print previews: $(PRINT_PDF), $(PRINT_PDF_ZH)"
 
 clean:
 	@find . -name '.DS_Store' -delete
 	@rm -rf __pycache__ tools/__pycache__ .cache dist
-	@rm -f "$(PRINT_PDF)"
+	@rm -f "$(PRINT_PDF)" "$(PRINT_PDF_ZH)"
 	@echo "✓ Cleaned caches and generated files"
 
 rebuild: clean build
 
 package: clean
 	@mkdir -p dist
-	@zip -qr dist/web-cv.zip index.html assets .nojekyll -x '*.DS_Store'
+	@zip -qr dist/web-cv.zip index.html zh assets .nojekyll LICENSE -x '*.DS_Store'
 	@echo "✓ dist/web-cv.zip"
 
 deploy: check

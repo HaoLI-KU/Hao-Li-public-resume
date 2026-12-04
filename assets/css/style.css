@@ -1073,6 +1073,35 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   .reveal { opacity: 1; transform: none; }
 }
 
+/* ---------- Language switch ---------- */
+.lang-switch {
+  width: auto; min-width: 38px; padding: 0 .6rem;
+  font-size: .8rem; font-weight: 600; line-height: 1;
+  letter-spacing: 0;
+}
+
+/* ---------- Chinese page (zh/index.html) ----------
+   Latin text keeps Inter / Source Serif 4; CJK glyphs fall through to the
+   system fonts below. No CJK webfont is loaded (they are several MB). */
+:root:lang(zh) {
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+}
+:lang(zh) body { line-height: 1.75; }
+/* Wide tracking and capitals suit Latin labels, not Chinese. */
+:lang(zh) .eyebrow,
+:lang(zh) .stat__label,
+:lang(zh) .toc__title,
+:lang(zh) .subhead,
+:lang(zh) .card__kicker,
+:lang(zh) .brand__role { letter-spacing: .04em; text-transform: none; }
+:lang(zh) .subhead { font-size: .82rem; }
+:lang(zh) .hero__name { letter-spacing: .02em; }
+.note-translation {
+  margin-top: .9rem;
+  font-size: .8rem; color: var(--muted);
+}
+
 /* ==========================================================================
    Print — a clean paper CV
    ========================================================================== */

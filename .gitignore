@@ -1,4 +1,9 @@
 dist/
-CV_HaoLi_web_print.pdf
+.cache/
 .DS_Store
-CV_HaoLi_EN.pdf
+# Stray PDFs and print previews in the repository root only
+# (the published PDFs in assets/files/ are tracked).
+/CV_HaoLi_EN.pdf
+/CV_HaoLi_CN.pdf
+/CV_HaoLi_web_print.pdf
+/CV_HaoLi_web_print_zh.pdf

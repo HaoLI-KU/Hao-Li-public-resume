@@ -1,115 +1,77 @@
 # Hao Li — Web CV
 
-A public, static version of my curriculum vitae. Plain HTML, CSS, and a small
-vanilla-JavaScript file — no framework, no bundler, no build step.
+The public, static web version of my curriculum vitae, in English and Chinese.
+Plain HTML, CSS and a small vanilla-JavaScript file: no framework, no bundler,
+no build step.
 
-**Site URL (after enabling Pages):** <https://haoli-ku.github.io/Hao-Li-public-resume/>
+- English: <https://haoli-ku.github.io/Hao-Li-public-resume/>
+- 中文: <https://haoli-ku.github.io/Hao-Li-public-resume/zh/>
 
-> 中文修改指南（每个 block 在哪、怎么加内容、怎么改样式）：[EDITING.md](EDITING.md)
-
-This repository contains the website only. The LaTeX source and the full
-private working repository live separately; the compiled PDF is mirrored into
-`assets/files/` so visitors can download it.
+The content mirrors my LaTeX CV, which lives in a separate private repository.
+The compiled PDFs (English and Chinese) can be downloaded from the pages.
 
 ## Features
 
-- Responsive academic layout with a sticky table of contents and scroll-spy navigation
-- Light and dark theme (follows the system preference on first visit, remembers your choice)
-- Searchable publication browser with tabs for journal articles, preprints, books,
-  conference papers, and 51 talks; filters for year and first/corresponding author
-- Print stylesheet that turns the page into a clean A4 CV (the Print button is in the header)
-- Accessible: keyboard-navigable tabs, skip link, semantic headings, reduced-motion support
-- SEO and social-sharing metadata, including a generated 1200 × 630 card
+- Responsive academic layout with a sticky table of contents and scroll-spy
+  navigation.
+- English and Chinese pages with a one-click language switch and `hreflang`
+  metadata.
+- Light and dark theme: follows the system on first visit, then remembers the
+  choice.
+- Searchable publication browser with tabs for journal articles, preprints,
+  books, invited talks, conference papers and oral presentations, plus year and
+  first/corresponding-author filters.
+- Print stylesheet that turns either page into a clean A4 CV.
+- Accessible: keyboard-navigable tabs, skip link, semantic headings,
+  reduced-motion support.
+- SEO and social-sharing metadata, including a 1200 × 630 card.
 
-## Structure
+## Repository layout
 
 ```
-Hao-Li-public-resume/
-├── index.html                 # all page content
-├── Makefile                   # serve · check · clean · deploy
-├── tools/check_site.py        # link/anchor/asset validation
-├── assets/
-│   ├── css/style.css          # design system, layout, responsive + print styles
-│   ├── js/app.js              # theme, navigation, scroll-spy, filters, counters
-│   ├── files/
-│   │   └── CV_HaoLi_EN.pdf    # downloadable CV
-│   └── img/
-│       ├── hao-li.jpg         # portrait
-│       ├── favicon.svg
-│       ├── apple-touch-icon.png
-│       └── og-card.png        # social sharing card (1200 × 630)
-├── .nojekyll                  # skip Jekyll on GitHub Pages
-├── EDITING.md                 # 中文修改指南
-└── README.md
+index.html          English page
+zh/index.html       Chinese page
+assets/             CSS, JavaScript, images and the downloadable PDFs
+guideline/          design, content, privacy and Chinese-page rules
+workflow/           how to update and publish the site
+tools/check_site.py validator used by `make check`
+Makefile            serve · check · tex · tex-cn · pdf · print · package · deploy
+AGENTS.md           instructions for AI agents and contributors (full folder tree)
+CLAUDE.md           Claude Code entry point
 ```
 
 ## Quick start
 
 ```bash
 make            # list all targets
-make serve      # preview at http://localhost:8000
-make check      # validate links, anchors and assets
-make deploy     # commit and push; Pages republishes from main
+make serve      # preview at http://localhost:8000 (Chinese: /zh/)
+make check      # validate both pages
+make tex tex-cn # rebuild both PDFs from the private LaTeX repository
+make deploy     # check, commit and push; GitHub Pages republishes from main
 ```
 
-`make serve` runs `python3 -m http.server` on port 8000; override it with
-`make serve PORT=9000`.
+## Updating
 
-## Updating the content
+The LaTeX CV is the single source of truth; the pages follow it, never the
+reverse. The step-by-step procedure is in
+[workflow/update-site.md](workflow/update-site.md), with copy-paste markup in
+[workflow/editing-recipes.md](workflow/editing-recipes.md).
 
-Everything is in `index.html`, organised in numbered `<section>` blocks. The
-[中文修改指南](EDITING.md) lists every block, copy-paste templates for new
-entries, and the CSS variables for layout changes.
+Rules about how the site looks and what it may contain are in
+[guideline/](guideline/). In particular, [guideline/privacy.md](guideline/privacy.md)
+lists what is deliberately left out of the public pages.
 
-### Updating the PDF
+## Publishing
 
-The downloadable PDF is `assets/files/CV_HaoLi_EN.pdf`. The LaTeX source is not
-in this repository; it lives in the private `LI-Hao-Resume` repository.
+The site is served by GitHub Pages from the `main` branch root (Settings →
+Pages → *Deploy from a branch*). Every push to `main` republishes it. The empty
+`.nojekyll` file tells Pages to serve the files as-is.
 
-If that repository is checked out next to this one (`../LI-Hao-Resume`), run:
+## Licence
 
-```bash
-make tex     # compiles the LaTeX source and copies the PDF here
-```
+- **Code** (HTML structure, CSS, JavaScript, tools, documentation): MIT.
+- **CV content** (text, portrait, social card, PDFs): © Hao Li, all rights
+  reserved.
 
-Otherwise, put a compiled PDF at the repository root and run `make pdf`, or
-point to it explicitly:
-
-```bash
-make pdf PDF_SRC=/path/to/CV_HaoLi_EN.pdf
-```
-
-The HTML itself is **not** generated from the LaTeX file — it is maintained
-here directly.
-
-## Publishing with GitHub Pages
-
-This repository is public, so GitHub Pages is available on the Free plan. The
-site is published directly from the `main` branch (no Actions workflow needed):
-
-1. In the repository, open **Settings → Pages**.
-2. Set **Source** to **Deploy from a branch**.
-3. Choose branch **main** and folder **/ (root)**, then save.
-4. The site appears at <https://haoli-ku.github.io/Hao-Li-public-resume/>.
-
-Every push to `main` republishes the site. The empty `.nojekyll` file makes
-GitHub serve the files as-is instead of running Jekyll.
-
-### Using a custom domain
-
-1. Add a `CNAME` file containing the domain to this repository.
-2. Point the domain's DNS records to GitHub Pages.
-3. Update the absolute URLs in `index.html` (`<link rel="canonical">`,
-   `og:url`, `og:image`, `twitter:image`, and `url` in the JSON-LD block).
-
-## Content notes
-
-- The cover letter and piano section are commented out in the LaTeX source and
-  are intentionally not included here.
-- Bibliometric figures are stated as of November 2026, as in the PDF.
-- Fonts are loaded from Google Fonts (Inter and Source Serif 4) with local
-  fallbacks, so the page still renders offline.
-
----
-
-© 2026 Hao Li. All rights reserved.
+See [LICENSE](LICENSE). If you reuse the template, replace all personal content
+with your own.

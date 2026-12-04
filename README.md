@@ -34,8 +34,8 @@ zh/index.html       Chinese page
 assets/             CSS, JavaScript, images and the downloadable PDFs
 guideline/          design, content, privacy and Chinese-page rules
 workflow/           how to update and publish the site
-tools/check_site.py validator used by `make check`
-Makefile            serve · check · tex · tex-cn · pdf · print · package · deploy
+tools/              check_site.py (validator for `make check`), og-card.html (social card source)
+Makefile            serve · check · tex · tex-cn · pdf · print · og-card · package · deploy
 AGENTS.md           instructions for AI agents and contributors (full folder tree)
 CLAUDE.md           Claude Code entry point
 ```

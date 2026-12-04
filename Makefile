@@ -30,7 +30,7 @@ SITE_URL ?= http://localhost:$(PORT)
 MSG ?= Update web CV
 
 .DEFAULT_GOAL := help
-.PHONY: help serve open build check pdf tex tex-cn print clean rebuild package deploy status
+.PHONY: help serve open check pdf tex tex-cn print og-card clean package deploy
 
 help:
 	@echo ""
@@ -38,17 +38,15 @@ help:
 	@echo ""
 	@echo "  make serve      Local preview at $(SITE_URL) (Chinese page: $(SITE_URL)/zh/)"
 	@echo "  make open       Open the local site in a browser"
-	@echo "  make build      Validate the site"
 	@echo "  make check      Check both pages: HTML, links, anchors, assets, privacy"
 	@echo "  make pdf        Copy already-compiled EN + CN PDFs into assets/files"
 	@echo "  make tex        Compile the English LaTeX CV (pdfLaTeX) and sync the PDF"
 	@echo "  make tex-cn     Compile the Chinese LaTeX CV (XeLaTeX) and sync the PDF"
 	@echo "  make print      Render A4 print-to-PDF previews of both pages"
+	@echo "  make og-card    Render assets/img/og-card.png from tools/og-card.html"
 	@echo "  make clean      Remove caches and generated files"
-	@echo "  make rebuild    clean + build"
 	@echo "  make package    Create dist/web-cv.zip for drag-and-drop hosting"
 	@echo "  make deploy     Commit and push (Pages publishes from main)"
-	@echo "  make status     Show the git status"
 	@echo ""
 
 serve:
@@ -59,8 +57,6 @@ open:
 
 check:
 	@$(PYTHON) tools/check_site.py
-
-build: check
 
 # Copy PDFs that were compiled elsewhere: the repository root first, then the
 # copies committed in the private repository.
@@ -113,13 +109,20 @@ print:
 	done
 	@echo "✓ Print previews: $(PRINT_PDF), $(PRINT_PDF_ZH)"
 
+# Social-sharing card (1200 x 630). The template has no metrics, so re-run this
+# only when the name, role, affiliation or portrait changes.
+og-card:
+	@"$(CHROME)" --headless=new --disable-gpu --no-first-run --hide-scrollbars \
+		--user-data-dir="$${TMPDIR:-/tmp}/cv-og-profile" \
+		--window-size=1200,630 --virtual-time-budget=8000 \
+		--screenshot="$(SITE)/assets/img/og-card.png" "file://$(SITE)/tools/og-card.html" 2>/dev/null
+	@echo "✓ assets/img/og-card.png"
+
 clean:
 	@find . -name '.DS_Store' -delete
 	@rm -rf __pycache__ tools/__pycache__ .cache dist
 	@rm -f "$(PRINT_PDF)" "$(PRINT_PDF_ZH)"
 	@echo "✓ Cleaned caches and generated files"
-
-rebuild: clean build
 
 package: clean
 	@mkdir -p dist
@@ -139,6 +142,3 @@ deploy: check
 	fi
 	@git -C "$(SITE)" push
 	@echo "✓ Pushed — GitHub Pages will republish from main"
-
-status:
-	@git -C "$(SITE)" status --short

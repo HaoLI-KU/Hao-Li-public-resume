@@ -154,12 +154,17 @@ markup.
 | Journal grid | `ul.journal-grid > li` + `span.count` | Peer-review counts |
 | Contact | `.contact-card`, `.contact-list` | Contact section |
 
+The social-sharing card `assets/img/og-card.png` (1200 × 630) is rendered from
+`tools/og-card.html` with `make og-card`. It mirrors the hero: same tokens,
+fonts and portrait. It deliberately has no metrics or dates, so it only needs
+re-rendering when the name, role, affiliation or portrait changes.
+
 ## 6. Motion
 
 - Use the shared `--ease` curve (`cubic-bezier(.22, .61, .36, 1)`) and keep
   durations between .2s and .7s.
-- `.reveal` fades elements in on scroll. Hero counters count up once on first
-  view.
+- The active publication panel fades in (`@keyframes fade-in`). Hero counters
+  count up once on first view.
 - Honour `prefers-reduced-motion`: animations and smooth scrolling are already
   switched off by the reduced-motion block. Any new animation must be covered
   by it.

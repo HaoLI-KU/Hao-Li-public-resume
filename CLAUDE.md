@@ -15,9 +15,9 @@
     `http://127.0.0.1:8000/` and `/zh/`.
   - **Headless Chrome:** take screenshots with
     `--headless=new --screenshot --window-size=…`. Headless Chrome enforces a
-    minimum 500px viewport. Scroll-revealed blocks (`.reveal`) stay invisible
-    in single-shot screenshots below the fold, so use `make print` to check the
-    full layout.
+    minimum 500px viewport (narrower window sizes are cropped, not reflowed),
+    and screenshots of a `#section` URL can come out blank. Use `make print`
+    to check the full layout of both pages.
 - `zh/index.html` was first generated from `index.html` by a one-off script.
   From now on it is maintained by hand; edit it directly, do not regenerate it.
 - Never commit, push or run `make deploy` unless the user asks.

@@ -149,6 +149,9 @@ correct form.
 - **Custom domain:** add a `CNAME` file, point DNS at GitHub Pages, then update
   every absolute URL in **both** pages: `canonical`, the `hreflang` alternates,
   `og:url`, `og:image`, `twitter:image` and the JSON-LD `url`.
+- **Social card:** `assets/img/og-card.png` is rendered from
+  `tools/og-card.html` by `make og-card`. It has no metrics, so it only needs
+  re-rendering when the name, role, affiliation or portrait changes.
 - **Offline sharing:** `make package` creates `dist/web-cv.zip` (both pages,
   assets, licence) for drag-and-drop hosting, e.g. Netlify Drop. Do not send
   `index.html` on its own: it needs `assets/`.

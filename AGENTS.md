@@ -46,8 +46,9 @@ Hao-Li-public-resume/
 │   ├── update-site.md      end-to-end checklist: LaTeX diff → both pages → PDFs → check → deploy
 │   └── editing-recipes.md  copy-paste markup for every kind of entry
 ├── tools/
-│   └── check_site.py       validator behind `make check` (both pages, links, anchors, privacy, EN/zh parity)
-├── Makefile                serve · check · tex · tex-cn · pdf · print · package · deploy
+│   ├── check_site.py       validator behind `make check` (both pages, links, anchors, privacy, EN/zh parity)
+│   └── og-card.html        source of assets/img/og-card.png (social card, no metrics; `make og-card`)
+├── Makefile                serve · check · tex · tex-cn · pdf · print · og-card · package · deploy
 ├── AGENTS.md               this file
 ├── CLAUDE.md               Claude Code entry point (imports this file)
 ├── README.md               overview for visitors and maintainers
@@ -98,6 +99,7 @@ make tex            # compile English LaTeX → assets/files/CV_HaoLi_EN.pdf (vi
 make tex-cn         # compile Chinese LaTeX → assets/files/CV_HaoLi_CN.pdf (via .cache/)
 make pdf            # copy already-compiled PDFs instead
 make print          # A4 print previews of both pages
+make og-card        # re-render the social card (only if name/role/affiliation/photo changes)
 make deploy MSG=…   # check + commit + push (only when asked)
 ```
 

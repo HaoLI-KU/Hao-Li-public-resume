@@ -16,5 +16,6 @@ make serve           # preview: http://localhost:8000 and /zh/
 make check           # validate both pages (links, anchors, privacy, EN/zh parity)
 make tex tex-cn      # rebuild both PDFs from ../LI-Hao-Resume into assets/files/
 make print           # A4 print previews of both pages
+make og-card         # re-render the social card (rarely needed)
 make deploy MSG="…"  # check, commit, push; GitHub Pages republishes
 ```

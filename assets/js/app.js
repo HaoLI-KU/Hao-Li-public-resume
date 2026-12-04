@@ -490,8 +490,8 @@
   /*
    * In-page anchors are scrolled by script instead of relying on the browser's
    * default fragment navigation. Sandboxed previews (sandbox="allow-scripts",
-   * opaque origin — e.g. the HTML preview inside DSH) silently drop "#section"
-   * navigations, so plain hrefs do nothing there. scrollIntoView() is a plain
+   * opaque origin, as used by some editor HTML previews) silently drop
+   * "#section" navigations, so plain hrefs do nothing there. scrollIntoView() is a plain
    * DOM operation and works everywhere; the hash is still updated when the
    * environment allows it.
    */

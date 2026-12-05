@@ -43,6 +43,7 @@ The other rules are checked by review.
 | Research animations and figures | From the public Notion homepage or supplied by the owner |
 | Piano performance videos | Public YouTube videos on the owner's channel |
 | Travel stories and photos | As approved by the owner at the add-trip checkpoints; photos showing the owner are fine |
+| Home intros and moments | As approved by the owner at the add-home and add-moments checkpoints; same photo rules as trips |
 
 ## Photos, videos and embeds
 
@@ -55,7 +56,7 @@ The other rules are checked by review.
 | **Collaborator portraits** only from pages the person or their institution publishes (homepage, university or lab profile, their own Google Scholar or GitHub picture); never LinkedIn or social media | The owner confirms each photo is the right person before it is published; every source is logged in `content/collaborators/sources.md`; a photo is removed at once if the person asks; no photo → initials |
 | **Logos, journal covers and news photos** only from the organisation's, publisher's or university's own pages, or from Wikimedia Commons; logos only for affiliations and partners named in the CV, never implying endorsement | The owner approves each image before it is published; every source is logged in `content/images/sources.md` (`make check` fails for an unlogged or unapproved file); the confidential industrial partner has no logo, node or name anywhere |
 | **No precise private locations.** Pins sit on the city centre, not on a hotel or a home; stories name no accommodation, address or host | Coordinates with 4 decimals of the city centre |
-| **Home pages** (cities the owner lived in) give the city and years only: no address, street, building, neighbourhood that pins down the flat, or photo of the home, its door, street sign or house number | The agent checks every photo and sentence at the add-home checkpoints; the house pin sits on the city centre |
+| **Home pages and moments** (cities the owner lived in) give the city and years only: no address, street, building, neighbourhood that pins down the flat, or photo of the home, its door, street sign, house number or a window view that identifies it. Moments name no private people (neighbours, colleagues, friends, children) and show no identifiable people without the owner's approval of that photo | The agent checks every photo and sentence at the add-home and add-moments checkpoints; the house pin sits on the city centre |
 | **No third-party requests before consent.** YouTube loads only after a click, from `youtube-nocookie.com`; thumbnails are self-hosted | The `.yt` facade in `app.js` |
 | **No tracking** | No analytics, pixels or embeds that load on page view |
 

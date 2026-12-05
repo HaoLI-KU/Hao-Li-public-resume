@@ -1340,6 +1340,9 @@ img.collab__avatar { display: block; object-fit: cover; background: var(--surfac
 .media-dialog__meta { margin-top: .6rem; font-size: .8rem; color: var(--muted); }
 .media-dialog__meta a { color: var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 .media-dialog__meta a:hover { border-bottom-color: var(--accent); }
+.media-dialog__body > .media-dialog__meta:first-child { margin-top: 0; }
+.media-dialog__text + .media-grid, .media-grid + .media-dialog__text { margin-top: 1rem; }
+blockquote.media-dialog__text { padding-left: .9rem; border-left: 3px solid var(--gold); font-style: italic; }
 .media-dialog--photo .media-grid { grid-template-columns: minmax(0, 1fr); }
 .media-dialog--photo .media-grid img { max-height: 76vh; }
 html.has-dialog { overflow: hidden; }
@@ -1504,10 +1507,8 @@ html.has-dialog { overflow: hidden; }
 .trip-list__visits a:hover, .trip-list__visits a:focus-visible { border-color: var(--accent); color: var(--accent); }
 .trip-list.is-filtered .trip-place[hidden] { display: none; }
 
-/* Places I've called home: a row of cards above the trip list. */
-.homes { margin-top: 1.2rem; }
-.homes__title { font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.home-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin-top: .55rem; }
+/* Section 02 Homes (hobbies page): one card per city lived in. */
+.home-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.3rem; }
 .home-card {
   display: flex; flex-direction: column; height: 100%;
   overflow: hidden;
@@ -1519,10 +1520,11 @@ html.has-dialog { overflow: hidden; }
 }
 .home-card:hover { border-color: var(--gold); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
 .home-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.home-card__body { display: grid; gap: .1rem; padding: .5rem .65rem .6rem; }
-.home-card__place { font-size: .88rem; font-weight: 600; line-height: 1.3; }
-.home-card__years { font-family: var(--font-mono); font-size: .68rem; color: var(--muted); }
-.home-card__role { font-size: .74rem; color: var(--ink-soft); line-height: 1.35; }
+.home-card__body { display: grid; gap: .15rem; padding: .7rem .85rem .85rem; }
+.home-card__place { font-size: .98rem; font-weight: 600; line-height: 1.3; }
+.home-card__years { font-family: var(--font-mono); font-size: .7rem; color: var(--muted); }
+.home-card__role { font-size: .8rem; color: var(--ink-soft); line-height: 1.4; }
+.home-card__moments { margin-top: .3rem; font-size: .74rem; font-weight: 600; color: var(--gold); }
 
 /* Globe: hover tooltip and the home / trip legend. */
 .globe__tip {
@@ -1725,6 +1727,45 @@ html.has-dialog { overflow: hidden; }
   font-family: var(--font-serif); font-size: 1.1rem; color: var(--ink);
 }
 .story a { color: var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+
+/* Home pages: the moments grid. Each card opens the media dialog (app.js) with
+   the moment's full text and photos; app.js adds the year chips. */
+.moments { max-width: 1000px; margin: 3.2rem auto 0; }
+.moments__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.moments__title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; }
+.moments__count { font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
+.moments__chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .8rem; }
+.moments__chip {
+  padding: .2rem .65rem;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-mono); font-size: .7rem; color: var(--ink-soft);
+  transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+}
+.moments__chip:hover { border-color: var(--accent); color: var(--accent); }
+.moments__chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.moment-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.1rem; }
+.moment[hidden] { display: none; }
+.moment__card {
+  display: flex; flex-direction: column; width: 100%; height: 100%;
+  overflow: hidden; text-align: left;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); color: inherit;
+  transition: border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.moment__card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.moment__card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.moment__card img, .moment__tile { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.moment__tile { background: color-mix(in srgb, var(--gold) 18%, var(--surface-2)); }
+.moment__body { display: grid; gap: .2rem; padding: .7rem .85rem .9rem; }
+.moment__date { font-family: var(--font-mono); font-size: .68rem; color: var(--muted); }
+.moment__title { font-size: .95rem; font-weight: 600; line-height: 1.35; }
+.moment__text {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: .84rem; color: var(--ink-soft); line-height: 1.5;
+}
+@media (max-width: 820px) { .moment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .moment-grid { grid-template-columns: minmax(0, 1fr); } }
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -1898,7 +1939,7 @@ html.has-dialog { overflow: hidden; }
   .talk-year { break-inside: avoid; }
 
   /* Showcase sections are web-only: the A4 print stays the LaTeX CV. */
-  .media-dialog, .more-link { display: none !important; }
+  .media-dialog, .more-link, .moments__chips { display: none !important; }
   /* Trip pages print as text plus photos. */
   .trip-cover img { box-shadow: none; max-height: 120mm; }
   .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

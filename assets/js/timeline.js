@@ -3,7 +3,8 @@
    Travel timeline: a horizontal, interactive year bar under the globe.
    Data come from the same generated lists the globe reads (tools/build_travel.py):
    every visit is an a[data-start][data-end][data-when] inside li.trip-place
-   (data-key, data-cover), every home an a.home-card[data-from][data-to].
+   (data-key, data-cover), every home an a.home-card[data-from][data-to]
+   (section 02 Homes; the hometown has no data-from and gets no band).
    Homes are soft bands; trips are small rounded photo tiles standing on the
    axis, framed in their place's colour; visits to the same place are joined
    by a faint arc. Like a dock, the tiles grow as the pointer passes over them
@@ -67,7 +68,7 @@
       visits.push(v);
     });
   });
-  var homes = Array.prototype.map.call(travel.querySelectorAll('a.home-card[data-from]'), function (a) {
+  var homes = Array.prototype.map.call(document.querySelectorAll('a.home-card[data-from]'), function (a) {
     var name = a.querySelector('.home-card__place');
     var to = a.getAttribute('data-to');
     return {

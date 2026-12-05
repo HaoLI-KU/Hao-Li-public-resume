@@ -5,7 +5,8 @@
    and print fallback: one pin per place (li.trip-place data-key / data-lat /
    data-lon, holding one visit link or several in .trip-list__visits; each
    visit is an a[data-start] with data-when / data-teaser / data-cover) and
-   one house pin per home (a.home-card). Trips whose place is a home key are
+   one house pin per home (a.home-card, in section 02 Homes, anywhere on the
+   page; data-hometown marks the hometown). Trips whose place is a home key are
    attached to the home. Hovering a pin or a list item sends 'travel:hover'
    ({key}) on document; 'travel:focus' ({key}) turns the globe to that pin
    (used by the timeline, assets/js/timeline.js).
@@ -29,11 +30,11 @@
   var zh = (root.lang || '').toLowerCase().indexOf('zh') === 0;
   var TEXT = zh
     ? { read: '阅读故事', more: '了解更多', close: '关闭', zoomIn: '放大', zoomOut: '缩小', reset: '查看全球',
-        home: '生活', homeKey: '生活过的地方', tripKey: '旅行', tripsHere: '在这里生活期间的旅行',
+        home: '生活', hometown: '故乡', homeKey: '生活过的地方', tripKey: '旅行', tripsHere: '去这里的旅行',
         places: function (n) { return n + ' 个地方'; },
         visits: function (n) { return '去过 ' + n + ' 次'; } }
     : { read: 'Read the story', more: 'Read more', close: 'Close', zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Whole globe',
-        home: 'Home', homeKey: 'Home', tripKey: 'Trip', tripsHere: 'Trips while living here',
+        home: 'Home', hometown: 'Hometown', homeKey: 'Home', tripKey: 'Trip', tripsHere: 'Visits',
         places: function (n) { return n + ' places'; },
         visits: function (n) { return n + ' visits'; } };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -63,6 +64,8 @@
 
   function all(selector, scope) { return Array.prototype.slice.call((scope || travel).querySelectorAll(selector)); }
   function text(el, selector) { var n = el.querySelector(selector); return n ? n.textContent : ''; }
+  /* "Home · 2023 – now"; the hometown is just "Hometown". */
+  function homeLabel(pin) { return pin.home.hometown ? TEXT.hometown : TEXT.home + ' · ' + pin.home.years; }
   function makePin(el, key) {
     var lat = parseFloat(el.getAttribute('data-lat'));
     var lon = parseFloat(el.getAttribute('data-lon'));
@@ -76,9 +79,9 @@
   }
 
   var pins = [], byKey = {};
-  all('a.home-card[data-lat]').forEach(function (card) {
+  all('a.home-card[data-lat]', document).forEach(function (card) {
     var pin = makePin(card, card.getAttribute('data-key'));
-    pin.home = { years: card.getAttribute('data-years') || '' };
+    pin.home = { years: card.getAttribute('data-years') || '', hometown: card.hasAttribute('data-hometown') };
     pin.place = text(card, '.home-card__place');
     pin.when = pin.home.years;
     pin.href = card.getAttribute('href');
@@ -648,7 +651,7 @@
     var body = cardBody(TEXT.places(members.length));
     var list = rowList(members.map(function (pin) {
       return { href: pin.href, cover: pin.cover, title: pin.place,
-               sub: pin.home ? TEXT.home + ' · ' + pin.when : pin.when };
+               sub: pin.home ? homeLabel(pin) : pin.when };
     }));
     body.appendChild(list);
     card.insertBefore(body, card.lastChild);
@@ -679,7 +682,7 @@
       img.src = pin.cover; img.alt = ''; img.width = 236; img.height = 148;
       card.insertBefore(img, card.firstChild);
     }
-    var body = cardBody(TEXT.home + ' · ' + pin.home.years, pin.place);
+    var body = cardBody(homeLabel(pin), pin.place);
     var teaser = document.createElement('p');
     teaser.className = 'globe__card-text';
     teaser.textContent = pin.teaser;
@@ -714,7 +717,7 @@
     if (card || drag || pinch) { hideTip(); return; }
     var pin = c.members[0];
     tip.textContent = c.members.length > 1 ? TEXT.places(c.members.length)
-      : pin.place + ' · ' + (pin.home ? TEXT.home + ' ' + pin.when : pin.count > 1 ? TEXT.visits(pin.count) : pin.when);
+      : pin.place + ' · ' + (pin.home ? homeLabel(pin) : pin.count > 1 ? TEXT.visits(pin.count) : pin.when);
     tip.hidden = false;
     var rect = canvas.getBoundingClientRect(), k = rect.width / size;
     tip.style.left = (c.members.length > 1 ? c.x : pin.x) * k + 'px';

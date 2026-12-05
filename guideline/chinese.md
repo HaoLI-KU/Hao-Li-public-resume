@@ -240,7 +240,10 @@ Use these renderings consistently. They come from `CV_HaoLi_CN.tex`.
 | Selected publications · All publications and talks | 代表性论文 · 查看全部成果与报告 |
 | Overview · Browse the record (publications page) | 成果概览 · 浏览全部成果 |
 | Research lines in the sidebar: Multi-scale, Time-dependent, Density-based, Level-set, Cooling channels | 多尺度、瞬态、密度法、水平集法、液冷通道 |
-| Piano / Travel | 钢琴 / 旅行 |
+| Piano / Homes / Travel (sidebar) | 钢琴 / 生活 / 旅行 |
+| Places I’ve called home · Home · Hometown | 生活过的地方 · 生活 · 故乡 |
+| Moments · 7 moments · All years · Filter by year | 生活点滴 · 7 个瞬间 · 全部年份 · 按年份筛选 |
+| Visits to Kyoto · More about Shanghai, my hometown | 去京都的旅行 · 关于我的故乡上海 |
 | Featured | 精选 |
 | Movement I / II / III / IV | 第一乐章 / 第二乐章 / 第三乐章 / 第四乐章 |
 | 3 movements | 3 个乐章 |

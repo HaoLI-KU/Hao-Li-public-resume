@@ -10,9 +10,13 @@ yyyy-mm-<place>-2) and must match the start date. Trips are grouped by place
 one globe pin, one list item and "Other visits" links per place.
 
 Homes: every folder content/places/<key>/ with place.json, story.en.md and
-story.zh.md (cities the owner has lived in). They get a page, a card in the
-"Places I've called home" row and a house pin. Trips whose place is a home
-key are attached to that home.
+story.zh.md (cities the owner has lived in), and optionally moments.en.md and
+moments.zh.md: dated entries ('## yyyy-mm-dd · Title', text, photo lines),
+shown newest first as a grid of cards on the home page. They get a page, a
+card in section 02 Homes of the hobbies page, a house pin and a band on the
+timeline. "hometown": true in place.json marks the hometown: no years, no
+band, "Hometown" instead. Trips whose place is a home key are attached to
+that home.
 
 For both, this script:
 
@@ -24,7 +28,8 @@ For both, this script:
      is not on this machine, the committed web copies are reused.
   2. writes travel/<slug>/, zh/travel/<slug>/, places/<key>/ and
      zh/places/<key>/ index.html;
-  3. rewrites the blocks between <!-- homes:start --> … <!-- homes:end --> and
+  3. rewrites the blocks between <!-- homes:start --> … <!-- homes:end --> (section
+     02 Homes, hidden with its sidebar link while there is no home) and
      <!-- trips:start --> … <!-- trips:end --> in hobbies/index.html and
      zh/hobbies/index.html.
      The globe (assets/js/globe.js) and the timeline (assets/js/timeline.js)
@@ -63,6 +68,7 @@ SLUG = re.compile(r"^(\d{4})-(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)$")
 KEY = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 YEAR_MONTH = re.compile(r"^\d{4}(-\d{2})?$")
 IMAGE_LINE = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+)\)$")
+MOMENT_HEAD = re.compile(r"^(\d{4}-\d{2}(?:-\d{2})?) · (.+)$")      # "## 2026-03-14 · Title"
 
 UI = {
     "en": {
@@ -75,9 +81,13 @@ UI = {
         "footer_cv": "Curriculum Vitæ", "footer_nav": "Footer",
         "title": "{place}, {country} — Travel | Hao Li",
         "home_title": "{place}, {country} — Home | Hao Li",
-        "other_visits": "Other visits to {place}", "trips_here": "Trips while living in {place}",
+        "other_visits": "Other visits to {place}", "visits_to": "Visits to {place}",
         "about_home": "More about {place}, where I lived",
-        "visits": "{n} visits", "now": "now", "homes": "Places I’ve called home",
+        "about_hometown": "More about {place}, my hometown",
+        "visits": "{n} visits", "now": "now", "hometown": "Hometown",
+        "back_homes": "Places I’ve called home", "moments": "Moments",
+        "n_moments": lambda n: f"{n} moment" if n == 1 else f"{n} moments",
+        "show_moment": "Show moment",
         "sep": ", ", "nav_label": "Main navigation", "menu": "Open menu",
         "nav": [("", "Home"), ("research/", "Research"), ("publications/", "Publications"),
                 ("hobbies/", "Hobbies")],
@@ -92,9 +102,13 @@ UI = {
         "footer_cv": "个人简历", "footer_nav": "页脚",
         "title": "{place}，{country} — 旅行 | 李昊",
         "home_title": "{place}，{country} — 生活 | 李昊",
-        "other_visits": "其他几次去{place}", "trips_here": "在{place}生活期间的旅行",
+        "other_visits": "其他几次去{place}", "visits_to": "去{place}的旅行",
         "about_home": "关于我生活过的{place}",
-        "visits": "去过 {n} 次", "now": "至今", "homes": "生活过的地方",
+        "about_hometown": "关于我的故乡{place}",
+        "visits": "去过 {n} 次", "now": "至今", "hometown": "故乡",
+        "back_homes": "生活过的地方", "moments": "生活点滴",
+        "n_moments": lambda n: f"{n} 个瞬间",
+        "show_moment": "查看",
         "sep": "，", "nav_label": "主导航", "menu": "打开菜单",
         "nav": [("", "首页"), ("research/", "研究"), ("publications/", "成果"), ("hobbies/", "爱好")],
     },
@@ -140,13 +154,28 @@ def month(day: dt.date, lang: str) -> str:
 
 
 def years(home: dict, lang: str) -> str:
-    """'2023 – now' / '2023 – 至今'; '2016 – 2019'."""
+    """'2023 – now' / '2023 – 至今'; '2016 – 2019'; a hometown: 'Hometown' / '故乡'."""
+    if home.get("hometown"):
+        return UI[lang]["hometown"]
     start = home["from"][:4]
     end = (home.get("to") or "")[:4] or UI[lang]["now"]
     return start if start == end else f"{start} – {end}"
 
 
+def moment_date(text: str, lang: str) -> str:
+    """'14 March 2026' / '2026 年 3 月 14 日'; a month alone: 'March 2026' / '2026 年 3 月'."""
+    y, m, *d = (int(x) for x in text.split("-"))
+    day = dt.date(y, m, d[0] if d else 1)
+    return when(day, day, lang) if d else month(day, lang)
+
+
 # --------------------------------------------------------------- markdown
+
+def plain(text: str) -> str:
+    """Markdown inline text without links or emphasis (for text inside a button)."""
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r"\1", text)
+    return esc(re.sub(r"\*\*?(.+?)\*\*?", r"\1", text))
+
 
 def inline(text: str) -> str:
     """Escape, then **bold**, *italic* and [text](https://…)."""
@@ -239,6 +268,56 @@ def load_stories(folder: Path, cover: str) -> tuple[dict, list[str]]:
     return stories, names
 
 
+def load_moments(folder: Path, home: dict) -> tuple[dict, list[str]]:
+    """moments.en.md / moments.zh.md (optional): '## yyyy-mm-dd · Title' entries, newest first.
+    Returns {lang: [{id, date, year, title, blocks}]} and the photos they use, in order."""
+    paths = {lang: folder / f"moments.{lang}.md" for lang in ("en", "zh")}
+    present = [lang for lang, path in paths.items() if path.exists()]
+    if not present:
+        return {"en": [], "zh": []}, []
+    if len(present) == 1:
+        die(f"{folder.name}: moments.{present[0]}.md has no counterpart in the other language")
+    out = {}
+    for lang, path in paths.items():
+        moments, current = [], None
+        for kind, value in parse_story(path):
+            if kind == "h2":
+                head = MOMENT_HEAD.match(value)
+                if not head:
+                    die(f"{path.relative_to(ROOT)}: a moment heading must be '## yyyy-mm-dd · Title', got '{value}'")
+                date = head.group(1)
+                try:
+                    y, m, *d = (int(x) for x in date.split("-"))
+                    dt.date(y, m, d[0] if d else 1)
+                except ValueError:
+                    die(f"{path.relative_to(ROOT)}: '{date}' is not a valid date")
+                if not home.get("hometown"):
+                    lo, hi = home["from"], home.get("to") or "9999"
+                    if date[:len(lo)] < lo or date[:len(hi)] > hi:
+                        die(f"{path.relative_to(ROOT)}: {date} is outside {home['from']} – {home.get('to') or 'now'}")
+                current = {"date": date, "year": date[:4], "title": head.group(2).strip(), "blocks": []}
+                moments.append(current)
+            elif current is None:
+                die(f"{path.relative_to(ROOT)}: start with a '## yyyy-mm-dd · Title' heading")
+            else:
+                current["blocks"].append((kind, value))
+        moments.sort(key=lambda mo: mo["date"], reverse=True)      # newest first, stable for ties
+        seen: dict[str, int] = {}
+        for mo in moments:
+            n = seen[mo["date"]] = seen.get(mo["date"], 0) + 1
+            mo["id"] = f"m-{mo['date']}" + (f"-{n}" if n > 1 else "")
+            mo["photos"] = [name for kind, value in mo["blocks"] if kind == "photos" for _, name in value]
+        out[lang] = moments
+    sig = {lang: [(mo["id"], mo["photos"]) for mo in moments] for lang, moments in out.items()}
+    if sig["en"] != sig["zh"]:
+        die(f"{folder.name}: moments.en.md and moments.zh.md must have the same dates, in the same "
+            f"order, with the same photos")
+    names = []
+    for mo in out["en"]:
+        names += [n for n in mo["photos"] if n not in names]
+    return out, names
+
+
 # ------------------------------------------------------------------ pages
 
 def photo_grid(items, photos, prefix, lang) -> str:
@@ -273,6 +352,54 @@ def story_html(blocks, photos, prefix, lang) -> str:
     return "\n".join(parts)
 
 
+def moments_html(moments, photos, prefix, lang) -> str:
+    """The moments grid of a home page: one card per moment; the card opens the media
+    dialog (assets/js/app.js) with the full text and photos from its <template>."""
+    if not moments:
+        return ""
+    ui = UI[lang]
+    items = []
+    for mo in moments:
+        date, title = moment_date(mo["date"], lang), mo["title"]
+        first = next((v for k, v in mo["blocks"] if k == "p"), "")
+        if mo["photos"]:
+            p = photos[mo["photos"][0]]
+            art = (f'<img src="{prefix}{p["thumb"]}" alt="" width="{p["tw"]}" height="{p["th"]}" '
+                   f'loading="lazy" decoding="async">')
+        else:
+            art = '<span class="moment__tile" aria-hidden="true"></span>'
+        more = [f'            <p class="media-dialog__meta"><time datetime="{mo["date"]}">{date}</time></p>']
+        for kind, value in mo["blocks"]:
+            if kind == "p":
+                more.append(f'            <p class="media-dialog__text">{inline(value)}</p>')
+            elif kind == "quote":
+                more.append(f'            <blockquote class="media-dialog__text"><p>{inline(value)}</p></blockquote>')
+            else:
+                figs = "".join(
+                    f'<figure><img src="{prefix}{photos[name]["full"]}" alt="{esc(cap)}" '
+                    f'width="{photos[name]["w"]}" height="{photos[name]["h"]}" loading="lazy" decoding="async">'
+                    + (f'<figcaption>{esc(cap)}</figcaption>' if cap else "") + '</figure>'
+                    for cap, name in value)
+                more.append(f'            <div class="media-grid">{figs}</div>')
+        items.append(
+            f'        <li class="moment" id="{mo["id"]}" data-year="{mo["year"]}">\n'
+            f'          <button class="moment__card" type="button" aria-haspopup="dialog" '
+            f'aria-label="{ui["show_moment"]}: {esc(title)}, {date}">{art}'
+            f'<span class="moment__body"><time class="moment__date" datetime="{mo["date"]}">{date}</time>'
+            f'<span class="moment__title">{esc(title)}</span>'
+            + (f'<span class="moment__text">{plain(first)}</span>' if first else "")
+            + '</span></button>\n'
+            f'          <template class="moment__more">\n' + "\n".join(more) + '\n          </template>\n'
+            f'        </li>')
+    return (f'\n    <section class="moments" id="moments" aria-labelledby="moments-title">\n'
+            f'      <div class="moments__head">\n'
+            f'        <h2 class="moments__title" id="moments-title">{ui["moments"]}</h2>\n'
+            f'        <p class="moments__count">{ui["n_moments"](len(moments))}</p>\n'
+            f'      </div>\n'
+            f'      <ul class="moment-grid">\n' + "\n".join(items) + '\n      </ul>\n'
+            f'    </section>\n')
+
+
 SPRITE = """<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
@@ -303,7 +430,7 @@ FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;50
          'display=swap" rel="stylesheet">')
 
 
-def page(entry, lang, *, section, slug, blocks, photos, title, kicker, related, year) -> str:
+def page(entry, lang, *, section, slug, blocks, photos, title, kicker, related, year, moments=()) -> str:
     """One trip page (section 'travel') or home page (section 'places')."""
     ui = UI[lang]
     # <section>/<slug>/ is two levels below the root; zh/<section>/<slug>/ is three.
@@ -323,6 +450,8 @@ def page(entry, lang, *, section, slug, blocks, photos, title, kicker, related, 
     pdf = (f'<a href="{prefix}assets/files/CV_HaoLi_EN.pdf" download>PDF CV</a>' if lang == "en" else
            f'<a href="{prefix}assets/files/CV_HaoLi_CN.pdf" download>中文 PDF</a>')
     source = "content/travel" if section == "travel" else "content/places"
+    back_href, back = (("hobbies/#travel", ui["back"]) if section == "travel" else
+                       ("hobbies/#homes", ui["back_homes"]))
     # The same four page links as the main pages; Hobbies is the current section.
     current = ' aria-current="page"'
     nav = "\n".join(f'      <a href="{home}{path}"{current if path == "hobbies/" else ""}>{label}</a>'
@@ -399,7 +528,7 @@ def page(entry, lang, *, section, slug, blocks, photos, title, kicker, related, 
 <a id="top"></a>
 <main id="main" class="trip-main">
   <div class="wrap">
-    <a class="trip-back" href="{home}hobbies/#travel"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg>{ui["back"]}</a>
+    <a class="trip-back" href="{home}{back_href}"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg>{back}</a>
 
     <header class="trip-head">
       <p class="trip-kicker">{esc(kicker)}</p>
@@ -414,7 +543,7 @@ def page(entry, lang, *, section, slug, blocks, photos, title, kicker, related, 
     <article class="story">
 {story_html(blocks, photos, prefix, lang)}
     </article>
-{related}  </div>
+{moments_html(moments, photos, prefix, lang)}{related}  </div>
 </main>
 
 <footer class="site-footer">
@@ -449,7 +578,7 @@ def page(entry, lang, *, section, slug, blocks, photos, title, kicker, related, 
 
 
 def related_block(heading: str, links: list[tuple[str, str]], home_link: tuple[str, str] | None) -> str:
-    """'Other visits to …' (trip page) or 'Trips while living in …' (home page)."""
+    """'Other visits to …' (trip page) or 'Visits to …' (home page)."""
     if not links and not home_link:
         return ""
     out = ['    <nav class="trip-related" aria-label="' + esc(heading if links else home_link[1]) + '">']
@@ -509,35 +638,34 @@ def trip_list(groups, lang) -> str:
 
 
 def homes_block(homes, lang) -> str:
-    """The 'Places I've called home' card row; empty until the first home exists."""
+    """The home cards of section 02 on the hobbies page; empty until the first home exists.
+    Paths are relative to hobbies/index.html or zh/hobbies/index.html."""
     start_marker = "<!-- homes:start (generated by tools/build_travel.py; do not edit by hand) -->"
     if not homes:
-        return start_marker + "\n            <!-- homes:end -->"
+        return start_marker + "\n        <!-- homes:end -->"
     prefix = "../" if lang == "en" else "../../"
     ui = UI[lang]
     cards = []
-    for home, photos in homes:
+    for home, photos, moments in homes:
         cover = photos[home["cover"]]
         place = f'{home[f"place_{lang}"]}{ui["sep"]}{home[f"country_{lang}"]}'
+        count = (f'<span class="home-card__moments">{ui["n_moments"](len(moments))}</span>'
+                 if moments else "")
         cards.append(
-            f'                <li><a class="home-card" href="../places/{home["key"]}/" data-key="{home["key"]}" '
-            f'data-lat="{home["lat"]}" data-lon="{home["lon"]}" data-from="{home["from"]}" '
+            f'          <li><a class="home-card" href="../places/{home["key"]}/" data-key="{home["key"]}" '
+            f'data-lat="{home["lat"]}" data-lon="{home["lon"]}" data-from="{home.get("from") or ""}" '
             f'data-to="{home.get("to") or ""}" data-years="{esc(years(home, lang))}" '
-            f'data-teaser="{esc(home[f"teaser_{lang}"])}" data-cover="{prefix}{cover["thumb"]}">'
+            + ('data-hometown="" ' if home.get("hometown") else "")
+            + f'data-teaser="{esc(home[f"teaser_{lang}"])}" data-cover="{prefix}{cover["thumb"]}">'
             f'<img src="{prefix}{cover["thumb"]}" alt="" width="{cover["tw"]}" height="{cover["th"]}" '
             f'loading="lazy" decoding="async">'
             f'<span class="home-card__body"><span class="home-card__place">{esc(place)}</span>'
             f'<span class="home-card__years">{esc(years(home, lang))}</span>'
-            f'<span class="home-card__role">{esc(home[f"role_{lang}"])}</span></span></a></li>')
+            f'<span class="home-card__role">{esc(home[f"role_{lang}"])}</span>{count}</span></a></li>')
     return (start_marker + "\n"
-            '            <div class="homes">\n'
-            f'              <p class="homes__title">{ui["homes"]}</p>\n'
-            '              <ul class="home-list">\n' + "\n".join(cards) + "\n              </ul>\n"
-            "            </div>\n"
-            "            <!-- homes:end -->")
+            '        <ul class="home-list">\n' + "\n".join(cards) + "\n        </ul>\n"
+            "        <!-- homes:end -->")
 
-
-# ------------------------------------------------------------------- main
 
 def write_if_changed(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -551,11 +679,12 @@ def default_place(slug: str) -> str:
     return re.sub(r"-\d+$", "", SLUG.match(slug).group(3))
 
 
-def load_homes() -> list[tuple[dict, dict, dict]]:
+def load_homes() -> list[tuple[dict, dict, dict, dict]]:
     homes = []
     for folder in sorted(p for p in PLACES.glob("*") if (p / "place.json").exists()):
         home = json.loads((folder / "place.json").read_text(encoding="utf-8"))
-        missing = [k for k in HOME_REQUIRED if not home.get(k) and home.get(k) != 0]
+        required = [k for k in HOME_REQUIRED if not (home.get("hometown") and k == "from")]
+        missing = [k for k in required if not home.get(k) and home.get(k) != 0]
         if missing:
             die(f"places/{folder.name}/place.json is missing: {', '.join(missing)}")
         if home["key"] != folder.name or not KEY.match(home["key"]):
@@ -564,10 +693,12 @@ def load_homes() -> list[tuple[dict, dict, dict]]:
             if home.get(field) and not YEAR_MONTH.match(home[field]):
                 die(f"places/{folder.name}/place.json: {field} must be yyyy or yyyy-mm")
         stories, names = load_stories(folder, home["cover"])
+        moments, moment_names = load_moments(folder, home)
         print(f"-- home {home['key']}")
-        photos = make_photos("places", home["key"], names, folder)
-        homes.append((home, photos, stories))
-    homes.sort(key=lambda h: h[0]["from"], reverse=True)       # current home first
+        photos = make_photos("places", home["key"], names + [n for n in moment_names if n not in names], folder)
+        homes.append((home, photos, stories, moments))
+    # Current home first, then by the year moving in; a hometown (no years) last.
+    homes.sort(key=lambda h: (not h[0].get("hometown"), h[0].get("from") or ""), reverse=True)
     return homes
 
 
@@ -631,8 +762,9 @@ def main() -> None:
             ui = UI[lang]
             sep = " · "
             links = [(f'../{t["slug"]}/', when(s, e, lang)) for t, _, s, e in siblings]
+            about = ui["about_hometown" if home and home[0].get("hometown") else "about_home"]
             home_link = ((f'../../places/{home[0]["key"]}/',
-                          ui["about_home"].format(place=home[0][f"place_{lang}"])) if home else None)
+                          about.format(place=home[0][f"place_{lang}"])) if home else None)
             related = related_block(ui["other_visits"].format(place=trip[f"place_{lang}"]), links, home_link)
             path = ROOT / ("" if lang == "en" else "zh") / "travel" / trip["slug"] / "index.html"
             write_if_changed(path, page(
@@ -641,23 +773,24 @@ def main() -> None:
                 kicker=f'{ui["kicker"]}{sep}{trip[f"country_{lang}"]}{sep}{when(start, end, lang)}',
                 related=related, year=year))
 
-    for home, photos, stories in homes:
+    for home, photos, stories, moments in homes:
         visits = groups.get(home["key"], [])
         for lang in ("en", "zh"):
             ui = UI[lang]
             sep = " · "
             links = [(f'../../travel/{t["slug"]}/', when(s, e, lang)) for t, _, s, e in visits]
-            related = related_block(ui["trips_here"].format(place=home[f"place_{lang}"]), links, None)
+            related = related_block(ui["visits_to"].format(place=home[f"place_{lang}"]), links, None)
+            kicker = (f'{ui["hometown"]}{sep}{home[f"country_{lang}"]}' if home.get("hometown") else
+                      f'{ui["home_kicker"]}{sep}{home[f"country_{lang}"]}{sep}{years(home, lang)}')
             path = ROOT / ("" if lang == "en" else "zh") / "places" / home["key"] / "index.html"
             write_if_changed(path, page(
                 home, lang, section="places", slug=home["key"], blocks=stories[lang], photos=photos,
                 title=ui["home_title"].format(place=home[f"place_{lang}"], country=home[f"country_{lang}"]),
-                kicker=f'{ui["home_kicker"]}{sep}{home[f"country_{lang}"]}{sep}{years(home, lang)}',
-                related=related, year=2026))
+                kicker=kicker, related=related, year=2026, moments=moments[lang]))
 
     trip_marker = re.compile(r"<!-- trips:start.*?<!-- trips:end -->", re.S)
     home_marker = re.compile(r"<!-- homes:start.*?<!-- homes:end -->", re.S)
-    home_cards = [(h, p) for h, p, _ in homes]
+    home_cards = [(h, p, m["en"]) for h, p, _, m in homes]
     for page_path, lang in ((ROOT / "hobbies" / "index.html", "en"),
                             (ROOT / "zh" / "hobbies" / "index.html", "zh")):
         text = page_path.read_text(encoding="utf-8")
@@ -667,10 +800,31 @@ def main() -> None:
             die(f"{page_path.relative_to(ROOT)} has no <!-- homes:start --> … <!-- homes:end --> block")
         text = trip_marker.sub(lambda _m: trip_list(ordered, lang), text, count=1)
         text = home_marker.sub(lambda _m: homes_block(home_cards, lang), text, count=1)
+        text = toggle_homes_section(text, bool(home_cards), page_path)
         write_if_changed(page_path, text)
     prune("travel", slugs)
     prune("places", set(home_by_key))
     print(f"✓ {len(trips)} trip(s) in {len(groups)} place(s), {len(homes)} home(s) built")
+
+
+def toggle_homes_section(text: str, has_homes: bool, page_path: Path) -> str:
+    """Hide hobbies section 02 (homes) and its sidebar link until the first home
+    exists, and number Travel 02 meanwhile (03 once homes are shown)."""
+    hidden = "" if has_homes else " hidden"
+    travel = "03" if has_homes else "02"
+    rules = (
+        (r'(<section class="section" id="homes")(?: hidden)?', r"\g<1>" + hidden),
+        (r'(<a href="#homes" data-spy="homes")(?: hidden)?', r"\g<1>" + hidden),
+        (r'(<section class="section" id="travel"[^>]*>\s*<div class="section__head">\s*'
+         r'<div class="section__title-wrap">\s*<span class="section__index" aria-hidden="true">)0[23]',
+         r"\g<1>" + travel),
+        (r'(<a href="#travel" data-spy="travel"><span class="toc__num">)0[23]', r"\g<1>" + travel),
+    )
+    for pattern, replacement in rules:
+        text, n = re.subn(pattern, replacement, text)
+        if n != 1:
+            die(f"{page_path.relative_to(ROOT)}: expected one match for {pattern[:60]}…, found {n}")
+    return text
 
 
 if __name__ == "__main__":

@@ -31,6 +31,7 @@
       menuOpen: 'Open menu',
       menuClose: 'Close menu',
       allYears: 'All years',
+      filterYear: 'Filter by year',
       showing: function (shown, total, label) { return 'Showing ' + shown + ' of ' + total + ' · ' + label; },
       copied: function (email) { return 'Email address copied: ' + email; },
       copyFailed: function (email) { return 'Could not copy — email is ' + email; },
@@ -51,6 +52,7 @@
       menuOpen: '打开菜单',
       menuClose: '关闭菜单',
       allYears: '全部年份',
+      filterYear: '按年份筛选',
       showing: function (shown, total, label) { return '显示 ' + shown + ' / ' + total + ' · ' + label; },
       copied: function (email) { return '邮箱地址已复制：' + email; },
       copyFailed: function (email) { return '复制失败，邮箱为 ' + email; },
@@ -178,6 +180,7 @@
     var railList = tocList.cloneNode(true);
     railPanel.appendChild(railList);
     $$('a[data-spy]', tocList).forEach(function (link) {
+      if (link.hidden) return;                 /* a section hidden until it has content */
       var tick = document.createElement('span');
       tick.className = 'toc-rail__tick';
       tick.setAttribute('data-spy', link.getAttribute('data-spy'));
@@ -219,7 +222,7 @@
     });
   }
 
-  var sections = $$('.section[id]');
+  var sections = $$('.section[id]').filter(function (section) { return !section.hidden; });
   var spyLinks = $$('[data-spy]');
   var activeId = null;
 
@@ -566,6 +569,7 @@
   var dialogReturn = null;
   var photoList = [];
   var photoIndex = -1;
+  var momentIndex = -1;          /* the open moment, among the visible ones (home pages) */
 
   function quietVideos(scope) {
     $$('video', scope).forEach(function (video) {
@@ -597,6 +601,10 @@
     dialog.addEventListener('close', function () {
       dialogBody.innerHTML = '';
       photoIndex = -1;
+      if (momentIndex >= 0 && location.hash.indexOf('#m-') === 0) {
+        try { window.history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* opaque origin */ }
+      }
+      momentIndex = -1;
       root.classList.remove('has-dialog');
       if (dialogReturn && typeof dialogReturn.focus === 'function') dialogReturn.focus();
     });
@@ -604,6 +612,13 @@
       if (event.target === dialog || event.target.closest('[data-dialog-close]')) dialog.close();
     });
     dialog.addEventListener('keydown', function (event) {
+      if (momentIndex >= 0 && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
+        event.preventDefault();
+        var shown = visibleMoments();
+        var step = event.key === 'ArrowRight' ? 1 : -1;
+        openMoment(shown[(momentIndex + step + shown.length) % shown.length]);
+        return;
+      }
       if (photoIndex < 0) return;
       if (event.key === 'ArrowRight') { event.preventDefault(); showPhoto(photoIndex + 1); }
       if (event.key === 'ArrowLeft') { event.preventDefault(); showPhoto(photoIndex - 1); }
@@ -621,6 +636,66 @@
       openDialog(title.textContent, more.content.cloneNode(true), false);
     });
   });
+
+  /* ------------------------------------------------------- home moments */
+
+  /*
+   * Home pages (places/<key>/): a grid of dated moments, li.moment >
+   * button.moment__card + template.moment__more. A card opens the dialog with
+   * the full text and photos; ← / → step through the visible moments; a link
+   * to #m-<date> opens that moment; year chips (built here) filter the grid.
+   */
+  var moments = $$('li.moment');
+
+  function visibleMoments() { return moments.filter(function (li) { return !li.hidden; }); }
+
+  function openMoment(li) {
+    var title = $('.moment__title', li);
+    var more = $('template.moment__more', li);
+    if (!li || !title || !more) return;
+    if (openDialog(title.textContent, more.content.cloneNode(true), false)) {
+      momentIndex = visibleMoments().indexOf(li);
+      try { window.history.replaceState(null, '', '#' + li.id); } catch (e) { /* opaque origin */ }
+    }
+  }
+
+  moments.forEach(function (li) {
+    var card = $('.moment__card', li);
+    if (card) card.addEventListener('click', function () { openMoment(li); });
+  });
+
+  var momentGrid = $('.moment-grid');
+  var momentYears = [];
+  moments.forEach(function (li) {
+    var year = li.getAttribute('data-year');
+    if (momentYears.indexOf(year) < 0) momentYears.push(year);
+  });
+  if (momentGrid && momentYears.length > 1) {
+    momentYears.sort(function (a, b) { return Number(b) - Number(a); });
+    var chipBox = document.createElement('div');
+    chipBox.className = 'moments__chips';
+    chipBox.setAttribute('role', 'group');
+    chipBox.setAttribute('aria-label', T.filterYear);
+    var chipButtons = [null].concat(momentYears).map(function (year) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'moments__chip';
+      button.textContent = year || T.allYears;
+      button.setAttribute('aria-pressed', year ? 'false' : 'true');
+      button.addEventListener('click', function () {
+        moments.forEach(function (li) { li.hidden = !!year && li.getAttribute('data-year') !== year; });
+        chipButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+      });
+      chipBox.appendChild(button);
+      return button;
+    });
+    momentGrid.parentNode.insertBefore(chipBox, momentGrid);
+  }
+
+  if (location.hash.indexOf('#m-') === 0) {
+    var linked = document.getElementById(location.hash.slice(1));
+    if (linked && linked.classList.contains('moment')) openMoment(linked);
+  }
 
   /* Card animations load and loop only while the card is on screen. */
   var cardMedia = $$('.project__media[data-video]');

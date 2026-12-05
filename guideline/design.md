@@ -122,13 +122,13 @@ Rules:
 | ≤ 1060px | Single content column; the table of contents becomes the section rail (ticks on the left edge; hover, focus or tap shows the titles) |
 | ≤ 760px | The four page links collapse into the menu button |
 | ≤ 900px | Hero becomes one column, portrait hidden, stats become 2 × 2 |
-| ≤ 820px | Card, teaching, collaborator and contact grids become one column; research and piano grids drop to 2 columns; the travel globe stacks above its text |
+| ≤ 820px | Card, teaching, collaborator and contact grids become one column; research, piano and moment grids drop to 2 columns; the travel globe stacks above its text |
 | ≤ 760px | Skill and peer-review grids become one column (and the menu button, above) |
 | ≤ 700px | Metrics drop to 2 columns, section notes move under titles |
 | ≤ 640px | Narrower page gutters |
 | ≤ 620px | Entry date column stacks above the entry |
 | ≤ 560px | Research grid becomes one column |
-| ≤ 480px | Tighter stat padding; piano grid becomes one column |
+| ≤ 480px | Tighter stat padding; piano and moment grids become one column |
 
 ### Shadows
 
@@ -163,7 +163,7 @@ markup.
 
 | Component | Class | Used for |
 | --- | --- | --- |
-| Section | `section.section#id` + `.section__head`, `.section__index`, `.section__title`, `.section__note` | Each numbered block of a page (home 01–11, research 01–05, publications 01–02, hobbies 01–02) |
+| Section | `section.section#id` + `.section__head`, `.section__index`, `.section__title`, `.section__note` | Each numbered block of a page (home 01–11, research 01–05, publications 01–02, hobbies 01–03) |
 | Sub-head | `h3.subhead` | Sub-sections inside a section |
 | Entry | `.entry-list > article.entry` (`.entry__when`, `.entry__title`, `.entry__org`, `.entry__desc`, `ul.bullets`; optional `span.entry__logo > img` and `data-org`) | Positions, education, contributor grants, supervision, memberships |
 | Card | `.card-grid--2/3 > article.card` (`.card__kicker`, `.card__title`, `.card__text`, `.card__amount`, `.card__foot`; `.card--media` + `a.card__media > img` for a 16:9 lead photo) | Profile highlights, PI grants, awards, philosophy notes |
@@ -181,8 +181,10 @@ markup.
 | Project card | `article.project` (`button.project__media[data-video]`, `.project__count`, `.project__meta`, `.project__title`, `.project__text`, `.project__links`, `template.project__more`) | One research project; 16:10 media box, `object-fit: contain` on `--surface-2` |
 | Media dialog | `dialog.media-dialog#mediaDialog` (`.media-grid`, `.media-dialog__text`, `.media-dialog__meta`; `--photo` modifier) | Project media and trip photos; one per page, filled by `app.js` |
 | Piano | `.piano-intro`, `.piano-group`, `.piano-grid > figure.piano-item > a.yt[data-yt]` (`.yt--small`, `.yt__play`) | YouTube tiles, 16:9 |
-| Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom`, `.globe__tip`, `.globe__legend` (added by `globe.js`), `.globe__card` (`--list`, `--visits`, `.globe__card-list`), `div.homes > ul.home-list > li > a.home-card`, `ul.trip-list > li.trip-place > a.trip-list__item` (+ `ul.trip-list__visits` for repeat visits), `.timeline` (added by `timeline.js`) | Globe, home cards, trip list and timeline in `#travel` on the hobbies page |
+| Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom`, `.globe__tip`, `.globe__legend` (added by `globe.js`), `.globe__card` (`--list`, `--visits`, `.globe__card-list`), `ul.trip-list > li.trip-place > a.trip-list__item` (+ `ul.trip-list__visits` for repeat visits), `.timeline` (added by `timeline.js`) | Globe, trip list and timeline in `#travel` on the hobbies page |
+| Homes | `ul.home-list > li > a.home-card` (`.home-card__cover`, `__place`, `__years`, `__role`, `__moments`; `data-hometown` on the hometown) | Home cards in `#homes` on the hobbies page |
 | Trip / home page | `.trip-main`, `.trip-back`, `.trip-head` (`.trip-kicker`, `.trip-title`, `.trip-teaser`), `.trip-cover`, `article.story`, `.photo-grid` (`--single`), `nav.trip-related` (`.trip-related__list` chips, `.trip-related__home`) | Generated `travel/<slug>/` and `places/<key>/` pages; 760px reading column, 1000px cover |
+| Moments | `section.moments` (`.moments__head`, `.moments__title`, `.moments__count`, `.moments__chips > button.moments__chip[aria-pressed]` added by `app.js`), `ul.moment-grid > li.moment#m-<date>[data-year] > button.moment__card` (`img` or `.moment__tile`, `.moment__body`, `.moment__date`, `.moment__title`, `.moment__text`) + `template.moment__more` | Moments grid on a home page, 1000px wide; the card opens `#mediaDialog` |
 
 ### Travel globe
 
@@ -209,8 +211,8 @@ library:
 - **One pin per place:** visits to the same place share one teardrop pin with
   a small white bubble showing the number of visits; its card lists the visits
   (date, two-line teaser), newest first. A **home** is a round gold marker with
-  a house, on a short stem; its card shows cover, years, teaser, "Read more →"
-  and the trips made while living there. With the first home a legend
+  a house, on a short stem; its card shows cover, years (or "Hometown" /
+  "故乡"), teaser, "Read more →" and the trips to that city. With the first home a legend
   "● Home · ● Trip" appears under the hint. Hovering a pin with a mouse shows
   a dark tooltip ("Paris · 3 visits", "Graz · 27–29 March 2026").
 - **Clusters:** pins closer than 28px on screen merge into a round accent badge
@@ -227,18 +229,32 @@ library:
 - **Fallback:** without JavaScript the globe is hidden (`.globe` shows only
   under `.has-globe`) and the trip list carries the section.
 
-### Home cards and repeat visits
+### Homes, moments and repeat visits
 
-- **Places I've called home:** a small-caps title and a grid of cards
-  (`minmax(150px, 1fr)`) above the trip list: 16:9 cover, place, years in mono,
-  role line; gold top border, gold border on hover. Absent until the first
-  home exists (`content/places/`).
+- **Places I've called home** (hobbies section 02): a lead sentence and a grid
+  of cards (`auto-fill, minmax(220px, 1fr)`, gap 1rem): 16:9 cover, place,
+  years in mono (or "Hometown"), role line, and the number of moments in gold;
+  gold top border, gold border on hover. Until the first home exists
+  (`content/places/`), `make travel` hides the section and its sidebar link
+  and numbers Travel 02; the section rail and scroll-spy skip hidden sections.
+- **Moments grid** (home pages, after the intro): heading "Moments" /
+  "生活点滴" with a mono count on the right, then year chips (pill buttons like
+  the timeline's, "All years" first; only with more than one year, hidden in
+  print), then cards in 3 columns (2 at ≤ 820px, 1 at ≤ 480px). A card is a
+  button: 4:3 thumbnail (a plain tinted tile when the moment has no photo),
+  mono date, title, first paragraph clamped to two lines; it lifts slightly on
+  hover. Without JavaScript the cards still show all of that.
+- **Moment viewer:** the media dialog with the title, the date in mono, every
+  paragraph (quotes as `blockquote`), then the photos in a `.media-grid` with
+  captions. ← / → step through the visible (filtered) moments; the URL hash
+  follows (`#m-<date>`) and is cleared on close.
 - **Repeat visits:** the list item shows the latest visit's cover, the place,
   "N visits · 2023–2025"; below it, one mono date chip per visit, aligned with
   the text column.
 - **Trip and home pages** end with a `nav.trip-related` block above the
   footer: "Other visits to …" (date chips), "More about …, where I lived →"
-  for a trip from a home city, or "Trips while living in …" on a home page.
+  for a trip to a home city ("More about …, my hometown" for Shanghai), or
+  "Visits to …" on a home page.
 
 ### Travel timeline
 
@@ -353,7 +369,7 @@ collaborator cards in home section 10, as plain HTML buttons without a library:
 | `assets/media/journals/` | 1.5 MB | 240 × 320 covers, q82; venue logos as transparent PNG, longest side 400px |
 | `assets/media/awards/` | 600 KB | 800 × 450, q80 |
 | `assets/media/travel/<slug>/` | 4 MB per trip | 1600px q82 + 640px q80 thumbnails |
-| `assets/media/places/<key>/` | 6 MB per home | same sizes as trips |
+| `assets/media/places/<key>/` | 25 MB per home, intro and moments together (`make check` warns) | same sizes as trips |
 | `assets/data/globe-land*.json` | 150 KB in all | Coarse layer loads with the page; mid and fine only on zoom |
 
 `make check` warns when a budget is exceeded.

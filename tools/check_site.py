@@ -60,7 +60,7 @@ BUDGETS = {"assets/media/research": 15, "assets/media/hobbies": 1, "assets/media
            "assets/media/logos": 0.6, "assets/media/journals": 1.5, "assets/media/awards": 0.6}
 IMAGE_SOURCES = ROOT / "content" / "images" / "sources.md"   # logos, covers, award photos
 TRIP_BUDGET = 4
-HOME_BUDGET = 6
+HOME_BUDGET = 25          # per home: intro story plus its moments
 LAND_BUDGET_KB = 150      # all assets/data/globe-land*.json together
 
 REQUIRED = MAIN_PAGES + [
@@ -430,6 +430,10 @@ def main() -> int:
     for key in sorted(en_keys & zh_keys):
         if results[f"places/{key}/index.html"][1] != results[f"zh/places/{key}/index.html"][1]:
             errors.append(f"home '{key}': EN and ZH pages show different photos")
+        moment_ids = [re.findall(r'<li class="moment" id="([^"]+)"', results[rel][0])
+                      for rel in (f"places/{key}/index.html", f"zh/places/{key}/index.html")]
+        if moment_ids[0] != moment_ids[1]:
+            errors.append(f"home '{key}': EN and ZH pages have different moments (run make travel)")
         if not (ROOT / "content" / "places" / key / "place.json").is_file():
             errors.append(f"home '{key}': content/places/{key}/place.json is missing")
 

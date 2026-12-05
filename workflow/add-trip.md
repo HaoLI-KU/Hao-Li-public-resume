@@ -71,7 +71,8 @@ the house pin ([add-home.md](add-home.md)).
    `magick montage`). Pick 6–15 that follow the story; skip near-duplicates,
    blurred shots and anything with other identifiable people unless the owner
    approved. Give them descriptive names (`clock-tower.jpg`, not `IMG_4021.jpg`)
-   by copying them inside `inbox/photos/`. If a good photo has a person at the
+   by copying them inside `inbox/photos/` (dated subfolders such as
+   `inbox/photos/2026-11-naval-museum/` are optional; names stay unique). If a good photo has a person at the
    edge, crop a copy instead of dropping it. Place them in the stories as
    `![caption](name.jpg)` lines; consecutive lines form one grid.
 6. **Write `trip.json`** (schema in

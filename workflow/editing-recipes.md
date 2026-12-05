@@ -476,7 +476,18 @@ All keys are required except `place`, `event` and the two
 list item, "Other visits" links); it defaults to the slug without the date and
 `-N`, and may be a home key to attach the trip to that home. A renamed trip leaves
 no redirect behind (AGENTS.md, "No legacy files"). `cover` and every photo
-name refer to files in `inbox/photos/`.
+name refer to files in `inbox/photos/` or in a dated subfolder of it.
+
+## Inbox photo folders
+
+Originals may be grouped in subfolders named
+`yyyy-mm-keywords` (`inbox/photos/2023-10-arrival/`,
+`inbox/photos/2026-08-office-decoration/`): the date orders the folders and
+the keywords say what is inside, for whoever maintains the site next. A home
+uses one folder for the intro and one per moment; a trip may stay flat. The
+build looks a photo up by its file name anywhere under `inbox/photos/`, so
+names must be unique within one inbox (the build stops on a duplicate).
+Named copies (`five-guys.jpg`) sit next to their originals in the same folder.
 
 ## Home: `place.json`
 

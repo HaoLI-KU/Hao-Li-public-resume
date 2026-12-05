@@ -31,10 +31,14 @@ Ask for anything missing before starting.
       ```
 
       The date is `yyyy-mm-dd`, or `yyyy-mm` when the day does not matter.
-- [ ] **Photos** in `content/places/<key>/inbox/photos/`, with which photo
-      belongs to which moment (zero, one or several per moment).
-- [ ] **People in photos**: may photos showing other people be used?
-      Default: no.
+- [ ] **Photos** in one dated folder per moment,
+      `content/places/<key>/inbox/photos/<yyyy-mm-keywords>/` (for example
+      `2026-08-office-decoration/`), zero, one or several per moment
+      ([folder convention](editing-recipes.md#inbox-photo-folders)).
+- [ ] **People**: a photo of other people that the owner chooses counts as
+      approval of that photo. Colleagues may be named when the owner says so;
+      friends, neighbours and children are never named; a companion is
+      "my wife" / "my partner", never a name.
 
 ## What the agent does
 
@@ -48,8 +52,10 @@ Ask for anything missing before starting.
    sight or event the moment names to its official page, at its first mention
    ([guideline/content.md, References in stories](../guideline/content.md#references-in-stories)).
 3. **Choose photos** (contact sheet, descriptive names such as
-   `harbour-bike-1.jpg`, no identifiable people without approval, nothing that
-   locates where the owner lives; [guideline/privacy.md](../guideline/privacy.md)).
+   `harbour-bike-1.jpg` copied next to the originals, no identifiable people
+   without approval, nothing that locates where the owner lives, no view from
+   the home's windows; blur a companion's handwritten name or signature;
+   [guideline/privacy.md](../guideline/privacy.md)).
    The first photo of a moment is its card thumbnail.
 4. ⏸ **Checkpoint 1: texts and photos.** Show both texts, the chosen photos
    with captions, and a table of any links.

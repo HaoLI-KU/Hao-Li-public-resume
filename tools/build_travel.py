@@ -21,7 +21,8 @@ that home.
 For both, this script:
 
   1. makes web copies of every photo the stories (and the cover) use, from
-     inbox/photos/<name> (git-ignored originals):
+     inbox/photos/<name>, or inbox/photos/<yyyy-mm-keywords>/<name> (git-ignored
+     originals; basenames unique within one inbox):
          assets/media/<travel|places>/<slug>/<stem>.jpg        1600 px, q82
          assets/media/<travel|places>/<slug>/<stem>-thumb.jpg   640 px, q80
      Auto-oriented and stripped of all metadata (EXIF, GPS). When the original
@@ -245,6 +246,20 @@ def image_size(path: Path) -> tuple[int, int]:
     return int(out[0]), int(out[1])
 
 
+def find_source(src_dir: Path, name: str) -> Path | None:
+    """The original of a photo: inbox/photos/<name>, or inbox/photos/<yyyy-mm-keywords>/<name>.
+
+    Basenames are unique within one inbox; a duplicate stops the build."""
+    root = src_dir / "inbox" / "photos"
+    if not root.is_dir():
+        return None
+    hits = sorted(root.rglob(name))
+    if len(hits) > 1:
+        die(f"{src_dir.name}: photo '{name}' exists more than once under "
+            f"{root.relative_to(ROOT)}: " + ", ".join(str(h.relative_to(root)) for h in hits))
+    return hits[0] if hits else None
+
+
 def make_photos(section: str, slug: str, names: list[str], src_dir: Path) -> dict[str, dict]:
     """Return {name: {full, thumb, w, h, tw, th}} with paths relative to the site root."""
     if not shutil.which("magick"):
@@ -255,8 +270,8 @@ def make_photos(section: str, slug: str, names: list[str], src_dir: Path) -> dic
     for name in names:
         stem = Path(name).stem
         full, thumb = out_dir / f"{stem}.jpg", out_dir / f"{stem}-thumb.jpg"
-        src = src_dir / "inbox" / "photos" / name
-        if src.exists() and shutil.which("magick"):
+        src = find_source(src_dir, name)
+        if src and shutil.which("magick"):
             stale = not full.exists() or src.stat().st_mtime > full.stat().st_mtime
             if stale:
                 for target, px, quality in ((full, FULL_PX, 82), (thumb, THUMB_PX, 80)):
@@ -266,7 +281,7 @@ def make_photos(section: str, slug: str, names: list[str], src_dir: Path) -> dic
                 print(f"   photo  {name} -> {full.relative_to(ROOT)}")
         if not (full.exists() and thumb.exists()):
             die(f"{slug}: photo '{name}' is missing. Put the original in "
-                f"{src_dir.relative_to(ROOT)}/inbox/photos/{name}")
+                f"{src_dir.relative_to(ROOT)}/inbox/photos/ (or a dated subfolder) as {name}")
         w, h = image_size(full)
         tw, th = image_size(thumb)
         info[name] = {"full": f"assets/media/{section}/{slug}/{full.name}",

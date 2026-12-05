@@ -39,9 +39,11 @@ Ask for anything missing before starting.
 - [ ] **A draft intro** in `content/places/<key>/inbox/draft.zh.md` (Chinese
       or English). `##` chapters are welcome: neighbourhoods are fine to
       describe in general terms, but no addresses.
-- [ ] **Photos** in `content/places/<key>/inbox/photos/` and the cover choice.
-- [ ] **People in photos**: may photos showing other people be used?
-      Default: no.
+- [ ] **Photos** in a dated folder such as
+      `content/places/<key>/inbox/photos/2023-10-arrival/`, and the cover choice
+      ([folder convention](editing-recipes.md#inbox-photo-folders)).
+- [ ] **People in photos**: a photo of other people that the owner chooses
+      counts as approval of that photo; otherwise leave people out.
 - [ ] Optional: **first moments** in `inbox/moments-draft.zh.md` (see
       [add-moments.md](add-moments.md)).
 - [ ] Optional: which existing trips were made to this city (they get

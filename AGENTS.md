@@ -128,9 +128,9 @@ Keep this tree up to date when you add, move or delete files.
    add facts the LaTeX does not contain, and never edit the LaTeX repository
    unless explicitly asked. Research comes from Notion or the owner; hobbies
    from the owner. Showcase content must never contradict the CV (a cited
-   paper must be in the LaTeX and in Publications), and the agent never adds
-   facts the owner did not give; it may add reference links to the official
-   pages of places and events a story mentions
+   paper must be in the LaTeX and in Publications). Stories keep the owner's
+   feelings and insights; their facts are checked against the official pages
+   the agent links, and the official version wins
    ([guideline/content.md](guideline/content.md#references-in-stories)).
    See [guideline/content.md](guideline/content.md).
 2. **Privacy.** Never publish the phone number, the personal salary,

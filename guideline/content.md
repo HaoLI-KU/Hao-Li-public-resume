@@ -220,11 +220,11 @@ Rules for both showcase pages:
    `Oral presentation [49]`). Unpublished work is labelled `In progress` /
    `进行中` and carries no venue.
 2. **Owner-supplied facts only.** Research summaries condense the owner's
-   Notion text or the abstract of the cited paper. Trip stories and moments contain only
-   what the owner's draft says; the agent polishes and translates, it does not
-   research or embellish (no added history, prices, names of buildings). What
-   the agent does add is **reference links** to official pages, so an
-   interested reader can learn more: see
+   Notion text or the abstract of the cited paper. Trip stories and moments
+   keep the owner's experiences, feelings and insights; the agent polishes and
+   translates them and does not embellish (no added history, prices or
+   anecdotes). Facts the draft states are checked against the official pages
+   the agent links, and the official version wins; see
    [References in stories](#references-in-stories) below.
 3. **Both languages.** Every card, tile, trip and moment exists in both languages, with
    identical media. Media paths, `id`s and order match.
@@ -258,11 +258,18 @@ authoritative page, for trips, home intros and moments alike.
   opens every link before proposing it and checks that it loads (HTTP 200) and
   belongs to the place itself. `make travel` refuses `http://`, tracking
   parameters and a different number of links in the two languages.
-- **Links add no facts.** The text stays the owner's impressions: no history,
-  dates or opening hours copied from the linked page. The one exception is the
-  **official name** of a place the owner only describes ("the modern art
-  museum" → Kunsthaus Graz): the agent may use it, and link it, once the owner
-  confirms it is that place.
+- **Feelings from the owner, facts from the official page** (owner decision,
+  2026-12-05). The owner's draft supplies what they saw, felt and thought:
+  impressions, opinions, insights, anecdotes. Factual statements in the draft
+  (what a place is, its official name, who built or bought something, when,
+  where) are often from memory; the agent checks each one against the
+  official page it links and writes the **ground truth** from that page,
+  replacing the owner's guess. It adds only the facts needed to make the
+  owner's sentence correct and complete (a year, a builder, the official
+  name), not extra history, prices or opening hours, and it never changes the
+  owner's feelings. Places the owner only describes ("the modern art museum")
+  are named once the owner confirms the identification. Every corrected or
+  added fact is listed at the texts checkpoint with its source.
 - **Conference and other work trips** carry an `event` in `trip.json`
   ([editing-recipes.md](../workflow/editing-recipes.md#trip-tripjson-and-story-markdown)):
   the kind (conference, workshop, summer school, research stay, visit), the

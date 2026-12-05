@@ -49,8 +49,9 @@ the house pin ([add-home.md](add-home.md)).
 1. **Create the folder** `content/travel/<slug>/` if the owner has not.
 2. **Polish the Chinese.** Read `inbox/draft.zh.md` and write
    `story.zh.md`: keep the owner's voice, facts and first person; fix grammar,
-   flow and punctuation; split into short sections with `##` headings. Do not
-   add facts (names of buildings, prices, history) the draft does not state.
+   flow and punctuation; split into short sections with `##` headings. Keep
+   the owner's feelings and insights; do not add history, prices or
+   anecdotes. Factual statements are checked in step 3a.
    Style: [guideline/chinese.md §6](../guideline/chinese.md#6-polishing-and-translating-travel-stories).
 3. **Translate** into natural British English as `story.en.md`, paragraph for
    paragraph, same headings, same photos in the same order.
@@ -59,6 +60,9 @@ the house pin ([add-home.md](add-home.md)).
    its first mention, in both stories, to its official page (open each link and
    check it loads). Where the owner only describes a place ("the modern art
    museum"), propose its official name and link and let the owner confirm.
+   Check every fact the draft states against the linked official page and
+   write it as the page gives it (the official version replaces the owner's
+   memory); list each correction for the checkpoint.
    For a work trip, prepare the `event` object (step 6).
 4. ⏸ **Checkpoint 1: texts.** Show the owner both stories in full and a table
    of every link (name · URL · why it is the official page). Apply their

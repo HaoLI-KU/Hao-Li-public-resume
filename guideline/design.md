@@ -117,7 +117,9 @@ Rules:
 
 | Width | What changes |
 | --- | --- |
-| ≤ 1060px | TOC sidebar hidden, single content column |
+| ≤ 1140px | Nav links tighten and the brand subtitle hides |
+| ≤ 1060px | Single content column; the table of contents becomes the section rail (ticks on the left edge; hover, focus or tap shows the titles) |
+| ≤ 960px | Top nav collapses into the menu button |
 | ≤ 900px | Hero becomes one column, portrait hidden, stats become 2 × 2 |
 | ≤ 860px | Top nav collapses into the menu button |
 | ≤ 820px | Card, teaching, collaborator and contact grids become one column; research and piano grids drop to 2 columns; the travel globe stacks above its text |

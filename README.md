@@ -32,6 +32,8 @@ and hobbies (piano performances and a travel globe with a page per trip).
   a pin per trip, zoom (buttons, double-tap, pinch), numbered clusters where
   trips are close together, a preview card, and a generated page per trip in both
   languages, built from a folder of photos and a Markdown story.
+- **Section rail:** on narrow windows the table of contents becomes a slim bar
+  on the left edge that expands to the section titles.
 - Print stylesheet that turns either page into a clean A4 CV (the media
   sections are web-only).
 - Accessible: keyboard-navigable tabs, skip link, semantic headings,

@@ -207,7 +207,14 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
 
 .menu-toggle { display: none; }
 
-@media (max-width: 860px) {
+/* Eight nav links: tighten them before the header runs out of room. */
+@media (max-width: 1140px) {
+  .site-nav { gap: 0; }
+  .site-nav a { padding: .5rem .5rem; font-size: .84rem; }
+  .brand__role { display: none; }
+}
+
+@media (max-width: 960px) {
   .site-nav {
     position: absolute; top: calc(var(--header-h) - 1px); left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0;
@@ -288,6 +295,8 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
 }
 .hero__role-line { display: block; }
 .hero__role strong { color: var(--ink); font-weight: 600; }
+.hero__role a { border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); transition: color .2s var(--ease), border-color .2s var(--ease); }
+.hero__role a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 .hero__bio {
   margin-top: 1.1rem;
@@ -418,6 +427,45 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   display: flex; flex-direction: column; gap: 1.5rem;
 }
 @media (max-width: 1060px) { .toc { display: none; } }
+   from .toc__list). Collapsed it is a column of ticks on the left edge; hover,
+   focus or a tap opens the numbered section titles. */
+.toc-rail { display: none; }
+@media (max-width: 1060px) {
+  .toc-rail {
+    display: block;
+    position: fixed; left: 0; top: 50%; z-index: 40;
+    transform: translateY(-50%);
+  }
+}
+.toc-rail__handle {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 10px 8px 10px 4px;
+  border: 0; background: none; cursor: pointer;
+}
+.toc-rail__tick {
+  display: block; width: 8px; height: 2px; border-radius: 2px;
+  background: var(--line-strong);
+  transition: width .2s var(--ease), background-color .2s var(--ease);
+}
+.toc-rail__tick.is-active { width: 14px; background: var(--accent); }
+.toc-rail__handle:hover .toc-rail__tick:not(.is-active) { background: var(--muted); }
+.toc-rail__handle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.toc-rail__panel {
+  position: absolute; left: 6px; top: 50%;
+  min-width: 210px; max-height: calc(100vh - var(--header-h) - 2rem); overflow-y: auto;
+  padding: .7rem .8rem .7rem .4rem;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); box-shadow: var(--shadow-md);
+  opacity: 0; visibility: hidden;
+  transform: translate(-8px, -50%);
+  transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s linear .2s;
+}
+.toc-rail.is-open .toc-rail__panel {
+  opacity: 1; visibility: visible; transform: translate(0, -50%);
+  transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s;
+}
+.toc-rail__title { padding-left: .8rem; }
+.toc-rail .toc__list { margin-top: .45rem; }
 
 .toc__title {
   font-family: var(--font-mono);

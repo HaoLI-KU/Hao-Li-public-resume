@@ -145,11 +145,79 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 860 && nav.classList.contains('is-open')) setMenu(false);
+      if (window.innerWidth > 960 && nav.classList.contains('is-open')) setMenu(false);
     });
   }
 
   /* ------------------------------------------------------- scrollspy + UI */
+
+  /* Section rail for narrow windows: a copy of the table of contents that
+     collapses to a column of ticks. Built before the scroll-spy collects its
+     links, so the ticks and titles are highlighted with the rest. */
+  var tocList = $('.toc__list');
+  if (tocList) {
+    var rail = document.createElement('nav');
+    var tocTitle = $('.toc__title');
+    var railLabel = tocTitle ? tocTitle.textContent : 'On this page';
+    rail.className = 'toc-rail';
+    rail.setAttribute('aria-label', railLabel);
+    var railHandle = document.createElement('button');
+    railHandle.type = 'button';
+    railHandle.className = 'toc-rail__handle';
+    railHandle.setAttribute('aria-expanded', 'false');
+    railHandle.setAttribute('aria-controls', 'tocRailPanel');
+    railHandle.setAttribute('aria-label', railLabel);
+    var railPanel = document.createElement('div');
+    railPanel.className = 'toc-rail__panel';
+    railPanel.id = 'tocRailPanel';
+    if (tocTitle) {
+      var railTitle = tocTitle.cloneNode(true);
+      railTitle.classList.add('toc-rail__title');
+      railPanel.appendChild(railTitle);
+    }
+    var railList = tocList.cloneNode(true);
+    railPanel.appendChild(railList);
+    $$('a[data-spy]', tocList).forEach(function (link) {
+      var tick = document.createElement('span');
+      tick.className = 'toc-rail__tick';
+      tick.setAttribute('data-spy', link.getAttribute('data-spy'));
+      tick.setAttribute('aria-hidden', 'true');
+      railHandle.appendChild(tick);
+    });
+    rail.appendChild(railHandle);
+    rail.appendChild(railPanel);
+    document.body.appendChild(rail);
+
+    var railTimer = 0;
+    var setRail = function (open) {
+      clearTimeout(railTimer);
+      rail.classList.toggle('is-open', open);
+      railHandle.setAttribute('aria-expanded', String(open));
+    };
+    var canHover = window.matchMedia('(hover: hover)').matches;
+    if (canHover) {
+      rail.addEventListener('mouseenter', function () { setRail(true); });
+      rail.addEventListener('mouseleave', function () {
+        railTimer = setTimeout(function () { setRail(false); }, 250);
+      });
+    }
+    rail.addEventListener('focusin', function () { setRail(true); });
+    rail.addEventListener('focusout', function (event) {
+      if (!rail.contains(event.relatedTarget)) setRail(false);
+    });
+    railHandle.addEventListener('click', function () {
+      if (!canHover) setRail(!rail.classList.contains('is-open'));
+    });
+    railList.addEventListener('click', function (event) {
+      if (event.target.closest('a')) { setRail(false); railHandle.blur(); }
+    });
+    document.addEventListener('click', function (event) {
+      if (!rail.contains(event.target)) setRail(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && rail.classList.contains('is-open')) { setRail(false); railHandle.focus(); }
+    });
+  }
 
   var sections = $$('.section[id]');
   var spyLinks = $$('[data-spy]');

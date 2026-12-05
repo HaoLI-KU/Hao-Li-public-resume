@@ -195,26 +195,21 @@ the original. Record the source in `content/collaborators/sources.md`.
 ## Logos, award photos, journal covers
 
 Every image here is owner-approved and logged in `content/images/sources.md`
-first (`make check` fails otherwise). zh page: `../assets/…`.
+first (`make check` fails otherwise). How to find and prepare the files:
+[update-images.md](update-images.md). zh page: `../assets/…`.
 
 **Entry logo:** first child of `.entry__body`; `data-org` on the article.
+`width` and `height` are the logo fitted into 96 × 40 (keeps its shape before
+it loads). Add `class="logo--mono"` when the logo is `"mono": true` in
+`orgs.json` (shown white in the dark theme; `make check` compares the two).
 
 ```html
 <article class="entry" data-org="kyoto">
   <div class="entry__when">2022/09</div>
   <div class="entry__body">
-    <span class="entry__logo"><img src="assets/media/logos/kyoto.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>
+    <span class="entry__logo"><img class="logo--mono" src="assets/media/logos/kyoto.png" alt="" width="40" height="40" loading="lazy" decoding="async"></span>
     <h4 class="entry__title">…</h4>
 ```
-
-```bash
-# SVG from Wikimedia Commons or the official site → PNG fitted in 128 × 128
-rsvg-convert -h 256 logo.svg -o logo-256.png
-magick logo-256.png -trim +repage -resize 128x128 -strip assets/media/logos/<id>.png
-```
-
-Crop wide wordmarks to their emblem when one exists. A logo published only in
-white (for dark headers) may be recoloured dark: note it in `sources.md`.
 
 **Award photo:** `card--media` and the photo link go first in the card.
 
@@ -224,28 +219,20 @@ white (for dark headers) may be recoloured dark: note it in `sources.md`.
   <span class="card__kicker">[5] · 2027</span>
 ```
 
-```bash
-magick original.jpg -gravity center -crop 16:9 +repage -resize 800x450 -strip -quality 80 assets/media/awards/<id>.jpg
-```
-
-**Journal:** a cover id (file `assets/media/journals/<id>.jpg`) or a
-publisher for the designed tile.
+**Journal:** a cover (`assets/media/journals/<id>.jpg`), or, for a venue
+without a printed cover, its official logo (`<id>.png`, with
+`data-cover-kind="logo"`: shown on a white card). Only while no official
+image exists at all: `data-tile="<publisher>"` for a designed text tile.
 
 ```html
 <li data-journal="ijhmt"><a href="…" target="_blank" rel="noopener">Int. J. Heat Mass Transf.</a> <span class="count"><b>9</b></span></li>
-<li data-tile="ASME"><a href="…" target="_blank" rel="noopener">J. Mech. Des.</a> <span class="count"><b>1</b></span></li>
+<li data-journal="joss" data-cover-kind="logo"><a href="…" target="_blank" rel="noopener">JOSS</a> <span class="count"><b>1</b></span></li>
+<li data-tile="AIMS Press"><a href="…" target="_blank" rel="noopener">Electron. Res. Arch.</a> <span class="count"><b>1</b></span></li>
 ```
 
-Elsevier covers: `https://ars.els-cdn.com/content/image/X<ISSN without hyphen>.jpg`;
-Springer: `https://media.springernature.com/w300/springer-static/cover/journal/<id>.jpg`.
+## Collaboration logo cloud (`data-org`, `orgs.json`)
 
-```bash
-magick cover.jpg -resize 240x320^ -gravity center -extent 240x320 -strip -quality 82 assets/media/journals/<id>.jpg
-```
-
-## Collaboration network (`data-org`, `orgs.json`)
-
-The network in section 11 is built from the page: put `data-org="<id>"` on
+The logo cloud in section 11 is built from the page: put `data-org="<id>"` on
 every entry, collaborator card or industrial project card that involves an
 organisation, on **both** pages in the same order (`make check` compares
 them). Never on the confidential industrial project.
@@ -257,18 +244,21 @@ them). Never on the confidential industrial project.
 ```
 
 A new organisation also needs an entry in `assets/data/orgs.json` (logo in
-`assets/media/logos/`, owner-approved; leave `logo` empty for a text disc):
+`assets/media/logos/`, owner-approved; leave `logo` empty to show the name as
+a wordmark):
 
 ```json
 {"id": "kyoto", "name_en": "Kyoto University", "name_zh": "京都大学",
  "short_en": "Kyoto", "short_zh": "京都大学",
  "type": "university", "region": "asia",
- "logo": "kyoto.png", "url": "https://www.kyoto-u.ac.jp/en"}
+ "logo": "kyoto.png", "mono": true, "url": "https://www.kyoto-u.ac.jp/en"}
 ```
 
 `type`: `university` or `company`. `region`: `europe`, `asia` or `americas`.
-`short_*` is the label under the disc: keep it short (≤ 10 Latin letters,
-≤ 4 Chinese characters, or an acronym).
+`short_*` is the label under the logo: keep it short (≤ 10 Latin letters,
+≤ 4 Chinese characters, or an acronym). `mono`: `true` for a one-colour logo
+(white in the dark theme), `false` otherwise. `url` is the "Visit website"
+link on the card.
 
 ## Course (`.teach-list`)
 
@@ -284,14 +274,15 @@ scores.
 
 ## Supervision
 
-Student names are not published. Use the level and team size:
+Students are named exactly as in the LaTeX (owner decision), before the
+institution, separated by ` · `. The title is the level only:
 
 ```html
 <article class="entry">
   <div class="entry__when">2026 – 2027</div>
   <div class="entry__body">
-    <h4 class="entry__title">M.Sc. project (2 students)</h4>
-    <p class="entry__org">University of Southern Denmark</p>
+    <h4 class="entry__title">M.Sc. project</h4>
+    <p class="entry__org">First Student, Second Student · University of Southern Denmark</p>
     <p class="entry__desc">“Project title from the LaTeX.”</p>
   </div>
 </article>
@@ -408,7 +399,6 @@ content/travel/2026-03-graz/
 {
   "slug": "2026-03-graz",
   "place": "graz",
-  "redirect_from": ["2026-graz"],
   "place_en": "Graz",            "place_zh": "格拉茨",
   "country_en": "Austria",       "country_zh": "奥地利",
   "lat": 47.0707,                "lon": 15.4395,
@@ -421,13 +411,13 @@ content/travel/2026-03-graz/
 }
 ```
 
-All keys are required except `place`, `redirect_from` and the two
+All keys are required except `place` and the two
 `cover_alt_*`. `slug` must equal the folder name and read
 `yyyy-mm-<place>[-N]` with the start month. `place` groups visits (one pin, one
 list item, "Other visits" links); it defaults to the slug without the date and
-`-N`, and may be a home key to attach the trip to that home. `redirect_from`
-lists old slugs after a rename: a `noindex` forwarding page is written at
-each. `cover` and every photo name refer to files in `inbox/photos/`.
+`-N`, and may be a home key to attach the trip to that home. A renamed trip leaves
+no redirect behind (AGENTS.md, "No legacy files"). `cover` and every photo
+name refer to files in `inbox/photos/`.
 
 ## Home: `place.json`
 

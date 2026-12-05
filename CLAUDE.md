@@ -15,10 +15,12 @@
   show both texts and the chosen photos to the owner before running
   `make travel`. View every photo yourself; leave out other identifiable
   people unless the owner approves.
-- Trip and home pages, redirect stubs and the `<!-- trips:start -->` /
+- Trip and home pages and the `<!-- trips:start -->` /
   `<!-- homes:start -->` blocks are generated: edit `content/travel/` or
   `content/places/`, then run `make travel`. Never hand-edit the output.
   Trip slugs are `yyyy-mm-place`; a new home city follows `workflow/add-home.md`.
+- No legacy files: whatever a change renames, replaces or stops using is
+  deleted, with no redirects or stubs (AGENTS.md hard rule 11).
 - `index.html` and `zh/index.html` are about 2,500 lines each. Jump to a block
   with Grep (`id="publications"`, `<!-- ========== 06 TEACHING`) and read only
   that range instead of the whole file.

@@ -36,7 +36,7 @@ The hero carries the Chinese LaTeX's translation disclaimer (`提示：本页已
 - **Quotation marks.** Use “…” for quoted English titles and 《…》 for Chinese
   book and thesis titles.
 - **Spacing.** Put one space between Chinese and Latin text or numbers
-  (`基于 FreeFEM 和 Firedrake`, `2 名学生`, `2026 年 7 月`).
+  (`基于 FreeFEM 和 Firedrake`, `3 个乐章`, `2026 年 7 月`).
 - **Dates.** `YYYY/MM – YYYY/MM` like the English page, with `至今` for an open
   end. In prose, write `2026 年 7 月 19–24 日`.
 - **Counts.** Use measure words with digits: `11 篇期刊论文`, `23 次学术报告`,
@@ -71,11 +71,10 @@ the trip-page labels (`旅行`, `全部旅行`, …) in its `UI` table.
 `拖动滚动 · Ctrl/⌘ + 滚轮或双指缩放 · 方向键切换旅行`. `build_travel.py` also
 holds `生活` (home-page kicker), `生活过的地方` (home-card row), `去过 N 次`,
 `其他几次去{地点}`, `在{地点}生活期间的旅行`, `关于我生活过的{地点}` and `至今`.
-`assets/js/network.js` holds the collaboration-network strings (`李昊`;
-card groups `职位与访问`, `教育`, `合作者`, `项目`; legend `欧洲`, `亚洲`,
-`美洲`, `高校`, `企业`; `放大`, `缩小`, `显示全部`, `官网`, `N 项关联`; the hint
-`拖动平移 · Ctrl/⌘ + 滚轮或双指缩放 · 悬停或点按标志查看详情`). Organisation
-names and the short labels under each disc (`short_zh`, at most 4 characters
+`assets/js/network.js` holds the logo-cloud strings (card groups
+`职位与访问`, `教育`, `合作者`, `项目`; region labels `欧洲`, `亚洲`, `美洲`;
+types `高校`, `企业`; `访问官网`, `关闭`, `N 项关联`; the hint
+`悬停或点按标志查看详情`). Organisation names and the short labels under each logo (`short_zh`, at most 4 characters
 or an acronym such as `LJMU`, `TU/e`) are in `assets/data/orgs.json` and
 follow the Institutions glossary below.
 

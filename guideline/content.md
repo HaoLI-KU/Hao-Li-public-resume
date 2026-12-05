@@ -41,6 +41,9 @@ Rules:
    [privacy.md](privacy.md). Some LaTeX content is deliberately not published.
 5. **Commented-out LaTeX is never published.** This covers anything after `%`
    and anything inside `\begin{comment} … \end{comment}`.
+6. **No legacy files.** When something is renamed, replaced or no longer
+   used, delete the old version: no redirect pages, no stubs, no unused
+   images. Old links may break (owner decision; [AGENTS.md](../AGENTS.md)).
 
 ## 2. Section mapping
 
@@ -65,6 +68,41 @@ section ids, order and publication tabs must be identical on both pages
 | 11 | `#collaborations` | International Collaborations | 国际合作 |
 | 12 | `#hobbies` | *(not in the LaTeX: see §7)* | |
 | 13 | `#contact` | Header (email, address) + scholarly IDs; the globe row links the SDU researcher profile (owner-approved, see privacy.md), because the LaTeX homepage is this site | Header |
+
+### 2a. Facts from the LaTeX, extras for the web
+
+The LaTeX CV stays plain text, as a professional CV should. The web page shows
+the **same facts** and adds **web extras**: pictures and interactive parts
+that the LaTeX never contains. Every sync from the LaTeX carries the facts
+*and* checks whether an extra must follow
+([update-from-latex.md, step 2](../workflow/update-from-latex.md#2-map-each-change-to-the-page)).
+
+| # | Section | Facts from | Web extras (web only) | Extras come from |
+| --- | --- | --- | --- | --- |
+| hero | Hero | LaTeX | portrait, MSOE link, counters | owner (portrait); LaTeX link |
+| 01 | Profile | LaTeX | keyword chips, highlight cards (§5) | restated from the LaTeX |
+| 02 | Research | Notion / owner | animations, stills, project dialogs | [add-research.md](../workflow/add-research.md) |
+| 03 | Experience | LaTeX | institution logos; `data-org` for the logo cloud | [update-images.md](../workflow/update-images.md), `orgs.json` |
+| 04 | Education | LaTeX | institution logos; `data-org` | [update-images.md](../workflow/update-images.md), `orgs.json` |
+| 05 | Funding | LaTeX | `data-org` on industrial grants (never the confidential partner) | `orgs.json` |
+| 06 | Publications | LaTeX | tabs, search, year filter (no pictures) | — |
+| 07 | Teaching | LaTeX | none: plain text, students named as in the LaTeX | — |
+| 08 | Awards | LaTeX | news photo on awards that have a news page | [update-images.md](../workflow/update-images.md) |
+| 09 | Skills | LaTeX | toolbox chips (§5) | restated from the LaTeX |
+| 10 | Service | LaTeX | journal cover wall (covers, or the venue's logo) | [update-images.md](../workflow/update-images.md) |
+| 11 | Collaborations | LaTeX | portraits; the floating logo cloud | [update-from-latex.md](../workflow/update-from-latex.md) (portraits), [update-images.md](../workflow/update-images.md), `orgs.json` |
+| 12 | Hobbies | owner | everything: piano videos, trips, homes, globe, timeline | [add-piano-video.md](../workflow/add-piano-video.md), [add-trip.md](../workflow/add-trip.md), [add-home.md](../workflow/add-home.md) |
+| 13 | Contact | LaTeX | profile links (§5) | owner-approved (privacy.md) |
+
+Rules for extras:
+
+- An extra never adds a fact. A logo, cover or photo only illustrates
+  something the LaTeX already says.
+- Pictures come only from official sources (the organisation's, publisher's
+  or person's own pages, or Wikimedia Commons), are approved by the owner and
+  are logged (`content/images/sources.md`, `content/collaborators/sources.md`).
+- An extra that loses its fact goes too: a removed position takes its logo
+  and `data-org` with it, unless another entry still uses them.
 
 Publication tabs, in this order: `journal`, `review`, `books`, `invited`,
 `conference`, `talks`.

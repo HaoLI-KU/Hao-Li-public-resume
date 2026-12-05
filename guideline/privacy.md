@@ -17,15 +17,11 @@ The other rules are checked by review.
 | --- | --- | --- |
 | Mobile phone number | `\mobile` / `\phone` in the header | Omitted everywhere: contact list, JSON-LD, print line |
 | Personal salary | JSPS fellowship "as salary" / 个人补助 | Omitted. Only the research-fund amount and the grant ID are shown |
-| Student full names | Student Supervision / 学生指导 | Replaced by the level and team size, e.g. "M.Sc. project (2 students)", "IEEE ITherm 2026 — student team (2 students)". Project titles and years stay |
 | Teaching evaluation scores | `(3.67/4.0)`, `(3.75/4.0)` and the note about evaluations | Omitted |
 | Anything commented out | Lines starting with `%` | Never published, e.g. the "Research Projects" Notion links, "Under Preparation" manuscripts, prospective or future positions, extra collaborators |
 | Anything inside `\begin{comment}` | Cover letters (EN and CN), Piano Playing | Never published, including their content: target positions, funding plans, proposal titles, application text. (The Piano block on the web comes from the public Notion homepage and YouTube, not from this LaTeX block) |
 | Confidential industrial partners | The 2026 multi-scale topology optimisation project (Industrial Project) | No company name and no link: list it as *Industrial Project* / 工业合作项目 only, on the pages and in the PDFs. Never write the partner's name in this repository, not even in docs or checks |
 | Unannounced plans | e.g. planned grant applications, planned positions | Never published, even if they appear in uncommented LaTeX prose. Ask the owner first |
-
-Student names may still appear where they are public anyway: as co-authors in
-publication and talk author lists.
 
 ## May publish
 
@@ -41,6 +37,7 @@ publication and talk author lists.
 | Grant titles, amounts (excluding salary) and grant IDs | |
 | Collaborator names and public profile links | As listed in the LaTeX. Portraits only as in the photo rules below |
 | Teaching: course names, levels, links | Without scores |
+| Supervised students' names | As listed in the LaTeX's Student Supervision / 学生指导, with level, project title and years (owner decision, 2026-12-05: the names were already public in the PDF CV). Commented-out lines stay unpublished |
 | TOEFL score and the Huawei Cup prize (Chinese page) | In the Chinese LaTeX's 其他证书; approved by the owner |
 | Research animations and figures | From the public Notion homepage or supplied by the owner |
 | Piano performance videos | Public YouTube videos on the owner's channel |
@@ -64,8 +61,8 @@ publication and talk author lists.
 ## The PDFs are not redacted
 
 `assets/files/CV_HaoLi_EN.pdf` and `CV_HaoLi_CN.pdf` are compiled unchanged from
-the LaTeX. They therefore contain the phone number, the salary and the student
-names. The owner has accepted this. If that changes, the fix belongs in the
+the LaTeX. They therefore contain the phone number and the salary. The owner
+has accepted this. If that changes, the fix belongs in the
 LaTeX header, followed by `make tex tex-cn`. Do not post-process the PDFs.
 
 ## When unsure

@@ -41,7 +41,7 @@ one stylesheet.
 | `--accent-ink` | `#06443e` | `#a9ebdf` | Text on `--accent-soft` |
 | `--gold` | `#a97b2f` | `#d8ae6a` | Rare highlight only; do not use for text |
 | `--series-1` … `--series-6` | teal, gold, indigo, rose, green, violet | lighter versions | Travel timeline only: one colour per place (dots and arcs) |
-| `--region-europe` / `--region-asia` / `--region-americas` | `--accent` / `--gold` / `#4f63b0` | same / same / `#97a6ea` | Collaboration network only: disc rings, active edges, legend dots |
+| `--region-europe` / `--region-asia` / `--region-americas` | `--accent` / `--gold` / `#4f63b0` | same / same / `#97a6ea` | Collaboration logo cloud only: region labels |
 
 Rules:
 
@@ -154,7 +154,7 @@ markup.
 | Teaching | `article.teach-card > ul.teach-list` | Courses |
 | Skill | `.skill-grid > article.skill` | Scientific skills, with an icon from the sprite |
 | Collaborator | `.collab-grid > article.collab[data-org]` (`.collab__avatar`: initials `<span>` or a 38px round `<img>` portrait) | International collaborations |
-| Network | `div.network[data-orgs][data-logos][data-me]` (`.has-network` set by `network.js`; inside: `svg.network__svg`, `.nw-node`, `.nw-edge`, `.nw-me`, `.network__legend`, `.network__hint`, `.network__zoom`, `.network__card`) | Collaboration network above the collaborator cards |
+| Logo cloud | `div.network[data-orgs][data-logos]` (`.has-network` set by `network.js`; inside: `.network__cloud > button.nw-logo` (`.nw-logo__art` with the `img`, `.nw-logo__label`), `.network__region`, `.network__hint`, `.network__card`) | Collaboration logo cloud above the collaborator cards |
 | Chip | `.tag-row > span.chip` (`.chip--accent` for the first or key item) | Keywords, toolbox |
 | Stats / metrics | `.stats > .stat[data-count]`, `.metrics > .metric` | Hero counters, bibliometrics |
 | Journal grid | `ul.journal-grid[data-covers] > li[data-journal or data-tile]` + `span.count`; `app.js` adds `.journal-grid--covers` and `span.journal__cover` on wide screens | Peer-review counts and cover wall |
@@ -246,51 +246,57 @@ list, without a library:
 - **Fallback:** without JavaScript the strip is absent. Hidden in print.
   Reduced motion: no scrolling animation.
 
-### Collaboration network
+### Collaboration logo cloud
 
-`assets/js/network.js` draws the network above the collaborator cards in
-section 11, as plain SVG without a library:
+`assets/js/network.js` draws a cloud of organisation logos above the
+collaborator cards in section 11, as plain HTML buttons without a library:
 
 - **Data:** the page is the source. Every element with `data-org="<id>"`
   (Professional experience and Education entries, collaborator cards,
   industrial project cards) adds a line to that organisation's card and one
-  unit of weight to its node. Names, short labels, region, type, logo and
-  website come from `assets/data/orgs.json`. An `id` must exist there
-  (`make check`). The confidential industrial partner has no `data-org` and no
-  entry.
-- **Look:** Hao Li's portrait in the centre with an accent ring; organisations
-  as white discs with the logo (grey, colour on hover or focus) and a short
-  label below. Disc radius and edge width grow with the weight. Ring colour by
-  region (`--region-*` tokens); companies have a dashed ring. A legend sits
-  bottom-left, the zoom buttons bottom-right, the hint top-left (hidden on
-  touch screens and ≤ 620px). Box: 460px tall (340px ≤ 620px), `--radius-lg`,
-  soft accent glow on `--surface-2`.
-- **Layout:** regions in contiguous sectors (Europe left, the Americas below,
-  Asia right), heavier nodes nearer the centre, then a fixed-seed relaxation
-  that keeps discs and labels apart. It runs to rest before the first paint,
-  so the picture is the same on every visit and nothing moves on its own. The
-  view is fitted to the box, leaving the right edge clear for the zoom
-  buttons. Rebuilt after a real width change.
-- **Interaction:** drag the background to pan; drag a node to move it;
-  Ctrl/⌘ + wheel, pinch, the + / − buttons or the + / − / 0 keys zoom
-  (0.6× to 4× of the fitted view); a plain wheel scrolls the page. Hover or
-  focus a node for its card (region · type, full name, grouped facts with
-  dates, website link); tap or click pins it; Enter pins it and moves focus to
-  the link; Esc or a click outside closes it. The active node's edge takes its
-  region colour and the rest dim.
+  unit of weight, which sets the logo's size. Names, short labels, region,
+  type, logo, website and the `mono` flag come from `assets/data/orgs.json`.
+  An `id` must exist there (`make check`). The confidential industrial partner
+  has no `data-org` and no entry.
+- **Look:** each logo in its own shape and official colours, with no frame,
+  disc or line, and its short name in small muted type below. A logo's area
+  grows with its weight; wide wordmarks are capped at 1.75× the height of a
+  square logo of the same weight. Organisations without a logo file show
+  their name as a bold wordmark. Faint region labels in small capitals sit
+  above each cluster, coloured with the `--region-*` tokens. The hint
+  "Hover or tap a logo for details" sits bottom-left. Box: 460px tall (480px
+  ≤ 620px), `--radius-lg`, soft accent glow on `--surface-2`.
+- **Layout:** three loose clusters (Europe left, Asia right, the Americas
+  bottom centre; on phones Europe and the Americas on top, Asia below), the
+  heaviest logo in the middle of each, then a fixed-seed relaxation that keeps
+  every logo and label clear. It starts large and shrinks until nothing
+  overlaps, so the cloud fills the box. Rebuilt after a real width change.
+- **Floating:** each logo drifts on a slow ellipse (2.5–6px, 7–14s, its own
+  phase), only while the box is on screen. The drift pauses while the pointer
+  is over the box, so a logo never moves away from the cursor. Reduced motion:
+  no drift and no card fade.
+- **Interaction:** hover or focus a logo: it grows to 1.12×, the others fade,
+  and a card opens beside it (region · type, full name, the facts grouped by
+  kind with dates, and "Visit website →"). Click or tap pins the card, so
+  touch screens can reach the link; click again, Esc, the × button or a click
+  outside closes it. Tab moves between logos.
+- **Dark theme:** one-colour logos (`"mono": true`) are shown white; the
+  others keep their colours with a soft light glow (the same rule as the entry
+  logos, below).
 - **Fallback:** built when the section comes within 400px of the viewport.
   Without JavaScript (or if `orgs.json` fails to load) the box stays hidden
-  and the cards carry the section. Hidden in print. Reduced motion: no card
-  fade.
+  and the cards carry the section. Hidden in print.
 
 ### Logos, award photos and journal covers
 
-- **Institution logos** (Professional experience and Education entries): a
-  44px white rounded tile floated right in `.entry__body`, the logo fitted
-  inside with `object-fit: contain`. Grey (`grayscale(1)`, 70 % opacity) by
-  default; the real colours show on entry hover or focus. The tile stays white
-  in the dark theme, so dark logos remain legible. `alt=""`: the
-  organisation is named in the text.
+- **Institution logos** (Professional experience and Education entries): the
+  official logo itself, a transparent PNG in its own colours, with no tile,
+  border or filter, floated right in `.entry__body` and fitted into a
+  96 × 40px box (`object-fit: contain`, right-aligned). Always in colour. In
+  the dark theme, one-colour logos (`class="logo--mono"`, matching
+  `"mono": true` in `orgs.json`) turn white
+  (`filter: brightness(0) invert(1)`); multicolour logos get a soft light glow
+  (`drop-shadow`). `alt=""`: the organisation is named in the text.
 - **Award photos:** only awards with a news page. The news article's own lead
   image, 16:9, bleeds to the card edges on top of `.card--media`. It links to
   the news (out of the tab order; the "SDU news" button is the accessible link)
@@ -298,7 +304,9 @@ section 11, as plain SVG without a library:
 - **Journal cover wall** (Peer review, `screen` ≥ 821px): `app.js` turns the
   text list into a grid of 3:4 covers (`minmax(96px, 1fr)`), each with the
   abbreviation below and the review count as a "×N" pill. Venues without a
-  cover image get a designed tile: abbreviation in the serif face, publisher
+  printed cover (online journals, conferences) show their official logo on a
+  white 3:4 card (`data-cover-kind="logo"`). Only while no official image
+  exists at all, a designed tile: abbreviation in the serif face, publisher
   in small capitals, accent top border on an accent-soft gradient. Covers are
   inserted only once the wide layout applies, so narrow screens and print
   keep the plain two-column list and never download them.
@@ -310,8 +318,8 @@ section 11, as plain SVG without a library:
 | `assets/media/research/` | 15 MB | H.264 MP4, ≤ 960px, CRF 26; posters and stills ≤ 1200px, q82 |
 | `assets/media/hobbies/` | 1 MB | 480 × 270 thumbnails, q80 |
 | `assets/media/collaborators/` | 400 KB | 160 × 160 portraits, q82 |
-| `assets/media/logos/` | 300 KB | PNG fitted in 128 × 128, metadata stripped |
-| `assets/media/journals/` | 1.5 MB | 240 × 320 covers, q82 |
+| `assets/media/logos/` | 600 KB | Transparent PNG, longest side 256px, metadata stripped |
+| `assets/media/journals/` | 1.5 MB | 240 × 320 covers, q82; venue logos as transparent PNG, longest side 400px |
 | `assets/media/awards/` | 600 KB | 800 × 450, q80 |
 | `assets/media/travel/<slug>/` | 4 MB per trip | 1600px q82 + 640px q80 thumbnails |
 | `assets/media/places/<key>/` | 6 MB per home | same sizes as trips |

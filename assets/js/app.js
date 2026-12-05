@@ -714,8 +714,10 @@
 
   /*
    * Peer review: on wide screens each journal gets its cover (li[data-journal],
-   * assets/media/journals/<id>.jpg) or a designed tile (li[data-tile] =
-   * publisher). Covers are inserted only when the wide layout first applies,
+   * assets/media/journals/<id>.jpg), the official logo of a venue without a
+   * printed cover (li[data-journal][data-cover-kind="logo"], <id>.png, on a
+   * white card), or, while no official image exists, a designed tile
+   * (li[data-tile] = publisher). Covers are inserted only when the wide layout first applies,
    * so narrow screens never download them; the text list is the markup.
    */
   var journalGrid = document.querySelector('.journal-grid[data-covers]');
@@ -732,8 +734,10 @@
         cover.setAttribute('aria-hidden', 'true');
         var id = item.getAttribute('data-journal');
         if (id) {
+          var isLogo = item.getAttribute('data-cover-kind') === 'logo';
+          if (isLogo) cover.className += ' journal__cover--logo';
           var img = document.createElement('img');
-          img.src = base + id + '.jpg';
+          img.src = base + id + (isLogo ? '.png' : '.jpg');
           img.alt = '';
           img.width = 120;
           img.height = 160;

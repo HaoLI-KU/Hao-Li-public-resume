@@ -80,6 +80,8 @@ The key is the city name in lower-case ASCII (`odense`, `kyoto`, `shanghai`).
 ## Changing or removing a home
 
 - Moved out: set `"to"` and run `make travel`.
-- To remove a home: delete `content/places/<key>/`, `places/<key>/`,
-  `zh/places/<key>/` and `assets/media/places/<key>/`, remove
-  `"place": "<key>"` from any trip that used it, then `make travel`.
+- To remove a home: delete `content/places/<key>/`, remove
+  `"place": "<key>"` from any trip that used it, then `make travel`. It
+  deletes `places/<key>/`, `zh/places/<key>/` and
+  `assets/media/places/<key>/`. Renaming a key works the same way: no
+  redirect is left at the old URL (AGENTS.md, "No legacy files").

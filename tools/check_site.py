@@ -38,15 +38,10 @@ def _pages(pattern: str) -> list[str]:
     return sorted(str(p.relative_to(ROOT)) for p in ROOT.glob(pattern))
 
 
-def _is_redirect(rel: str) -> bool:
-    return 'http-equiv="refresh"' in (ROOT / rel).read_text(encoding="utf-8")
-
-
-# Generated pages: trips (travel/), homes (places/), and redirect stubs left at
-# the old URL of a renamed trip (trip.json "redirect_from").
-REDIRECT_PAGES = [p for p in _pages("travel/*/index.html") + _pages("zh/travel/*/index.html") if _is_redirect(p)]
-TRIP_PAGES = [p for p in _pages("travel/*/index.html") if p not in REDIRECT_PAGES]
-ZH_TRIP_PAGES = [p for p in _pages("zh/travel/*/index.html") if p not in REDIRECT_PAGES]
+# Generated pages: trips (travel/) and homes (places/). There are no redirect
+# pages: a renamed or removed trip leaves nothing behind (AGENTS.md, "No legacy files").
+TRIP_PAGES = _pages("travel/*/index.html")
+ZH_TRIP_PAGES = _pages("zh/travel/*/index.html")
 HOME_PAGES = _pages("places/*/index.html")
 ZH_HOME_PAGES = _pages("zh/places/*/index.html")
 PAGES = MAIN_PAGES + TRIP_PAGES + ZH_TRIP_PAGES + HOME_PAGES + ZH_HOME_PAGES
@@ -54,7 +49,7 @@ SLUG_RE = re.compile(r"^\d{4}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 # Media budgets in MB (guideline/design.md); exceeding one is a warning.
 BUDGETS = {"assets/media/research": 15, "assets/media/hobbies": 1, "assets/media/collaborators": 0.4,
-           "assets/media/logos": 0.3, "assets/media/journals": 1.5, "assets/media/awards": 0.6}
+           "assets/media/logos": 0.6, "assets/media/journals": 1.5, "assets/media/awards": 0.6}
 IMAGE_SOURCES = ROOT / "content" / "images" / "sources.md"   # logos, covers, award photos
 TRIP_BUDGET = 4
 HOME_BUDGET = 6
@@ -326,11 +321,14 @@ def main() -> int:
         if not (ROOT / "content" / "travel" / slug / "trip.json").is_file():
             errors.append(f"trip '{slug}': content/travel/{slug}/trip.json is missing")
 
-    # Journal covers named by data-journal exist; the cover wall builds their paths in app.js.
+    # Journal covers named by data-journal exist (<id>.jpg; a venue logo, data-cover-kind="logo",
+    # is <id>.png); the cover wall builds their paths in app.js.
     for rel, html in pages.items():
-        for cover in re.findall(r'data-journal="([^"]+)"', html):
-            if not (ROOT / "assets" / "media" / "journals" / f"{cover}.jpg").is_file():
-                errors.append(f"{rel}: data-journal=\"{cover}\" has no assets/media/journals/{cover}.jpg")
+        for item in re.findall(r"<li [^>]*data-journal=[^>]*>", html):
+            cover = re.search(r'data-journal="([^"]+)"', item).group(1)
+            ext = "png" if 'data-cover-kind="logo"' in item else "jpg"
+            if not (ROOT / "assets" / "media" / "journals" / f"{cover}.{ext}").is_file():
+                errors.append(f"{rel}: data-journal=\"{cover}\" has no assets/media/journals/{cover}.{ext}")
 
     # Collaboration network: every data-org id is in orgs.json, every logo file exists,
     # and both pages tag the same organisations in the same order.
@@ -351,6 +349,16 @@ def main() -> int:
             errors.append(f"{rel}: data-org=\"{org_id}\" is not in assets/data/orgs.json")
     if len(set(map(tuple, tagged.values()))) > 1:
         errors.append("data-org tags differ between the English and Chinese pages")
+    # Entry logos: class logo--mono exactly when orgs.json says "mono": true (white in the dark theme).
+    by_logo = {o["logo"]: o for o in orgs.values() if o.get("logo")}
+    for rel, html in pages.items():
+        for img in re.findall(r'<span class="entry__logo"><img [^>]*>', html):
+            src = re.search(r'src="[^"]*logos/([^"]+)"', img)
+            org = by_logo.get(src.group(1)) if src else None
+            if not org:
+                errors.append(f"{rel}: entry logo {src.group(1) if src else '?'} is not a logo in orgs.json")
+            elif bool(org.get("mono")) != ("logo--mono" in img):
+                errors.append(f"{rel}: entry logo {org['logo']}: class logo--mono must match \"mono\" in orgs.json")
 
     # Every third-party logo, cover and award photo is logged and owner-approved.
     approved = {}
@@ -376,17 +384,16 @@ def main() -> int:
         if not (ROOT / "content" / "places" / key / "place.json").is_file():
             errors.append(f"home '{key}': content/places/{key}/place.json is missing")
 
-    # Trip folders follow yyyy-mm-<place>; redirect stubs are noindex and point at a trip.
+    # Trip folders follow yyyy-mm-<place>; no leftover folders of renamed or removed trips and homes.
     for folder in sorted((ROOT / "content" / "travel").glob("*/trip.json")):
         if not SLUG_RE.match(folder.parent.name):
             errors.append(f"content/travel/{folder.parent.name}: folder name must be yyyy-mm-<place>")
-    for rel in REDIRECT_PAGES:
-        text = (ROOT / rel).read_text(encoding="utf-8")
-        target = re.search(r'http-equiv="refresh" content="0; url=([^"]+)"', text)
-        if 'name="robots" content="noindex"' not in text:
-            errors.append(f"{rel}: redirect page without noindex")
-        if not target or not ((ROOT / rel).parent / target.group(1) / "index.html").resolve().is_file():
-            errors.append(f"{rel}: redirect target {target.group(1) if target else '?'} does not exist")
+    for section, source in (("travel", "trip.json"), ("places", "place.json")):
+        for base in (ROOT / section, ROOT / "zh" / section, ROOT / "assets" / "media" / section):
+            for folder in sorted(p for p in base.glob("*") if p.is_dir()):
+                if not (ROOT / "content" / section / folder.name / source).is_file():
+                    errors.append(f"{folder.relative_to(ROOT)}/: orphan with no content/{section}/"
+                                  f"{folder.name}/ (run make travel)")
 
     # Published photos and posters must be stripped of metadata (GPS, camera, owner).
     for jpeg in sorted((ROOT / "assets" / "media").rglob("*.jp*g")):
@@ -425,8 +432,8 @@ def main() -> int:
             print(f"  - {item}")
         return 1
 
-    print(f"✓ {len(PAGES)} pages ({len(TRIP_PAGES)} trip(s) and {len(HOME_PAGES)} home(s) × 2 languages, "
-          f"{len(REDIRECT_PAGES)} redirect(s)) — all local links and anchors resolve, privacy checks pass")
+    print(f"✓ {len(PAGES)} pages ({len(TRIP_PAGES)} trip(s) and {len(HOME_PAGES)} home(s) × 2 languages) "
+          f"— all local links and anchors resolve, privacy checks pass")
     if warnings:
         print(f"  {len(warnings)} warning(s):")
         for item in warnings:

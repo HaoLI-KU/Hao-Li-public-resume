@@ -1,58 +1,53 @@
 /*
- * Collaboration network (section 11, International Collaborations).
+ * Collaboration logo cloud (section 11, International Collaborations).
  *
- * Hao Li sits in the centre; every organisation he has worked, studied or
- * collaborated with sits around him as a logo disc. The facts come from the
- * page itself: each element with data-org="<id>" (positions, degrees,
- * collaborator cards, industrial projects) adds one line to that
- * organisation's card and one unit of weight to its node. Names, logos,
- * regions and types come from assets/data/orgs.json.
+ * Every organisation Hao Li has worked, studied or collaborated with appears
+ * as its own logo, in its own shape and colours, floating gently in three
+ * loose clusters (Europe, Asia, the Americas). Hover, focus or tap a logo for
+ * a card with the people and roles behind it and a link to the website.
  *
- * Plain SVG, no library. The layout is a small force simulation with a fixed
- * seed, run to rest before the first paint, so the picture is the same on
- * every visit and nothing wobbles on screen. Built only when the section comes
- * near the viewport. Without JavaScript the box stays hidden and the
+ * The facts come from the page itself: each element with data-org="<id>"
+ * (positions, degrees, collaborator cards, industrial projects) adds one line
+ * to that organisation's card and one unit of weight, which sets the logo's
+ * size. Names, logos, regions, the website and the "mono" flag (one-colour
+ * logo, shown white in dark mode) come from assets/data/orgs.json.
+ *
+ * Plain HTML buttons over a box, no library. The layout is deterministic and
+ * settles before the first paint; the drift is a slow sine per logo, only
+ * while the box is on screen, paused under the pointer and off entirely with
+ * reduced motion. Without JavaScript the box stays hidden and the
  * collaborator cards below carry the section.
  */
 (function () {
   'use strict';
 
   var box = document.querySelector('.network[data-orgs]');
-  if (!box || !window.fetch || !document.createElementNS) return;
+  if (!box || !window.fetch) return;
 
   // Reserve the box now: hidden boxes never intersect, so the observer below
   // would never fire. Removed again if orgs.json cannot be loaded.
   box.classList.add('has-network');
 
-  var SVGNS = 'http://www.w3.org/2000/svg';
   var zh = (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('zh') === 0;
   var T = zh ? {
-    me: '李昊',
     kinds: { experience: '职位与访问', education: '教育', collaborations: '合作者', funding: '项目' },
     regions: { europe: '欧洲', asia: '亚洲', americas: '美洲' },
     types: { university: '高校', company: '企业' },
-    zoomIn: '放大', zoomOut: '缩小', reset: '显示全部', site: '官网',
-    hint: '拖动平移 · Ctrl/⌘ + 滚轮或双指缩放 · 悬停或点按标志查看详情',
+    site: '访问官网', close: '关闭',
+    hint: '悬停或点按标志查看详情',
     links: function (n) { return n + ' 项关联'; }
   } : {
-    me: 'Hao Li',
     kinds: { experience: 'Positions & stays', education: 'Education', collaborations: 'People', funding: 'Projects' },
     regions: { europe: 'Europe', asia: 'Asia', americas: 'Americas' },
     types: { university: 'University', company: 'Company' },
-    zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Show all', site: 'Website',
-    hint: 'Drag to pan · Ctrl/⌘ + scroll or pinch to zoom · hover or tap a logo',
+    site: 'Visit website', close: 'Close',
+    hint: 'Hover or tap a logo for details',
     links: function (n) { return n + (n === 1 ? ' link' : ' links'); }
   };
   var KIND_ORDER = ['experience', 'education', 'collaborations', 'funding'];
-  var REGION_ORDER = ['europe', 'americas', 'asia'];
+  var REGION_ORDER = ['europe', 'asia', 'americas'];
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function el(name, attrs, parent) {
-    var node = document.createElementNS(SVGNS, name);
-    for (var key in attrs) if (attrs[key] !== undefined) node.setAttribute(key, attrs[key]);
-    if (parent) parent.appendChild(node);
-    return node;
-  }
   function html(tag, cls, parent, text) {
     var node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -62,11 +57,20 @@
   }
   function clean(text) { return (text || '').replace(/\s+/g, ' ').trim(); }
 
+  // A small seeded generator, so the cloud looks the same on every visit.
+  function rng(seed) {
+    return function () {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+  }
+
   /* ------------------------------------------------ facts from the page */
 
   function readFacts() {
     var facts = {};
     document.querySelectorAll('[data-org]').forEach(function (item) {
+      if (item.closest('.network')) return;
       var id = item.getAttribute('data-org');
       var section = item.closest('section[id]');
       var kind = section ? section.id : 'other';
@@ -83,75 +87,104 @@
 
   /* ------------------------------------------------------------- layout */
 
-  function layout(nodes, W, H) {
-    var narrow = W < 560;
-    var maxW = 1;
-    nodes.forEach(function (n) { maxW = Math.max(maxW, n.weight); });
+  var LABEL_H = 16;   // the short name under each logo
+
+  function sizeNodes(nodes, f) {
     nodes.forEach(function (n) {
-      n.r = Math.min(40, 21 + 6 * (n.weight - 1)) * (narrow ? 0.8 : 1);
-      // Collision radius: the disc, or half the label below it if that is wider
-      // (11px text; CJK glyphs are about twice as wide as Latin ones).
-      var w = 0;
-      for (var c = 0; c < n.label.length; c++) w += n.label.charCodeAt(c) > 0x2e80 ? 11 : 6.2;
-      n.cr = Math.max(n.r, w / 2 + 4);
+      var s = Math.min(78, 44 + 9 * (n.weight - 1)) * f;   // side of a square of the same area
+      var ar = Math.max(0.55, Math.min(4.5, n.ratio));
+      var w = s * Math.sqrt(ar), h = s / Math.sqrt(ar);
+      if (h > s * 1.1) { w *= s * 1.1 / h; h = s * 1.1; }
+      if (w > s * 1.75) { h *= s * 1.75 / w; w = s * 1.75; }
+      n.w = w; n.h = h;
+      n.bw = Math.max(w, n.labelW) + 8;      // footprint: logo + label, with a little air
+      n.bh = h + LABEL_H + 6;
     });
-    var meR = narrow ? 34 : 46;
-    var aspect = Math.max(1, Math.min(2.6, 1.2 * W / H));
-    var rMin = meR + 60, rMax = Math.max(rMin + 40, H / 2 - 30);
+  }
 
-    // Angular sectors per region, end to end and proportional to the number of
-    // organisations: Europe on the left, the Americas below, Asia on the right.
-    var groups = {};
-    nodes.forEach(function (n) { (groups[n.org.region] = groups[n.org.region] || []).push(n); });
-    var total = nodes.length;
-    var cursor = Math.PI + Math.PI * ((groups.europe || []).length / total);
-    REGION_ORDER.forEach(function (region) {
-      var list = (groups[region] || []).sort(function (a, b) {
-        return b.weight - a.weight || a.org.id.localeCompare(b.org.id);
-      });
-      var span = 2 * Math.PI * list.length / total;
-      var centre = cursor - span / 2;
-      cursor -= span;
-      list.forEach(function (n, i) {
-        // Heaviest in the middle of the sector, the rest alternating outwards.
-        var slot = i === 0 ? 0 : (i % 2 ? 1 : -1) * Math.ceil(i / 2);
-        n.angle = centre + slot * span / Math.max(1, list.length);
-        n.dist = rMin + (rMax - rMin) * (maxW > 1 ? 1 - (n.weight - 1) / (maxW - 1) : 1) * 0.85 + (i % 2) * 18;
-        n.tx = Math.cos(n.angle) * n.dist * aspect;
-        n.ty = Math.sin(n.angle) * n.dist;
-        n.x = n.tx; n.y = n.ty;
-      });
+  function centres(W, H) {
+    return W < 560 ? {
+      europe: { x: 0.3 * W, y: 0.3 * H }, americas: { x: 0.78 * W, y: 0.24 * H }, asia: { x: 0.52 * W, y: 0.72 * H }
+    } : {
+      europe: { x: 0.24 * W, y: 0.46 * H }, asia: { x: 0.74 * W, y: 0.46 * H }, americas: { x: 0.5 * W, y: 0.8 * H }
+    };
+  }
+
+  // Returns the summed overlap left after relaxing (0 = every logo is clear).
+  function relax(nodes, W, H, f) {
+    var C = centres(W, H), gap = 32 * f, padX = 14, padTop = 38, padBottom = 34;   // the bottom strip is the hint's
+    var byRegion = {};
+    nodes.forEach(function (n) { (byRegion[n.org.region] = byRegion[n.org.region] || []).push(n); });
+    Object.keys(byRegion).forEach(function (region) {
+      var c = C[region] || { x: W / 2, y: H / 2 };
+      byRegion[region].sort(function (a, b) { return b.weight - a.weight || a.org.id.localeCompare(b.org.id); })
+        .forEach(function (n, i) {
+          // Sunflower spiral: heaviest in the middle of its cluster.
+          var r = 46 * f * Math.sqrt(i), a = i * 2.39996;
+          n.x = c.x + Math.cos(a) * r * 1.35;
+          n.y = c.y + Math.sin(a) * r;
+          n.cx = c.x; n.cy = c.y;
+        });
     });
-
-    // Relax: pull to the target, push overlapping discs (and their labels) apart.
-    for (var step = 0; step < 320; step++) {
-      var cool = 1 - step / 320;
+    var left = 0;
+    for (var step = 0; step < 420; step++) {
+      var pull = step < 260 ? 0.02 : 0;   // the last steps only separate
       nodes.forEach(function (n) {
-        n.x += (n.tx - n.x) * 0.04;
-        n.y += (n.ty - n.y) * 0.04;
-        var d = Math.hypot(n.x, n.y) || 1, minD = meR + n.r + 34;
-        if (d < minD) { n.x *= minD / d; n.y *= minD / d; }
+        n.x += (n.cx - n.x) * pull;
+        n.y += (n.cy - n.y) * pull;
       });
+      left = 0;
       for (var i = 0; i < nodes.length; i++) {
         for (var j = i + 1; j < nodes.length; j++) {
           var a = nodes[i], b = nodes[j];
-          var dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 0.01;
-          var need = Math.max(a.r + b.r + 26, a.cr + b.cr + 8);
-          if (dist < need) {
-            var push = (need - dist) / 2 * (0.6 + 0.4 * cool);
-            dx /= dist; dy /= dist;
-            a.x -= dx * push; a.y -= dy * push;
-            b.x += dx * push; b.y += dy * push;
+          var ox = (a.bw + b.bw) / 2 + gap - Math.abs(a.x - b.x);
+          var oy = (a.bh + b.bh) / 2 + gap - Math.abs(a.y - b.y);
+          if (ox <= 0 || oy <= 0) continue;
+          left += Math.min(ox, oy);
+          // Push apart along the axis that needs the smaller move.
+          if (ox / (a.bw + b.bw) < oy / (a.bh + b.bh)) {
+            var sx = (a.x < b.x || (a.x === b.x && i < j)) ? -1 : 1;
+            a.x += sx * ox / 2; b.x -= sx * ox / 2;
+          } else {
+            var sy = (a.y < b.y || (a.y === b.y && i < j)) ? -1 : 1;
+            a.y += sy * oy / 2; b.y -= sy * oy / 2;
           }
         }
       }
+      nodes.forEach(function (n) {
+        n.x = Math.max(padX + n.bw / 2, Math.min(W - padX - n.bw / 2, n.x));
+        n.y = Math.max(padTop + n.bh / 2, Math.min(H - padBottom - n.bh / 2, n.y));
+      });
     }
-    return meR;
+    return left;
+  }
+
+  function layout(nodes, W, H) {
+    // Start large and shrink until every logo is clear, so the cloud fills the box.
+    var f = Math.min(1.5, Math.sqrt(W * H / 420000) * 1.25);
+    for (var attempt = 0; attempt < 14; attempt++) {
+      sizeNodes(nodes, f);
+      if (relax(nodes, W, H, f) < 0.5 * nodes.length) return;
+      f *= 0.92;
+    }
   }
 
   /* --------------------------------------------------------------- build */
 
-  var data = null, built = false;
+  var data = null, built = false, frame = 0, visible = true, hovering = false;
+  var ctl = null;   // the current cloud's card controls, for the listeners on the box
+
+  function loadRatios(nodes, logos) {
+    return Promise.all(nodes.map(function (n) {
+      return new Promise(function (resolve) {
+        if (!n.org.logo) { n.ratio = Math.max(1.6, n.label.length * 0.62); resolve(); return; }
+        var img = new Image();
+        img.onload = function () { n.ratio = img.naturalWidth / (img.naturalHeight || 1) || 1; resolve(); };
+        img.onerror = function () { n.ratio = 1; n.broken = true; resolve(); };
+        img.src = logos + n.org.logo;
+      });
+    }));
+  }
 
   function build() {
     var facts = readFacts();
@@ -159,126 +192,76 @@
     data.orgs.forEach(function (org) { byId[org.id] = org; });
     var nodes = Object.keys(facts).filter(function (id) { return byId[id]; }).map(function (id) {
       var org = byId[id];
-      return { org: org, facts: facts[id], weight: facts[id].length, label: zh ? org.short_zh : org.short_en };
+      var label = zh ? org.short_zh : org.short_en;
+      var labelW = 0;   // 11px text; CJK glyphs are about twice as wide as Latin ones
+      for (var c = 0; c < label.length; c++) labelW += label.charCodeAt(c) > 0x2e80 ? 11.5 : 6.6;
+      return { org: org, facts: facts[id], weight: facts[id].length, label: label, labelW: labelW };
     });
     if (!nodes.length) return;
-
-    box.textContent = '';
-    box.classList.add('has-network');
-    var W = box.clientWidth, H = box.clientHeight;
-    var meR = layout(nodes, W, H);
     var logos = box.getAttribute('data-logos');
+    loadRatios(nodes, logos).then(function () { render(nodes, logos); });
+  }
 
-    var svg = el('svg', { class: 'network__svg', width: W, height: H, viewBox: '0 0 ' + W + ' ' + H }, box);
-    var defs = el('defs', {}, svg);
-    var clip = el('clipPath', { id: 'nwMeClip', clipPathUnits: 'objectBoundingBox' }, defs);
-    el('circle', { cx: 0.5, cy: 0.5, r: 0.5 }, clip);
-    var view = el('g', { class: 'network__view' }, svg);
-    var edgeLayer = el('g', { class: 'network__edges' }, view);
-    var nodeLayer = el('g', { class: 'network__nodes' }, view);
+  function render(nodes, logos) {
+    cancelAnimationFrame(frame);
+    box.textContent = '';
+    var W = box.clientWidth, H = box.clientHeight;
+    layout(nodes, W, H);
 
-    nodes.forEach(function (n) {
-      n.edge = el('line', {
-        class: 'nw-edge nw-edge--' + n.org.region,
-        x1: 0, y1: 0, x2: n.x, y2: n.y,
-        'stroke-width': (0.8 + 0.7 * n.weight).toFixed(1)
-      }, edgeLayer);
-      var name = zh ? n.org.name_zh : n.org.name_en;
-      var g = el('g', {
-        class: 'nw-node nw-node--' + n.org.region + ' nw-node--' + n.org.type,
-        transform: 'translate(' + n.x.toFixed(1) + ' ' + n.y.toFixed(1) + ')',
-        tabindex: 0, role: 'button',
-        'aria-label': name + ', ' + T.links(n.weight)
-      }, nodeLayer);
-      g.__node = n;
-      n.g = g;
-      el('circle', { class: 'nw-node__disc', r: n.r }, g);
-      if (n.org.logo) {
-        var s = n.r * 1.32;
-        el('image', {
-          href: logos + n.org.logo, x: -s / 2, y: -s / 2, width: s, height: s,
-          preserveAspectRatio: 'xMidYMid meet'
-        }, g);
-      } else {
-        var abbr = el('text', {
-          class: 'nw-node__abbr', 'font-size': (n.r * 0.42).toFixed(1), dy: '0.35em',
-          textLength: (n.r * 1.5).toFixed(1), lengthAdjust: 'spacingAndGlyphs'
-        }, g);
-        abbr.textContent = (n.org.short_en || '').toUpperCase();
-      }
-      var label = el('text', { class: 'nw-node__label', y: n.r + 14 }, g);
-      label.textContent = n.label;
-    });
+    var cloud = html('div', 'network__cloud', box);
 
-    var me = el('g', { class: 'nw-me' }, nodeLayer);
-    el('circle', { class: 'nw-me__ring', r: meR + 4 }, me);
-    el('image', {
-      href: box.getAttribute('data-me'), x: -meR, y: -meR, width: 2 * meR, height: 2 * meR,
-      'clip-path': 'url(#nwMeClip)', preserveAspectRatio: 'xMidYMid slice'
-    }, me);
-    var meLabel = el('text', { class: 'nw-me__label', y: meR + 20 }, me);
-    meLabel.textContent = T.me;
-
-    // Legend, hint, zoom buttons and the hover card are plain HTML over the SVG.
-    var legend = html('ul', 'network__legend', box);
+    // Faint region labels above each cluster.
     REGION_ORDER.forEach(function (region) {
-      if (!nodes.some(function (n) { return n.org.region === region; })) return;
-      var li = html('li', 'network__key network__key--' + region, legend);
-      html('span', 'network__swatch', li);
-      li.appendChild(document.createTextNode(T.regions[region]));
+      var list = nodes.filter(function (n) { return n.org.region === region; });
+      if (!list.length) return;
+      var top = Infinity, sum = 0;
+      list.forEach(function (n) { top = Math.min(top, n.y - n.bh / 2); sum += n.x; });
+      var label = html('span', 'network__region network__region--' + region, cloud, T.regions[region]);
+      label.style.left = (sum / list.length) + 'px';
+      label.style.top = Math.max(6, top - 22) + 'px';
     });
-    ['university', 'company'].forEach(function (type) {
-      var li = html('li', 'network__key network__key--' + type, legend);
-      html('span', 'network__ring', li);
-      li.appendChild(document.createTextNode(T.types[type]));
-    });
-    html('p', 'network__hint', box, T.hint);
 
-    var zoom = html('div', 'network__zoom', box);
-    function zoomButton(label, text, fn) {
-      var b = html('button', 'network__zoom-btn', zoom, text);
+    var random = rng(20261205);
+    nodes.forEach(function (n) {
+      var name = zh ? n.org.name_zh : n.org.name_en;
+      var b = html('button', 'nw-logo nw-logo--' + n.org.type, cloud);
       b.type = 'button';
-      b.setAttribute('aria-label', label);
-      b.title = label;
-      b.addEventListener('click', fn);
-      return b;
-    }
-    zoomButton(T.zoomIn, '+', function () { zoomBy(1.4, W / 2, H / 2); });
-    zoomButton(T.zoomOut, '−', function () { zoomBy(1 / 1.4, W / 2, H / 2); });
-    zoomButton(T.reset, '⤢', function () { setView(fit.k, fit.x, fit.y); });
+      b.setAttribute('aria-label', name + ', ' + T.links(n.weight));
+      b.setAttribute('aria-expanded', 'false');
+      b.style.left = (n.x - n.bw / 2) + 'px';
+      b.style.top = (n.y - n.bh / 2) + 'px';
+      b.style.width = n.bw + 'px';
+      b.style.height = n.bh + 'px';
+      var art = html('span', 'nw-logo__art', b);
+      art.style.height = n.h + 'px';
+      if (n.org.logo && !n.broken) {
+        var img = html('img', n.org.mono ? 'logo--mono' : '', art);
+        img.src = logos + n.org.logo;
+        img.alt = '';
+        img.width = Math.round(n.w);
+        img.height = Math.round(n.h);
+        img.decoding = 'async';
+        img.draggable = false;
+      } else {
+        var word = html('span', 'nw-logo__word', art, (n.org.short_en || '').toUpperCase());
+        word.style.fontSize = Math.max(11, n.h * 0.42) + 'px';
+      }
+      html('span', 'nw-logo__label', b, n.label);
+      b.__node = n;
+      n.el = b;
+      // Drift: a slow ellipse with its own period and phase.
+      n.ax = 2.5 + random() * 3.5;
+      n.ay = 2.5 + random() * 3.5;
+      n.px = 7000 + random() * 6000;
+      n.py = 8000 + random() * 6000;
+      n.phx = random() * Math.PI * 2;
+      n.phy = random() * Math.PI * 2;
+    });
 
+    html('p', 'network__hint', box, T.hint);
     var card = html('div', 'network__card', box);
     card.hidden = true;
-
-    /* ------------------------------------------------------------ view */
-
-    var minX = -meR, maxX = meR, minY = -meR, maxY = meR + 26;
-    nodes.forEach(function (n) {
-      minX = Math.min(minX, n.x - n.cr - 4); maxX = Math.max(maxX, n.x + n.cr + 4);
-      minY = Math.min(minY, n.y - n.r - 6); maxY = Math.max(maxY, n.y + n.r + 22);
-    });
-    var padTop = 18, padBottom = 46;
-    var padSide = 52;   // keeps the zoom buttons (bottom right) clear of the nodes
-    var fitK = Math.min(1.15, (W - 2 * padSide) / (maxX - minX), (H - padTop - padBottom) / (maxY - minY));
-    var fit = {
-      k: fitK,
-      x: W / 2 - fitK * (minX + maxX) / 2,
-      y: padTop + (H - padTop - padBottom) / 2 - fitK * (minY + maxY) / 2
-    };
-    var cur = { k: fit.k, x: fit.x, y: fit.y };
-
-    function setView(k, x, y) {
-      cur.k = Math.max(fit.k * 0.6, Math.min(fit.k * 4, k));
-      cur.x = x; cur.y = y;
-      view.setAttribute('transform', 'translate(' + cur.x.toFixed(1) + ' ' + cur.y.toFixed(1) + ') scale(' + cur.k.toFixed(4) + ')');
-      if (active) placeCard(active);
-    }
-    function zoomBy(f, cx, cy) {
-      var k = Math.max(fit.k * 0.6, Math.min(fit.k * 4, cur.k * f));
-      var r = k / cur.k;
-      setView(k, cx - (cx - cur.x) * r, cy - (cy - cur.y) * r);
-    }
-    setView(fit.k, fit.x, fit.y);
+    card.setAttribute('role', 'dialog');
 
     /* ------------------------------------------------------------ card */
 
@@ -286,10 +269,14 @@
 
     function fillCard(n) {
       card.textContent = '';
-      var head = html('div', 'network__card-head', card);
-      html('span', 'network__card-type', head,
-        T.regions[n.org.region] + ' · ' + T.types[n.org.type]);
-      html('h4', 'network__card-title', head, zh ? n.org.name_zh : n.org.name_en);
+      var close = html('button', 'network__card-close', card, '×');
+      close.type = 'button';
+      close.setAttribute('aria-label', T.close);
+      close.addEventListener('click', function () { var back = active && active.el; hide(); if (back) back.focus(); });
+      html('span', 'network__card-type', card, T.regions[n.org.region] + ' · ' + T.types[n.org.type]);
+      var title = html('h4', 'network__card-title', card, zh ? n.org.name_zh : n.org.name_en);
+      title.id = 'nw-card-title';
+      card.setAttribute('aria-labelledby', title.id);
       KIND_ORDER.forEach(function (kind) {
         var items = n.facts.filter(function (f) { return f.kind === kind; });
         if (!items.length) return;
@@ -308,33 +295,36 @@
       }
     }
     function placeCard(n) {
-      var sx = cur.x + n.x * cur.k, sy = cur.y + n.y * cur.k, r = n.r * cur.k;
+      var r = n.el.getBoundingClientRect(), o = box.getBoundingClientRect();
+      var x = r.left - o.left, y = r.top - o.top;
       var cw = card.offsetWidth, ch = card.offsetHeight;
-      var left = sx + r + 12;
-      if (left + cw > W - 8) left = sx - r - 12 - cw;
-      if (left < 8) left = Math.max(8, Math.min(W - cw - 8, sx - cw / 2));
-      var top = Math.max(8, Math.min(H - ch - 8, sy - ch / 2));
+      var left = x + r.width + 10;
+      if (left + cw > W - 8) left = x - 10 - cw;
+      if (left < 8) left = Math.max(8, Math.min(W - cw - 8, x + r.width / 2 - cw / 2));
+      var top = Math.max(8, Math.min(H - ch - 8, y + r.height / 2 - ch / 2));
       card.style.left = left + 'px';
       card.style.top = top + 'px';
     }
     function show(n, pin) {
       clearTimeout(hideTimer);
-      if (active && active !== n) active.g.classList.remove('is-active');
-      if (active !== n) { fillCard(n); }
+      if (active && active !== n) {
+        active.el.classList.remove('is-active');
+        active.el.setAttribute('aria-expanded', 'false');
+      }
+      if (active !== n) fillCard(n);
       active = n;
       pinned = !!pin;
-      n.g.classList.add('is-active');
-      n.edge.classList.add('is-active');
-      nodes.forEach(function (m) { if (m !== n) m.edge.classList.remove('is-active'); });
-      svg.classList.add('has-active');
+      n.el.classList.add('is-active');
+      n.el.setAttribute('aria-expanded', pinned ? 'true' : 'false');
+      cloud.classList.add('has-active');
       card.hidden = false;
       placeCard(n);
     }
     function hide() {
       if (!active) return;
-      active.g.classList.remove('is-active');
-      active.edge.classList.remove('is-active');
-      svg.classList.remove('has-active');
+      active.el.classList.remove('is-active');
+      active.el.setAttribute('aria-expanded', 'false');
+      cloud.classList.remove('has-active');
       active = null;
       pinned = false;
       card.hidden = true;
@@ -344,135 +334,71 @@
       clearTimeout(hideTimer);
       hideTimer = setTimeout(hide, 220);
     }
-    card.addEventListener('pointerenter', function () { clearTimeout(hideTimer); });
-    card.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hideSoon(); });
+    function nodeOf(target) {
+      var b = target && target.closest ? target.closest('.nw-logo') : null;
+      return b ? b.__node : null;
+    }
 
     /* ----------------------------------------------------- interaction */
 
-    var pointers = {}, drag = null, pinch = null;
-
-    function local(e) {
-      var rect = svg.getBoundingClientRect();
-      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    }
-    function nodeOf(target) {
-      var g = target && target.closest ? target.closest('.nw-node') : null;
-      return g ? g.__node : null;
-    }
-
-    svg.addEventListener('pointerover', function (e) {
-      if (e.pointerType !== 'mouse' || drag) return;
+    cloud.addEventListener('pointerover', function (e) {
+      if (e.pointerType !== 'mouse') return;
       var n = nodeOf(e.target);
       if (n && !(pinned && active !== n)) show(n, false);
     });
-    svg.addEventListener('pointerout', function (e) {
+    cloud.addEventListener('pointerout', function (e) {
       if (e.pointerType !== 'mouse') return;
       var n = nodeOf(e.target);
-      if (n && nodeOf(e.relatedTarget) !== n) hideSoon();
+      if (n && nodeOf(e.relatedTarget) !== n && !card.contains(e.relatedTarget)) hideSoon();
     });
+    card.addEventListener('pointerenter', function () { clearTimeout(hideTimer); });
+    card.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hideSoon(); });
 
-    svg.addEventListener('pointerdown', function (e) {
-      if (e.button !== 0) return;
-      var p = local(e);
-      pointers[e.pointerId] = p;
-      try { svg.setPointerCapture(e.pointerId); } catch (err) { /* old browsers */ }
-      var ids = Object.keys(pointers);
-      if (ids.length === 2) {
-        var a = pointers[ids[0]], b = pointers[ids[1]];
-        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), k: cur.k, x: cur.x, y: cur.y,
-                  cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
-        drag = null;
-        return;
-      }
-      drag = { node: nodeOf(e.target), sx: p.x, sy: p.y, vx: cur.x, vy: cur.y, moved: false };
-      if (drag.node) { drag.nx = drag.node.x; drag.ny = drag.node.y; }
+    cloud.addEventListener('click', function (e) {
+      var n = nodeOf(e.target);
+      if (!n) { hide(); return; }
+      if (active === n && pinned) hide(); else show(n, true);
     });
-    svg.addEventListener('pointermove', function (e) {
-      if (!pointers[e.pointerId]) return;
-      var p = local(e);
-      pointers[e.pointerId] = p;
-      if (pinch) {
-        var ids = Object.keys(pointers);
-        if (ids.length < 2) return;
-        var a = pointers[ids[0]], b = pointers[ids[1]];
-        var k = pinch.k * Math.hypot(a.x - b.x, a.y - b.y) / (pinch.d || 1);
-        k = Math.max(fit.k * 0.6, Math.min(fit.k * 4, k));
-        var cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, r = k / pinch.k;
-        setView(k, cx - (pinch.cx - pinch.x) * r, cy - (pinch.cy - pinch.y) * r);
-        return;
-      }
-      if (!drag) return;
-      var dx = p.x - drag.sx, dy = p.y - drag.sy;
-      if (!drag.moved && Math.hypot(dx, dy) < 4) return;
-      drag.moved = true;
-      box.classList.add('is-dragging');
-      if (drag.node) {
-        var n = drag.node;
-        n.x = drag.nx + dx / cur.k;
-        n.y = drag.ny + dy / cur.k;
-        n.g.setAttribute('transform', 'translate(' + n.x.toFixed(1) + ' ' + n.y.toFixed(1) + ')');
-        n.edge.setAttribute('x2', n.x.toFixed(1));
-        n.edge.setAttribute('y2', n.y.toFixed(1));
-        if (active === n) placeCard(n);
-      } else {
-        setView(cur.k, drag.vx + dx, drag.vy + dy);
-      }
+    cloud.addEventListener('focusin', function (e) {
+      var n = nodeOf(e.target);
+      if (n && !pinned) show(n, false);
     });
-    function release(e) {
-      if (!pointers[e.pointerId]) return;
-      delete pointers[e.pointerId];
-      box.classList.remove('is-dragging');
-      if (pinch) { if (Object.keys(pointers).length < 2) pinch = null; drag = null; return; }
-      if (drag && !drag.moved && e.type === 'pointerup') {
-        if (drag.node) {
-          if (active === drag.node && pinned) hide(); else show(drag.node, true);
-        } else {
-          hide();
-        }
-      }
-      drag = null;
+    ctl = {
+      escape: function () { if (!active) return; var back = active.el; hide(); back.focus(); },
+      blur: function () { if (!pinned) hide(); },
+      outside: function () { if (pinned) hide(); }
+    };
+
+    /* ------------------------------------------------------------ drift */
+
+    if (reduceMotion) return;
+    box.classList.add('is-animated');
+    var paused = 0, last = 0;
+    function tick(t) {
+      frame = requestAnimationFrame(tick);
+      if (!last) last = t;
+      // The clock stops while the pointer is over the box or the box is off
+      // screen, so the logos hold still under the cursor and resume smoothly.
+      if (hovering || !visible || document.hidden) { paused += t - last; last = t; return; }
+      last = t;
+      var time = t - paused;
+      nodes.forEach(function (n) {
+        var dx = n.ax * Math.sin(time * 2 * Math.PI / n.px + n.phx);
+        var dy = n.ay * Math.sin(time * 2 * Math.PI / n.py + n.phy);
+        n.el.style.transform = 'translate(' + dx.toFixed(2) + 'px, ' + dy.toFixed(2) + 'px)';
+      });
+      if (active && !pinned) placeCard(active);
     }
-    svg.addEventListener('pointerup', release);
-    svg.addEventListener('pointercancel', release);
-
-    // Ctrl/⌘ + wheel (and trackpad pinch) zooms; a plain wheel scrolls the page.
-    svg.addEventListener('wheel', function (e) {
-      if (!e.ctrlKey && !e.metaKey) return;
-      e.preventDefault();
-      var p = local(e);
-      zoomBy(Math.exp(-e.deltaY * 0.0022), p.x, p.y);
-    }, { passive: false });
-
-    nodeLayer.addEventListener('focusin', function (e) {
-      var n = nodeOf(e.target);
-      if (n) show(n, false);
-    });
-    nodeLayer.addEventListener('focusout', function (e) {
-      var n = nodeOf(e.target);
-      if (n && !card.contains(e.relatedTarget) && !pinned) hide();
-    });
-    box.addEventListener('keydown', function (e) {
-      var n = nodeOf(e.target);
-      if ((e.key === 'Enter' || e.key === ' ') && n) {
-        e.preventDefault();
-        show(n, true);
-        var link = card.querySelector('a');
-        if (link) link.focus();
-      } else if (e.key === 'Escape' && active) {
-        var back = active.g;
-        hide();
-        back.focus();
-      } else if (e.target === box || n) {
-        if (e.key === '+' || e.key === '=') zoomBy(1.4, W / 2, H / 2);
-        else if (e.key === '-' || e.key === '_') zoomBy(1 / 1.4, W / 2, H / 2);
-        else if (e.key === '0') setView(fit.k, fit.x, fit.y);
-      }
-    });
-    document.addEventListener('pointerdown', function (e) {
-      if (pinned && !box.contains(e.target)) hide();
-    });
-    if (!reduceMotion) box.classList.add('is-animated');
+    frame = requestAnimationFrame(tick);
   }
+
+  /* ------------------------------------------- listeners on the box */
+
+  box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+  box.addEventListener('pointerleave', function () { hovering = false; });
+  box.addEventListener('focusout', function (e) { if (ctl && !box.contains(e.relatedTarget)) ctl.blur(); });
+  box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ctl) ctl.escape(); });
+  document.addEventListener('pointerdown', function (e) { if (ctl && !box.contains(e.target)) ctl.outside(); });
 
   /* ------------------------------------------------------- lazy start */
 
@@ -490,6 +416,10 @@
       if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
     }, { rootMargin: '400px 0px' });
     io.observe(box);
+    // Pause the drift while the box is off screen.
+    new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+    }).observe(box);
   } else {
     start();
   }

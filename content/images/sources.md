@@ -16,31 +16,38 @@ Rules: [guideline/privacy.md](../../guideline/privacy.md).
   university's own pages.
 - An image is removed at once if its owner asks.
 
-## Institution logos (`assets/media/logos/<id>.png`, fit in 128 × 128)
+## Institution logos (`assets/media/logos/<id>.png`, transparent, longest side 256)
 
-| Id | Organisation | Source | Processing | Fetched | Status |
-| --- | --- | --- | --- | --- | --- |
-| sdu | University of Southern Denmark | <https://www.sdu.dk/> (site icon) | resized | 2026-12-05 | approved 2026-12-05 |
-| kyoto | Kyoto University | Wikimedia Commons, Kyoto University emblem (SVG) | rasterised | 2026-12-05 | approved 2026-12-05 |
-| tue | Eindhoven University of Technology | Wikimedia Commons, TU/e logo (SVG) | cropped to the “TU/e” mark | 2026-12-05 | approved 2026-12-05 |
-| sorbonne | Sorbonne Université | Wikimedia Commons, Sorbonne Université logo (SVG) | cropped to the “S” emblem | 2026-12-05 | approved 2026-12-05 |
-| brown | Brown University | Wikimedia Commons, Brown University seal (SVG) | rasterised | 2026-12-05 | approved 2026-12-05 |
-| paderborn | Paderborn University | Wikimedia Commons, Universität Paderborn logo | cropped to the emblem | 2026-12-05 | approved 2026-12-05 |
-| osaka | Osaka University | Wikimedia Commons, Osaka University symbol (SVG) | rasterised | 2026-12-05 | approved 2026-12-05 |
-| utokyo | University of Tokyo | Wikimedia Commons, University of Tokyo symbol (SVG) | rasterised | 2026-12-05 | approved 2026-12-05 |
-| usp | University of São Paulo | Wikimedia Commons, USP logo (SVG) | rasterised | 2026-12-05 | approved 2026-12-05 |
-| denso | DENSO | Wikimedia Commons, DENSO logo (SVG) | tagline cropped off | 2026-12-05 | approved 2026-12-05 |
-| aisin | AISIN | Wikimedia Commons, AISIN logo (SVG) | rasterised | 2026-12-05 | approved 2026-12-05 |
-| ctipc | CTIPC (France) | <https://www.ct-ipc.com/> (site logo) | resized | 2026-12-05 | approved 2026-12-05 |
-| usst | University of Shanghai for Science and Technology | <https://www.usst.edu.cn/> (site logo, white) | emblem cropped, white recoloured to dark navy | 2026-12-05 | approved 2026-12-05 |
-| xjtu | Xi’an Jiaotong University | <https://www.xjtu.edu.cn/> (site logo, white) | emblem cropped, white recoloured to dark navy | 2026-12-05 | approved 2026-12-05 |
-| sdust | Shandong University of Science and Technology | <https://www.sdust.edu.cn/> (site logo) | emblem cropped (58 px source: soft at 2×) | 2026-12-05 | approved 2026-12-05 |
-| whu | Wuhan University | <https://www.whu.edu.cn/> (site icon, colour) | resized | 2026-12-05 | approved 2026-12-05 |
-| scut | South China University of Technology | <https://www.scut.edu.cn/new/> (site logo, white) | emblem cropped, white recoloured to dark navy | 2026-12-05 | approved 2026-12-05 |
-| ljmu | Liverpool John Moores University | Wikimedia Commons, arms of LJMU (SVG) | rasterised (Education entry) | 2026-12-05 | approved 2026-12-05 |
+Official logos in their official colours, transparent, with no tile. Prepared
+by rasterising (SVG or PDF), cropping, trimming, resizing to 252px plus a 2px
+transparent border, stripping metadata, then lossless `zopflipng`. Nothing was
+recoloured. `mono` (white in the dark theme) as in `assets/data/orgs.json`.
+Replaced on 2026-12-05 (the earlier tiles, grey versions and recoloured
+emblems were deleted).
 
-No image (designed text tile instead): **Airthium** (its own logo is a plain
-“AIRTHIUM” wordmark set in text on airthium.com).
+| Id | Organisation | Shows | Source (exact file) | Mono | Fetched | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| sdu | University of Southern Denmark | "SDU" and the apple branch (current site logo) | <https://www.sdu.dk/en>, inline SVG in the site header | yes | 2026-12-05 | approved 2026-12-05 |
+| kyoto | Kyoto University | emblem, #16356E | <https://upload.wikimedia.org/wikipedia/commons/a/a5/Kyoto_University_emblem.svg> (matches the Kyoto VI guidebook) | yes | 2026-12-05 | approved 2026-12-05 |
+| tue | Eindhoven University of Technology | "TU/e" mark, red | <https://upload.wikimedia.org/wikipedia/commons/6/67/Eindhoven_University_of_Technology_logo_new.svg>, cropped to the mark | no (red stays red) | 2026-12-05 | approved 2026-12-05 |
+| sorbonne | Sorbonne Université | "S" emblem, navy | <https://www.sorbonne-universite.fr/sites/default/files/media/2019-10/logo_4.svg>, cropped to the emblem | yes | 2026-12-05 | approved 2026-12-05 |
+| brown | Brown University | coat of arms, full colour | <https://policy.brown.edu/sites/default/files/policy/related/Brown_Visual_Identity_Policy_2016-07-22.pdf>, p. 25, rendered at 1200 dpi | no | 2026-12-05 | approved 2026-12-05 |
+| paderborn | Paderborn University | emblem, current four-blue identity | <https://www.uni-paderborn.de/_assets/41f313ddc60e6583fa91411440628db0/Dist/Media/images/upb-logo-en.svg>, cropped to the emblem | no | 2026-12-05 | approved 2026-12-05 |
+| osaka | Osaka University | symbol, #2D287F | <https://www.osaka-u.ac.jp/assets/images/header/logo_for_folder.svg>, cropped to the symbol | yes | 2026-12-05 | approved 2026-12-05 |
+| utokyo | University of Tokyo | ginkgo symbol | <https://upload.wikimedia.org/wikipedia/commons/d/d8/University_of_Tokyo_symbol.svg> (colours match the site footer logo) | no | 2026-12-05 | approved 2026-12-05 |
+| usp | University of São Paulo | "USP" logotype, black | <https://upload.wikimedia.org/wikipedia/commons/4/4b/Webysther_20160310_-_Logo_USP.svg> (credited to USP's identity office) | yes | 2026-12-05 | approved 2026-12-05 |
+| denso | DENSO | wordmark, red | <https://upload.wikimedia.org/wikipedia/commons/8/8f/Denso.svg>, tagline cropped off | no (red stays red) | 2026-12-05 | approved 2026-12-05 |
+| aisin | AISIN | wordmark, #001A72 | <https://www.aisin.com/jp/assets/img/common/logo.svg> | yes | 2026-12-05 | approved 2026-12-05 |
+| ctipc | CTIPC (France) | "I P C" squares | <https://www.ct-ipc.com/wp-content/uploads/2022/10/logo-ipc.png> (press page "Logo HD"), white padding removed | no | 2026-12-05 | approved 2026-12-05 |
+| usst | University of Shanghai for Science and Technology | emblem, red | <https://www.usst.edu.cn/_upload/article/images/28/de/8bd2ff3e43f8912b073f190bda2a/5e561887-f5ff-4c59-8be4-a354a558a31d.jpg> (上理标识 page), white background removed with a circular mask | no | 2026-12-05 | approved 2026-12-05 |
+| xjtu | Xi’an Jiaotong University | standard colour emblem, red | <http://vi.xjtu.edu.cn/images/a1-3jdxhred.png> (XJTU VI system) | no (red stays red) | 2026-12-05 | approved 2026-12-05 |
+| sdust | Shandong University of Science and Technology | emblem, blue | <https://zs.sdust.edu.cn/images/logo.png>, cropped (96px source: soft at 2×) | no | 2026-12-05 | approved 2026-12-05 |
+| whu | Wuhan University | standard emblem | <https://www.whu.edu.cn/new2024/wdbsxz/xiaohui.zip>, `1.1-标准校徽.png` (武大标识 page) | no | 2026-12-05 | approved 2026-12-05 |
+| scut | South China University of Technology | 2022 emblem on its white disc | <https://www.scut.edu.cn/_upload/article/images/16/02/3166fd1b4c8cb0148ec56c04f071/8ab1bcf6-62d8-47c0-bff4-0ce88872dbd7.jpg> (学校标识 page), circular mask (the transparent file's see-through ring vanishes in the dark theme) | no | 2026-12-05 | approved 2026-12-05 |
+| ljmu | Liverpool John Moores University | current logo: liver bird and name, navy | <https://www.ljmu.ac.uk/-/media/ljmu/logos/ljmulogotransparent2.gif>, white made transparent | yes | 2026-12-05 | approved 2026-12-05 |
+
+No logo image: **Airthium** (airthium.com sets “AIRTHIUM” as styled text; the
+logo cloud shows it as a text wordmark).
 
 ## Journal covers (`assets/media/journals/<id>.jpg`, 240 × 320, q82)
 
@@ -50,7 +57,7 @@ shows on each journal page). Springer covers come from
 `https://media.springernature.com/w300/springer-static/cover/journal/<id>.jpg`,
 the `og:image` of each journal's SpringerLink page.
 
-| Id | Journal | ISSN / Springer id | Fetched | Status |
+| Id | Journal | ISSN, Springer id or source | Fetched | Status |
 | --- | --- | --- | --- | --- |
 | ijhmt | Int. J. Heat Mass Transf. | 0017-9310 | 2026-12-05 | approved 2026-12-05 |
 | amm | Appl. Math. Model. | 0307-904X | 2026-12-05 | approved 2026-12-05 |
@@ -71,11 +78,24 @@ the `og:image` of each journal's SpringerLink page.
 | ijhff | Int. J. Heat Fluid Flow | 0142-727X | 2026-12-05 | approved 2026-12-05 |
 | fead | Finite Elem. Anal. Des. | 0168-874X | 2026-12-05 | approved 2026-12-05 |
 
-Designed tile, no image: Eng. Optim. and Int. J. Numer. Methods Fluids
-(publisher pages refuse plain requests), Electron. Res. Arch. (its page shows
-only a square stock graphic), J. Mech. Des. and J. Appl. Mech. (ASME pages
-refuse plain requests), Sci. Rep. (no issue covers), JOSS (no covers), IEEE
-ITherm (conference).
+| eo | Eng. Optim. | <https://www.tandfonline.com/action/showCoverImage?journalCode=geno20> (200 × 285 source, slightly soft) | 2026-12-05 | approved 2026-12-05 |
+| ijnmf | Int. J. Numer. Methods Fluids | <https://onlinelibrary.wiley.com/action/showCoverImage?journalCode=10970363> | 2026-12-05 | approved 2026-12-05 |
+| jmd | J. Mech. Des. | <https://www.asme.org/getmedia/25c0b044-973b-42f1-bb36-cafac5275255/17_Journal_MD-icon-150.jpg> (ASME series cover, front face flattened from the 3-D mock-up) | 2026-12-05 | approved 2026-12-05 |
+| jam | J. Appl. Mech. | <https://www.asme.org/getmedia/ca19c032-54b5-4fae-8efc-b1161b3db29d/03_Journal_AM-icon-150.jpg> (as jmd) | 2026-12-05 | approved 2026-12-05 |
+
+Venues without a printed cover show their official logo
+(`assets/media/journals/<id>.png`, transparent, longest side 400, on a white
+card; `data-cover-kind="logo"`):
+
+| Id | Venue | Source (exact file) | Fetched | Status |
+| --- | --- | --- | --- | --- |
+| joss | JOSS | <https://joss.theoj.org/logo_large.jpg> (the site's `og:image`), white made transparent | 2026-12-05 | approved 2026-12-05 |
+| itherm | IEEE ITherm | <https://www.ieee-itherm.net/wp-content/uploads/ITherm-2027-Denver-WordPress-Header-Right-Aligned-2500x400-2.png>, edition line cropped off | 2026-12-05 | approved 2026-12-05 |
+| srep | Sci. Rep. | <https://media.springernature.com/full/nature-cms/uploads/product/srep/header-d3c533c187c710c1bedbd8e293815d5f.svg> (journal header wordmark) | 2026-12-05 | approved 2026-12-05 |
+
+Designed tile, no image: **Electron. Res. Arch.** (AIMS Press offers only a
+square graphic without the journal title; waiting for the owner to supply a
+cover).
 
 ## Award photos (`assets/media/awards/<id>.jpg`, 800 × 450, q80)
 

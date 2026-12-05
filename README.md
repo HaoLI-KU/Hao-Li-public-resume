@@ -35,12 +35,12 @@ and hobbies (piano performances and a travel globe with a page per trip).
   languages, built from a folder of photos and a Markdown story.
 - **Travel timeline:** an interactive year bar under the globe (drag, zoom,
   year filter) with home bands and trip dots, linked to the globe.
-- **Pictures where they help:** grey institution logos on positions and
-  degrees (colour on hover), news photos on awards, and a journal cover wall
+- **Pictures where they help:** institution logos in their official colours
+  on positions and degrees, news photos on awards, and a journal cover wall
   for peer review on wide screens, all owner-approved with logged sources.
-- **Collaboration network:** an interactive SVG graph (no library) with Hao Li
-  in the centre and the universities and companies around, grouped by region,
-  with drag, zoom and a card per organisation built from the CV entries.
+- **Collaboration logo cloud:** the universities and companies as floating
+  logos (no library), grouped by region, each with a card built from the CV
+  entries and a link to its website.
 - **Section rail:** on narrow windows the table of contents becomes a slim bar
   on the left edge that expands to the section titles.
 - Print stylesheet that turns either page into a clean A4 CV (the media
@@ -86,8 +86,10 @@ Each kind of update has its own human-in-the-loop workflow; start at
 - the LaTeX CV changed → [update-from-latex.md](workflow/update-from-latex.md)
   (the LaTeX is the source of truth for the CV sections, never the reverse)
 - a new trip → [add-trip.md](workflow/add-trip.md)
+- a city lived in → [add-home.md](workflow/add-home.md)
 - a new research animation → [add-research.md](workflow/add-research.md)
 - a new piano video → [add-piano-video.md](workflow/add-piano-video.md)
+- a logo, cover or photo to fix or add → [update-images.md](workflow/update-images.md)
 
 Copy-paste markup is in [workflow/editing-recipes.md](workflow/editing-recipes.md).
 

@@ -94,13 +94,15 @@ the house pin ([add-home.md](add-home.md)).
 
 - Edit `story.*.md` or `trip.json`, then `make travel`.
 - To replace a photo, put the new original in `inbox/photos/` under the same
-  name and run `make travel` (a newer original is re-encoded).
-- To remove a trip: delete `content/travel/<slug>/`, `travel/<slug>/`,
-  `zh/travel/<slug>/` and `assets/media/travel/<slug>/`, then `make travel`.
+  name and run `make travel` (a newer original is re-encoded). A photo the
+  stories no longer use is deleted from `assets/media/travel/<slug>/` by
+  `make travel`.
+- **To remove a trip:** delete `content/travel/<slug>/` and run
+  `make travel`. It deletes `travel/<slug>/`, `zh/travel/<slug>/` and
+  `assets/media/travel/<slug>/`, and drops the trip from the list.
 - **To rename a trip** (wrong month, a typo): `git mv` the folder in
   `content/travel/` and in `assets/media/travel/` (the photos are kept, not
-  re-encoded), set the new `slug`, add the old one to `"redirect_from"` in
-  `trip.json`, delete the old generated `travel/<old>/` and `zh/travel/<old>/`
-  folders, and run `make travel`. It writes small `noindex` pages at the old
-  URLs that forward to the new ones, so shared links keep working. `make check`
-  verifies that each redirect target exists.
+  re-encoded), set the new `slug` in `trip.json`, and run `make travel`. It
+  writes the new pages and deletes the old ones. There are no redirects: the
+  old URL simply stops working (owner decision; AGENTS.md, "No legacy files").
+  `make check` fails on any leftover folder without a content folder.

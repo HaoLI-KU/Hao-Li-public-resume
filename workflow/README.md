@@ -16,6 +16,7 @@ Pick the file from what the owner says or sends:
 | A city the owner lived in, "add Odense / Kyoto / Shanghai as a home", "places I've called home" | [add-home.md](add-home.md) |
 | A GIF, MP4 or still from a simulation, "a new research result / animation", a Notion research page | [add-research.md](add-research.md) |
 | A YouTube link, "a new piano video / performance" | [add-piano-video.md](add-piano-video.md) |
+| "This logo / cover / photo is wrong or missing", a new or rebranded logo, a cover the owner downloaded | [update-images.md](update-images.md) |
 | A change to look and feel, a bug, a tool | No workflow: follow [../guideline/design.md](../guideline/design.md), run `make check` |
 
 Rules for the agent:
@@ -32,6 +33,9 @@ Rules for the agent:
    says so.
 5. **If unsure, ask.** Privacy questions especially: see
    [../guideline/privacy.md](../guideline/privacy.md).
+6. **Leave nothing behind.** Whatever a change renames, replaces or stops
+   using is deleted in the same change: no redirect pages, stubs or unused
+   files (see [../AGENTS.md](../AGENTS.md), "No legacy files").
 
 ## Files
 
@@ -42,6 +46,7 @@ Rules for the agent:
 | [add-home.md](add-home.md) | A place the owner lived in: photos + story → home page, home card, house pin and timeline band |
 | [add-research.md](add-research.md) | A new research outcome: animations → research card + details dialog on both pages |
 | [add-piano-video.md](add-piano-video.md) | A new YouTube performance → piano tile on both pages |
+| [update-images.md](update-images.md) | Logos, journal covers, award photos, portraits: official source → prepared file → owner approval → published, log updated |
 | [editing-recipes.md](editing-recipes.md) | Copy-paste markup for every component, the `trip.json` and `place.json` schemas and the story Markdown subset |
 
 The rules these workflows enforce are in [../guideline/](../guideline/).

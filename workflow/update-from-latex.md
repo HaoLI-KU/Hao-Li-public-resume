@@ -21,8 +21,8 @@ add it there (or to confirm that you may edit the LaTeX).
 
 - ⏸ **After step 2:** show the owner the list of LaTeX changes and how each
   maps onto the pages (including what is left out for privacy), before editing.
-- ⏸ **New collaborator portrait:** the owner confirms the photo is the right
-  person before it is published (step 2).
+- ⏸ **New pictures:** the owner approves every new portrait, logo, cover or
+  news photo before it is published (step 2).
 - ⏸ **After step 8:** report what changed, the result of `make check`, and the
   LaTeX typos and EN/CN conflicts found (step 10).
 
@@ -61,12 +61,26 @@ where it lives. Then:
 - if the English and Chinese LaTeX disagree, take the fact from the English
   file and note the conflict for the owner
 
-**New collaborator?** Add the card on both pages
-([editing-recipes.md](editing-recipes.md#collaborator-collab)), alphabetical
-by family name, with initials, and `data-org` for the collaboration network
-([recipe](editing-recipes.md#collaboration-network-data-org-orgsjson)). A new
-organisation also needs an `orgs.json` entry and a logo (⏸ owner, see below).
-Then look for a portrait:
+Then check every change against this table. The LaTeX is plain text; the web
+adds pictures and links that must follow the facts
+([guideline/content.md §2a](../guideline/content.md#2a-facts-from-the-latex-extras-for-the-web)):
+
+| LaTeX change | Also do on the web | Owner approval |
+| --- | --- | --- |
+| New position, stay or degree at an organisation already in `orgs.json` | Add the entry's `.entry__logo` (with `logo--mono` if the org is `"mono"`) and `data-org` | — |
+| …at a **new** organisation | Add an `orgs.json` entry (names, short labels, region, type, url, `mono`), its logo ([update-images.md](update-images.md)), then the entry's logo and `data-org` | ⏸ the logo |
+| New collaborator | Card on both pages, alphabetical by family name, with `data-org` ([recipe](editing-recipes.md#collaborator-collab)); look for a portrait (below); a new organisation as above | ⏸ the portrait, the logo |
+| New industrial grant | `data-org` on the funding card (never for the confidential partner: no name, link, logo or `data-org`) | — |
+| New award with a news page | The article's lead image ([update-images.md](update-images.md)) as `.card__media` | ⏸ the photo |
+| New journal reviewed | `li[data-journal]` with its cover, or the venue's official logo ([update-images.md](update-images.md)); update the counts | ⏸ the cover |
+| Changed supervision | Copy the lines as in the LaTeX, students named ([recipe](editing-recipes.md#supervision)) | — |
+| Paper cited by a research card changed number | Fix the citation line in `#research` | — |
+| Anything removed | Remove its web extras too (logo, `data-org`, photo, cover, `orgs.json` entry and file if nothing else uses them), and delete the files: no leftovers ([AGENTS.md](../AGENTS.md), "No legacy files") | — |
+
+The logo cloud in section 11 needs no editing: it reads `data-org` from the
+page and `orgs.json`.
+
+**Collaborator portraits.**
 
 1. Search only pages the person or their institution publishes: their
    homepage, their university or lab profile, or their own Google Scholar or
@@ -82,21 +96,6 @@ Then look for a portrait:
    `<img>` on both pages, and set the status to "approved".
    No usable photo (cartoon, logo, distant or tiny figure): keep the
    initials and list the reason in `sources.md`.
-
-**New institution, journal or award with a news page?** Pictures follow the
-same pattern as portraits: originals in `content/images/inbox/` (git-ignored),
-a row in `content/images/sources.md` with status "awaiting owner approval",
-⏸ owner approval, then publish. Markup:
-[editing-recipes.md](editing-recipes.md#logos-award-photos-journal-covers).
-
-- **New position or degree at a new institution:** add its logo (Wikimedia
-  Commons or the official site) to `assets/media/logos/<id>.png` and an
-  `.entry__logo` to the entry on both pages.
-- **New journal reviewed:** add `data-journal="<id>"` with a cover in
-  `assets/media/journals/`, or `data-tile="<publisher>"` when no official
-  cover can be fetched.
-- **New award with a news page:** the article's lead image (`og:image`),
-  cropped to 16:9, in `assets/media/awards/`.
 
 ## 3. Edit the English page
 

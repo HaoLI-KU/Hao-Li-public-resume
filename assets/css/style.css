@@ -1710,6 +1710,16 @@ html.has-dialog { overflow: hidden; }
   line-height: 1.05; letter-spacing: -.02em;
 }
 .trip-teaser { margin-top: .8rem; font-size: 1.05rem; color: var(--ink-soft); }
+/* Conference or visit the trip was for (trip.json "event"): kind, linked name, contribution. */
+.trip-event { margin-top: .7rem; font-size: .92rem; color: var(--ink-soft); }
+.trip-event__kind {
+  margin-right: .45rem;
+  font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent);
+}
+:lang(zh) .trip-event__kind { letter-spacing: .06em; text-transform: none; }
+.trip-event a { color: var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.trip-event a:hover { border-bottom-color: var(--accent); }
 .trip-cover { max-width: 1000px; margin: 1.8rem auto 0; }
 .trip-cover img {
   width: 100%; max-height: 560px; object-fit: cover;

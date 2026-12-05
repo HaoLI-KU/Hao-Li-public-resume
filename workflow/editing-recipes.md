@@ -448,7 +448,29 @@ content/travel/2026-03-graz/
 }
 ```
 
-All keys are required except `place` and the two
+A trip made for a conference or another work event adds `event`:
+
+```json
+  "event": {
+    "kind": "conference",
+    "name_en": "16th World Congress of Structural and Multidisciplinary Optimization",
+    "name_zh": "第十六届世界结构与多学科优化大会",
+    "url": "https://…",
+    "contribution_en": "Oral presentation [49]",
+    "contribution_zh": "口头报告 [49]",
+    "contribution_url": "https://doi.org/…"
+  }
+```
+
+`kind` is one of `conference`, `workshop`, `summer-school`, `research-stay`,
+`visit` (shown as Conference / 会议, Workshop / 研讨会, Summer school / 暑期学校,
+Research stay / 学术访问, Visit / 访问). `name_*` and `url` are required; the
+two `contribution_*` go together and copy the CV's label and number;
+`contribution_url` (the DOI from the LaTeX) is optional, without it the
+contribution links the publications page. URLs are https without tracking
+parameters. The page head shows: kind · event name ↗ · contribution.
+
+All keys are required except `place`, `event` and the two
 `cover_alt_*`. `slug` must equal the folder name and read
 `yyyy-mm-<place>[-N]` with the start month. `place` groups visits (one pin, one
 list item, "Other visits" links); it defaults to the slug without the date and
@@ -533,6 +555,9 @@ separated by a blank line:
 ## A section heading
 
 A paragraph. **Bold**, *italic* and [a link](https://example.org) are allowed.
+Links are reference links to official pages, at the first mention of a place,
+the same places in both languages (rules: guideline/content.md, "References in
+stories"); `make travel` accepts only clean `https://` URLs.
 
 > A quotation.
 

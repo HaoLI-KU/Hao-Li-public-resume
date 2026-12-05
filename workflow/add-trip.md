@@ -16,6 +16,9 @@ The owner sends travel photos, a travel story (usually in Chinese), or says
 Ask for anything missing before starting.
 
 - [ ] **Place and dates**: city or region, country, first and last day.
+- [ ] **Why**: holiday, or a conference / workshop / research stay? For a work
+      trip: the event's name and, if the owner presented, which contribution
+      in the CV (it must already be in the LaTeX).
 - [ ] **A draft story** in `content/travel/<yyyy-mm-place>/inbox/draft.zh.md`
       (any roughness is fine; Chinese or English). Headings with `##` are
       welcome but optional.
@@ -51,7 +54,14 @@ the house pin ([add-home.md](add-home.md)).
    Style: [guideline/chinese.md §6](../guideline/chinese.md#6-polishing-and-translating-travel-stories).
 3. **Translate** into natural British English as `story.en.md`, paragraph for
    paragraph, same headings, same photos in the same order.
-4. ⏸ **Checkpoint 1: texts.** Show the owner both stories in full. Apply their
+3a. **Add references** ([guideline/content.md, References in stories](../guideline/content.md#references-in-stories)):
+   link each museum, exhibition, sight, venue or conference the story names, at
+   its first mention, in both stories, to its official page (open each link and
+   check it loads). Where the owner only describes a place ("the modern art
+   museum"), propose its official name and link and let the owner confirm.
+   For a work trip, prepare the `event` object (step 6).
+4. ⏸ **Checkpoint 1: texts.** Show the owner both stories in full and a table
+   of every link (name · URL · why it is the official page). Apply their
    corrections.
 5. **Choose photos.** View every photo (make a contact sheet with
    `magick montage`). Pick 6–15 that follow the story; skip near-duplicates,
@@ -66,7 +76,7 @@ the house pin ([add-home.md](add-home.md)).
    decimals; for a repeat visit copy them from the earlier trip), ISO dates,
    cover file, cover alt text, and a one-sentence teaser per language
    (≤ 140 characters EN, ≤ 60 characters ZH). Add `"place"` only when the
-   slug does not give it.
+   slug does not give it, and `"event"` for a conference or other work trip.
 7. ⏸ **Checkpoint 2: photos and pin.** Show the contact sheet of the chosen
    photos with captions, the cover, the coordinates and the teaser. Mention
    every photo that shows a person, even small.

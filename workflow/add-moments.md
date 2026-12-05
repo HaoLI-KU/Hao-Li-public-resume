@@ -44,13 +44,15 @@ Ask for anything missing before starting.
    British English as `moments.en.md`, as for a trip story (keep the owner's
    voice and facts; [guideline/chinese.md §6](../guideline/chinese.md#6-polishing-and-translating-travel-stories)).
    The title after the date is short (a few words). The first paragraph is
-   what the card shows (two lines), so it should stand alone.
+   what the card shows (two lines), so it should stand alone. Link a museum,
+   sight or event the moment names to its official page, at its first mention
+   ([guideline/content.md, References in stories](../guideline/content.md#references-in-stories)).
 3. **Choose photos** (contact sheet, descriptive names such as
    `harbour-bike-1.jpg`, no identifiable people without approval, nothing that
    locates where the owner lives; [guideline/privacy.md](../guideline/privacy.md)).
    The first photo of a moment is its card thumbnail.
-4. ⏸ **Checkpoint 1: texts and photos.** Show both texts and the chosen photos
-   with captions.
+4. ⏸ **Checkpoint 1: texts and photos.** Show both texts, the chosen photos
+   with captions, and a table of any links.
 5. **Build:** `make travel`, then `make check`. Both fail if the two languages
    differ in dates, order or photos.
 6. **Look:** `make serve`, open `/places/<key>/` and `/zh/places/<key>/`, click

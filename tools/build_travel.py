@@ -69,6 +69,9 @@ KEY = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 YEAR_MONTH = re.compile(r"^\d{4}(-\d{2})?$")
 IMAGE_LINE = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+)\)$")
 MOMENT_HEAD = re.compile(r"^(\d{4}-\d{2}(?:-\d{2})?) · (.+)$")      # "## 2026-03-14 · Title"
+LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)\)")                  # [text](url), not ![photo](file)
+TRACKING = re.compile(r"[?&](utm_[a-z]+|fbclid|gclid|mc_eid|igshid)=", re.I)
+EVENT_KINDS = ("conference", "workshop", "summer-school", "research-stay", "visit")
 
 UI = {
     "en": {
@@ -88,6 +91,10 @@ UI = {
         "back_homes": "Places I’ve called home", "moments": "Moments",
         "n_moments": lambda n: f"{n} moment" if n == 1 else f"{n} moments",
         "show_moment": "Show moment",
+        "event_kinds": {"conference": "Conference", "workshop": "Workshop",
+                        "summer-school": "Summer school", "research-stay": "Research stay",
+                        "visit": "Visit"},
+        "new_tab": "opens in a new tab",
         "sep": ", ", "nav_label": "Main navigation", "menu": "Open menu",
         "nav": [("", "Home"), ("research/", "Research"), ("publications/", "Publications"),
                 ("hobbies/", "Hobbies")],
@@ -109,6 +116,9 @@ UI = {
         "back_homes": "生活过的地方", "moments": "生活点滴",
         "n_moments": lambda n: f"{n} 个瞬间",
         "show_moment": "查看",
+        "event_kinds": {"conference": "会议", "workshop": "研讨会", "summer-school": "暑期学校",
+                        "research-stay": "学术访问", "visit": "访问"},
+        "new_tab": "在新标签页打开",
         "sep": "，", "nav_label": "主导航", "menu": "打开菜单",
         "nav": [("", "首页"), ("research/", "研究"), ("publications/", "成果"), ("hobbies/", "爱好")],
     },
@@ -180,11 +190,31 @@ def plain(text: str) -> str:
 def inline(text: str) -> str:
     """Escape, then **bold**, *italic* and [text](https://…)."""
     out = esc(text)
-    out = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
+    out = re.sub(r"\[([^\]]+)\]\((https://[^)\s]+)\)",
                  lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}</a>', out)
     out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", out)
     out = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", out)
     return out
+
+
+def story_links(path: Path) -> list[str]:
+    """The reference links of a story or moments file. Only clean https URLs are
+    allowed (guideline/content.md, "References in stories")."""
+    urls = [m.group(2) for m in LINK.finditer(path.read_text(encoding="utf-8"))]
+    for url in urls:
+        if not url.startswith("https://"):
+            die(f"{path.relative_to(ROOT)}: links must start with https:// ({url})")
+        if TRACKING.search(url):
+            die(f"{path.relative_to(ROOT)}: remove the tracking parameters from {url}")
+    return urls
+
+
+def same_link_count(folder: Path, stem: str) -> None:
+    """EN and ZH carry the same references (the URLs may differ: a Chinese page of the same site)."""
+    counts = {lang: len(story_links(folder / f"{stem}.{lang}.md")) for lang in ("en", "zh")}
+    if counts["en"] != counts["zh"]:
+        die(f"{folder.name}: {stem}.en.md has {counts['en']} link(s) but {stem}.zh.md has "
+            f"{counts['zh']}; link the same places in both languages")
 
 
 def parse_story(path: Path) -> list[tuple]:
@@ -258,6 +288,7 @@ def load_stories(folder: Path, cover: str) -> tuple[dict, list[str]]:
         if not path.exists():
             die(f"{folder.name}: story.{lang}.md is missing")
         stories[lang] = parse_story(path)
+    same_link_count(folder, "story")
     names = [cover]
     per_lang = {}
     for lang, blocks in stories.items():
@@ -277,6 +308,7 @@ def load_moments(folder: Path, home: dict) -> tuple[dict, list[str]]:
         return {"en": [], "zh": []}, []
     if len(present) == 1:
         die(f"{folder.name}: moments.{present[0]}.md has no counterpart in the other language")
+    same_link_count(folder, "moments")
     out = {}
     for lang, path in paths.items():
         moments, current = [], None
@@ -533,7 +565,7 @@ def page(entry, lang, *, section, slug, blocks, photos, title, kicker, related, 
     <header class="trip-head">
       <p class="trip-kicker">{esc(kicker)}</p>
       <h1 class="trip-title">{esc(place)}</h1>
-      <p class="trip-teaser">{esc(teaser)}</p>
+      <p class="trip-teaser">{esc(teaser)}</p>{event_html(entry.get("event"), lang, home)}
     </header>
 
     <figure class="trip-cover">
@@ -719,11 +751,55 @@ def load_trips() -> list[tuple]:
         trip.setdefault("place", default_place(trip["slug"]))
         if not KEY.match(trip["place"]):
             die(f"{folder.name}/trip.json: place must be lowercase letters, digits and hyphens")
+        check_event(folder, trip.get("event"))
         stories, names = load_stories(folder, trip["cover"])
         print(f"-- {trip['slug']}")
         photos = make_photos("travel", trip["slug"], names, folder)
         trips.append((trip, photos, start, end, stories))
     return trips
+
+
+def check_event(folder: Path, event) -> None:
+    """Optional "event" in trip.json: the conference or visit the trip was for."""
+    if event is None:
+        return
+    where = f"{folder.name}/trip.json: event"
+    if not isinstance(event, dict):
+        die(f"{where} must be an object")
+    unknown = set(event) - {"kind", "name_en", "name_zh", "url", "contribution_en",
+                            "contribution_zh", "contribution_url"}
+    if unknown:
+        die(f"{where} has unknown keys: {', '.join(sorted(unknown))}")
+    if event.get("kind") not in EVENT_KINDS:
+        die(f"{where}.kind must be one of: {', '.join(EVENT_KINDS)}")
+    for key in ("name_en", "name_zh", "url"):
+        if not event.get(key):
+            die(f"{where}.{key} is missing")
+    for key in ("url", "contribution_url"):
+        value = event.get(key)
+        if value and (not value.startswith("https://") or TRACKING.search(value)):
+            die(f"{where}.{key} must be a clean https:// URL")
+    if bool(event.get("contribution_en")) != bool(event.get("contribution_zh")):
+        die(f"{where}: give contribution_en and contribution_zh together (as in the CV)")
+    if event.get("contribution_url") and not event.get("contribution_en"):
+        die(f"{where}: contribution_url needs contribution_en / contribution_zh")
+
+
+def event_html(event, lang: str, home: str) -> str:
+    """The event line under the teaser: kind · linked name ↗ · the owner's contribution."""
+    if not event:
+        return ""
+    ui = UI[lang]
+    out = (f'\n      <p class="trip-event"><span class="trip-event__kind">{esc(ui["event_kinds"][event["kind"]])}</span> '
+           f'<a href="{esc(event["url"])}" target="_blank" rel="noopener">{esc(event[f"name_{lang}"])}'
+           f'<span aria-hidden="true"> ↗</span><span class="sr-only"> ({esc(ui["new_tab"])})</span></a>')
+    contribution = event.get(f"contribution_{lang}")
+    if contribution:
+        url = event.get("contribution_url")
+        target = (f'href="{esc(url)}" target="_blank" rel="noopener"' if url
+                  else f'href="{home}publications/#browse"')
+        out += f'<span class="trip-event__sep" aria-hidden="true"> · </span><a {target}>{esc(contribution)}</a>'
+    return out + "</p>"
 
 
 def prune(section: str, keep: set[str]) -> None:

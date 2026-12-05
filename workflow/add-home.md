@@ -61,6 +61,8 @@ The key is the city name in lower-case ASCII (`odense`, `kyoto`, `shanghai`).
    ([add-trip.md](add-trip.md), steps 2–3;
    [guideline/chinese.md §6](../guideline/chinese.md#6-polishing-and-translating-travel-stories)).
    Moments, if any, go into `moments.zh.md` / `moments.en.md` the same way.
+   Add reference links to the official pages of places the texts name
+   ([guideline/content.md, References in stories](../guideline/content.md#references-in-stories)).
 4. ⏸ **Checkpoint 1: texts.** Show both intros, the moments and the role line.
 5. **Choose photos** as for a trip (contact sheet, descriptive names, no
    identifiable people without approval). **Privacy:** no photo that shows the

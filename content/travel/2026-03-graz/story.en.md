@@ -15,25 +15,25 @@ They had also prepared thoughtful booklets and guides to Graz, with marked walki
 
 ## The modern art museum
 
-The modern art museum felt like a calm, bright space where the architecture and its surroundings were part of the experience. Set beside the mountain, it had an open, airy atmosphere, and the way daylight moved through the rooms made the visit feel unhurried. We kept pausing at the windows between galleries, looking out at the city and the slope behind the building, as if the view were another exhibit. Inside, the layout guided us gently from one space to the next, with enough quiet corners to stand back and take in a piece without feeling rushed. It is the kind of place that invites you to slow down, notice small details and let the mood of the building shape how you see the art.
+The modern art museum, the [Kunsthaus Graz](https://www.museum-joanneum.at/en/kunsthaus-graz), felt like a calm, bright space where the architecture and its surroundings were part of the experience. Set beside the mountain, it had an open, airy atmosphere, and the way daylight moved through the rooms made the visit feel unhurried. We kept pausing at the windows between galleries, looking out at the city and the slope behind the building, as if the view were another exhibit. Inside, the layout guided us gently from one space to the next, with enough quiet corners to stand back and take in a piece without feeling rushed. It is the kind of place that invites you to slow down, notice small details and let the mood of the building shape how you see the art.
 
 ![The museum's curved blue skin above the street](art-museum-roof.jpg)
 ![The exhibition hall under rings of skylights](art-museum-hall.jpg)
 
-On the day we visited, there was an exhibition themed around sexual freedom. It was striking and unlike what we are used to culturally, so some pieces felt unfamiliar, even a little confusing, and we could not fully understand the choices the artists made. Still, the show was memorable for how boldly it pushed boundaries, and it made the visit truly unique.
+On the day we visited, there was an exhibition themed around sexual freedom, [*Hybrid Pleasures*](https://www.museum-joanneum.at/en/kunsthaus-graz/our-programme/exhibitions/event/hybrid-pleasure). It was striking and unlike what we are used to culturally, so some pieces felt unfamiliar, even a little confusing, and we could not fully understand the choices the artists made. Still, the show was memorable for how boldly it pushed boundaries, and it made the visit truly unique.
 
 ![A column filled with layers of plants and fruit](exhibition-1.jpg)
 ![A round installation beneath a porthole window](exhibition-2.jpg)
 
 ## The mountain
 
-We took a cable car up the mountain and were rewarded with a sweeping view over the whole of Graz. The wind was strong enough to make us steady our steps and hold on to our jackets, but it also made the air feel crisp and alive. As the sun began to set, the light turned warm and soft, and the rooftops and river below slowly shifted into shades of gold and pink. Even with the gusts, it was the perfect place to pause, look out across the skyline and take in the city from above.
+We took the funicular up the [Schlossberg](https://www.graztourismus.at/en/sightseeing-culture/sights/schlossberg_shg_1480) and were rewarded with a sweeping view over the whole of Graz. The wind was strong enough to make us steady our steps and hold on to our jackets, but it also made the air feel crisp and alive. As the sun began to set, the light turned warm and soft, and the rooftops and river below slowly shifted into shades of gold and pink. Even with the gusts, it was the perfect place to pause, look out across the skyline and take in the city from above.
 
 ![Graz from the mountain at sunset](city-view.jpg)
 
 ## The palace
 
-The next day we visited the palace under a clear blue sky, and the light made every surface look crisp and bright. The sky and the building's colours felt perfectly balanced: cool blues above, warm tones and pale stone below, with sharp edges that made the whole scene look almost painted. Even without any filters, the sunshine, the clean shadows and the palace's elegant facade created a vivid colour harmony that was even more striking in person.
+The next day we visited [Schloss Eggenberg](https://www.museum-joanneum.at/en/palace-and-gardens-schloss-eggenberg) under a clear blue sky, and the light made every surface look crisp and bright. The sky and the building's colours felt perfectly balanced: cool blues above, warm tones and pale stone below, with sharp edges that made the whole scene look almost painted. Even without any filters, the sunshine, the clean shadows and the palace's elegant facade created a vivid colour harmony that was even more striking in person.
 
 ![The palace courtyard and its tower against a blue sky](palace-courtyard.jpg)
 ![Sunlight and shadows in the palace arcade](palace-arcade.jpg)

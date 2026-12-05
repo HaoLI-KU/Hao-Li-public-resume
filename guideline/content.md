@@ -222,10 +222,58 @@ Rules for both showcase pages:
 2. **Owner-supplied facts only.** Research summaries condense the owner's
    Notion text or the abstract of the cited paper. Trip stories and moments contain only
    what the owner's draft says; the agent polishes and translates, it does not
-   research or embellish (no added history, prices, names of buildings).
+   research or embellish (no added history, prices, names of buildings). What
+   the agent does add is **reference links** to official pages, so an
+   interested reader can learn more: see
+   [References in stories](#references-in-stories) below.
 3. **Both languages.** Every card, tile, trip and moment exists in both languages, with
    identical media. Media paths, `id`s and order match.
 4. **Privacy first:** [privacy.md](privacy.md#photos-videos-and-embeds).
+
+### References in stories
+
+The owner writes impressions, not guidebook facts. To keep the stories
+professional, the agent links the places and events they mention to an
+authoritative page, for trips, home intros and moments alike.
+
+- **What is linked:** named or clearly identified museums, galleries,
+  exhibitions, sights and landmarks, parks, venues, conferences, workshops and
+  the institutions visited. Link the name **inline at its first mention** in
+  each story (`the [Acropolis Museum](https://…)`), once per place; later
+  mentions stay plain. Both languages link the same places.
+- **Never linked:** accommodation (hotels, Airbnb) and hosts, restaurants,
+  cafés and shops, private people, anything that locates where the owner lives
+  or lived, and the confidential industrial partner.
+- **Which page, in this order:**
+  1. the official site of the place or the organiser (its own domain, https),
+     at its stable entry page or the page for that exhibition or event;
+  2. otherwise the official city or tourism-board page about it;
+  3. otherwise Wikipedia (English for EN, Chinese for ZH), flagged to the
+     owner at the checkpoint.
+
+  The English story links the English version of the page and the Chinese story
+  the Chinese version when the site has one; otherwise both use the same URL.
+- **Clean, live URLs:** https only, no tracking parameters (`utm_…`,
+  `fbclid`), no shorteners, no search-result or social-media links. The agent
+  opens every link before proposing it and checks that it loads (HTTP 200) and
+  belongs to the place itself. `make travel` refuses `http://`, tracking
+  parameters and a different number of links in the two languages.
+- **Links add no facts.** The text stays the owner's impressions: no history,
+  dates or opening hours copied from the linked page. The one exception is the
+  **official name** of a place the owner only describes ("the modern art
+  museum" → Kunsthaus Graz): the agent may use it, and link it, once the owner
+  confirms it is that place.
+- **Conference and other work trips** carry an `event` in `trip.json`
+  ([editing-recipes.md](../workflow/editing-recipes.md#trip-tripjson-and-story-markdown)):
+  the kind (conference, workshop, summer school, research stay, visit), the
+  event's official name and website, and, if the owner presented there, the
+  contribution exactly as the CV lists it (`Oral presentation [49]` /
+  `口头报告 [49]`), linked to its DOI when the LaTeX gives one, otherwise to
+  the publications page. A contribution not in the LaTeX is not mentioned
+  until it is added there. The trip page shows this as one line under the
+  teaser.
+- **Checkpoint:** at the texts checkpoint the agent lists every link in a
+  table (name · URL · why it is the authoritative page) next to the two stories.
 
 ### Research page
 

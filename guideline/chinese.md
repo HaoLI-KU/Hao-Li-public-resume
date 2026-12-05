@@ -268,7 +268,12 @@ The agent produces two finished texts from it (see
 - Keep the owner's voice: first person (`我` / `我们`), their opinions and
   their sense of humour. Polish, do not rewrite.
 - Keep every fact and add none: no history, prices, opening hours or names
-  of buildings the draft does not give. If something is unclear, ask.
+  of buildings the draft does not give. If something is unclear, ask. The
+  exception is a place's official name (its established Chinese name, or the
+  original name when there is none) once the owner has confirmed the place, used together with its reference link
+  ([content.md, References in stories](content.md#references-in-stories)).
+- Links: `[名称](https://…)` on the first mention, the same places as in the
+  English story; link the site's Chinese page when it has one.
 - Fix grammar, repetition and run-on sentences; prefer short paragraphs of 3–6
   sentences; give each part a short `##` heading (4–10 characters).
 - Writing conventions as in §2: full-width punctuation, a space between

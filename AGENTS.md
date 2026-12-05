@@ -129,7 +129,10 @@ Keep this tree up to date when you add, move or delete files.
    unless explicitly asked. Research comes from Notion or the owner; hobbies
    from the owner. Showcase content must never contradict the CV (a cited
    paper must be in the LaTeX and in Publications), and the agent never adds
-   facts the owner did not give. See [guideline/content.md](guideline/content.md).
+   facts the owner did not give; it may add reference links to the official
+   pages of places and events a story mentions
+   ([guideline/content.md](guideline/content.md#references-in-stories)).
+   See [guideline/content.md](guideline/content.md).
 2. **Privacy.** Never publish the phone number, the personal salary,
    teaching evaluation scores, or anything commented out in the LaTeX
    (cover letters, plans, drafts). Supervised students are named as in the

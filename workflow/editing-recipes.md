@@ -192,6 +192,64 @@ magick content/collaborators/inbox/originals/given-family.jpg -auto-orient \
 Add `-crop WxH+X+Y +repage` after `-auto-orient` when the face is small in
 the original. Record the source in `content/collaborators/sources.md`.
 
+## Logos, award photos, journal covers
+
+Every image here is owner-approved and logged in `content/images/sources.md`
+first (`make check` fails otherwise). zh page: `../assets/…`.
+
+    <span class="entry__logo"><img src="assets/media/logos/kyoto.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>
+    <h4 class="entry__title">…</h4>
+```
+
+```bash
+# SVG from Wikimedia Commons or the official site → PNG fitted in 128 × 128
+rsvg-convert -h 256 logo.svg -o logo-256.png
+magick logo-256.png -trim +repage -resize 128x128 -strip assets/media/logos/<id>.png
+```
+
+Crop wide wordmarks to their emblem when one exists. A logo published only in
+white (for dark headers) may be recoloured dark: note it in `sources.md`.
+
+**Award photo:** `card--media` and the photo link go first in the card.
+
+```html
+<article class="card card--media">
+  <a class="card__media" href="NEWS-URL" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/media/awards/<id>.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></a>
+  <span class="card__kicker">[5] · 2027</span>
+```
+
+```bash
+magick original.jpg -gravity center -crop 16:9 +repage -resize 800x450 -strip -quality 80 assets/media/awards/<id>.jpg
+```
+
+**Journal:** a cover id (file `assets/media/journals/<id>.jpg`) or a
+publisher for the designed tile.
+
+```html
+<li data-journal="ijhmt"><a href="…" target="_blank" rel="noopener">Int. J. Heat Mass Transf.</a> <span class="count"><b>9</b></span></li>
+<li data-tile="ASME"><a href="…" target="_blank" rel="noopener">J. Mech. Des.</a> <span class="count"><b>1</b></span></li>
+```
+
+Elsevier covers: `https://ars.els-cdn.com/content/image/X<ISSN without hyphen>.jpg`;
+Springer: `https://media.springernature.com/w300/springer-static/cover/journal/<id>.jpg`.
+
+```bash
+magick cover.jpg -resize 240x320^ -gravity center -extent 240x320 -strip -quality 82 assets/media/journals/<id>.jpg
+```
+
+`assets/media/logos/`, owner-approved; leave `logo` empty for a text disc):
+
+```json
+{"id": "kyoto", "name_en": "Kyoto University", "name_zh": "京都大学",
+ "short_en": "Kyoto", "short_zh": "京都大学",
+ "type": "university", "region": "asia",
+ "logo": "kyoto.png", "url": "https://www.kyoto-u.ac.jp/en"}
+```
+
+`type`: `university` or `company`. `region`: `europe`, `asia` or `americas`.
+`short_*` is the label under the disc: keep it short (≤ 10 Latin letters,
+≤ 4 Chinese characters, or an acronym).
+
 ## Course (`.teach-list`)
 
 ```html
@@ -341,8 +399,10 @@ content/travel/2026-graz/
 }
 ```
 
-All keys are required except the two `cover_alt_*`. `slug` must equal the
-folder name; `cover` and every photo name refer to files in `inbox/photos/`.
+each. `cover` and every photo name refer to files in `inbox/photos/`.
+
+  "cover": "harbour.jpg",
+  "cover_alt_en": "…",           "cover_alt_zh": "…",
 
 Story Markdown (the subset `tools/build_travel.py` understands). Blocks are
 separated by a blank line:

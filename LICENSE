@@ -9,12 +9,21 @@ This repository contains three kinds of material that are licensed differently.
    (index.html, zh/index.html, travel/, zh/travel/), the trip stories and
    data in content/, assets/img/hao-li.jpg, assets/img/og-card.png, the
    research animations, photos and thumbnails in assets/media/, and the PDF
-   files in assets/files/.
+   files in assets/files/, except the third-party images listed in 4.
 
 3. GLOBE LAND DATA — Public domain
    assets/data/globe-land*.json are derived from Natural Earth 1:110m and
    1:50m land polygons (https://www.naturalearthdata.com/), which are in the
    public domain. Made with Natural Earth.
+
+4. THIRD-PARTY IMAGES — Owned by their respective holders
+   assets/media/logos/ (institution and company logos), assets/media/journals/
+   (journal covers), assets/media/collaborators/ (collaborator portraits) and
+   the award news photos in assets/media/awards/ belong to their respective
+   owners. They are shown only to identify affiliations, partners, journals
+   and news coverage, and imply no endorsement. Sources are listed in
+   content/images/sources.md and content/collaborators/sources.md. Neither
+   licence above applies to them.
 
 -------------------------------------------------------------------------------
 1. MIT License (source code)

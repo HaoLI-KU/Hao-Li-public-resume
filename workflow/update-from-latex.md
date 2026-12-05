@@ -80,6 +80,21 @@ by family name, with initials. Then look for a portrait:
    No usable photo (cartoon, logo, distant or tiny figure): keep the
    initials and list the reason in `sources.md`.
 
+**New institution, journal or award with a news page?** Pictures follow the
+same pattern as portraits: originals in `content/images/inbox/` (git-ignored),
+a row in `content/images/sources.md` with status "awaiting owner approval",
+⏸ owner approval, then publish. Markup:
+[editing-recipes.md](editing-recipes.md#logos-award-photos-journal-covers).
+
+- **New position or degree at a new institution:** add its logo (Wikimedia
+  Commons or the official site) to `assets/media/logos/<id>.png` and an
+  `.entry__logo` to the entry on both pages.
+- **New journal reviewed:** add `data-journal="<id>"` with a cover in
+  `assets/media/journals/`, or `data-tile="<publisher>"` when no official
+  cover can be fetched.
+- **New award with a news page:** the article's lead image (`og:image`),
+  cropped to 16:9, in `assets/media/awards/`.
+
 ## 3. Edit the English page
 
 Edit `index.html`. Copy-paste markup for every kind of entry is in

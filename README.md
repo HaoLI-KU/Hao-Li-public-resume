@@ -32,6 +32,9 @@ and hobbies (piano performances and a travel globe with a page per trip).
   a pin per trip, zoom (buttons, double-tap, pinch), numbered clusters where
   trips are close together, a preview card, and a generated page per trip in both
   languages, built from a folder of photos and a Markdown story.
+- **Pictures where they help:** grey institution logos on positions and
+  degrees (colour on hover), news photos on awards, and a journal cover wall
+  for peer review on wide screens, all owner-approved with logged sources.
 - **Section rail:** on narrow windows the table of contents becomes a slim bar
   on the left edge that expands to the section titles.
 - Print stylesheet that turns either page into a clean A4 CV (the media
@@ -98,6 +101,9 @@ Pages → *Deploy from a branch*). Every push to `main` republishes it. The empt
 - **Globe land data** (`assets/data/globe-land*.json`): derived from
   [Natural Earth](https://www.naturalearthdata.com/) 1:110m and 1:50m land, public
   domain. Made with Natural Earth.
+- **Third-party images** (logos, journal covers, collaborator portraits, award
+  news photos): owned by their respective holders; see `content/images/sources.md`
+  and `content/collaborators/sources.md`.
 
 See [LICENSE](LICENSE). If you reuse the template, replace all personal content
 with your own.

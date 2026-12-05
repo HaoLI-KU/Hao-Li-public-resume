@@ -40,19 +40,26 @@ Hao-Li-public-resume/
 │   ├── travel/<slug>/      one folder per trip: trip.json, story.en.md, story.zh.md
 │   │   └── inbox/          GIT-IGNORED: owner's draft.zh.md and original photos
 │   ├── research/inbox/     GIT-IGNORED: original research GIFs/videos/stills
-│   └── collaborators/
-│       ├── sources.md      where each collaborator portrait came from, and owner approval
-│       └── inbox/          GIT-IGNORED: original portraits, crops awaiting approval
+│   ├── collaborators/
+│   │   ├── sources.md      where each collaborator portrait came from, and owner approval
+│   │   └── inbox/          GIT-IGNORED: original portraits, crops awaiting approval
+│   └── images/
+│       ├── sources.md      source and owner approval of every logo, journal cover, award photo
+│       └── inbox/          GIT-IGNORED: originals, review sheets
 ├── assets/
 │   ├── css/style.css       design tokens, layout, components, zh font rules, print styles
 │   ├── js/app.js           theme, nav, scroll-spy, publication tabs/filters, counters,
 │   │                       media dialog, research videos, YouTube facade, trip photos, EN/zh UI strings
+│   │                       section rail, journal cover wall, EN/zh UI strings
 │   ├── js/globe.js         travel globe (canvas, no library), loaded on the two main pages
 │   ├── data/globe-land*.json land dots for the globe: coarse, mid, fine (make globe; Natural Earth, public domain)
 │   ├── media/
 │   │   ├── research/       <slug>-<n>.mp4 + .jpg posters (tools/encode_media.sh)
 │   │   ├── hobbies/        yt-<id>.jpg YouTube thumbnails (self-hosted)
 │   │   ├── collaborators/  <slug>.jpg 160 px portraits, owner-approved
+│   │   ├── logos/          <id>.png institution logos (entries), owner-approved
+│   │   ├── journals/       <id>.jpg 240×320 journal covers (peer review), owner-approved
+│   │   ├── awards/         <id>.jpg 800×450 award news photos, owner-approved
 │   │   └── travel/<slug>/  trip photos, 1600 px + -thumb 640 px (make travel)
 │   ├── files/
 │   │   ├── CV_HaoLi_EN.pdf compiled from the English LaTeX (make tex)
@@ -146,10 +153,10 @@ make deploy MSG=…   # check + commit + push (only when asked)
 `make tex` and `make tex-cn` write build output only to `.cache/` in this
 repository, never into the private repository.
 
-## Typical tasks: four human-in-the-loop workflows
+## Typical tasks: five human-in-the-loop workflows
 
 Start at [workflow/README.md](workflow/README.md). It maps what the owner says
-or sends to one of four workflows, each with a checklist of inputs to ask for,
+or sends to one of five workflows, each with a checklist of inputs to ask for,
 numbered steps, checkpoints (⏸) where the agent stops for approval, and a
 "done when" list:
 

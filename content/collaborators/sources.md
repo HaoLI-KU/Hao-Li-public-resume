@@ -12,6 +12,7 @@ A photo is removed at once if the person asks.
 
 | Slug | Name | Source page | Fetched | Status |
 | --- | --- | --- | --- | --- |
+| mojtaba-barzegari | Mojtaba Barzegari | <https://research.tue.nl/en/persons/mojtaba-barzegari> (TU/e research portal photo; his YouTube avatar is a cartoon) | 2026-12-05 | approved 2026-12-05 |
 | simon-garnotel | Simon Garnotel | <https://github.com/sgarnotel> (own GitHub avatar) | 2026-12-05 | approved 2026-12-05 |
 | yunfei-fu | Yunfei Fu | <https://scholar.google.com.au/citations?user=K131VtsAAAAJ> (own Scholar photo) | 2026-12-05 | approved 2026-12-05 |
 | george-karniadakis | George Em Karniadakis | <https://appliedmath.brown.edu/people/george-em-karniadakis> | 2026-12-05 | approved 2026-12-05 |
@@ -27,7 +28,6 @@ No usable photo found (initials stay):
 
 | Name | Why |
 | --- | --- |
-| Mojtaba Barzegari | Homepage has only a distant photo at a lectern; GitHub avatar is a cartoon |
 | Li Chen | XJTU profile uses a cartoon avatar |
 | Pierre Jolivet | No photo on joliv.et; GitHub avatar is a generated pattern |
 | Hiroshi Ogawa | Only a LinkedIn profile (not used: login wall, no scraping) |

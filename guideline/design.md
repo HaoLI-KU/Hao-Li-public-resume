@@ -121,7 +121,6 @@ Rules:
 | ≤ 1060px | Single content column; the table of contents becomes the section rail (ticks on the left edge; hover, focus or tap shows the titles) |
 | ≤ 960px | Top nav collapses into the menu button |
 | ≤ 900px | Hero becomes one column, portrait hidden, stats become 2 × 2 |
-| ≤ 860px | Top nav collapses into the menu button |
 | ≤ 820px | Card, teaching, collaborator and contact grids become one column; research and piano grids drop to 2 columns; the travel globe stacks above its text |
 | ≤ 760px | Skill and peer-review grids become one column |
 | ≤ 700px | Metrics drop to 2 columns, section notes move under titles |
@@ -147,7 +146,7 @@ markup.
 | Section | `section.section#id` + `.section__head`, `.section__index`, `.section__title`, `.section__note` | Each numbered block (01–13) |
 | Sub-head | `h3.subhead` | Sub-sections inside a section |
 | Entry | `.entry-list > article.entry` (`.entry__when`, `.entry__title`, `.entry__org`, `.entry__desc`, `ul.bullets`) | Positions, education, contributor grants, supervision, memberships |
-| Card | `.card-grid--2/3 > article.card` (`.card__kicker`, `.card__title`, `.card__text`, `.card__amount`, `.card__foot`) | Profile highlights, PI grants, awards, philosophy notes |
+| Card | `.card-grid--2/3 > article.card` (`.card__kicker`, `.card__title`, `.card__text`, `.card__amount`, `.card__foot`; `.card--media` + `a.card__media > img` for a 16:9 lead photo) | Profile highlights, PI grants, awards, philosophy notes |
 | Publication | `ul.pub-list > li.pub` (`.pub__num`, `.pub__title`, `.pub__badge`, `.pub__authors`, `.pub__venue`, `.pub__note`, `.pub__links`) | Journal, under review, books, invited talks, conference papers |
 | Talk | `.talk-year[data-group] > ul > li.talk` | Oral presentations, grouped by year |
 | Teaching | `article.teach-card > ul.teach-list` | Courses |
@@ -155,7 +154,7 @@ markup.
 | Collaborator | `.collab-grid > article.collab` (`.collab__avatar`: initials `<span>` or a 38px round `<img>` portrait) | International collaborations |
 | Chip | `.tag-row > span.chip` (`.chip--accent` for the first or key item) | Keywords, toolbox |
 | Stats / metrics | `.stats > .stat[data-count]`, `.metrics > .metric` | Hero counters, bibliometrics |
-| Journal grid | `ul.journal-grid > li` + `span.count` | Peer-review counts |
+| Journal grid | `ul.journal-grid[data-covers] > li[data-journal or data-tile]` + `span.count`; `app.js` adds `.journal-grid--covers` and `span.journal__cover` on wide screens | Peer-review counts and cover wall |
 | Contact | `.contact-card`, `.contact-list` | Contact section |
 | Research theme | `.research-theme` (`h3.subhead`, `.research-theme__lead`, `.project-grid`) | A research line in `#research` |
 | Project card | `article.project` (`button.project__media[data-video]`, `.project__count`, `.project__meta`, `.project__title`, `.project__text`, `.project__links`, `template.project__more`) | One research project; 16:10 media box, `object-fit: contain` on `--surface-2` |
@@ -186,6 +185,7 @@ library:
   + / − / 0 keys. A plain mouse wheel always scrolls the page. Zoomed in, the
   view is a round lens: the rim and halo fade out, a one-finger drag pans
   (`touch-action: none`), and the idle spin stops.
+  a house, on a short stem; its card shows cover, years, teaser, "Read more →"
 - **Clusters:** pins closer than 28px on screen merge into a round accent badge
   with the number of trips. Clicking a badge zooms in just far enough for it to
   split; pins that stay together even at 20× (the same city, or very close
@@ -200,6 +200,29 @@ library:
 - **Fallback:** without JavaScript the globe is hidden (`.globe` shows only
   under `.has-globe`) and the trip list carries the section.
 
+  unit of weight to its node. Names, short labels, region, type, logo and
+  as white discs with the logo (grey, colour on hover or focus) and a short
+  label below. Disc radius and edge width grow with the weight. Ring colour by
+### Logos, award photos and journal covers
+
+- **Institution logos** (Professional experience and Education entries): a
+  44px white rounded tile floated right in `.entry__body`, the logo fitted
+  inside with `object-fit: contain`. Grey (`grayscale(1)`, 70 % opacity) by
+  default; the real colours show on entry hover or focus. The tile stays white
+  in the dark theme, so dark logos remain legible. `alt=""`: the
+  organisation is named in the text.
+- **Award photos:** only awards with a news page. The news article's own lead
+  image, 16:9, bleeds to the card edges on top of `.card--media`. It links to
+  the news (out of the tab order; the "SDU news" button is the accessible link)
+  and zooms slightly on hover.
+- **Journal cover wall** (Peer review, `screen` ≥ 821px): `app.js` turns the
+  text list into a grid of 3:4 covers (`minmax(96px, 1fr)`), each with the
+  abbreviation below and the review count as a "×N" pill. Venues without a
+  cover image get a designed tile: abbreviation in the serif face, publisher
+  in small capitals, accent top border on an accent-soft gradient. Covers are
+  inserted only once the wide layout applies, so narrow screens and print
+  keep the plain two-column list and never download them.
+
 ### Media budgets
 
 | Folder | Budget | Notes |
@@ -207,6 +230,9 @@ library:
 | `assets/media/research/` | 15 MB | H.264 MP4, ≤ 960px, CRF 26; posters and stills ≤ 1200px, q82 |
 | `assets/media/hobbies/` | 1 MB | 480 × 270 thumbnails, q80 |
 | `assets/media/collaborators/` | 400 KB | 160 × 160 portraits, q82 |
+| `assets/media/logos/` | 300 KB | PNG fitted in 128 × 128, metadata stripped |
+| `assets/media/journals/` | 1.5 MB | 240 × 320 covers, q82 |
+| `assets/media/awards/` | 600 KB | 800 × 450, q80 |
 | `assets/media/travel/<slug>/` | 4 MB per trip | 1600px q82 + 640px q80 thumbnails |
 | `assets/data/globe-land*.json` | 150 KB in all | Coarse layer loads with the page; mid and fine only on zoom |
 

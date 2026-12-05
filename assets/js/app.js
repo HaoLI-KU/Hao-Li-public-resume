@@ -710,6 +710,54 @@
     });
   });
 
+  /* --------------------------------------------- journal cover wall */
+
+  /*
+   * Peer review: on wide screens each journal gets its cover (li[data-journal],
+   * assets/media/journals/<id>.jpg) or a designed tile (li[data-tile] =
+   * publisher). Covers are inserted only when the wide layout first applies,
+   * so narrow screens never download them; the text list is the markup.
+   */
+  var journalGrid = document.querySelector('.journal-grid[data-covers]');
+  if (journalGrid && window.matchMedia) {
+    var wideQuery = window.matchMedia('screen and (min-width: 821px)');
+    var buildCovers = function () {
+      if (!wideQuery.matches || journalGrid.classList.contains('journal-grid--covers')) return;
+      var base = journalGrid.getAttribute('data-covers');
+      $$('li', journalGrid).forEach(function (item) {
+        var link = item.querySelector('a');
+        if (!link) return;
+        var cover = document.createElement('span');
+        cover.className = 'journal__cover';
+        cover.setAttribute('aria-hidden', 'true');
+        var id = item.getAttribute('data-journal');
+        if (id) {
+          var img = document.createElement('img');
+          img.src = base + id + '.jpg';
+          img.alt = '';
+          img.width = 120;
+          img.height = 160;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          cover.appendChild(img);
+        } else {
+          cover.className += ' journal__cover--tile';
+          var name = document.createElement('b');
+          name.textContent = link.textContent;
+          var publisher = document.createElement('small');
+          publisher.textContent = item.getAttribute('data-tile') || '';
+          cover.appendChild(name);
+          cover.appendChild(publisher);
+        }
+        link.insertBefore(cover, link.firstChild);
+      });
+      journalGrid.classList.add('journal-grid--covers');
+    };
+    buildCovers();
+    if (wideQuery.addEventListener) wideQuery.addEventListener('change', buildCovers);
+    else if (wideQuery.addListener) wideQuery.addListener(buildCovers);
+  }
+
   /* --------------------------------------------------- small utilities */
 
   /*

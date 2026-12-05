@@ -598,6 +598,29 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
 .entry__desc { margin-top: .45rem; font-size: .9rem; color: var(--ink-soft); max-width: 72ch; }
 .entry__desc em { color: var(--ink); }
 
+/* Institution logo: white tile (keeps dark logos legible in dark mode),
+   grey by default, the real colours on entry hover or focus. */
+.entry__logo {
+  float: right;
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  margin: 0 0 .4rem 1rem;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.entry__logo img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: .7;
+  transition: filter .3s var(--ease), opacity .3s var(--ease);
+}
+.entry:hover .entry__logo img,
+.entry:focus-within .entry__logo img { filter: none; opacity: 1; }
+:root[data-theme="dark"] .entry__logo { border-color: transparent; opacity: .88; }
+
 @media (max-width: 620px) {
   .entry { grid-template-columns: minmax(0, 1fr); gap: .35rem; padding: 1.1rem 0; }
   .entry__when { padding-top: 0; }
@@ -654,6 +677,22 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
 .card__text { margin-top: .45rem; font-size: .87rem; color: var(--ink-soft); }
 .card__foot { display: flex; align-items: center; gap: .5rem; margin-top: .8rem; font-size: .78rem; color: var(--muted); }
 .card__amount { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+
+/* Card with a lead photo (awards with a news page) */
+.card--media { overflow: hidden; }
+.card__media {
+  display: block;
+  margin: -1.25rem -1.25rem 1rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+.card__media img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .6s var(--ease);
+}
+.card--media:hover .card__media img { transform: scale(1.03); }
 
 @media (max-width: 820px) {
   .card-grid--2, .card-grid--3 { grid-template-columns: minmax(0, 1fr); }
@@ -971,6 +1010,55 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
 }
 .journal-grid .count b { color: var(--ink); font-weight: 600; }
 @media (max-width: 760px) { .journal-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Cover wall: app.js adds the covers (or a designed tile) only on wide screens;
+   the plain text list above stays the markup and the narrow / print layout. */
+.journal__cover { display: none; }
+@media screen and (min-width: 821px) {
+  .journal-grid--covers {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 1.3rem 1rem;
+  }
+  .journal-grid--covers li {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 0;
+    font-size: .74rem;
+    line-height: 1.35;
+  }
+  .journal-grid--covers a { display: flex; flex-direction: column; gap: .5rem; }
+  .journal-grid--covers .journal__cover {
+    display: flex;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-soft);
+    box-shadow: var(--shadow-sm);
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .journal-grid--covers a:hover .journal__cover,
+  .journal-grid--covers a:focus-visible .journal__cover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .journal__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .journal__cover--tile {
+    flex-direction: column; justify-content: flex-end; gap: .3rem;
+    padding: .65rem .6rem;
+    border-top: 4px solid var(--accent) !important;
+    background: linear-gradient(160deg, var(--accent-soft), var(--surface) 75%) !important;
+  }
+  .journal__cover--tile b { font-family: var(--font-serif); font-size: .92rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
+  .journal__cover--tile small { font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .journal-grid--covers .count {
+    position: absolute; top: 6px; right: 6px;
+    padding: .05rem .42rem;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    pointer-events: none;
+  }
+  .journal-grid--covers .count b::before { content: "\00d7"; font-weight: 400; color: var(--muted); }
+}
 
 /* ---------- Collaborations ---------- */
 .collab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }

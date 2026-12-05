@@ -18,6 +18,7 @@ originals tracked by git, and media size budgets (warnings).
 
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -36,7 +37,9 @@ ZH_TRIP_PAGES = sorted(str(p.relative_to(ROOT)) for p in ROOT.glob("zh/travel/*/
 PAGES = MAIN_PAGES + TRIP_PAGES + ZH_TRIP_PAGES
 
 # Media budgets in MB (guideline/design.md); exceeding one is a warning.
-BUDGETS = {"assets/media/research": 15, "assets/media/hobbies": 1, "assets/media/collaborators": 0.4}
+BUDGETS = {"assets/media/research": 15, "assets/media/hobbies": 1, "assets/media/collaborators": 0.4,
+           "assets/media/logos": 0.3, "assets/media/journals": 1.5, "assets/media/awards": 0.6}
+IMAGE_SOURCES = ROOT / "content" / "images" / "sources.md"   # logos, covers, award photos
 TRIP_BUDGET = 4
 LAND_BUDGET_KB = 150      # all assets/data/globe-land*.json together
 
@@ -302,6 +305,25 @@ def main() -> int:
             errors.append(f"trip '{slug}': EN and ZH pages show different photos")
         if not (ROOT / "content" / "travel" / slug / "trip.json").is_file():
             errors.append(f"trip '{slug}': content/travel/{slug}/trip.json is missing")
+
+    # Journal covers named by data-journal exist; the cover wall builds their paths in app.js.
+    for rel, html in pages.items():
+        for cover in re.findall(r'data-journal="([^"]+)"', html):
+            if not (ROOT / "assets" / "media" / "journals" / f"{cover}.jpg").is_file():
+                errors.append(f"{rel}: data-journal=\"{cover}\" has no assets/media/journals/{cover}.jpg")
+
+    # Every third-party logo, cover and award photo is logged and owner-approved.
+    approved = {}
+    if IMAGE_SOURCES.is_file():
+        for line in IMAGE_SOURCES.read_text(encoding="utf-8").splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) > 2 and line.startswith("|"):
+                approved[cells[0]] = cells[-1].startswith("approved")
+    for folder in ("logos", "journals", "awards"):
+        for image in sorted((ROOT / "assets" / "media" / folder).glob("*.*")):
+            if not approved.get(image.stem):
+                errors.append(f"{image.relative_to(ROOT)} is not logged as approved in "
+                              f"content/images/sources.md")
 
     # Published photos and posters must be stripped of metadata (GPS, camera, owner).
     for jpeg in sorted((ROOT / "assets" / "media").rglob("*.jp*g")):

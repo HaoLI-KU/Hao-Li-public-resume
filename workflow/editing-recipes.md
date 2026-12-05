@@ -1,48 +1,58 @@
 # Editing recipes
 
-Copy-paste markup for the common edits. Every recipe applies to both pages:
-add the entry to `index.html`, then add the same entry to `zh/index.html` with
-Chinese wording (see [guideline/chinese.md](../guideline/chinese.md)).
+Copy-paste markup for the common edits. Every recipe applies to both
+languages: add the entry to the English page, then the same entry to its
+Chinese counterpart under `zh/` with Chinese wording (see
+[guideline/chinese.md](../guideline/chinese.md)).
 
 ## How a page is organised
 
-Both pages have the same skeleton, top to bottom:
+The site has four pages per language. All share the same skeleton, top to bottom:
 
-1. `<head>`: title, description, canonical and `hreflang` links, Open Graph and
-   Twitter tags, fonts, CSS, the theme bootstrap script and JSON-LD.
+1. `<head>`: title, description, canonical and `hreflang` links (to the same
+   page in the other language), Open Graph and Twitter tags, fonts, CSS, the
+   theme bootstrap script; JSON-LD on the home pages only.
 2. **Icon sprite**: a hidden `<svg>` of `<symbol id="i-…">` icons. Use one with
    `<svg aria-hidden="true"><use href="#i-mail"></use></svg>`.
-3. **Header**: brand, main nav (`.site-nav`), language switch, theme toggle,
-   print button, mobile menu button.
-4. **Hero** (`.hero`): name, role, bio, meta line, call-to-action buttons,
-   portrait, four `.stat` counters.
+3. **Header**: brand (links home), `nav.site-nav` with the four page links
+   (current one `aria-current="page"`), language switch (to the counterpart
+   page), theme toggle, print button (home and publications only), mobile
+   menu button. Identical links on every page (`make check`).
+4. **Hero**: on home the full `.hero` (name, role, bio, meta line,
+   call-to-action buttons, portrait, four `.stat` counters); on the other
+   pages `header.hero.hero--page` (eyebrow, `h1.hero__name` page title,
+   optional lead).
 5. **Body** (`.body-grid`):
-   - `aside.toc`: the "On this page" list and the PDF card
-   - `div.content`: **13 `<section>` blocks**, each preceded by a comment such
-     as `<!-- ========== 06 PUBLICATIONS ========== -->`
-6. Footer, back-to-top button, the media `<dialog>`, toast, `globe.js` and
-   `app.js`.
+   - `aside.toc`: the "On this page" list of **this page's** sections and the PDF card
+   - `div.content`: numbered `<section>` blocks, each preceded by a comment
+     such as `<!-- ========== 06 TEACHING ========== -->`
+6. Footer, back-to-top button, the media `<dialog>`, toast and the page's
+   scripts: home `network.js` + `app.js`; research and publications `app.js`;
+   hobbies `globe.js` + `timeline.js` + `app.js`.
 
-| # | id | Title (EN / 中文) | Source |
-| --- | --- | --- | --- |
-| 01 | `profile` | Profile / 个人简介 | LaTeX |
-| 02 | `research` | Research / 研究方向 | Notion + owner ([add-research.md](add-research.md)) |
-| 03 | `experience` | Professional Experience / 学术经历 | LaTeX |
-| 04 | `education` | Education / 教育背景 | LaTeX |
-| 05 | `funding` | Funding & Grants / 基金项目 | LaTeX |
-| 06 | `publications` | Publications / 发表情况 | LaTeX |
-| 07 | `teaching` | Teaching & Supervision / 教学与指导 | LaTeX |
-| 08 | `awards` | Awards & Honours / 获奖情况 | LaTeX |
-| 09 | `skills` | Scientific Skills / 科研能力 | LaTeX |
-| 10 | `service` | Academic Service / 学术兼职 | LaTeX |
-| 11 | `collaborations` | International Collaborations / 国际合作 | LaTeX |
-| 12 | `hobbies` | Hobbies / 兴趣爱好 | Owner ([add-piano-video.md](add-piano-video.md), [add-trip.md](add-trip.md)) |
-| 13 | `contact` | Contact / 联系方式 | LaTeX |
+| Page (EN · ZH) | # | id | Title (EN / 中文) | Source |
+| --- | --- | --- | --- | --- |
+| `index.html` · `zh/index.html` | 01 | `profile` | Profile / 个人简介 | LaTeX |
+| | 02 | `experience` | Professional Experience / 学术经历 | LaTeX |
+| | 03 | `education` | Education / 教育背景 | LaTeX |
+| | 04 | `funding` | Funding & Grants / 基金项目 | LaTeX |
+| | 05 | `publications` | Selected publications / 代表性论文 | copies from the publications page |
+| | 06 | `teaching` | Teaching & Supervision / 教学与指导 | LaTeX |
+| | 07 | `awards` | Awards & Honours / 获奖情况 | LaTeX |
+| | 08 | `skills` | Scientific Skills / 科研能力 | LaTeX |
+| | 09 | `service` | Academic Service / 学术兼职 | LaTeX |
+| | 10 | `collaborations` | International Collaborations / 国际合作 | LaTeX |
+| | 11 | `contact` | Contact / 联系方式 | LaTeX |
+| `research/` · `zh/research/` | 01–05 | `multiscale`, `time-dependent`, `density`, `level-set`, `cooling-channels` | the five research lines | Notion + owner ([add-research.md](add-research.md)) |
+| `publications/` · `zh/publications/` | 01 | `overview` | Overview / 成果概览 | LaTeX |
+| | 02 | `browse` | Browse the record / 浏览全部成果 | LaTeX |
+| `hobbies/` · `zh/hobbies/` | 01 | `piano` | Piano / 钢琴 | Owner ([add-piano-video.md](add-piano-video.md)) |
+| | 02 | `travel` | Travel / 旅行 | Owner ([add-trip.md](add-trip.md), [add-home.md](add-home.md)) |
 
 Trip pages (`travel/<slug>/index.html`, `zh/travel/<slug>/index.html`) are
 generated by `make travel`; never edit them by hand.
 
-Jump to a block by searching for `id="publications"` and similar.
+Jump to a block by searching for `id="browse"` and similar.
 
 ## Text basics
 
@@ -51,9 +61,10 @@ Jump to a block by searching for `id="publications"` and similar.
 - Escape `&` as `&amp;` and `<` as `&lt;`, including inside URLs
   (`?a=1&amp;b=2`).
 - External links always get `target="_blank" rel="noopener"`.
-- Images go in `assets/img/`. Reference them as `assets/img/x.jpg` from
-  `index.html` and `../assets/img/x.jpg` from `zh/index.html`, always with an
-  `alt`.
+- Images go in `assets/img/`. Reference them relative to the page:
+  `assets/img/x.jpg` from `index.html`, `../assets/img/x.jpg` from
+  `zh/index.html` and the English subpages, `../../assets/img/x.jpg` from the
+  Chinese subpages; always with an `alt`.
 
 ## Position, stay, education or contributor grant (`.entry`)
 
@@ -100,8 +111,8 @@ Put it at the **top** of `<ul class="pub-list">` inside `#panel-journal`:
 - `data-first="1"` for first **or** corresponding authorship (with a matching
   badge `First author` or `Corresponding`); otherwise `data-first="0"`, no
   `data-role` and no badge.
-- On `zh/index.html` the entry is identical except for the badge text
-  (`第一作者`, `通讯作者`).
+- On `zh/publications/index.html` the entry is identical except for the badge
+  text (`第一作者`, `通讯作者`).
 
 Then update the counts listed in
 [guideline/content.md §3](../guideline/content.md#3-numbers-that-must-be-kept-in-sync-by-hand):
@@ -232,9 +243,9 @@ image exists at all: `data-tile="<publisher>"` for a designed text tile.
 
 ## Collaboration logo cloud (`data-org`, `orgs.json`)
 
-The logo cloud in section 11 is built from the page: put `data-org="<id>"` on
+The logo cloud in home section 10 is built from the page: put `data-org="<id>"` on
 every entry, collaborator card or industrial project card that involves an
-organisation, on **both** pages in the same order (`make check` compares
+organisation, on **both** home pages in the same order (`make check` compares
 them). Never on the confidential industrial project.
 
 ```html
@@ -290,37 +301,53 @@ institution, separated by ` · `. The title is the level only:
 
 ## Bibliometrics
 
-When the LaTeX "Publication Overview" changes, update on **both** pages:
+When the LaTeX "Publication Overview" changes, update in **both** languages:
 
-- the hero `.stat` values (`data-count="1645"` **and** the text `1,645`; the
-  citations stat also has `data-format="comma"`)
-- the `#publications` `.metric__value` cells
+- the hero `.stat` values on the home page (`data-count="1645"` **and** the
+  text `1,645`; the citations stat also has `data-format="comma"`)
+- the `#overview` `.metric__value` cells on the publications page
 - the lead paragraph (citations, mean, h-index, i10-index, "as of" month)
 - the Web of Science and Scopus chips in `.profile-links`
+
+## Selected publication (home 05)
+
+The owner names the papers (5–8, by LaTeX number). Copy the whole `li.pub`
+from the journal panel of `publications/index.html` into the `ul.pub-list` of
+`#publications` on `index.html`, and add `data-featured` right after
+`class="pub"`; the same from `zh/publications/index.html` into `zh/index.html`.
+Keep the owner's order. Do not edit a copy: change the item on the
+publications page and copy it again (`make check` compares them).
+
+```html
+<li class="pub" data-featured data-year="2025" data-first="1" data-role="first">
+  …identical to the item on the publications page…
+</li>
+```
 
 ## Research card (`.project`)
 
 Media first: `tools/encode_media.sh <file> assets/media/research/<slug>-<n>`
 for each file (see [add-research.md](add-research.md)). Then, inside the
-theme's `.project-grid`:
+theme's `.project-grid` in `research/index.html` (paths with `../`; the
+Chinese page `zh/research/index.html` with `../../`):
 
 ```html
 <article class="project" id="project-SLUG">
   <button class="project__media" type="button" aria-haspopup="dialog"
-          aria-label="Show details: TITLE" data-video="assets/media/research/SLUG-1.mp4">
-    <img src="assets/media/research/SLUG-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          aria-label="Show details: TITLE" data-video="../assets/media/research/SLUG-1.mp4">
+    <img src="../assets/media/research/SLUG-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
     <span class="project__count">3 media</span>
   </button>
   <div class="project__body">
     <p class="project__meta"><span class="project__year">2026–</span> <span class="chip">In progress</span></p>
-    <h4 class="project__title">TITLE</h4>
+    <h3 class="project__title">TITLE</h3>
     <p class="project__text">One sentence, at most 25 words.</p>
     <p class="project__links"><a href="https://doi.org/…" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
   </div>
   <template class="project__more">
     <div class="media-grid">
-      <figure><video src="assets/media/research/SLUG-1.mp4" poster="assets/media/research/SLUG-1.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video><figcaption>Caption</figcaption></figure>
-      <figure><img src="assets/media/research/SLUG-2.jpg" alt="Caption" width="1200" height="800" loading="lazy"><figcaption>Caption</figcaption></figure>
+      <figure><video src="../assets/media/research/SLUG-1.mp4" poster="../assets/media/research/SLUG-1.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video><figcaption>Caption</figcaption></figure>
+      <figure><img src="../assets/media/research/SLUG-2.jpg" alt="Caption" width="1200" height="800" loading="lazy"><figcaption>Caption</figcaption></figure>
     </div>
     <p class="media-dialog__text">Summary, at most 60 words.</p>
     <p class="media-dialog__meta">Journal article [38], Struct. Multidiscip. Optim. 2025 · <a href="https://doi.org/…" target="_blank" rel="noopener">Paper</a></p>
@@ -335,19 +362,27 @@ theme's `.project-grid`:
 - The card's `data-video` is the first animation; a project with only stills
   drops `data-video` and the `<video>` elements. `project__count` counts all
   media ("1 media" / "1 项媒体").
-- Chinese page: `../` before every `assets/` path, `aria-label="查看详情：…"`,
+- Chinese page: `../../` before every `assets/` path, `aria-label="查看详情：…"`,
   `project__count` "3 项媒体", link texts `论文` / `预印本 (HAL)`, chips in
   Chinese (`ITherm 2025 最佳论文`).
 - Every `<video>` needs `muted playsinline`; `make check` enforces it.
 
-A new theme is a block of its own:
+A new theme is a numbered section of its own (and a sidebar entry with a
+short label; see "Adding or reordering a section"):
 
 ```html
-<div class="research-theme">
-  <h3 class="subhead">Theme name</h3>
+<!-- ========== 06 THEME NAME ========== -->
+<section class="section" id="theme-id" aria-labelledby="theme-id-title">
+  <div class="section__head">
+    <div class="section__title-wrap">
+      <span class="section__index" aria-hidden="true">06</span>
+      <h2 class="section__title" id="theme-id-title">Theme name</h2>
+    </div>
+  </div>
+
   <p class="research-theme__lead">One or two sentences.</p>
   <div class="project-grid">…cards…</div>
-</div>
+</section>
 ```
 
 ## Piano tile (`.yt`)
@@ -473,11 +508,14 @@ people in a story without the owner's approval.
    block and change the `id`, `aria-labelledby`, the `section__index` number
    and the title `id`.
 2. Add `<a href="#new-id" data-spy="new-id">…</a>` to the TOC
-   (`nav.toc__list`) and, if it is a main section, to `nav.site-nav`.
-   `data-spy` must equal the section `id`.
+   (`nav.toc__list`) of that page. `data-spy` must equal the section `id`.
+   The header (`nav.site-nav`) links pages, not sections: a new page needs a
+   link on every page (including the trip-page template in
+   `tools/build_travel.py`) and an entry in `SITE_PAGES` in
+   `tools/check_site.py`.
 3. Renumber the `section__index` and `toc__num` values that follow, and the
    numbers in the `<!-- ========== NN NAME ========== -->` comments.
-4. Do all of this on both pages, and update the mapping table in
+4. Do all of this in both languages, and update the mapping table in
    [guideline/content.md](../guideline/content.md#2-section-mapping).
 
 Scroll-spy picks up any `.section[id]` automatically; `app.js` needs no change.
@@ -506,12 +544,15 @@ If a change does not show up:
 
 1. Counts not updated after adding an item (tab count, panel title, hero stat,
    metrics, section notes).
-2. A change made on one page only. Both pages must stay in step.
+2. A change made in one language only. Each page and its counterpart must stay in step.
 3. `data-spy` not matching the section `id`, which breaks nav highlighting.
 4. A `data-count` attribute changed without its visible text, or the reverse.
 5. A bare `&` in text or URLs.
-6. Asset paths in `zh/index.html` missing the `../` prefix.
+6. Wrong relative asset paths: `../` from `zh/index.html` and the English
+   subpages, `../../` from the Chinese subpages.
 7. Publishing something [privacy.md](../guideline/privacy.md) excludes.
 8. Editing a generated trip page or the `<!-- trips:start -->` list by hand;
    `make travel` overwrites both.
 9. A photo or poster encoded without `-strip` (`make check` fails on EXIF).
+10. A selected publication on the home page edited by hand instead of copied
+    from the publications page (`make check` compares them).

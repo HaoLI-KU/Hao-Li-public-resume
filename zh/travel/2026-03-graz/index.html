@@ -53,6 +53,7 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
     <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -69,11 +70,21 @@
       </span>
     </a>
 
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../research/">研究</a>
+      <a href="../../publications/">成果</a>
+      <a href="../../hobbies/" aria-current="page">爱好</a>
+    </nav>
+
     <div class="header-actions">
       <a class="icon-btn lang-switch" href="../../../travel/2026-03-graz/" hreflang="en" lang="en" title="English version" aria-label="Switch to English / 切换到英文版">EN</a>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="切换到深色主题" aria-pressed="false" title="切换浅色 / 深色主题">
         <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
         <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+      </button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">
+        <svg aria-hidden="true"><use href="#i-menu"></use></svg>
       </button>
     </div>
   </div>
@@ -82,7 +93,7 @@
 <a id="top"></a>
 <main id="main" class="trip-main">
   <div class="wrap">
-    <a class="trip-back" href="../../#travel"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg>全部旅行</a>
+    <a class="trip-back" href="../../hobbies/#travel"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg>全部旅行</a>
 
     <header class="trip-head">
       <p class="trip-kicker">旅行 · 奥地利 · 2026 年 3 月 27–29 日</p>

@@ -1,9 +1,17 @@
 # Updating the site after a LaTeX change
 
-The CV sections (01 Profile, 03–11, 13 Contact, the hero) mirror the LaTeX CV in
-`../LI-Hao-Resume`. This checklist carries a LaTeX change onto both pages and
-the PDFs. It applies to people and AI agents alike. The showcase sections
-(02 Research, 12 Hobbies) have their own workflows; see [README.md](README.md).
+The home page (the hero and sections 01–11) and the publications page mirror
+the LaTeX CV in `../LI-Hao-Resume`. This checklist carries a LaTeX change onto
+those pages in both languages and into the PDFs. It applies to people and AI
+agents alike. The research and hobbies pages have their own workflows; see
+[README.md](README.md).
+
+Where a LaTeX section lives on the web: positions, education, funding,
+teaching, awards, skills, service, collaborations and contact on the home page
+(`index.html`, `zh/index.html`); publications, talks and the bibliometrics on
+the publications page (`publications/index.html`, `zh/publications/index.html`);
+the full mapping is in
+[guideline/content.md §2](../guideline/content.md#2-section-mapping).
 
 ## When to use
 
@@ -69,15 +77,16 @@ adds pictures and links that must follow the facts
 | --- | --- | --- |
 | New position, stay or degree at an organisation already in `orgs.json` | Add the entry's `.entry__logo` (with `logo--mono` if the org is `"mono"`) and `data-org` | — |
 | …at a **new** organisation | Add an `orgs.json` entry (names, short labels, region, type, url, `mono`), its logo ([update-images.md](update-images.md)), then the entry's logo and `data-org` | ⏸ the logo |
-| New collaborator | Card on both pages, alphabetical by family name, with `data-org` ([recipe](editing-recipes.md#collaborator-collab)); look for a portrait (below); a new organisation as above | ⏸ the portrait, the logo |
+| New collaborator | Card on both home pages, alphabetical by family name, with `data-org` ([recipe](editing-recipes.md#collaborator-collab)); look for a portrait (below); a new organisation as above | ⏸ the portrait, the logo |
 | New industrial grant | `data-org` on the funding card (never for the confidential partner: no name, link, logo or `data-org`) | — |
 | New award with a news page | The article's lead image ([update-images.md](update-images.md)) as `.card__media` | ⏸ the photo |
 | New journal reviewed | `li[data-journal]` with its cover, or the venue's official logo ([update-images.md](update-images.md)); update the counts | ⏸ the cover |
 | Changed supervision | Copy the lines as in the LaTeX, students named ([recipe](editing-recipes.md#supervision)) | — |
-| Paper cited by a research card changed number | Fix the citation line in `#research` | — |
+| Paper cited by a research card changed number | Fix the citation line on the research page | — |
+| A selected paper (home 05) changed, or the owner picks other papers | Update it on the publications page first, then copy the whole `li.pub` again into home 05 and add `data-featured` (`make check` compares them) | the owner picks the papers |
 | Anything removed | Remove its web extras too (logo, `data-org`, photo, cover, `orgs.json` entry and file if nothing else uses them), and delete the files: no leftovers ([AGENTS.md](../AGENTS.md), "No legacy files") | — |
 
-The logo cloud in section 11 needs no editing: it reads `data-org` from the
+The logo cloud in home section 10 needs no editing: it reads `data-org` from the
 page and `orgs.json`.
 
 **Collaborator portraits.**
@@ -93,42 +102,45 @@ page and `orgs.json`.
    `content/collaborators/sources.md` with status "awaiting owner approval".
 4. ⏸ **Show the owner the crop with its source.** Only after approval: copy
    the crop to `assets/media/collaborators/`, swap the initials for the
-   `<img>` on both pages, and set the status to "approved".
+   `<img>` on both home pages, and set the status to "approved".
    No usable photo (cartoon, logo, distant or tiny figure): keep the
    initials and list the reason in `sources.md`.
 
-## 3. Edit the English page
+## 3. Edit the English pages
 
-Edit `index.html`. Copy-paste markup for every kind of entry is in
+Edit `index.html` (CV sections) and/or `publications/index.html`
+(publications, talks, metrics). Copy-paste markup for every kind of entry is in
 [editing-recipes.md](editing-recipes.md). Keep the existing classes and
 attributes; never restyle in-line.
 
-## 4. Make the same change on the Chinese page
+## 4. Make the same change on the Chinese pages
 
-Edit `zh/index.html` at the same place, with:
+Edit `zh/index.html` and/or `zh/publications/index.html` at the same place,
+with:
 
 - Chinese wording from `CV_CN/CV_HaoLi_CN.tex`, or a translation that follows
   the [glossary](../guideline/chinese.md#5-glossary) if the Chinese LaTeX
   lacks the item
 - publications, talks and proceedings copied **verbatim in English** from
-  `index.html`, with only the badge text translated
-- asset paths prefixed with `../`
+  `publications/index.html`, with only the badge text translated
+- asset paths prefixed with `../` (`../../` on the publications page)
 
-The two pages must keep identical section ids and publication tabs.
-`make check` fails otherwise.
+Each page and its counterpart must keep identical section ids and
+publication tabs, and the home page's selected publications must be exact
+copies of items on the publications page. `make check` fails otherwise.
 
 ## 5. Update the hand-maintained numbers
 
 Go through the table in
 [guideline/content.md §3](../guideline/content.md#3-numbers-that-must-be-kept-in-sync-by-hand)
-on **both** pages. The usual suspects are:
+in **both** languages. The usual suspects are:
 
-- hero stats (`data-count` **and** the visible number)
-- `.metric__value`, the metrics lead paragraph and its "as of" month
-- `.tab__count`, `.pub-panel__title (n)` and the initial `#pubCount` text
-- `.talk-year__label` counts
-- section notes (grants, awards, manuscripts reviewed)
-- footer "Last updated" month
+- home: hero stats (`data-count` **and** the visible number), section notes
+  (grants, awards, manuscripts reviewed)
+- publications page: `.metric__value`, the metrics lead paragraph and its
+  "as of" month, `.tab__count`, `.pub-panel__title (n)`, the initial
+  `#pubCount` text, `.talk-year__label` counts
+- footer "Last updated" month on all eight pages
 
 ## 6. Rebuild the PDFs
 
@@ -150,7 +162,7 @@ this repository's root (git-ignored) and run `make pdf`.
 make check
 ```
 
-This checks both main pages and every trip page for:
+This checks the eight main pages and every trip and home page for:
 
 - unbalanced tags, duplicate ids
 - missing local files (including posters, videos and photos), broken anchors
@@ -158,6 +170,9 @@ This checks both main pages and every trip page for:
 - missing `alt` text, `<video>` without `muted playsinline`, missing head
   metadata
 - section ids, tabs or trip pages that differ between the two languages
+- the header navigation (same four links everywhere, the right current page)
+  and language switches that do not open the counterpart page
+- selected publications on the home page that differ from the publications page
 - privacy violations (phone number, `tel:`, `telephone`, salary wording,
   EXIF/GPS in published JPEGs, tracked `inbox/` originals)
 
@@ -166,20 +181,19 @@ It does **not** check that counts are correct; step 5 is manual.
 ## 8. Review in a browser
 
 ```bash
-make serve     # http://localhost:8000 and http://localhost:8000/zh/
-make print     # CV_HaoLi_web_print.pdf and CV_HaoLi_web_print_zh.pdf (git-ignored)
+make serve     # http://localhost:8000 and http://localhost:8000/zh/ (+ publications/)
+make print     # CV_HaoLi_web_print*.pdf: home and publications, both languages (git-ignored)
 ```
 
-Check on both pages:
+Check the changed pages in both languages:
 
 - [ ] the changed content, in light **and** dark theme (moon/sun button)
-- [ ] a narrow window (< 860px: menu button; < 620px: stacked entries)
+- [ ] a narrow window (< 760px: menu button; < 620px: stacked entries)
 - [ ] the publication tabs, search, year filter and "First / corresponding" toggle
 - [ ] the EN ⇄ 中文 switch in the header
-- [ ] the A4 print previews (Research and Hobbies are web-only and must not
-      appear in print)
-- [ ] if a cited paper changed, the matching research card's citation line in
-      `#research` (e.g. "Journal article [38]") still points to the right item
+- [ ] the A4 print previews (home and publications)
+- [ ] if a cited paper changed, the matching research card's citation line on
+      the research page (e.g. "Journal article [38]") still points to the right item
 
 If CSS or JS changed, also follow [guideline/design.md](../guideline/design.md).
 
@@ -212,20 +226,21 @@ correct form.
   folder `/ (root)`. The empty `.nojekyll` file makes Pages serve the files
   as-is.
 - **Custom domain:** add a `CNAME` file, point DNS at GitHub Pages, then update
-  every absolute URL in **both** pages: `canonical`, the `hreflang` alternates,
-  `og:url`, `og:image`, `twitter:image` and the JSON-LD `url`.
+  every absolute URL on all eight pages: `canonical`, the `hreflang` alternates,
+  `og:url`, `og:image`, `twitter:image` and the JSON-LD `url` (home pages), and
+  `SITE_URL` in `tools/build_travel.py`.
 - **Social card:** `assets/img/og-card.png` is rendered from
   `tools/og-card.html` by `make og-card`. It has no metrics, so it only needs
   re-rendering when the name, role, affiliation or portrait changes.
-- **Offline sharing:** `make package` creates `dist/web-cv.zip` (both pages,
+- **Offline sharing:** `make package` creates `dist/web-cv.zip` (all pages,
   assets, licence) for drag-and-drop hosting, e.g. Netlify Drop. Do not send
   `index.html` on its own: it needs `assets/`.
 
 ## Done when
 
-- [ ] every LaTeX change since the last synced commit is on both pages, or
+- [ ] every LaTeX change since the last synced commit is in both languages, or
       deliberately left out under [guideline/privacy.md](../guideline/privacy.md)
-- [ ] the hand-maintained numbers are updated on both pages
+- [ ] the hand-maintained numbers are updated in both languages
 - [ ] both PDFs are rebuilt and `git -C ../LI-Hao-Resume status` is clean
 - [ ] `make check` passes and the browser review is done
 - [ ] report sent; commit and push only if the owner asks

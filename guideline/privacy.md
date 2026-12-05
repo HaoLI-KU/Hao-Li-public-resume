@@ -2,7 +2,8 @@
 
 The LaTeX CV is written for job applications and contains information that
 should not be on a public, search-indexed web page. This file decides what
-crosses over. It applies to `index.html`, `zh/index.html`, the trip pages,
+crosses over. It applies to every page (home, research, publications and hobbies in both
+languages), the trip and home pages,
 their `<head>` metadata (JSON-LD, Open Graph), the print-only contact line and
 every file under `assets/media/`.
 
@@ -32,7 +33,7 @@ The other rules are checked by review.
 | Campus address and office (`Campusvej 55, 5230 Odense, Denmark` / `Tekniske Fakultet, Ø32-602-3`) | Approved by the owner |
 | Portrait `assets/img/hao-li.jpg` | Approved by the owner; web only |
 | Scholarly identifiers | Google Scholar, ORCID, Web of Science, Scopus |
-| Homepage links | The LaTeX homepage is this site itself (EN root, zh `/zh/`), so Contact links the SDU researcher profile instead, on both pages (approved by the owner; not in the LaTeX since commit 1cbaa37). No Notion link |
+| Homepage links | The LaTeX homepage is this site itself (EN root, zh `/zh/`), so Contact links the SDU researcher profile instead, in both languages (approved by the owner; not in the LaTeX since commit 1cbaa37). No Notion link |
 | Published and under-review work, talks, patents, awards | Under-review papers only once the LaTeX lists them as submitted |
 | Grant titles, amounts (excluding salary) and grant IDs | |
 | Collaborator names and public profile links | As listed in the LaTeX. Portraits only as in the photo rules below |

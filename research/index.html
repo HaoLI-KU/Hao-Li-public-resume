@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Research | Hao Li</title>
+  <meta name="description" content="Simulation animations and figures from Hao Li’s research in topology optimisation and multiphysics design, grouped by research line.">
+  <meta name="author" content="Hao Li">
+
+  <link rel="canonical" href="https://haoli-ku.github.io/Hao-Li-public-resume/research/">
+  <link rel="alternate" hreflang="en" href="https://haoli-ku.github.io/Hao-Li-public-resume/research/">
+  <link rel="alternate" hreflang="zh-CN" href="https://haoli-ku.github.io/Hao-Li-public-resume/zh/research/">
+  <link rel="alternate" hreflang="x-default" href="https://haoli-ku.github.io/Hao-Li-public-resume/research/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Research | Hao Li">
+  <meta property="og:description" content="Simulation animations and figures from Hao Li’s research in topology optimisation and multiphysics design, grouped by research line.">
+  <meta property="og:url" content="https://haoli-ku.github.io/Hao-Li-public-resume/research/">
+  <meta property="og:image" content="https://haoli-ku.github.io/Hao-Li-public-resume/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research | Hao Li">
+  <meta name="twitter:description" content="Simulation animations and figures from Hao Li’s research in topology optimisation and multiphysics design, grouped by research line.">
+  <meta name="twitter:image" content="https://haoli-ku.github.io/Hao-Li-public-resume/assets/img/og-card.png">
+  <meta name="theme-color" content="#f7f6f2">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+
+  <script>
+    /* Apply the saved theme before first paint to avoid a flash. */
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollBar"></div></div>
+
+<!-- ========== Icon sprite ========== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  </defs>
+</svg>
+
+<!-- ========== Header ========== -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../" aria-label="Hao Li — home page">
+      <span class="brand__mark" aria-hidden="true">HL</span>
+      <span class="brand__text">
+        <span class="brand__name">Hao Li</span>
+        <span class="brand__role">Curriculum Vitæ</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="../research/" aria-current="page">Research</a>
+      <a href="../publications/">Publications</a>
+      <a href="../hobbies/">Hobbies</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-btn lang-switch" href="../zh/research/" hreflang="zh-CN" lang="zh-CN" title="中文版" aria-label="切换到中文版 / Chinese version">中文</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle light / dark theme">
+        <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+      </button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+        <svg aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <a id="top"></a>
+
+  <!-- ========== Page head ========== -->
+  <header class="hero hero--page">
+    <div class="wrap">
+      <p class="eyebrow">18 projects · simulation animations</p>
+      <h1 class="hero__name">Research</h1>
+      <p class="lead">Animations and figures from my simulation and optimisation work, grouped by research line. Select a project to see all its media, a short summary and the paper.</p>
+    </div>
+  </header>
+
+  <!-- ========== Body ========== -->
+  <div class="wrap body-grid">
+
+    <!-- Table of contents -->
+    <aside class="toc" aria-label="On this page">
+      <div>
+        <p class="toc__title">On this page</p>
+        <nav class="toc__list">
+          <a href="#multiscale" data-spy="multiscale"><span class="toc__num">01</span> Multi-scale</a>
+          <a href="#time-dependent" data-spy="time-dependent"><span class="toc__num">02</span> Time-dependent</a>
+          <a href="#density" data-spy="density"><span class="toc__num">03</span> Density-based</a>
+          <a href="#level-set" data-spy="level-set"><span class="toc__num">04</span> Level-set</a>
+          <a href="#cooling-channels" data-spy="cooling-channels"><span class="toc__num">05</span> Cooling channels</a>
+        </nav>
+      </div>
+
+      <div class="toc-card">
+        <p>Full CV, typeset in LaTeX.</p>
+        <a class="btn btn--primary" href="../assets/files/CV_HaoLi_EN.pdf" download>
+          <svg aria-hidden="true"><use href="#i-download"></use></svg>
+          Download PDF
+        </a>
+        <div class="toc-card__links">
+          <a href="https://scholar.google.com/citations?user=Kes4q4QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
+          <a href="https://orcid.org/0000-0003-4316-1253" target="_blank" rel="noopener">ORCID</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- ========== 01 MULTI-SCALE ========== -->
+      <section class="section" id="multiscale" aria-labelledby="multiscale-title">
+        <div class="section__head">
+          <div class="section__title-wrap">
+            <span class="section__index" aria-hidden="true">01</span>
+            <h2 class="section__title" id="multiscale-title">Multi-scale thermal-fluid optimisation</h2>
+          </div>
+        </div>
+
+        <p class="research-theme__lead">Microchannel cooling needs very thin channel walls that conventional topology optimisation struggles to resolve. Homogenisation-based methods design the channels at the macro-scale, and dehomogenisation turns that design into fine-scale microchannel networks.</p>
+        <div class="project-grid">
+          <article class="project" id="project-nn-surrogate">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Neural-network surrogate modelling for multi-scale pin-fin optimisation" data-video="../assets/media/research/nn-surrogate-2.mp4">
+              <img src="../assets/media/research/nn-surrogate-2.jpg" alt="" width="319" height="319" loading="lazy" decoding="async">
+              <span class="project__count">3 media</span>
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2026</span> <span class="chip chip--accent">ISSMO/Springer Prize 2025</span></p>
+              <h3 class="project__title">Neural-network surrogate modelling for multi-scale pin-fin optimisation</h3>
+              <p class="project__text">A neural network learns the flow-dependent effective properties of pin-fin cells, so multi-scale designs can be optimised without online homogenisation.</p>
+              <p class="project__links"><a href="https://hal.science/hal-05225454v2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Preprint (HAL)</a></p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/nn-surrogate-1.mp4" poster="../assets/media/research/nn-surrogate-1.jpg" width="606" height="596" muted loop playsinline autoplay preload="none"></video></figure>
+                <figure><video src="../assets/media/research/nn-surrogate-2.mp4" poster="../assets/media/research/nn-surrogate-2.jpg" width="319" height="319" muted loop playsinline autoplay preload="none"></video></figure>
+                <figure><video src="../assets/media/research/nn-surrogate-3.mp4" poster="../assets/media/research/nn-surrogate-3.jpg" width="769" height="596" muted loop playsinline autoplay preload="none"></video></figure>
+              </div>
+              <p class="media-dialog__text">Convection makes the effective diffusion tensor of a unit cell depend nonlinearly on both the cell parameters and the local flow, so it cannot be tabulated in advance. A neural-network surrogate predicts it in real time during optimisation, and automatic differentiation supplies the sensitivities. Cell parameters are optimised at the macro-scale and dehomogenised into micro-scale pin-fin designs.</p>
+              <p class="media-dialog__meta">Preprint under review [1] · <a href="https://hal.science/hal-05225454v2" target="_blank" rel="noopener">Preprint (HAL)</a></p>
+            </template>
+          </article>
+          <article class="project" id="project-phasor-dehom">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Phasor-based dehomogenisation for microchannel cooling" data-video="../assets/media/research/phasor-dehom-1.mp4">
+              <img src="../assets/media/research/phasor-dehom-1.jpg" alt="" width="318" height="318" loading="lazy" decoding="async">
+              <span class="project__count">4 media</span>
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2025</span> <span class="chip chip--accent">Best Paper · ITherm 2025</span></p>
+              <h3 class="project__title">Phasor-based dehomogenisation for microchannel cooling</h3>
+              <p class="project__text">Homogenised designs on a coarse 50 × 50 mesh become fine-scale microchannel networks on a 3213 × 3213 mesh, about a thousand times cheaper than full-scale optimisation.</p>
+              <p class="project__links"><a href="https://doi.org/10.1109/ITherm55376.2025.11235758" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/phasor-dehom-1.mp4" poster="../assets/media/research/phasor-dehom-1.jpg" width="318" height="318" muted loop playsinline autoplay preload="none"></video></figure>
+                <figure><video src="../assets/media/research/phasor-dehom-2.mp4" poster="../assets/media/research/phasor-dehom-2.jpg" width="321" height="321" muted loop playsinline autoplay preload="none"></video></figure>
+                <figure><video src="../assets/media/research/phasor-dehom-3.mp4" poster="../assets/media/research/phasor-dehom-3.jpg" width="318" height="318" muted loop playsinline autoplay preload="none"></video></figure>
+                <figure><img src="../assets/media/research/phasor-dehom-4.jpg" alt="ITherm 2025 Best Paper Award" width="1200" height="900" loading="lazy" decoding="async"><figcaption>ITherm 2025 Best Paper Award</figcaption></figure>
+              </div>
+              <p class="media-dialog__text">A homogenisation-based topology optimisation framework with on-the-fly phasor-based dehomogenisation maps homogenised designs to fine-scale microchannel networks while keeping channel properties continuous. For an idealised chip with heterogeneous heat generation it cuts the computational cost by three orders of magnitude compared with brute-force full-scale optimisation. The paper received the ITherm 2025 Prof. Avram Bar-Cohen Best Paper Award.</p>
+              <p class="media-dialog__meta">Conference paper [10], ITherm 2025 · <a href="https://doi.org/10.1109/ITherm55376.2025.11235758" target="_blank" rel="noopener">Paper</a> · <a href="https://hal.science/hal-04839124" target="_blank" rel="noopener">Preprint (HAL)</a> · <a href="https://www.youtube.com/watch?v=fa0zIeu8FGU" target="_blank" rel="noopener">Video</a></p>
+            </template>
+          </article>
+          <article class="project" id="project-projection-dehom">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Projection-based dehomogenisation for microchannel cooling" data-video="../assets/media/research/projection-dehom-1.mp4">
+              <img src="../assets/media/research/projection-dehom-1.jpg" alt="" width="960" height="960" loading="lazy" decoding="async">
+              <span class="project__count">3 media</span>
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2025</span></p>
+              <h3 class="project__title">Projection-based dehomogenisation for microchannel cooling</h3>
+              <p class="project__text">An offline microstructure library and optimised orientation fields yield microchannels that outperform conventional pillar arrays.</p>
+              <p class="project__links"><a href="https://doi.org/10.1007/s00158-024-03931-7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/projection-dehom-1.mp4" poster="../assets/media/research/projection-dehom-1.jpg" width="960" height="960" muted loop playsinline autoplay preload="none"></video></figure>
+                <figure><video src="../assets/media/research/projection-dehom-2.mp4" poster="../assets/media/research/projection-dehom-2.jpg" width="960" height="960" muted loop playsinline autoplay preload="none"></video></figure>
+                <figure><video src="../assets/media/research/projection-dehom-3.mp4" poster="../assets/media/research/projection-dehom-3.jpg" width="960" height="960" muted loop playsinline autoplay preload="none"></video></figure>
+              </div>
+              <p class="media-dialog__text">A single-class microstructure is homogenised numerically to build an offline library, which feeds a macro-scale topology optimisation of both microstructure parameters and local orientation. A sawtooth-function mapping dehomogenises the result into microchannels with fine detail across length scales. The generated microchannels outperform conventional pillar arrays.</p>
+              <p class="media-dialog__meta">Journal article [38], Struct. Multidiscip. Optim. 2025 · <a href="https://doi.org/10.1007/s00158-024-03931-7" target="_blank" rel="noopener">Paper</a></p>
+            </template>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========== 02 TIME-DEPENDENT ========== -->
+      <section class="section" id="time-dependent" aria-labelledby="time-dependent-title">
+        <div class="section__head">
+          <div class="section__title-wrap">
+            <span class="section__index" aria-hidden="true">02</span>
+            <h2 class="section__title" id="time-dependent-title">Time-dependent topology optimisation</h2>
+          </div>
+        </div>
+
+        <p class="research-theme__lead">Transient problems are expensive because every design iteration solves the full time history. Space-time and parallel-in-time finite element methods make time-dependent optimisation tractable.</p>
+        <div class="project-grid">
+          <article class="project" id="project-space-time">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Space-time parallelism" data-video="../assets/media/research/space-time-1.mp4">
+              <img src="../assets/media/research/space-time-1.jpg" alt="" width="960" height="577" loading="lazy" decoding="async">
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2025–</span> <span class="chip">In progress</span></p>
+              <h3 class="project__title">Space-time parallelism</h3>
+              <p class="project__text">Adaptive space-time finite elements for topology optimisation of unsteady heat conduction (COMFORT project).</p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/space-time-1.mp4" poster="../assets/media/research/space-time-1.jpg" width="960" height="577" muted loop playsinline autoplay preload="none"></video></figure>
+              </div>
+              <p class="media-dialog__text">Ongoing work within the Sapere Aude project COMFORT: treating time as an extra dimension of the finite element mesh, so that unsteady heat conduction can be solved and optimised with adaptive space-time and parallel-in-time methods. First results were presented at WCCM–ECCOMAS 2026.</p>
+              <p class="media-dialog__meta">Oral presentation [49], WCCM–ECCOMAS 2026</p>
+            </template>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========== 03 DENSITY-BASED ========== -->
+      <section class="section" id="density" aria-labelledby="density-title">
+        <div class="section__head">
+          <div class="section__title-wrap">
+            <span class="section__index" aria-hidden="true">03</span>
+            <h2 class="section__title" id="density-title">Density-based thermal-fluid topology optimisation</h2>
+          </div>
+        </div>
+
+        <p class="research-theme__lead">Full-scale 3D thermofluidic topology optimisation, from high-resolution conjugate heat transfer design to a graphical user interface, metal 3D-printed prototypes and an educational code in Firedrake.</p>
+        <div class="project-grid">
+          <article class="project" id="project-prototyping-gui">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Towards prototyping and a user interface" data-video="../assets/media/research/prototyping-gui-2.mp4">
+              <img src="../assets/media/research/prototyping-gui-2.jpg" alt="" width="960" height="553" loading="lazy" decoding="async">
+              <span class="project__count">3 media</span>
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2025</span></p>
+              <h3 class="project__title">Towards prototyping and a user interface</h3>
+              <p class="project__text">High-resolution 3D conjugate heat transfer design with a structural constraint, the TANATLOC interface and metal 3D-printed prototypes.</p>
+              <p class="project__links"><a href="https://doi.org/10.1016/j.advengsoft.2025.103939" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/prototyping-gui-2.mp4" poster="../assets/media/research/prototyping-gui-2.jpg" width="960" height="553" muted loop playsinline autoplay preload="none"></video><figcaption>TANATLOC graphical user interface</figcaption></figure>
+                <figure><img src="../assets/media/research/prototyping-gui-1.jpg" alt="Streamlines of the coolant through an optimised heat exchanger" width="1200" height="867" loading="lazy" decoding="async"><figcaption>Streamlines of the coolant through an optimised heat exchanger</figcaption></figure>
+                <figure><img src="../assets/media/research/prototyping-gui-3.jpg" alt="Metal 3D-printed prototypes" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Metal 3D-printed prototypes</figcaption></figure>
+              </div>
+              <p class="media-dialog__text">An integrated workflow for high-resolution 3D topology optimisation of conjugate heat transfer with a mean compliance constraint, using a dual-mesh density-based approach. TANATLOC, a JavaScript graphical user interface, makes the method usable by thermal engineers. A metal 3D-printed prototype was fabricated and reverse-engineered from CT scans for future experiments.</p>
+              <p class="media-dialog__meta">Journal article [39], Adv. Eng. Softw. 2025 · <a href="https://doi.org/10.1016/j.advengsoft.2025.103939" target="_blank" rel="noopener">Paper</a></p>
+            </template>
+          </article>
+          <article class="project" id="project-multilayer-hd">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Ultra-high-resolution design with a multi-layer thermal model" data-video="../assets/media/research/multilayer-hd-3.mp4">
+              <img src="../assets/media/research/multilayer-hd-3.jpg" alt="" width="600" height="360" loading="lazy" decoding="async">
+              <span class="project__count">3 media</span>
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2025</span></p>
+              <h3 class="project__title">Ultra-high-resolution design with a multi-layer thermal model</h3>
+              <p class="project__text">A multi-layer thermal model brings microchannel heat-sink design to ultra-high resolution with distributed computing.</p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/multilayer-hd-1.mp4" poster="../assets/media/research/multilayer-hd-1.jpg" width="600" height="360" muted loop playsinline autoplay preload="none"></video></figure>
+                <figure><video src="../assets/media/research/multilayer-hd-2.mp4" poster="../assets/media/research/multilayer-hd-2.jpg" width="300" height="180" muted loop playsinline autoplay preload="none"></video></figure>
+                <figure><video src="../assets/media/research/multilayer-hd-3.mp4" poster="../assets/media/research/multilayer-hd-3.jpg" width="600" height="360" muted loop playsinline autoplay preload="none"></video></figure>
+              </div>
+              <p class="media-dialog__text">A multi-layer thermal model reduces 3D microchannel heat sinks to coupled 2D layers, so designs can be optimised at ultra-high resolution. The sequential code was developed by Casper Skjold Buhrkall in his M.Sc. thesis and extended to distributed computing during my research stay with Pierre Jolivet at LIP 6, Sorbonne Université.</p>
+              <p class="media-dialog__meta">DENSO project</p>
+            </template>
+          </article>
+          <article class="project" id="project-firedrake-edu">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Firedrake educational code" data-video="../assets/media/research/firedrake-edu-6.mp4">
+              <img src="../assets/media/research/firedrake-edu-6.jpg" alt="" width="400" height="400" loading="lazy" decoding="async">
+              <span class="project__count">8 media</span>
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2024–</span> <span class="chip">In progress</span></p>
+              <h3 class="project__title">Firedrake educational code</h3>
+              <p class="project__text">An easy-to-use topology optimisation framework in Firedrake covering structural, thermal, fluid and coupled problems.</p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/firedrake-edu-6.mp4" poster="../assets/media/research/firedrake-edu-6.jpg" width="400" height="400" muted loop playsinline autoplay preload="none"></video><figcaption>Minimal thermal compliance</figcaption></figure>
+                <figure><video src="../assets/media/research/firedrake-edu-1.mp4" poster="../assets/media/research/firedrake-edu-1.jpg" width="919" height="460" muted loop playsinline autoplay preload="none"></video><figcaption>Multi-material design</figcaption></figure>
+                <figure><video src="../assets/media/research/firedrake-edu-2.mp4" poster="../assets/media/research/firedrake-edu-2.jpg" width="400" height="200" muted loop playsinline autoplay preload="none"></video><figcaption>Thermo-mechanical coupled problem</figcaption></figure>
+                <figure><video src="../assets/media/research/firedrake-edu-3.mp4" poster="../assets/media/research/firedrake-edu-3.jpg" width="400" height="200" muted loop playsinline autoplay preload="none"></video><figcaption>Minimal mean compliance</figcaption></figure>
+                <figure><video src="../assets/media/research/firedrake-edu-4.mp4" poster="../assets/media/research/firedrake-edu-4.jpg" width="600" height="601" muted loop playsinline autoplay preload="none"></video><figcaption>Compliant mechanism</figcaption></figure>
+                <figure><video src="../assets/media/research/firedrake-edu-5.mp4" poster="../assets/media/research/firedrake-edu-5.jpg" width="600" height="361" muted loop playsinline autoplay preload="none"></video><figcaption>Conjugate heat transfer</figcaption></figure>
+                <figure><video src="../assets/media/research/firedrake-edu-7.mp4" poster="../assets/media/research/firedrake-edu-7.jpg" width="919" height="460" muted loop playsinline autoplay preload="none"></video><figcaption>Mean compliance with a local volume constraint</figcaption></figure>
+                <figure><video src="../assets/media/research/firedrake-edu-8.mp4" poster="../assets/media/research/firedrake-edu-8.jpg" width="400" height="267" muted loop playsinline autoplay preload="none"></video><figcaption>Minimal viscous energy dissipation</figcaption></figure>
+              </div>
+              <p class="media-dialog__text">A compact, readable topology optimisation framework written in Firedrake, intended for teaching and as a starting point for research. It covers multi-material design, thermo-mechanical coupling, compliance, compliant mechanisms, conjugate heat transfer and viscous dissipation. Developed with Yupeng Sun, Mojtaba Barzegari, Amirhossein Bayat and Joe Alexandersen, with financial support from CTIPC, France.</p>
+              <p class="media-dialog__meta">CTIPC project</p>
+            </template>
+          </article>
+          <article class="project" id="project-conformal-cooling">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Conformal cooling channels" data-video="../assets/media/research/conformal-cooling-1.mp4">
+              <img src="../assets/media/research/conformal-cooling-1.jpg" alt="" width="960" height="576" loading="lazy" decoding="async">
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2025</span></p>
+              <h3 class="project__title">Conformal cooling channels</h3>
+              <p class="project__text">Conformal cooling channels for injection moulding, re-implemented in the Firedrake framework.</p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/conformal-cooling-1.mp4" poster="../assets/media/research/conformal-cooling-1.jpg" width="960" height="576" muted loop playsinline autoplay preload="none"></video></figure>
+              </div>
+              <p class="media-dialog__text">Topology optimisation of conformal cooling channels in injection moulding, implemented in the Firedrake framework. The problem setting and the scaling strategy for high-Reynolds-number forced convection follow Sun et al. (2025), who used COMSOL Multiphysics; the work was presented at WCSMO-16.</p>
+              <p class="media-dialog__meta">Oral presentation [44], WCSMO-16</p>
+            </template>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========== 04 LEVEL-SET ========== -->
+      <section class="section" id="level-set" aria-labelledby="level-set-title">
+        <div class="section__head">
+          <div class="section__title-wrap">
+            <span class="section__index" aria-hidden="true">04</span>
+            <h2 class="section__title" id="level-set-title">Level-set-based multiphysics topology optimisation</h2>
+          </div>
+        </div>
+
+        <p class="research-theme__lead">My doctoral work: a reaction–diffusion level-set method with body-fitted adaptive meshes and distributed computing (FreeFEM, PETSc, Mmg) for structural, fluid, thermal and fluid–structure problems.</p>
+        <div class="project-grid">
+          <article class="project" id="project-architectural">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Architectural design" data-video="../assets/media/research/architectural-1.mp4">
+              <img src="../assets/media/research/architectural-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+              <span class="project__count">2 media</span>
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2021</span></p>
+              <h3 class="project__title">Architectural design</h3>
+              <p class="project__text">Full-scale 3D structural design with adaptive mesh refinement and a level-set method, on an open-source parallel framework.</p>
+              <p class="project__links"><a href="https://doi.org/10.1016/j.finel.2021.103561" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/architectural-1.mp4" poster="../assets/media/research/architectural-1.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video></figure>
+                <figure><img src="../assets/media/research/architectural-2.jpg" alt="Bridge design" width="1200" height="676" loading="lazy" decoding="async"><figcaption>Bridge design</figcaption></figure>
+              </div>
+              <p class="media-dialog__text">An open-source, parallel framework for full-scale 3D structural topology optimisation that combines a reaction–diffusion level-set method with mesh adaptation. The body-fitted tetrahedral meshes give high-resolution designs with clear boundaries that are easy to post-process. Implemented with FreeFEM, PETSc and Mmg, and validated with 3D-printed prototypes.</p>
+              <p class="media-dialog__meta">Journal article [9], Finite Elem. Anal. Des. 2021 · <a href="https://doi.org/10.1016/j.finel.2021.103561" target="_blank" rel="noopener">Paper</a></p>
+            </template>
+          </article>
+          <article class="project" id="project-fsi">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Fluid–structure interaction" data-video="../assets/media/research/fsi-1.mp4">
+              <img src="../assets/media/research/fsi-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+              <span class="project__count">3 media</span>
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2022</span></p>
+              <h3 class="project__title">Fluid–structure interaction</h3>
+              <p class="project__text">2D and 3D topology optimisation of weakly coupled fluid–structure systems with body-fitted adaptive meshes.</p>
+              <p class="project__links"><a href="https://doi.org/10.1016/j.apm.2021.08.021" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/fsi-1.mp4" poster="../assets/media/research/fsi-1.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video></figure>
+                <figure><img src="../assets/media/research/fsi-2.jpg" alt="Fluid–structure interaction" width="1200" height="527" loading="lazy" decoding="async"></figure>
+                <figure><img src="../assets/media/research/fsi-3.jpg" alt="Fluid–structure interaction" width="1200" height="452" loading="lazy" decoding="async"></figure>
+              </div>
+              <p class="media-dialog__text">A framework for 2D and 3D topology optimisation of weakly coupled fluid–structure systems. A body-fitted adaptive mesh represents the fluid and solid subdomains explicitly, and FreeFEM with PETSc solves the large-scale systems. A complete workflow from pre-processing through optimisation and B-Rep conversion to numerical experiments is demonstrated on compliance, power dissipation and FSI problems.</p>
+              <p class="media-dialog__meta">Journal article [15], Appl. Math. Model. 2022 · <a href="https://doi.org/10.1016/j.apm.2021.08.021" target="_blank" rel="noopener">Paper</a> · <a href="https://www.youtube.com/watch?v=6NIZ0QI4RmY" target="_blank" rel="noopener">Video</a></p>
+            </template>
+          </article>
+          <article class="project" id="project-feature-rich">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Feature-rich mono-scale design" data-video="../assets/media/research/feature-rich-1.mp4">
+              <img src="../assets/media/research/feature-rich-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+              <span class="project__count">3 media</span>
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2023</span></p>
+              <h3 class="project__title">Feature-rich mono-scale design</h3>
+              <p class="project__text">A maximum length-scale constraint turns the level-set method into a generator of lattice-like, feature-rich structures.</p>
+              <p class="project__links"><a href="https://doi.org/10.1016/j.advengsoft.2023.103457" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/feature-rich-1.mp4" poster="../assets/media/research/feature-rich-1.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video></figure>
+                <figure><img src="../assets/media/research/feature-rich-2.jpg" alt="Feature-rich mono-scale design" width="1200" height="298" loading="lazy" decoding="async"></figure>
+                <figure><img src="../assets/media/research/feature-rich-3.jpg" alt="Feature-rich mono-scale design" width="1200" height="449" loading="lazy" decoding="async"></figure>
+              </div>
+              <p class="media-dialog__text">A maximum length-scale constraint, realised by a PDE filter, is added to the reaction–diffusion level-set method to grow feature-rich lattice structures from scratch, motivated by biodegradable implants and architecture. Distributed computing with PETSc and FreeFEM handles 3D benchmarks with 20 million tetrahedra, and local mesh refinement brings high-resolution 3D designs to a desktop.</p>
+              <p class="media-dialog__meta">Journal article [30], Adv. Eng. Softw. 2023 · <a href="https://doi.org/10.1016/j.advengsoft.2023.103457" target="_blank" rel="noopener">Paper</a></p>
+            </template>
+          </article>
+          <article class="project" id="project-natural-convection">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Natural convection cooling" data-video="../assets/media/research/natural-convection-1.mp4">
+              <img src="../assets/media/research/natural-convection-1.jpg" alt="" width="749" height="671" loading="lazy" decoding="async">
+              <span class="project__count">2 media</span>
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2022</span></p>
+              <h3 class="project__title">Natural convection cooling</h3>
+              <p class="project__text">Optimum design and thermal modelling of passive heat sinks cooled by natural convection, in 2D and 3D.</p>
+              <p class="project__links"><a href="https://doi.org/10.1002/nme.6923" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/natural-convection-1.mp4" poster="../assets/media/research/natural-convection-1.jpg" width="749" height="671" muted loop playsinline autoplay preload="none"></video></figure>
+                <figure><video src="../assets/media/research/natural-convection-2.mp4" poster="../assets/media/research/natural-convection-2.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video><figcaption>Transient analysis</figcaption></figure>
+              </div>
+              <p class="media-dialog__text">Passive heat sinks cooled by natural convection are reliable, compact and quiet. A high-fidelity model couples the full Navier–Stokes equations to the energy equation through the Boussinesq approximation and is benchmarked against experiments. The level-set method with body-fitted meshes captures explicit fluid–solid boundaries, and fully transient simulations examine the flow at different Grashof numbers.</p>
+              <p class="media-dialog__meta">Journal article [19], Int. J. Numer. Methods Eng. 2022 · <a href="https://doi.org/10.1002/nme.6923" target="_blank" rel="noopener">Paper</a> · <a href="https://www.youtube.com/watch?v=kJrw5l9U4DA&amp;t=1244s" target="_blank" rel="noopener">Video</a></p>
+            </template>
+          </article>
+          <article class="project" id="project-lift-drag">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Lift–drag trade-off">
+              <img src="../assets/media/research/lift-drag-1.jpg" alt="" width="1200" height="537" loading="lazy" decoding="async">
+              <span class="project__count">2 media</span>
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2022</span></p>
+              <h3 class="project__title">Lift–drag trade-off</h3>
+              <p class="project__text">Distributed unstructured mesh adaptation for fluid topology optimisation, compared across two flow-modelling strategies.</p>
+              <p class="project__links"><a href="https://doi.org/10.1007/s00158-022-03314-w" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><img src="../assets/media/research/lift-drag-1.jpg" alt="Lift–drag trade-off" width="1200" height="537" loading="lazy" decoding="async"></figure>
+                <figure><img src="../assets/media/research/lift-drag-2.jpg" alt="Lift–drag trade-off" width="1200" height="344" loading="lazy" decoding="async"></figure>
+              </div>
+              <p class="media-dialog__text">Distributed unstructured mesh adaptation (isotropic, anisotropic or body-fitted) is brought into reaction–diffusion fluid topology optimisation for the first time. A “separate” body-fitted model and a “hybrid” monolithic model are compared on lift–drag problems, showing the strengths and weaknesses of each.</p>
+              <p class="media-dialog__meta">Journal article [26], Struct. Multidiscip. Optim. 2022 · <a href="https://doi.org/10.1007/s00158-022-03314-w" target="_blank" rel="noopener">Paper</a></p>
+            </template>
+          </article>
+          <article class="project" id="project-thesis-defence">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Doctoral thesis defence">
+              <img src="../assets/media/research/thesis-defence-1.jpg" alt="" width="1200" height="806" loading="lazy" decoding="async">
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2022</span></p>
+              <h3 class="project__title">Doctoral thesis defence</h3>
+              <p class="project__text">Level set-based topology optimization of thermal fluid–structure systems, Kyoto University.</p>
+              <p class="project__links"><a href="https://doi.org/10.14989/doctor.k24226" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><img src="../assets/media/research/thesis-defence-1.jpg" alt="Thesis title page" width="1200" height="806" loading="lazy" decoding="async"><figcaption>Thesis title page</figcaption></figure>
+              </div>
+              <p class="media-dialog__text">My Ph.D. thesis at Kyoto University develops topological sensitivities for weakly coupled thermal fluid–structure systems and a reaction–diffusion level-set method that can nucleate new holes, combined with body-fitted mesh adaptation and distributed computing. The recording of the public defence is on YouTube.</p>
+              <p class="media-dialog__meta">Ph.D. thesis, Kyoto University · <a href="https://doi.org/10.14989/doctor.k24226" target="_blank" rel="noopener">Paper</a> · <a href="https://www.youtube.com/watch?v=gc7OLv6nsPM" target="_blank" rel="noopener">Video</a></p>
+            </template>
+          </article>
+          <article class="project" id="project-shape-opt">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Shape optimisation" data-video="../assets/media/research/shape-opt-1.mp4">
+              <img src="../assets/media/research/shape-opt-1.jpg" alt="" width="960" height="480" loading="lazy" decoding="async">
+            </button>
+            <div class="project__body">
+              <p class="project__meta"> <span class="chip">Side project · in progress</span></p>
+              <h3 class="project__title">Shape optimisation</h3>
+              <p class="project__text">Level-set shape optimisation of fluid flow, explored as a side project.</p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/shape-opt-1.mp4" poster="../assets/media/research/shape-opt-1.jpg" width="960" height="480" muted loop playsinline autoplay preload="none"></video></figure>
+              </div>
+              <p class="media-dialog__text">A side project exploring shape optimisation of fluid flow with a level-set method, as a complement to topology optimisation when the layout is already known.</p>
+            </template>
+          </article>
+          <article class="project" id="project-transient-flow">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Transient flow optimisation" data-video="../assets/media/research/transient-flow-1.mp4">
+              <img src="../assets/media/research/transient-flow-1.jpg" alt="" width="200" height="100" loading="lazy" decoding="async">
+            </button>
+            <div class="project__body">
+              <p class="project__meta"> <span class="chip">Side project · in progress</span></p>
+              <h3 class="project__title">Transient flow optimisation</h3>
+              <p class="project__text">Shape optimisation of transient fluid flow with a level-set method.</p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><video src="../assets/media/research/transient-flow-1.mp4" poster="../assets/media/research/transient-flow-1.jpg" width="200" height="100" muted loop playsinline autoplay preload="none"></video></figure>
+              </div>
+              <p class="media-dialog__text">A side project on shape optimisation of transient fluid flow using a level-set method, where the design must perform well over the whole time history rather than at a steady state.</p>
+            </template>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========== 05 COOLING CHANNELS ========== -->
+      <section class="section" id="cooling-channels" aria-labelledby="cooling-channels-title">
+        <div class="section__head">
+          <div class="section__title-wrap">
+            <span class="section__index" aria-hidden="true">05</span>
+            <h2 class="section__title" id="cooling-channels-title">Numerical and experimental investigations of cooling channels</h2>
+          </div>
+        </div>
+
+        <p class="research-theme__lead">Experiments and simulations linking the layout of topology-optimised liquid-cooled channels to their flow and thermal performance, for microprocessors, battery packs and LED displays.</p>
+        <div class="project-grid">
+          <article class="project" id="project-multi-objective">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Multi-objective topology optimisation">
+              <img src="../assets/media/research/multi-objective-1.jpg" alt="" width="1154" height="1062" loading="lazy" decoding="async">
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2019</span></p>
+              <h3 class="project__title">Multi-objective topology optimisation</h3>
+              <p class="project__text">Liquid-cooled heat sinks that trade off pumping power against heat exchange, verified by CNC-machined prototypes.</p>
+              <p class="project__links"><a href="https://doi.org/10.1016/j.ijheatmasstransfer.2019.118638" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><img src="../assets/media/research/multi-objective-1.jpg" alt="Multi-objective topology optimisation" width="1154" height="1062" loading="lazy" decoding="async"></figure>
+              </div>
+              <p class="media-dialog__text">A multi-objective formulation balances fluid power dissipation against heat exchange in liquid-cooled heat sinks. Full 3D conjugate heat transfer models and CNC-machined prototypes show that the optimised channels reach lower thermal resistance and higher Nusselt numbers than conventional parallel channels at minimal pumping power.</p>
+              <p class="media-dialog__meta">Journal article [5], Int. J. Heat Mass Transf. 2019 · <a href="https://doi.org/10.1016/j.ijheatmasstransfer.2019.118638" target="_blank" rel="noopener">Paper</a></p>
+            </template>
+          </article>
+          <article class="project" id="project-design-of-experiment">
+            <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Design of experiment">
+              <img src="../assets/media/research/design-of-experiment-2.jpg" alt="" width="1200" height="811" loading="lazy" decoding="async">
+              <span class="project__count">2 media</span>
+            </button>
+            <div class="project__body">
+              <p class="project__meta"><span class="project__year">2019</span></p>
+              <h3 class="project__title">Design of experiment</h3>
+              <p class="project__text">A test rig compares topology-optimised and S-shaped cooling channels, numerically and experimentally.</p>
+              <p class="project__links"><a href="https://doi.org/10.1016/j.ijthermalsci.2019.106065" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+            </div>
+            <template class="project__more">
+              <div class="media-grid">
+                <figure><img src="../assets/media/research/design-of-experiment-2.jpg" alt="Test rig" width="1200" height="811" loading="lazy" decoding="async"><figcaption>Test rig</figcaption></figure>
+                <figure><img src="../assets/media/research/design-of-experiment-1.jpg" alt="Cooling channel layouts" width="1200" height="381" loading="lazy" decoding="async"><figcaption>Cooling channel layouts</figcaption></figure>
+              </div>
+              <p class="media-dialog__text">Two topology optimisation problems, flow distribution and heat-exchange maximisation, are solved, and the optimised heat sinks are manufactured and tested against a conventional S-shaped channel. The flow-distribution design gives the lowest hydraulic resistance, while the heat-exchange design keeps the thermal resistance to a minimum.</p>
+              <p class="media-dialog__meta">Journal article [4], Int. J. Therm. Sci. 2019 · <a href="https://doi.org/10.1016/j.ijthermalsci.2019.106065" target="_blank" rel="noopener">Paper</a></p>
+            </template>
+          </article>
+        </div>
+      </section>
+
+    </div><!-- /.content -->
+  </div><!-- /.body-grid -->
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>Content © 2026 Hao Li, all rights reserved · Code under MIT licence · Last updated December 2026</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="../assets/files/CV_HaoLi_EN.pdf" download>PDF CV</a>
+      <a href="https://github.com/HaoLI-KU/Hao-Li-public-resume" target="_blank" rel="noopener">Source on GitHub</a>
+      <a href="https://scholar.google.com/citations?user=Kes4q4QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">
+  <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+</button>
+
+<dialog class="media-dialog" id="mediaDialog" aria-labelledby="mediaDialogTitle">
+  <div class="media-dialog__inner">
+    <div class="media-dialog__head">
+      <h3 class="media-dialog__title" id="mediaDialogTitle"></h3>
+      <button class="icon-btn media-dialog__close" type="button" data-dialog-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="media-dialog__body"></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

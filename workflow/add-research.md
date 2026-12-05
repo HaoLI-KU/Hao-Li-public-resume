@@ -1,7 +1,7 @@
 # Adding a research outcome
 
-Section 02 Research shows simulation animations as cards, grouped into
-themes. A card plays its animation while on screen; clicking it opens a dialog
+The research page (`research/index.html`, `zh/research/index.html`) shows
+simulation animations as cards, grouped into themes. A card plays its animation while on screen; clicking it opens a dialog
 with every animation of the project, a short summary and the paper.
 
 ## When to use
@@ -17,7 +17,7 @@ Ask for anything missing before starting.
       a public Notion page link. GIF, MP4/MOV, PNG or JPG. Number them in the
       order to show: `1.gif`, `2.gif`, …
 - [ ] **Project title** (English; Chinese if the owner has one).
-- [ ] **Theme**: one of the existing five (see `#research` subheads) or a new
+- [ ] **Theme**: one of the existing five (the sections of `research/index.html`) or a new
       one with a 1–2 sentence description.
 - [ ] **Year** (e.g. `2026`, or `2025–` if ongoing) and **status**: published,
       in progress, award, side project.
@@ -28,7 +28,7 @@ Ask for anything missing before starting.
 ## What the agent does
 
 1. **Check the facts.** If a paper is cited, it must already be in the LaTeX
-   and in `#publications`; reference it by its LaTeX number (`Journal article
+   and on the publications page; reference it by its LaTeX number (`Journal article
    [38]`). If it is not there, ask: the LaTeX workflow comes first. Awards and
    talks in the chip or meta line must also be in the LaTeX.
 2. **Encode** every file:
@@ -43,12 +43,13 @@ Ask for anything missing before starting.
    [guideline/chinese.md](../guideline/chinese.md#5-glossary).
 4. ⏸ **Checkpoint 1: card text.** Show the EN and ZH title, card text, chip,
    summary and the citation line.
-5. **Add the card** to the theme's `.project-grid` on **both** pages with the
-   markup in [editing-recipes.md](editing-recipes.md#research-card-project);
-   newest project first within a theme. A new theme gets a new
-   `.research-theme` block, in both languages.
-6. **Update the count** in `#research .section__note` ("N projects" /
-   "N 个项目") on both pages.
+5. **Add the card** to the theme's `.project-grid` in `research/index.html`
+   **and** `zh/research/index.html` with the markup in
+   [editing-recipes.md](editing-recipes.md#research-card-project); newest
+   project first within a theme. A new theme gets a new numbered `section`
+   and a sidebar entry (short label), in both languages.
+6. **Update the count** in the research page eyebrow ("N projects" /
+   "N 个项目") in both languages.
 7. **Check:** `make check`, then `make serve`: the card animates when
    scrolled into view, the dialog opens with all media, Esc and the close
    button work, light and dark, phone width.

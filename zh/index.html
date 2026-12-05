@@ -140,14 +140,10 @@
     </a>
 
     <nav class="site-nav" id="siteNav" aria-label="主导航">
-      <a href="#profile" data-spy="profile">简介</a>
-      <a href="#research" data-spy="research">研究</a>
-      <a href="#experience" data-spy="experience">经历</a>
-      <a href="#publications" data-spy="publications">成果</a>
-      <a href="#teaching" data-spy="teaching">教学</a>
-      <a href="#awards" data-spy="awards">获奖</a>
-      <a href="#hobbies" data-spy="hobbies">爱好</a>
-      <a href="#contact" data-spy="contact">联系</a>
+      <a href="./" aria-current="page">首页</a>
+      <a href="research/">研究</a>
+      <a href="publications/">成果</a>
+      <a href="hobbies/">爱好</a>
     </nav>
 
     <div class="header-actions">
@@ -254,18 +250,16 @@
         <p class="toc__title">本页目录</p>
         <nav class="toc__list">
           <a href="#profile" data-spy="profile"><span class="toc__num">01</span> 个人简介</a>
-          <a href="#research" data-spy="research"><span class="toc__num">02</span> 研究方向</a>
-          <a href="#experience" data-spy="experience"><span class="toc__num">03</span> 学术经历</a>
-          <a href="#education" data-spy="education"><span class="toc__num">04</span> 教育背景</a>
-          <a href="#funding" data-spy="funding"><span class="toc__num">05</span> 基金项目</a>
-          <a href="#publications" data-spy="publications"><span class="toc__num">06</span> 发表情况</a>
-          <a href="#teaching" data-spy="teaching"><span class="toc__num">07</span> 教学与指导</a>
-          <a href="#awards" data-spy="awards"><span class="toc__num">08</span> 获奖情况</a>
-          <a href="#skills" data-spy="skills"><span class="toc__num">09</span> 科研能力</a>
-          <a href="#service" data-spy="service"><span class="toc__num">10</span> 学术兼职</a>
-          <a href="#collaborations" data-spy="collaborations"><span class="toc__num">11</span> 国际合作</a>
-          <a href="#hobbies" data-spy="hobbies"><span class="toc__num">12</span> 兴趣爱好</a>
-          <a href="#contact" data-spy="contact"><span class="toc__num">13</span> 联系方式</a>
+          <a href="#experience" data-spy="experience"><span class="toc__num">02</span> 学术经历</a>
+          <a href="#education" data-spy="education"><span class="toc__num">03</span> 教育背景</a>
+          <a href="#funding" data-spy="funding"><span class="toc__num">04</span> 基金项目</a>
+          <a href="#publications" data-spy="publications"><span class="toc__num">05</span> 代表性论文</a>
+          <a href="#teaching" data-spy="teaching"><span class="toc__num">06</span> 教学与指导</a>
+          <a href="#awards" data-spy="awards"><span class="toc__num">07</span> 获奖情况</a>
+          <a href="#skills" data-spy="skills"><span class="toc__num">08</span> 科研能力</a>
+          <a href="#service" data-spy="service"><span class="toc__num">09</span> 学术兼职</a>
+          <a href="#collaborations" data-spy="collaborations"><span class="toc__num">10</span> 国际合作</a>
+          <a href="#contact" data-spy="contact"><span class="toc__num">11</span> 联系方式</a>
         </nav>
       </div>
 
@@ -336,415 +330,11 @@
         </div>
       </section>
 
-      <!-- ========== 02 RESEARCH ========== -->
-      <section class="section" id="research" aria-labelledby="research-title">
-        <div class="section__head">
-          <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">02</span>
-            <h2 class="section__title" id="research-title">研究方向</h2>
-          </div>
-          <p class="section__note">18 个项目 · 仿真动画</p>
-        </div>
-
-        <p class="lead">
-          按研究方向整理的仿真与优化动画和图片。点击项目可查看全部媒体、简介与相关论文。
-        </p>
-
-        <div class="research-theme">
-          <h3 class="subhead">多尺度热流体优化</h3>
-          <p class="research-theme__lead">微通道冷却需要极薄的通道壁，常规拓扑优化方法难以直接刻画。基于均匀化的多尺度方法先在宏观尺度设计通道参数，再通过逆均匀化重构出精细的微通道网络。</p>
-          <div class="project-grid">
-            <article class="project" id="project-nn-surrogate">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：神经网络代理模型翅片优化" data-video="../assets/media/research/nn-surrogate-2.mp4">
-                <img src="../assets/media/research/nn-surrogate-2.jpg" alt="" width="319" height="319" loading="lazy" decoding="async">
-                <span class="project__count">3 项媒体</span>
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2026</span> <span class="chip chip--accent">ISSMO/Springer 奖 2025</span></p>
-                <h4 class="project__title">神经网络代理模型翅片优化</h4>
-                <p class="project__text">用神经网络学习翅片单胞随流场变化的等效性质，无需在线均匀化即可完成多尺度优化设计。</p>
-                <p class="project__links"><a href="https://hal.science/hal-05225454v2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>预印本 (HAL)</a></p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/nn-surrogate-1.mp4" poster="../assets/media/research/nn-surrogate-1.jpg" width="606" height="596" muted loop playsinline autoplay preload="none"></video></figure>
-                  <figure><video src="../assets/media/research/nn-surrogate-2.mp4" poster="../assets/media/research/nn-surrogate-2.jpg" width="319" height="319" muted loop playsinline autoplay preload="none"></video></figure>
-                  <figure><video src="../assets/media/research/nn-surrogate-3.mp4" poster="../assets/media/research/nn-surrogate-3.jpg" width="769" height="596" muted loop playsinline autoplay preload="none"></video></figure>
-                </div>
-                <p class="media-dialog__text">对流效应使单胞的等效扩散张量同时非线性地依赖于单胞参数和局部流场，无法预先制表插值。本工作用神经网络代理模型在优化过程中实时预测该张量，并利用自动微分计算灵敏度；在宏观尺度优化单胞参数后，经逆均匀化重构出微观翅片结构。</p>
-                <p class="media-dialog__meta">在审论文 [1] · <a href="https://hal.science/hal-05225454v2" target="_blank" rel="noopener">预印本 (HAL)</a></p>
-              </template>
-            </article>
-            <article class="project" id="project-phasor-dehom">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：基于信息矢量的逆均匀化" data-video="../assets/media/research/phasor-dehom-1.mp4">
-                <img src="../assets/media/research/phasor-dehom-1.jpg" alt="" width="318" height="318" loading="lazy" decoding="async">
-                <span class="project__count">4 项媒体</span>
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2025</span> <span class="chip chip--accent">ITherm 2025 最佳论文</span></p>
-                <h4 class="project__title">基于信息矢量的逆均匀化</h4>
-                <p class="project__text">在 50 × 50 粗网格上的均匀化设计被重构为 3213 × 3213 网格上的精细微通道网络，计算量比全尺度优化低约三个数量级。</p>
-                <p class="project__links"><a href="https://doi.org/10.1109/ITherm55376.2025.11235758" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>论文</a></p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/phasor-dehom-1.mp4" poster="../assets/media/research/phasor-dehom-1.jpg" width="318" height="318" muted loop playsinline autoplay preload="none"></video></figure>
-                  <figure><video src="../assets/media/research/phasor-dehom-2.mp4" poster="../assets/media/research/phasor-dehom-2.jpg" width="321" height="321" muted loop playsinline autoplay preload="none"></video></figure>
-                  <figure><video src="../assets/media/research/phasor-dehom-3.mp4" poster="../assets/media/research/phasor-dehom-3.jpg" width="318" height="318" muted loop playsinline autoplay preload="none"></video></figure>
-                  <figure><img src="../assets/media/research/phasor-dehom-4.jpg" alt="ITherm 2025 最佳论文奖" width="1200" height="900" loading="lazy" decoding="async"><figcaption>ITherm 2025 最佳论文奖</figcaption></figure>
-                </div>
-                <p class="media-dialog__text">本工作将基于均匀化的拓扑优化与实时的信息矢量 (phasor) 逆均匀化相结合，把均匀化设计映射为精细的微通道网络，并保持通道性质的连续变化。以非均匀发热的理想芯片为例，计算量比全尺度优化降低三个数量级。该论文获 ITherm 2025 Prof. Avram Bar-Cohen 最佳论文奖。</p>
-                <p class="media-dialog__meta">会议论文 [10]，ITherm 2025 · <a href="https://doi.org/10.1109/ITherm55376.2025.11235758" target="_blank" rel="noopener">论文</a> · <a href="https://hal.science/hal-04839124" target="_blank" rel="noopener">预印本 (HAL)</a> · <a href="https://www.youtube.com/watch?v=fa0zIeu8FGU" target="_blank" rel="noopener">视频</a></p>
-              </template>
-            </article>
-            <article class="project" id="project-projection-dehom">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：基于投影的逆均匀化" data-video="../assets/media/research/projection-dehom-1.mp4">
-                <img src="../assets/media/research/projection-dehom-1.jpg" alt="" width="960" height="960" loading="lazy" decoding="async">
-                <span class="project__count">3 项媒体</span>
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2025</span></p>
-                <h4 class="project__title">基于投影的逆均匀化</h4>
-                <p class="project__text">利用离线微结构库与优化的方向场生成微通道，其性能优于传统的柱阵列散热器。</p>
-                <p class="project__links"><a href="https://doi.org/10.1007/s00158-024-03931-7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>论文</a></p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/projection-dehom-1.mp4" poster="../assets/media/research/projection-dehom-1.jpg" width="960" height="960" muted loop playsinline autoplay preload="none"></video></figure>
-                  <figure><video src="../assets/media/research/projection-dehom-2.mp4" poster="../assets/media/research/projection-dehom-2.jpg" width="960" height="960" muted loop playsinline autoplay preload="none"></video></figure>
-                  <figure><video src="../assets/media/research/projection-dehom-3.mp4" poster="../assets/media/research/projection-dehom-3.jpg" width="960" height="960" muted loop playsinline autoplay preload="none"></video></figure>
-                </div>
-                <p class="media-dialog__text">选取单一类别的微结构，通过数值均匀化建立离线数据库，并在宏观拓扑优化中同时优化微结构参数与局部方向场；再借助锯齿函数映射完成逆均匀化，得到跨尺度的精细微通道。所得微通道性能优于传统柱阵列。</p>
-                <p class="media-dialog__meta">期刊论文 [38]，Struct. Multidiscip. Optim. 2025 · <a href="https://doi.org/10.1007/s00158-024-03931-7" target="_blank" rel="noopener">论文</a></p>
-              </template>
-            </article>
-          </div>
-        </div>
-
-        <div class="research-theme">
-          <h3 class="subhead">瞬态拓扑优化</h3>
-          <p class="research-theme__lead">瞬态问题的每一次设计迭代都需求解完整的时间历程，计算代价高昂。时空有限元与时间并行方法使瞬态拓扑优化变得可行。</p>
-          <div class="project-grid">
-            <article class="project" id="project-space-time">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：时域空间并行" data-video="../assets/media/research/space-time-1.mp4">
-                <img src="../assets/media/research/space-time-1.jpg" alt="" width="960" height="577" loading="lazy" decoding="async">
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2025–</span> <span class="chip">进行中</span></p>
-                <h4 class="project__title">时域空间并行</h4>
-                <p class="project__text">面向非稳态导热拓扑优化的自适应时空有限元方法 (COMFORT 项目)。</p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/space-time-1.mp4" poster="../assets/media/research/space-time-1.jpg" width="960" height="577" muted loop playsinline autoplay preload="none"></video></figure>
-                </div>
-                <p class="media-dialog__text">丹麦独立研究基金 Sapere Aude 项目 COMFORT 中的在研工作：把时间视为有限元网格的额外维度，利用自适应时空方法与时间并行方法求解并优化非稳态导热问题。初步成果已在 WCCM–ECCOMAS 2026 报告。</p>
-                <p class="media-dialog__meta">口头报告 [49]，WCCM–ECCOMAS 2026</p>
-              </template>
-            </article>
-          </div>
-        </div>
-
-        <div class="research-theme">
-          <h3 class="subhead">基于密度法的热流体拓扑优化</h3>
-          <p class="research-theme__lead">全尺度三维热流体拓扑优化：从高分辨率共轭传热设计，到图形用户界面、金属 3D 打印样机，以及基于 Firedrake 的教学代码。</p>
-          <div class="project-grid">
-            <article class="project" id="project-prototyping-gui">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：增材制造及用户界面开发" data-video="../assets/media/research/prototyping-gui-2.mp4">
-                <img src="../assets/media/research/prototyping-gui-2.jpg" alt="" width="960" height="553" loading="lazy" decoding="async">
-                <span class="project__count">3 项媒体</span>
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2025</span></p>
-                <h4 class="project__title">增材制造及用户界面开发</h4>
-                <p class="project__text">考虑结构约束的高分辨率三维共轭传热设计，配合 TANATLOC 图形界面与金属 3D 打印样机。</p>
-                <p class="project__links"><a href="https://doi.org/10.1016/j.advengsoft.2025.103939" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>论文</a></p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/prototyping-gui-2.mp4" poster="../assets/media/research/prototyping-gui-2.jpg" width="960" height="553" muted loop playsinline autoplay preload="none"></video><figcaption>TANATLOC 图形用户界面</figcaption></figure>
-                  <figure><img src="../assets/media/research/prototyping-gui-1.jpg" alt="冷却液流经优化换热器的流线" width="1200" height="867" loading="lazy" decoding="async"><figcaption>冷却液流经优化换热器的流线</figcaption></figure>
-                  <figure><img src="../assets/media/research/prototyping-gui-3.jpg" alt="金属 3D 打印样机" width="1200" height="900" loading="lazy" decoding="async"><figcaption>金属 3D 打印样机</figcaption></figure>
-                </div>
-                <p class="media-dialog__text">提出一套考虑平均柔度约束的高分辨率三维共轭传热拓扑优化流程，采用基于密度法的双网格策略；开发 JavaScript 图形用户界面 TANATLOC，便于热设计工程师使用；并制作金属 3D 打印样机，通过 CT 扫描逆向重建 CAD 模型，为后续实验做准备。</p>
-                <p class="media-dialog__meta">期刊论文 [39]，Adv. Eng. Softw. 2025 · <a href="https://doi.org/10.1016/j.advengsoft.2025.103939" target="_blank" rel="noopener">论文</a></p>
-              </template>
-            </article>
-            <article class="project" id="project-multilayer-hd">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：超高分辨率微流道优化" data-video="../assets/media/research/multilayer-hd-3.mp4">
-                <img src="../assets/media/research/multilayer-hd-3.jpg" alt="" width="600" height="360" loading="lazy" decoding="async">
-                <span class="project__count">3 项媒体</span>
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2025</span></p>
-                <h4 class="project__title">超高分辨率微流道优化</h4>
-                <p class="project__text">基于多层热模型与分布式并行计算，实现超高分辨率的微流道散热器设计。</p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/multilayer-hd-1.mp4" poster="../assets/media/research/multilayer-hd-1.jpg" width="600" height="360" muted loop playsinline autoplay preload="none"></video></figure>
-                  <figure><video src="../assets/media/research/multilayer-hd-2.mp4" poster="../assets/media/research/multilayer-hd-2.jpg" width="300" height="180" muted loop playsinline autoplay preload="none"></video></figure>
-                  <figure><video src="../assets/media/research/multilayer-hd-3.mp4" poster="../assets/media/research/multilayer-hd-3.jpg" width="600" height="360" muted loop playsinline autoplay preload="none"></video></figure>
-                </div>
-                <p class="media-dialog__text">多层热模型把三维微流道散热器简化为相互耦合的二维层，从而可在超高分辨率下进行优化。串行代码由 Casper Skjold Buhrkall 在硕士论文中开发，我在索邦大学 LIP 6 访问 Pierre Jolivet 期间将其扩展为分布式并行版本。</p>
-                <p class="media-dialog__meta">日本电装项目</p>
-              </template>
-            </article>
-            <article class="project" id="project-firedrake-edu">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：FireDrake 教育代码" data-video="../assets/media/research/firedrake-edu-6.mp4">
-                <img src="../assets/media/research/firedrake-edu-6.jpg" alt="" width="400" height="400" loading="lazy" decoding="async">
-                <span class="project__count">8 项媒体</span>
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2024–</span> <span class="chip">进行中</span></p>
-                <h4 class="project__title">FireDrake 教育代码</h4>
-                <p class="project__text">基于 Firedrake 的易用拓扑优化框架，涵盖结构、传热、流体及耦合问题。</p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/firedrake-edu-6.mp4" poster="../assets/media/research/firedrake-edu-6.jpg" width="400" height="400" muted loop playsinline autoplay preload="none"></video><figcaption>最小热柔度</figcaption></figure>
-                  <figure><video src="../assets/media/research/firedrake-edu-1.mp4" poster="../assets/media/research/firedrake-edu-1.jpg" width="919" height="460" muted loop playsinline autoplay preload="none"></video><figcaption>多材料设计</figcaption></figure>
-                  <figure><video src="../assets/media/research/firedrake-edu-2.mp4" poster="../assets/media/research/firedrake-edu-2.jpg" width="400" height="200" muted loop playsinline autoplay preload="none"></video><figcaption>热-力耦合问题</figcaption></figure>
-                  <figure><video src="../assets/media/research/firedrake-edu-3.mp4" poster="../assets/media/research/firedrake-edu-3.jpg" width="400" height="200" muted loop playsinline autoplay preload="none"></video><figcaption>最小平均柔度</figcaption></figure>
-                  <figure><video src="../assets/media/research/firedrake-edu-4.mp4" poster="../assets/media/research/firedrake-edu-4.jpg" width="600" height="601" muted loop playsinline autoplay preload="none"></video><figcaption>柔顺机构</figcaption></figure>
-                  <figure><video src="../assets/media/research/firedrake-edu-5.mp4" poster="../assets/media/research/firedrake-edu-5.jpg" width="600" height="361" muted loop playsinline autoplay preload="none"></video><figcaption>共轭传热</figcaption></figure>
-                  <figure><video src="../assets/media/research/firedrake-edu-7.mp4" poster="../assets/media/research/firedrake-edu-7.jpg" width="919" height="460" muted loop playsinline autoplay preload="none"></video><figcaption>带局部体积约束的平均柔度</figcaption></figure>
-                  <figure><video src="../assets/media/research/firedrake-edu-8.mp4" poster="../assets/media/research/firedrake-edu-8.jpg" width="400" height="267" muted loop playsinline autoplay preload="none"></video><figcaption>最小黏性耗散</figcaption></figure>
-                </div>
-                <p class="media-dialog__text">用 Firedrake 编写的简洁易读的拓扑优化框架，既用于教学，也可作为科研起点；涵盖多材料设计、热-力耦合、柔度最小化、柔顺机构、共轭传热与黏性耗散等问题。与 Yupeng Sun、Mojtaba Barzegari、Amirhossein Bayat 和 Joe Alexandersen 合作开发，由法国 CTIPC 资助。</p>
-                <p class="media-dialog__meta">法国 CTIPC 项目</p>
-              </template>
-            </article>
-            <article class="project" id="project-conformal-cooling">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：随形冷却管道" data-video="../assets/media/research/conformal-cooling-1.mp4">
-                <img src="../assets/media/research/conformal-cooling-1.jpg" alt="" width="960" height="576" loading="lazy" decoding="async">
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2025</span></p>
-                <h4 class="project__title">随形冷却管道</h4>
-                <p class="project__text">注塑模具随形冷却管道设计，在 Firedrake 框架中重新实现。</p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/conformal-cooling-1.mp4" poster="../assets/media/research/conformal-cooling-1.jpg" width="960" height="576" muted loop playsinline autoplay preload="none"></video></figure>
-                </div>
-                <p class="media-dialog__text">注塑模具随形冷却管道的拓扑优化，在 Firedrake 框架中实现。问题设置与高雷诺数强迫对流的缩放策略参考 Sun 等 (2025) 基于 COMSOL Multiphysics 的工作，相关成果已在 WCSMO-16 报告。</p>
-                <p class="media-dialog__meta">口头报告 [44]，WCSMO-16</p>
-              </template>
-            </article>
-          </div>
-        </div>
-
-        <div class="research-theme">
-          <h3 class="subhead">基于水平集法的多物理场拓扑优化</h3>
-          <p class="research-theme__lead">我的博士研究：结合贴体自适应网格与分布式并行计算 (FreeFEM、PETSc、Mmg) 的反应-扩散水平集方法，用于结构、流体、传热及流固耦合问题。</p>
-          <div class="project-grid">
-            <article class="project" id="project-architectural">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：建筑结构设计" data-video="../assets/media/research/architectural-1.mp4">
-                <img src="../assets/media/research/architectural-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-                <span class="project__count">2 项媒体</span>
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2021</span></p>
-                <h4 class="project__title">建筑结构设计</h4>
-                <p class="project__text">基于水平集法与自适应网格加密的全尺度三维结构设计，采用开源并行框架。</p>
-                <p class="project__links"><a href="https://doi.org/10.1016/j.finel.2021.103561" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>论文</a></p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/architectural-1.mp4" poster="../assets/media/research/architectural-1.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video></figure>
-                  <figure><img src="../assets/media/research/architectural-2.jpg" alt="桥梁设计" width="1200" height="676" loading="lazy" decoding="async"><figcaption>桥梁设计</figcaption></figure>
-                </div>
-                <p class="media-dialog__text">结合反应-扩散水平集方法与网格自适应的开源并行全尺度三维结构拓扑优化框架。贴体四面体网格可得到边界清晰、易于后处理的高分辨率设计。基于 FreeFEM、PETSc 与 Mmg 实现，并通过 3D 打印样机验证。</p>
-                <p class="media-dialog__meta">期刊论文 [9]，Finite Elem. Anal. Des. 2021 · <a href="https://doi.org/10.1016/j.finel.2021.103561" target="_blank" rel="noopener">论文</a></p>
-              </template>
-            </article>
-            <article class="project" id="project-fsi">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：流固耦合" data-video="../assets/media/research/fsi-1.mp4">
-                <img src="../assets/media/research/fsi-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-                <span class="project__count">3 项媒体</span>
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2022</span></p>
-                <h4 class="project__title">流固耦合</h4>
-                <p class="project__text">基于贴体自适应网格的二维与三维弱耦合流固系统拓扑优化。</p>
-                <p class="project__links"><a href="https://doi.org/10.1016/j.apm.2021.08.021" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>论文</a></p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/fsi-1.mp4" poster="../assets/media/research/fsi-1.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video></figure>
-                  <figure><img src="../assets/media/research/fsi-2.jpg" alt="流固耦合" width="1200" height="527" loading="lazy" decoding="async"></figure>
-                  <figure><img src="../assets/media/research/fsi-3.jpg" alt="流固耦合" width="1200" height="452" loading="lazy" decoding="async"></figure>
-                </div>
-                <p class="media-dialog__text">面向二维与三维弱耦合流固系统的拓扑优化框架。贴体自适应网格显式描述流体与固体子域，借助 FreeFEM 与 PETSc 求解大规模方程组；并以柔度、功率耗散与流固耦合三个问题展示从前处理、优化、B-Rep 转换到数值实验的完整流程。</p>
-                <p class="media-dialog__meta">期刊论文 [15]，Appl. Math. Model. 2022 · <a href="https://doi.org/10.1016/j.apm.2021.08.021" target="_blank" rel="noopener">论文</a> · <a href="https://www.youtube.com/watch?v=6NIZ0QI4RmY" target="_blank" rel="noopener">视频</a></p>
-              </template>
-            </article>
-            <article class="project" id="project-feature-rich">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：介观尺度优化" data-video="../assets/media/research/feature-rich-1.mp4">
-                <img src="../assets/media/research/feature-rich-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-                <span class="project__count">3 项媒体</span>
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2023</span></p>
-                <h4 class="project__title">介观尺度优化</h4>
-                <p class="project__text">引入最大尺度约束，使水平集方法生成类晶格的丰富细节结构。</p>
-                <p class="project__links"><a href="https://doi.org/10.1016/j.advengsoft.2023.103457" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>论文</a></p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/feature-rich-1.mp4" poster="../assets/media/research/feature-rich-1.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video></figure>
-                  <figure><img src="../assets/media/research/feature-rich-2.jpg" alt="介观尺度优化" width="1200" height="298" loading="lazy" decoding="async"></figure>
-                  <figure><img src="../assets/media/research/feature-rich-3.jpg" alt="介观尺度优化" width="1200" height="449" loading="lazy" decoding="async"></figure>
-                </div>
-                <p class="media-dialog__text">在反应-扩散水平集方法中引入基于 PDE 滤波的最大尺度约束，从零生成细节丰富的晶格结构，应用背景为可降解植入物与建筑设计。借助 PETSc 与 FreeFEM 的分布式计算求解含 2000 万四面体单元的三维算例，并通过局部网格加密在台式机上实现高分辨率三维设计。</p>
-                <p class="media-dialog__meta">期刊论文 [30]，Adv. Eng. Softw. 2023 · <a href="https://doi.org/10.1016/j.advengsoft.2023.103457" target="_blank" rel="noopener">论文</a></p>
-              </template>
-            </article>
-            <article class="project" id="project-natural-convection">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：自然对流热沉" data-video="../assets/media/research/natural-convection-1.mp4">
-                <img src="../assets/media/research/natural-convection-1.jpg" alt="" width="749" height="671" loading="lazy" decoding="async">
-                <span class="project__count">2 项媒体</span>
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2022</span></p>
-                <h4 class="project__title">自然对流热沉</h4>
-                <p class="project__text">二维与三维自然对流被动散热器的优化设计与热建模。</p>
-                <p class="project__links"><a href="https://doi.org/10.1002/nme.6923" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>论文</a></p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/natural-convection-1.mp4" poster="../assets/media/research/natural-convection-1.jpg" width="749" height="671" muted loop playsinline autoplay preload="none"></video></figure>
-                  <figure><video src="../assets/media/research/natural-convection-2.mp4" poster="../assets/media/research/natural-convection-2.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video><figcaption>瞬态分析</figcaption></figure>
-                </div>
-                <p class="media-dialog__text">自然对流被动散热器可靠、紧凑、低噪声。本工作通过 Boussinesq 近似将完整的 Navier–Stokes 方程与能量方程强耦合，建立高保真热流体模型并与实验对比验证；采用贴体网格水平集方法获得清晰的流固边界，并以全瞬态模拟研究不同格拉晓夫数下的流动特性。</p>
-                <p class="media-dialog__meta">期刊论文 [19]，Int. J. Numer. Methods Eng. 2022 · <a href="https://doi.org/10.1002/nme.6923" target="_blank" rel="noopener">论文</a> · <a href="https://www.youtube.com/watch?v=kJrw5l9U4DA&amp;t=1244s" target="_blank" rel="noopener">视频</a></p>
-              </template>
-            </article>
-            <article class="project" id="project-lift-drag">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：空气动力学设计">
-                <img src="../assets/media/research/lift-drag-1.jpg" alt="" width="1200" height="537" loading="lazy" decoding="async">
-                <span class="project__count">2 项媒体</span>
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2022</span></p>
-                <h4 class="project__title">空气动力学设计</h4>
-                <p class="project__text">将分布式非结构网格自适应引入流体拓扑优化，并比较两种流动建模策略。</p>
-                <p class="project__links"><a href="https://doi.org/10.1007/s00158-022-03314-w" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>论文</a></p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><img src="../assets/media/research/lift-drag-1.jpg" alt="空气动力学设计" width="1200" height="537" loading="lazy" decoding="async"></figure>
-                  <figure><img src="../assets/media/research/lift-drag-2.jpg" alt="空气动力学设计" width="1200" height="344" loading="lazy" decoding="async"></figure>
-                </div>
-                <p class="media-dialog__text">首次将分布式非结构网格自适应 (各向同性、各向异性或贴体) 引入基于反应-扩散方程的流体拓扑优化，并以升阻问题对比“分离式”贴体建模与“混合式”整体建模两种策略的优缺点。</p>
-                <p class="media-dialog__meta">期刊论文 [26]，Struct. Multidiscip. Optim. 2022 · <a href="https://doi.org/10.1007/s00158-022-03314-w" target="_blank" rel="noopener">论文</a></p>
-              </template>
-            </article>
-            <article class="project" id="project-thesis-defence">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：博士论文答辩">
-                <img src="../assets/media/research/thesis-defence-1.jpg" alt="" width="1200" height="806" loading="lazy" decoding="async">
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2022</span></p>
-                <h4 class="project__title">博士论文答辩</h4>
-                <p class="project__text">京都大学博士论文：热流固系统的水平集拓扑优化。</p>
-                <p class="project__links"><a href="https://doi.org/10.14989/doctor.k24226" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>论文</a></p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><img src="../assets/media/research/thesis-defence-1.jpg" alt="学位论文封面" width="1200" height="806" loading="lazy" decoding="async"><figcaption>学位论文封面</figcaption></figure>
-                </div>
-                <p class="media-dialog__text">我在京都大学的博士论文推导了弱耦合热流固系统的拓扑灵敏度，发展了可生成新孔洞的反应-扩散水平集方法，并结合贴体网格自适应与分布式并行计算。公开答辩录像见 YouTube。</p>
-                <p class="media-dialog__meta">博士学位论文，京都大学 · <a href="https://doi.org/10.14989/doctor.k24226" target="_blank" rel="noopener">论文</a> · <a href="https://www.youtube.com/watch?v=gc7OLv6nsPM" target="_blank" rel="noopener">视频</a></p>
-              </template>
-            </article>
-            <article class="project" id="project-shape-opt">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：形状优化方法" data-video="../assets/media/research/shape-opt-1.mp4">
-                <img src="../assets/media/research/shape-opt-1.jpg" alt="" width="960" height="480" loading="lazy" decoding="async">
-              </button>
-              <div class="project__body">
-                <p class="project__meta"> <span class="chip">业余项目 · 进行中</span></p>
-                <h4 class="project__title">形状优化方法</h4>
-                <p class="project__text">流体问题的水平集形状优化，业余探索项目。</p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/shape-opt-1.mp4" poster="../assets/media/research/shape-opt-1.jpg" width="960" height="480" muted loop playsinline autoplay preload="none"></video></figure>
-                </div>
-                <p class="media-dialog__text">业余探索项目：用水平集方法进行流体问题的形状优化，作为布局已知时对拓扑优化的补充。</p>
-              </template>
-            </article>
-            <article class="project" id="project-transient-flow">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：瞬态流动优化" data-video="../assets/media/research/transient-flow-1.mp4">
-                <img src="../assets/media/research/transient-flow-1.jpg" alt="" width="200" height="100" loading="lazy" decoding="async">
-              </button>
-              <div class="project__body">
-                <p class="project__meta"> <span class="chip">业余项目 · 进行中</span></p>
-                <h4 class="project__title">瞬态流动优化</h4>
-                <p class="project__text">基于水平集法的瞬态流动形状优化。</p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><video src="../assets/media/research/transient-flow-1.mp4" poster="../assets/media/research/transient-flow-1.jpg" width="200" height="100" muted loop playsinline autoplay preload="none"></video></figure>
-                </div>
-                <p class="media-dialog__text">业余探索项目：基于水平集法的瞬态流动形状优化，设计需在整个时间历程而非稳态下表现良好。</p>
-              </template>
-            </article>
-          </div>
-        </div>
-
-        <div class="research-theme">
-          <h3 class="subhead">液冷通道试验仿真研究</h3>
-          <p class="research-theme__lead">通过实验与数值模拟，研究拓扑优化液冷通道布局与其流动及传热性能之间的关系，可应用于微处理器、电动汽车电池、LED 显示屏等的热管理。</p>
-          <div class="project-grid">
-            <article class="project" id="project-multi-objective">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：多目标拓扑优化">
-                <img src="../assets/media/research/multi-objective-1.jpg" alt="" width="1154" height="1062" loading="lazy" decoding="async">
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2019</span></p>
-                <h4 class="project__title">多目标拓扑优化</h4>
-                <p class="project__text">兼顾泵送功耗与换热性能的液冷散热器设计，并以数控加工样机验证。</p>
-                <p class="project__links"><a href="https://doi.org/10.1016/j.ijheatmasstransfer.2019.118638" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>论文</a></p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><img src="../assets/media/research/multi-objective-1.jpg" alt="多目标拓扑优化" width="1154" height="1062" loading="lazy" decoding="async"></figure>
-                </div>
-                <p class="media-dialog__text">建立兼顾流体功率耗散与换热量的多目标优化模型，用于液冷散热器设计。三维共轭传热模拟与数控加工样机实验表明，优化通道在最小泵送功率下具有比传统平行通道更低的热阻和更高的努塞尔数。</p>
-                <p class="media-dialog__meta">期刊论文 [5]，Int. J. Heat Mass Transf. 2019 · <a href="https://doi.org/10.1016/j.ijheatmasstransfer.2019.118638" target="_blank" rel="noopener">论文</a></p>
-              </template>
-            </article>
-            <article class="project" id="project-design-of-experiment">
-              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="查看详情：试验验证">
-                <img src="../assets/media/research/design-of-experiment-2.jpg" alt="" width="1200" height="811" loading="lazy" decoding="async">
-                <span class="project__count">2 项媒体</span>
-              </button>
-              <div class="project__body">
-                <p class="project__meta"><span class="project__year">2019</span></p>
-                <h4 class="project__title">试验验证</h4>
-                <p class="project__text">搭建试验台，从数值与实验两方面比较拓扑优化通道与 S 形通道。</p>
-                <p class="project__links"><a href="https://doi.org/10.1016/j.ijthermalsci.2019.106065" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>论文</a></p>
-              </div>
-              <template class="project__more">
-                <div class="media-grid">
-                  <figure><img src="../assets/media/research/design-of-experiment-2.jpg" alt="试验台" width="1200" height="811" loading="lazy" decoding="async"><figcaption>试验台</figcaption></figure>
-                  <figure><img src="../assets/media/research/design-of-experiment-1.jpg" alt="冷却通道布局" width="1200" height="381" loading="lazy" decoding="async"><figcaption>冷却通道布局</figcaption></figure>
-                </div>
-                <p class="media-dialog__text">分别求解流量分配与换热最大化两类拓扑优化问题，加工优化散热器并与传统 S 形通道进行数值与实验对比：流量分配设计的流阻最低，换热最大化设计的热阻最低。</p>
-                <p class="media-dialog__meta">期刊论文 [4]，Int. J. Therm. Sci. 2019 · <a href="https://doi.org/10.1016/j.ijthermalsci.2019.106065" target="_blank" rel="noopener">论文</a></p>
-              </template>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========== 03 EXPERIENCE ========== -->
+      <!-- ========== 02 EXPERIENCE ========== -->
       <section class="section" id="experience" aria-labelledby="experience-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">03</span>
+            <span class="section__index" aria-hidden="true">02</span>
             <h2 class="section__title" id="experience-title">学术经历</h2>
           </div>
           <p class="section__note">研究职位与国际访问研究</p>
@@ -844,11 +434,11 @@
         </div>
       </section>
 
-      <!-- ========== 04 EDUCATION ========== -->
+      <!-- ========== 03 EDUCATION ========== -->
       <section class="section" id="education" aria-labelledby="education-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">04</span>
+            <span class="section__index" aria-hidden="true">03</span>
             <h2 class="section__title" id="education-title">教育背景</h2>
           </div>
         </div>
@@ -922,11 +512,11 @@
         </div>
       </section>
 
-      <!-- ========== 05 FUNDING ========== -->
+      <!-- ========== 04 FUNDING ========== -->
       <section class="section" id="funding" aria-labelledby="funding-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">05</span>
+            <span class="section__index" aria-hidden="true">04</span>
             <h2 class="section__title" id="funding-title">基金项目</h2>
           </div>
           <p class="section__note">主持 4 项 · 参与 4 项</p>
@@ -1035,1308 +625,99 @@
         </div>
       </section>
 
-      <!-- ========== 06 PUBLICATIONS ========== -->
+      <!-- ========== 05 PUBLICATIONS ========== -->
       <section class="section" id="publications" aria-labelledby="publications-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">06</span>
-            <h2 class="section__title" id="publications-title">发表情况</h2>
-          </div>
-          <p class="section__note">期刊论文、专著章节、会议论文与学术报告</p>
-        </div>
-
-        <div class="metrics">
-          <div class="metric">
-            <div class="metric__value">51</div>
-            <div class="metric__label">发表</div>
-          </div>
-          <div class="metric">
-            <div class="metric__value">1,645</div>
-            <div class="metric__label">引用</div>
-          </div>
-          <div class="metric">
-            <div class="metric__value">21</div>
-            <div class="metric__label">h-index</div>
-          </div>
-          <div class="metric">
-            <div class="metric__value">32</div>
-            <div class="metric__label">i10-index</div>
+            <span class="section__index" aria-hidden="true">05</span>
+            <h2 class="section__title" id="publications-title">代表性论文</h2>
           </div>
         </div>
 
-        <p class="lead" style="margin-top:1.2rem">
-          <strong>第一/通讯作者：</strong>11 篇期刊论文（平均被引 85.1），3 篇会议论文，23 次学术报告。
-          Google Scholar 数据截至 2026 年 11 月：发表 51 篇，引用 1,645 次（平均 32.3），h-index 21，i10-index 32。
-        </p>
+        <p class="lead">以下为各研究方向的代表性期刊论文。全部成果（期刊论文、专著章节、会议论文与学术报告）可在“发表情况”页面按类型和年份检索。</p>
 
-        <div class="profile-links" aria-label="文献计量档案">
-          <a href="https://scholar.google.com/citations?user=Kes4q4QAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-cap"></use></svg>Google Scholar
-          </a>
-          <a href="https://www.webofscience.com/wos/author/record/GNP-0695-2022" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-badge"></use></svg>Web of Science · 发表 40，h 18
-          </a>
-          <a href="https://www.scopus.com/authid/detail.uri?authorId=57201868811" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-badge"></use></svg>Scopus · 发表 43，h 19
-          </a>
-          <a href="https://orcid.org/0000-0003-4316-1253" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-badge"></use></svg>ORCID 0000-0003-4316-1253
-          </a>
-        </div>
-
-        <h3 class="subhead" style="margin-top:2.4rem">浏览全部成果</h3>
-
-        <div class="pub-toolbar">
-          <div class="tabs" role="tablist" aria-label="成果类型">
-            <button class="tab" id="tab-journal" role="tab" aria-selected="true" aria-controls="panel-journal" data-tab="journal" type="button">
-              期刊 <span class="tab__count">43</span>
-            </button>
-            <button class="tab" id="tab-review" role="tab" aria-selected="false" aria-controls="panel-review" data-tab="review" tabindex="-1" type="button">
-              在审 <span class="tab__count">2</span>
-            </button>
-            <button class="tab" id="tab-books" role="tab" aria-selected="false" aria-controls="panel-books" data-tab="books" tabindex="-1" type="button">
-              专著 <span class="tab__count">2</span>
-            </button>
-            <button class="tab" id="tab-invited" role="tab" aria-selected="false" aria-controls="panel-invited" data-tab="invited" tabindex="-1" type="button">
-              受邀报告 <span class="tab__count">2</span>
-            </button>
-            <button class="tab" id="tab-conference" role="tab" aria-selected="false" aria-controls="panel-conference" data-tab="conference" tabindex="-1" type="button">
-              会议 <span class="tab__count">10</span>
-            </button>
-            <button class="tab" id="tab-talks" role="tab" aria-selected="false" aria-controls="panel-talks" data-tab="talks" tabindex="-1" type="button">
-              学术报告 <span class="tab__count">51</span>
-            </button>
-          </div>
-
-          <div class="filters">
-            <div class="search" id="searchWrap">
-              <label class="sr-only" for="pubSearch">搜索成果</label>
-              <svg aria-hidden="true"><use href="#i-search"></use></svg>
-              <input type="search" id="pubSearch" placeholder="搜索标题、作者、期刊、年份…" autocomplete="off">
-              <button class="search__clear" id="searchClear" type="button" aria-label="清除搜索">
-                <svg aria-hidden="true" style="width:14px;height:14px"><use href="#i-close"></use></svg>
-              </button>
+        <ul class="pub-list">
+          <li class="pub" data-featured data-year="2025" data-first="1" data-role="first">
+            <span class="pub__num" aria-hidden="true">[39]</span>
+            <div class="pub__body">
+              <h4 class="pub__title">3D topology optimization of conjugate heat transfer considering a mean compliance constraint: advancing toward graphical user interface and prototyping <span class="pub__badge">第一作者</span></h4>
+              <p class="pub__authors"><span class="me">Li, H.</span>, Garnotel, S., Jolivet, P., Ogawa, H., Kondoh, T., Furuta, K., Alexandersen, J., Nishiwaki, S.</p>
+              <p class="pub__venue"><em>Advances in Engineering Software</em>, 207, 103939 (2025).</p>
+              <div class="pub__links">
+                <a href="https://doi.org/10.1016/j.advengsoft.2025.103939" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.advengsoft.2025.103939</a>
+              </div>
             </div>
+          </li>
 
-            <label class="sr-only" for="yearFilter">按年份筛选</label>
-            <select class="select" id="yearFilter">
-              <option value="">全部年份</option>
-            </select>
-
-            <label class="toggle" id="firstToggleWrap" title="仅显示李昊为第一或通讯作者的论文">
-              <input type="checkbox" id="firstOnly">
-              第一/通讯作者
-            </label>
-          </div>
-        </div>
-
-        <p class="pub-status">
-          <span id="pubCount" aria-live="polite">显示 43 / 43 · 期刊论文</span>
-          <button class="link-btn" id="resetFilters" type="button">重置筛选</button>
-        </p>
-
-        <div class="pub-panels">
-          <!-- Journal articles -->
-          <div class="pub-panel is-active" id="panel-journal" role="tabpanel" aria-labelledby="tab-journal" data-panel="journal" tabindex="0">
-            <p class="pub-panel__title">期刊论文 (43)</p>
-            <ul class="pub-list">
-              <li class="pub" data-year="2026" data-first="0">
-                <span class="pub__num" aria-hidden="true">[43]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Density-based topology optimization for turbulent fluid flow using the standard <i>k</i>–ε RANS model with wall-functions imposed through an implicit wall penalty formulation</h4>
-                  <p class="pub__authors">Bayat, A., <span class="me">Li, H.</span>, Alexandersen, J.</p>
-                  <p class="pub__venue"><em>Computer Methods in Applied Mechanics and Engineering</em>, 460, 119100 (2026).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.cma.2026.119100" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.cma.2026.119100</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2026" data-first="0">
-                <span class="pub__num" aria-hidden="true">[42]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization of shielding structures in electroplating using tertiary current distribution</h4>
-                  <p class="pub__authors">Otomori, M., <span class="me">Li, H.</span>, Ishida, N., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 69, 101 (2026).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1007/s00158-026-04301-1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s00158-026-04301-1</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2026" data-first="0">
-                <span class="pub__num" aria-hidden="true">[41]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Density-based topology optimization for Navier–Stokes flow with free-slip boundary conditions</h4>
-                  <p class="pub__authors">Bayat, A., <span class="me">Li, H.</span>, Alexandersen, J.</p>
-                  <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 69, 23 (2026).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1007/s00158-025-04212-7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s00158-025-04212-7</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2025" data-first="0">
-                <span class="pub__num" aria-hidden="true">[40]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Concurrent multiscale topology optimization of coated structures infilled with multiple self-connected microstructures</h4>
-                  <p class="pub__authors">Hu, T., Wang, Y., <span class="me">Li, H.</span>, Noguchi, S., Zhang, H., Furuta, K., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>International Journal for Numerical Methods in Engineering</em>, 126(21), e70173 (2025).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1002/nme.70173" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1002/nme.70173</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2025" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[39]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">3D topology optimization of conjugate heat transfer considering a mean compliance constraint: advancing toward graphical user interface and prototyping <span class="pub__badge">第一作者</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Garnotel, S., Jolivet, P., Ogawa, H., Kondoh, T., Furuta, K., Alexandersen, J., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Advances in Engineering Software</em>, 207, 103939 (2025).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.advengsoft.2025.103939" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.advengsoft.2025.103939</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2025" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[38]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Multi-scale topology optimisation of microchannel cooling using a homogenisation-based method <span class="pub__badge">第一作者</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Jolivet, P., Alexandersen, J.</p>
-                  <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 68, 8 (2025).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1007/s00158-024-03931-7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s00158-024-03931-7</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2024" data-first="0">
-                <span class="pub__num" aria-hidden="true">[37]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization for 3D fluid diode design considering wall-connected structures</h4>
-                  <p class="pub__authors">Sasaki, T., Furuta, K., Ishida, N., <span class="me">Li, H.</span>, Kondoh, T., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 67, 209 (2024).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1007/s00158-024-03920-w" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s00158-024-03920-w</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2025" data-first="0">
-                <span class="pub__num" aria-hidden="true">[36]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">A body-fitted adaptive mesh and Helmholtz-type filter based parameterized level-set method for structural topology optimization</h4>
-                  <p class="pub__authors">Lu, Y., Chang, X., Zhang, Z., Liu, H., Zhou, Y., <span class="me">Li, H.</span></p>
-                  <p class="pub__venue"><em>Acta Mechanica Sinica</em>, 41, 424119 (2025).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1007/s10409-024-24119-x" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s10409-024-24119-x</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2024" data-first="0">
-                <span class="pub__num" aria-hidden="true">[35]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization of coated structures infilled with multiple materials</h4>
-                  <p class="pub__authors">Hu, T., Wang, Y., <span class="me">Li, H.</span>, Yu, M., Furuta, K., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Finite Elements in Analysis and Design</em>, 235, 104165 (2024).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.finel.2024.104165" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.finel.2024.104165</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2024" data-first="0">
-                <span class="pub__num" aria-hidden="true">[34]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Body-fitted topology optimization via integer linear programming using surface capturing techniques</h4>
-                  <p class="pub__authors">Azevedo, A. S. C., <span class="me">Li, H.</span>, Ishida, N., Siqueira, L., Cortez, R. L., Silva, E. C. N., Nishiwaki, S., Picelli, R.</p>
-                  <p class="pub__venue"><em>International Journal for Numerical Methods in Engineering</em>, 125(13), e7480 (2024).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1002/nme.7480" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1002/nme.7480</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2024" data-first="0">
-                <span class="pub__num" aria-hidden="true">[33]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Optimum design method for structural configuration and fiber arrangement for fiber-reinforced composites</h4>
-                  <p class="pub__authors">Fujimoto, Y., Furuta, K., Kondoh, T., <span class="me">Li, H.</span>, Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Composites Part C: Open Access</em>, 13, 100432 (2024).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.jcomc.2024.100432" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.jcomc.2024.100432</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2023" data-first="0">
-                <span class="pub__num" aria-hidden="true">[32]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization design of micromixer based on principle of Tesla valve: an experimental and numerical study</h4>
-                  <p class="pub__authors">Xiong, M., Yang, J., Ding, X., <span class="me">Li, H.</span>, Zhang, H.</p>
-                  <p class="pub__venue"><em>Chemical Engineering and Processing — Process Intensification</em>, 193, 109560 (2023).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.cep.2023.109560" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.cep.2023.109560</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2023" data-first="0">
-                <span class="pub__num" aria-hidden="true">[31]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Multiscale topological design of coated structures with layer-wise bi-material lattice infill for minimum dynamic compliance</h4>
-                  <p class="pub__authors">Hu, T., Wang, Y., Zhang, H., <span class="me">Li, H.</span>, Ishida, N., Sasaki, T., Furuta, K., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Composite Structures</em>, 323, 117468 (2023).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.compstruct.2023.117468" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.compstruct.2023.117468</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2023" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[30]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Reaction–diffusion equation driven topology optimization of high-resolution and feature-rich structures using unstructured meshes <span class="pub__badge">第一作者</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Yu, M., Jolivet, P., Alexandersen, J., Kondoh, T., Hu, T., Furuta, K., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Advances in Engineering Software</em>, 180, 103457 (2023).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.advengsoft.2023.103457" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.advengsoft.2023.103457</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2023" data-first="0">
-                <span class="pub__num" aria-hidden="true">[29]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Maximization of the fundamental eigenfrequency using topology optimization based on multi-material level set method</h4>
-                  <p class="pub__authors">Nakayama, N., <span class="me">Li, H.</span>, Furuta, K., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Mechanical Engineering Journal</em>, 10(2), 22-00353 (2023).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1299/mej.22-00353" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1299/mej.22-00353</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2023" data-first="0">
-                <span class="pub__num" aria-hidden="true">[28]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Multiscale topology optimization of biodegradable metal matrix composite structures for additive manufacturing</h4>
-                  <p class="pub__authors">Zhang, H., Ding, X., Guo, H., Xu, S., <span class="me">Li, H.</span>, Nishiwaki, S., Chen, Y., Takezawa, A.</p>
-                  <p class="pub__venue"><em>Applied Mathematical Modelling</em>, 114, 799–822 (2023).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.apm.2022.10.019" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.apm.2022.10.019</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[27]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Improved thermal performance of a serpentine cooling channel by topology optimization infilled with triply periodic minimal surfaces</h4>
-                  <p class="pub__authors">Yeranee, K., Rao, Y., Yang, L., <span class="me">Li, H.</span></p>
-                  <p class="pub__venue"><em>Energies</em>, 15(23) (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.3390/en15238924" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.3390/en15238924</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[26]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization for lift–drag problems incorporated with distributed unstructured mesh adaptation <span class="pub__badge">第一作者</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Kondoh, T., Jolivet, P., Nakayama, N., Furuta, K., Zhang, H., Zhu, B., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 65, 222 (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1007/s00158-022-03314-w" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s00158-022-03314-w</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[25]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization for maximizing linear buckling load based on level set method</h4>
-                  <p class="pub__authors">Ishida, N., Kondoh, T., Furuta, K., <span class="me">Li, H.</span>, Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Mechanical Engineering Journal</em>, 9(4), 21-00425 (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1299/mej.21-00425" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1299/mej.21-00425</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[24]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization of coated structures with layer-wise graded lattice infill for maximizing the fundamental eigenfrequency</h4>
-                  <p class="pub__authors">Hu, T., Wang, Y., Zhang, H., <span class="me">Li, H.</span>, Ding, X., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Computers &amp; Structures</em>, 271, 106861 (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.compstruc.2022.106861" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.compstruc.2022.106861</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[23]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Enhanced thermal performance of a pin-fin cooling channel for gas turbine blade by density-based topology optimization</h4>
-                  <p class="pub__authors">Yeranee, K., Rao, Y., Yang, L., <span class="me">Li, H.</span></p>
-                  <p class="pub__venue"><em>International Journal of Thermal Sciences</em>, 181, 107783 (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.ijthermalsci.2022.107783" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.ijthermalsci.2022.107783</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[22]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">An integrated two-step strategy for an optimal design of liquid-cooled channel layout based on the MMC–density approach</h4>
-                  <p class="pub__authors">Pan, S., Yu, M., <span class="me">Li, H.</span>, Li, Z., Ren, M., Gu, J., Shen, C.</p>
-                  <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 65, 221 (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1007/s00158-022-03315-9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s00158-022-03315-9</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[21]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Robust topology optimization of biodegradable composite structures under uncertain degradation rates</h4>
-                  <p class="pub__authors">Zhang, H., Takezawa, A., Ding, D., Zhang, X., Xu, S., <span class="me">Li, H.</span>, Nozawa, S., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Composite Structures</em>, 291, 115593 (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.compstruct.2022.115593" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.compstruct.2022.115593</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[20]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Optimal design of liquid-cooled uniform-temperature plate with hierarchical vein structure</h4>
-                  <p class="pub__authors">Meng, F., Ding, X., <span class="me">Li, H.</span>, Xiong, M.</p>
-                  <p class="pub__venue"><em>Journal of Mechanical Engineering</em>, 58(22), 426–437 (2022). <span class="chip" style="margin-left:.3rem">in Chinese</span></p>
-                  <div class="pub__links">
-                    <a href="http://www.cjmenet.com.cn/CN/10.3901/JME.2022.22.426" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.3901/JME.2022.22.426</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[19]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Optimum design and thermal modeling for 2D and 3D natural convection problems incorporating level set-based topology optimization with body-fitted mesh <span class="pub__badge">第一作者</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Kondoh, T., Jolivet, P., Furuta, K., Yamada, T., Zhu, B., Zhang, H., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>International Journal for Numerical Methods in Engineering</em>, 123(9), 1954–1990 (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1002/nme.6923" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1002/nme.6923</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[18]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Design of compliant mechanisms: an explicit topology optimization method using end-constrained spline curves with variable width</h4>
-                  <p class="pub__authors">Zhu, B., Wang, R., Liang, J., Lai, J., Zhang, H., Li, H., <span class="me">Li, H.</span>, Nishiwaki, S., Zhang, X.</p>
-                  <p class="pub__venue"><em>Mechanism and Machine Theory</em>, 171, 104713 (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.mechmachtheory.2021.104713" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.mechmachtheory.2021.104713</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[17]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Concurrent topology optimization of composite plates for minimum dynamic compliance</h4>
-                  <p class="pub__authors">Zhang, H., Ding, X., Ni, W., Chen, Y., Zhang, X., <span class="me">Li, H.</span></p>
-                  <p class="pub__venue"><em>Materials</em>, 15(2), 538 (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.3390/ma15020538" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.3390/ma15020538</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2023" data-first="0">
-                <span class="pub__num" aria-hidden="true">[16]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Geometry and size optimization of stiffener layout for three-dimensional box structures with maximization of natural frequencies</h4>
-                  <p class="pub__authors">Hu, T., Ding, X., Zhang, H., Shen, L., <span class="me">Li, H.</span></p>
-                  <p class="pub__venue"><em>Chinese Journal of Aeronautics</em>, 36(1), 324–341 (2023).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.cja.2022.06.010" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.cja.2022.06.010</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[15]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Three-dimensional topology optimization of a fluid–structure system using body-fitted mesh adaption based on the level-set method <span class="pub__badge">第一作者</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Kondoh, T., Jolivet, P., Furuta, K., Yamada, T., Zhu, B., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Applied Mathematical Modelling</em>, 101, 276–308 (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.apm.2021.08.021" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.apm.2021.08.021</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="1" data-role="corresponding">
-                <span class="pub__num" aria-hidden="true">[14]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Numerical study on the body-fitted topology optimization for three-dimensional high resolution structure design <span class="pub__badge">通讯作者</span></h4>
-                  <p class="pub__authors">Zhang, H., <span class="me">Li, H.</span>, Ding, X., Hu, T., Pan, S., Ni, W., Xu, S.</p>
-                  <p class="pub__venue"><em>Journal of Mechanical Engineering</em>, 58(5), 136–143 (2022). <span class="chip" style="margin-left:.3rem">in Chinese</span></p>
-                  <div class="pub__links">
-                    <a href="http://www.cjmenet.com.cn/CN/10.3901/JME.2022.05.136" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.3901/JME.2022.05.136</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[13]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">An approach for geometrically nonlinear topology optimization using moving wide-Bézier components with constrained ends</h4>
-                  <p class="pub__authors">Zhu, B., Wang, R., Zhang, H., Li, H., Liang, J., Zhang, X., <span class="me">Li, H.</span>, Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Journal of Mechanical Design</em>, 144(1), 011704 (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1115/1.4051872" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1115/1.4051872</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2021" data-first="0">
-                <span class="pub__num" aria-hidden="true">[12]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Bi-material microstructural design of biodegradable composites using topology optimization</h4>
-                  <p class="pub__authors">Zhang, H., Takezawa, A., Ding, X., Xu, S., Duan, P., <span class="me">Li, H.</span>, Guo, H.</p>
-                  <p class="pub__venue"><em>Materials &amp; Design</em>, 209, 109973 (2021).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.matdes.2021.109973" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.matdes.2021.109973</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2021" data-first="0">
-                <span class="pub__num" aria-hidden="true">[11]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization of degradable composite structures with time-changeable stiffness</h4>
-                  <p class="pub__authors">Zhang, H., Takezawa, A., Ding, X., Xu, S., <span class="me">Li, H.</span>, Guo, H.</p>
-                  <p class="pub__venue"><em>International Journal for Numerical Methods in Engineering</em>, 122, 4751–4773 (2021).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1002/nme.6745" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1002/nme.6745</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2021" data-first="0">
-                <span class="pub__num" aria-hidden="true">[10]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization of multi-material compliant mechanisms using node-density interpolation scheme</h4>
-                  <p class="pub__authors">Zhu, B., Zhang, X., Li, H., Wang, R., Liu, M., <span class="me">Li, H.</span></p>
-                  <p class="pub__venue"><em>Journal of Mechanical Engineering</em>, 57(15), 53–61 (2021). <span class="chip" style="margin-left:.3rem">in Chinese</span></p>
-                  <div class="pub__links">
-                    <a href="http://www.cjmenet.com.cn/CN/10.3901/JME.2021.15.053" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.3901/JME.2021.15.053</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2021" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[9]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Full-scale 3D structural topology optimization using adaptive mesh refinement based on the level-set method <span class="pub__badge">第一作者</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Yamada, T., Jolivet, P., Furuta, K., Kondoh, T., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Finite Elements in Analysis and Design</em>, 194, 103561 (2021).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.finel.2021.103561" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.finel.2021.103561</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2021" data-first="0">
-                <span class="pub__num" aria-hidden="true">[8]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Explicit structural topology optimization using moving wide Bézier components with constrained ends</h4>
-                  <p class="pub__authors">Zhu, B., Wang, R., Wang, N., <span class="me">Li, H.</span>, Zhang, X., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 64, 53–70 (2021).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1007/s00158-021-02853-y" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s00158-021-02853-y</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2020" data-first="0">
-                <span class="pub__num" aria-hidden="true">[7]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">An 89-line code for geometrically nonlinear topology optimization written in FreeFEM</h4>
-                  <p class="pub__authors">Zhu, B., Zhang, X., Li, H., Liang, J., Wang, R., <span class="me">Li, H.</span>, Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 63, 1015–1027 (2021).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1007/s00158-020-02733-x" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s00158-020-02733-x</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2020" data-first="0">
-                <span class="pub__num" aria-hidden="true">[6]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization of composite material with high broadband damping</h4>
-                  <p class="pub__authors">Zhang, H., Ding, X., Wang, Q., Ni, W., <span class="me">Li, H.</span></p>
-                  <p class="pub__venue"><em>Computers &amp; Structures</em>, 239, 106331 (2020).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.compstruc.2020.106331" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.compstruc.2020.106331</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2019" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[5]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Optimal design and thermal modelling for liquid-cooled heat sink based on multi-objective topology optimization: an experimental and numerical study <span class="pub__badge">第一作者</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Ding, X., Meng, F., Jing, D., Xiong, M.</p>
-                  <p class="pub__venue"><em>International Journal of Heat and Mass Transfer</em>, 144, 118638 (2019).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.ijheatmasstransfer.2019.118638" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.ijheatmasstransfer.2019.118638</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2019" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[4]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Experimental and numerical investigation of liquid-cooled heat sinks designed by topology optimization <span class="pub__badge">第一作者</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Ding, X., Jing, D., Xiong, M., Meng, F.</p>
-                  <p class="pub__venue"><em>International Journal of Thermal Sciences</em>, 146, 106065 (2019).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.ijthermalsci.2019.106065" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.ijthermalsci.2019.106065</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2019" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[3]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Experimental and numerical investigation of fluid cooling channel layout designed by topology optimization <span class="pub__badge">第一作者</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Ding, X., Jing, D.</p>
-                  <p class="pub__venue"><em>Journal of Mechanical Engineering</em>, 55(10), 198–206 (2019). <span class="chip" style="margin-left:.3rem">in Chinese</span></p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.3901/JME.2019.10.198" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.3901/JME.2019.10.198</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2019" data-first="0">
-                <span class="pub__num" aria-hidden="true">[2]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Multi-scale structural topology optimization of free-layer damping structures with damping composite materials</h4>
-                  <p class="pub__authors">Zhang, H., Ding, X., <span class="me">Li, H.</span>, Xiong, M.</p>
-                  <p class="pub__venue"><em>Composite Structures</em>, 212, 609–624 (2019).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1016/j.compstruct.2019.01.059" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.compstruct.2019.01.059</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2018" data-first="0">
-                <span class="pub__num" aria-hidden="true">[1]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Layout design of conductive heat channel by emulating natural branch systems</h4>
-                  <p class="pub__authors">Ji, Y., Ding, X., <span class="me">Li, H.</span>, Xiong, M.</p>
-                  <p class="pub__venue"><em>Journal of Bionic Engineering</em>, 15(3), 567–578 (2018).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1007/s42235-018-0047-3" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s42235-018-0047-3</a>
-                  </div>
-                </div>
-              </li>
-            </ul>
-            <div class="empty-state" data-empty>
-              <strong>没有匹配的期刊论文</strong>
-              请尝试其他关键词，或重置筛选条件。
+          <li class="pub" data-featured data-year="2025" data-first="1" data-role="first">
+            <span class="pub__num" aria-hidden="true">[38]</span>
+            <div class="pub__body">
+              <h4 class="pub__title">Multi-scale topology optimisation of microchannel cooling using a homogenisation-based method <span class="pub__badge">第一作者</span></h4>
+              <p class="pub__authors"><span class="me">Li, H.</span>, Jolivet, P., Alexandersen, J.</p>
+              <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 68, 8 (2025).</p>
+              <div class="pub__links">
+                <a href="https://doi.org/10.1007/s00158-024-03931-7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s00158-024-03931-7</a>
+              </div>
             </div>
-          </div>
+          </li>
 
-          <!-- Under review -->
-          <div class="pub-panel" id="panel-review" role="tabpanel" aria-labelledby="tab-review" data-panel="review" tabindex="0">
-            <p class="pub-panel__title">在审论文 (2)</p>
-            <ul class="pub-list">
-              <li class="pub" data-year="2026" data-first="0">
-                <span class="pub__num" aria-hidden="true">[2]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Thermal contact resistance in density-based topology optimization of heat-conduction <span class="pub__badge">在审</span></h4>
-                  <p class="pub__authors">Bayat, A., <span class="me">Li, H.</span>, Alexandersen, J.</p>
-                  <p class="pub__venue">Preprint submitted to <em>Structural and Multidisciplinary Optimization</em> (2026).</p>
-                </div>
-              </li>
-              <li class="pub" data-year="2026" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[1]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Homogenisation-based topology optimisation for convection-dominated heat transfer with flow-dependent effective properties <span class="pub__badge">在审</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Alexandersen, J.</p>
-                  <p class="pub__venue">Preprint submitted to <em>Optimization and Engineering</em> (2026).</p>
-                  <div class="pub__links">
-                    <a href="https://hal.science/hal-05225454v2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>HAL hal-05225454v2</a>
-                  </div>
-                </div>
-              </li>
-            </ul>
-            <div class="empty-state" data-empty>
-              <strong>没有匹配的在审论文</strong>
-              请尝试其他关键词，或重置筛选条件。
+          <li class="pub" data-featured data-year="2023" data-first="1" data-role="first">
+            <span class="pub__num" aria-hidden="true">[30]</span>
+            <div class="pub__body">
+              <h4 class="pub__title">Reaction–diffusion equation driven topology optimization of high-resolution and feature-rich structures using unstructured meshes <span class="pub__badge">第一作者</span></h4>
+              <p class="pub__authors"><span class="me">Li, H.</span>, Yu, M., Jolivet, P., Alexandersen, J., Kondoh, T., Hu, T., Furuta, K., Izui, K., Nishiwaki, S.</p>
+              <p class="pub__venue"><em>Advances in Engineering Software</em>, 180, 103457 (2023).</p>
+              <div class="pub__links">
+                <a href="https://doi.org/10.1016/j.advengsoft.2023.103457" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.advengsoft.2023.103457</a>
+              </div>
             </div>
-          </div>
+          </li>
 
-          <!-- Books -->
-          <div class="pub-panel" id="panel-books" role="tabpanel" aria-labelledby="tab-books" data-panel="books" tabindex="0">
-            <p class="pub-panel__title">专著章节 (2)</p>
-            <ul class="pub-list">
-              <li class="pub">
-                <span class="pub__num" aria-hidden="true">[2]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology Optimization — Lecture Course on Computational Mechanics</h4>
-                  <p class="pub__authors">Nishiwaki, S., Izui, K., Kikuchi, N. (Eds.)</p>
-                  <p class="pub__venue">Tokyo: Maruzen Publishing, 2nd ed. (2025). ISBN <a href="https://www.maruzen-publishing.co.jp/book/b10144620.html" target="_blank" rel="noopener">978-4-621-31193-6</a>.</p>
-                  <p class="pub__note">
-                    <strong>贡献：</strong>起草章节 “Topology Optimisation of Thermal-Fluid Systems” 英文版（出版社将其译为日语版）。
-                  </p>
-                </div>
-              </li>
-              <li class="pub">
-                <span class="pub__num" aria-hidden="true">[1]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Smooth Topological Design of Continuum Structures</h4>
-                  <p class="pub__authors">Fu, Y.-F., Rolfe, B. (Eds.)</p>
-                  <p class="pub__venue">CRC Press / Taylor &amp; Francis, 1st ed. (2025). ISBN 978-1-032-61249-2 (print), e-ISBN <a href="https://www.routledge.com/Smooth-Topological-Design-of-Continuum-Structures/Fu-Rolfe/p/book/9781032612492" target="_blank" rel="noopener">978-1-040-27322-7</a> (digital).</p>
-                  <p class="pub__note">
-                    <strong>贡献：</strong>为第二章 “Topology Optimization Algorithms” 2.4 节 “Level-Set Method”（pp. 17–19）提供数值算例。
-                  </p>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Invited talks -->
-          <div class="pub-panel" id="panel-invited" role="tabpanel" aria-labelledby="tab-invited" data-panel="invited" tabindex="0">
-            <p class="pub-panel__title">受邀报告 (2)</p>
-            <ul class="pub-list">
-              <li class="pub" data-year="2023">
-                <span class="pub__num" aria-hidden="true">[2]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization of multiphysics systems</h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span></p>
-                  <p class="pub__venue">Wuhan University, 8 March 2023; University of Shanghai for Science and Technology, 14 March 2023.</p>
-                  <div class="pub__links">
-                    <a href="http://me.usst.edu.cn/2023/0309/c12289a287559/page.htm" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Link</a>
-                  </div>
-                </div>
-              </li>
-              <li class="pub" data-year="2022">
-                <span class="pub__num" aria-hidden="true">[1]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Optimum design and thermal modeling for 2D and 3D natural convection problems incorporating level set-based topology optimization with body-fitted mesh</h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span></p>
-                  <p class="pub__venue"><em>Top Webinar 23</em>, 20 December 2022.</p>
-                  <div class="pub__links">
-                    <a href="https://www.youtube.com/watch?v=xDKkd1SD0M8&amp;t=3757s" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>YouTube</a>
-                    <a href="https://topwebinar.weblog.tudelft.nl/webinar23/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Top Webinar</a>
-                  </div>
-                </div>
-              </li>
-            </ul>
-            <div class="empty-state" data-empty>
-              <strong>没有匹配的报告</strong>
-              请尝试其他关键词，或重置筛选条件。
+          <li class="pub" data-featured data-year="2022" data-first="1" data-role="first">
+            <span class="pub__num" aria-hidden="true">[19]</span>
+            <div class="pub__body">
+              <h4 class="pub__title">Optimum design and thermal modeling for 2D and 3D natural convection problems incorporating level set-based topology optimization with body-fitted mesh <span class="pub__badge">第一作者</span></h4>
+              <p class="pub__authors"><span class="me">Li, H.</span>, Kondoh, T., Jolivet, P., Furuta, K., Yamada, T., Zhu, B., Zhang, H., Izui, K., Nishiwaki, S.</p>
+              <p class="pub__venue"><em>International Journal for Numerical Methods in Engineering</em>, 123(9), 1954–1990 (2022).</p>
+              <div class="pub__links">
+                <a href="https://doi.org/10.1002/nme.6923" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1002/nme.6923</a>
+              </div>
             </div>
-          </div>
+          </li>
 
-          <!-- Conference papers -->
-          <div class="pub-panel" id="panel-conference" role="tabpanel" aria-labelledby="tab-conference" data-panel="conference" tabindex="0">
-            <p class="pub-panel__title">会议论文集收录 (10)</p>
-            <ul class="pub-list">
-              <li class="pub" data-year="2025" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[10]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Phasor-based dehomogenisation for microchannel cooling topology optimisation <span class="pub__badge">第一作者</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Jensen, P. D. L., Woldseth, R. V., Alexandersen, J.</p>
-                  <p class="pub__venue">In <em>Proceedings of the 24th Intersociety Conference on Thermal and Thermomechanical Phenomena in Electronic Systems (ITherm)</em>, Dallas, TX, USA, pp. 1–8. IEEE (2025).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1109/ITherm55376.2025.11235758" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1109/ITherm55376.2025.11235758</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2023" data-first="0">
-                <span class="pub__num" aria-hidden="true">[9]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization of drag minimization under a projected area constraint</h4>
-                  <p class="pub__authors">Umezawa, Y., Ishida, N., <span class="me">Li, H.</span>, Kondoh, T., Furuta, K., Lim, S., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue">In <em>Proceedings of the 33rd Design &amp; Systems Conference</em>, pp. 2401. JSME (2023).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1299/jsmedsd.2023.33.2401" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1299/jsmedsd.2023.33.2401</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2023" data-first="0">
-                <span class="pub__num" aria-hidden="true">[8]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization of fluid problems with a floating island exclusion constraint</h4>
-                  <p class="pub__authors">Sasaki, T., Kondoh, T., Ishida, N., <span class="me">Li, H.</span>, Furuta, K., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue">In <em>Proceedings of the Mechanical Engineering Congress</em>, pp. J122p–16. JSME (2023).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1299/jsmemecj.2023.J122p-16" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1299/jsmemecj.2023.J122p-16</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[7]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Multiscale topology optimization of coated structures with layer-wise graded lattice infill for maximum fundamental eigenfrequency</h4>
-                  <p class="pub__authors">Hu, T., Wang, Y., Zhang, H., <span class="me">Li, H.</span>, Ding, X., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue">In <em>Proceedings of the 32nd Design &amp; Systems Conference</em>, pp. 2110. JSME (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1299/jsmedsd.2022.32.2110" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1299/jsmedsd.2022.32.2110</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[6]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization of an air compressor mount based on harmonic analysis</h4>
-                  <p class="pub__authors">Bae, S., Nakayama, N., <span class="me">Li, H.</span>, Furuta, K., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue">In <em>Proceedings of the 32nd Design &amp; Systems Conference</em>, pp. 2108. JSME (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1299/jsmedsd.2022.32.2108" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1299/jsmedsd.2022.32.2108</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[5]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization of high resolution lattice structures using a PDE-filter <span class="pub__badge">第一作者</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Yu, M., Jolivet, P., Alexandersen, J., Nakayama, N., Ishida, N., Furuta, K., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue">In <em>Proceedings of the 32nd Design &amp; Systems Conference</em>, pp. 2105. JSME (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1299/jsmedsd.2022.32.2105" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1299/jsmedsd.2022.32.2105</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[4]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Level-set based topology optimization for a microfluidic static mixer with two flow modelings</h4>
-                  <p class="pub__authors">Ishida, N., <span class="me">Li, H.</span>, Kondoh, T., Furuta, K., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue">In <em>Proceedings of the Mechanical Engineering Congress</em>, pp. J012–16. JSME (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1299/jsmemecj.2022.J012-16" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1299/jsmemecj.2022.J012-16</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2022" data-first="0">
-                <span class="pub__num" aria-hidden="true">[3]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization to maximize eigenfrequencies of multi-material structures</h4>
-                  <p class="pub__authors">Nakayama, N., <span class="me">Li, H.</span>, Furuta, K., Nishiwaki, S., Izui, K.</p>
-                  <p class="pub__venue">In <em>Proceedings of the Mechanical Engineering Congress</em>, pp. J012–15. JSME (2022).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1299/jsmemecj.2022.J012-15" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1299/jsmemecj.2022.J012-15</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2018" data-first="1" data-role="first">
-                <span class="pub__num" aria-hidden="true">[2]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Experimental and numerical investigation of micro-fluid channel designed by topology optimization <span class="pub__badge">第一作者</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Pan, S., Ding, X., Jing, D., Xiong, M.</p>
-                  <p class="pub__venue">In <em>Technical Papers of the COMSOL Conference 2018 Shanghai</em> (2018).</p>
-                  <div class="pub__links">
-                    <a href="https://www.comsol.com/paper/micro-cooling-channel-heat-sinks-designed-by-topology-optimization-67511" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Technical paper</a>
-                  </div>
-                </div>
-              </li>
-
-              <li class="pub" data-year="2017" data-first="0">
-                <span class="pub__num" aria-hidden="true">[1]</span>
-                <div class="pub__body">
-                  <h4 class="pub__title">Design of microchannel heat sink using topology optimization for high power modules cooling</h4>
-                  <p class="pub__authors">Xu, L., <span class="me">Li, H.</span>, Ding, X., Liu, S.</p>
-                  <p class="pub__venue">In <em>Proceedings of the 18th International Conference on Electronic Packaging Technology (ICEPT)</em>, pp. 1092–1097. IEEE (2017).</p>
-                  <div class="pub__links">
-                    <a href="https://doi.org/10.1109/ICEPT.2017.8046632" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1109/ICEPT.2017.8046632</a>
-                  </div>
-                </div>
-              </li>
-            </ul>
-            <div class="empty-state" data-empty>
-              <strong>没有匹配的会议论文</strong>
-              请尝试其他关键词，或重置筛选条件。
+          <li class="pub" data-featured data-year="2022" data-first="1" data-role="first">
+            <span class="pub__num" aria-hidden="true">[15]</span>
+            <div class="pub__body">
+              <h4 class="pub__title">Three-dimensional topology optimization of a fluid–structure system using body-fitted mesh adaption based on the level-set method <span class="pub__badge">第一作者</span></h4>
+              <p class="pub__authors"><span class="me">Li, H.</span>, Kondoh, T., Jolivet, P., Furuta, K., Yamada, T., Zhu, B., Izui, K., Nishiwaki, S.</p>
+              <p class="pub__venue"><em>Applied Mathematical Modelling</em>, 101, 276–308 (2022).</p>
+              <div class="pub__links">
+                <a href="https://doi.org/10.1016/j.apm.2021.08.021" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.apm.2021.08.021</a>
+              </div>
             </div>
-          </div>
+          </li>
 
-          <!-- Talks -->
-          <div class="pub-panel" id="panel-talks" role="tabpanel" aria-labelledby="tab-talks" data-panel="talks" tabindex="0">
-            <p class="pub-panel__title">口头报告 (51)</p>
-            <div class="talk-year" data-group="2026">
-              <p class="talk-year__label">2026 · 5 次</p>
-              <ul>
-                <li class="talk" data-year="2026">
-                  <span class="talk__num" aria-hidden="true">[51]</span>
-                  <div>
-                    <p class="talk__title">Density-based topology optimization for turbulent flows with wall functions: a penalty method for enforcing multiple boundary conditions</p>
-                    <p class="talk__meta">Bayat, A., <span class="me">Li, H.</span>, Alexandersen, J. — <em>WCCM–ECCOMAS 2026</em>, Munich, Germany, 19–24 July 2026.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2026">
-                  <span class="talk__num" aria-hidden="true">[50]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization of turbulent flows using a parametric level-set method with implicit wall functions</p>
-                    <p class="talk__meta">Lei, H., Yao, S., Bayat, A., <span class="me">Li, H.</span>, Alexandersen, J. — <em>WCCM–ECCOMAS 2026</em>, Munich, Germany, 19–24 July 2026.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2026">
-                  <span class="talk__num" aria-hidden="true">[49]</span>
-                  <div>
-                    <p class="talk__title">Towards adaptive space-time finite element topology optimisation of unsteady-state heat conduction</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Alexandersen, J. — <em>WCCM–ECCOMAS 2026</em>, Munich, Germany, 19–24 July 2026.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2026">
-                  <span class="talk__num" aria-hidden="true">[48]</span>
-                  <div>
-                    <p class="talk__title">Towards faster topology optimisation of transient problems using space-time and parallel-in-time methods</p>
-                    <p class="talk__meta">Alexandersen, J., Appel, M., Nataj, S., <span class="me">Li, H.</span> — <em>IFAMO 2026</em>, Edinburgh, Scotland, UK, 1–3 July 2026.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2026">
-                  <span class="talk__num" aria-hidden="true">[47]</span>
-                  <div>
-                    <p class="talk__title">Towards turbulent topology optimization for high heat flux cooling with implicitly defined wall functions</p>
-                    <p class="talk__meta">Bayat, A., <span class="me">Li, H.</span>, Alexandersen, J. — <em>20th DCAMM Symposium</em>, Viborg, Denmark, 11–13 March 2026.</p>
-                  </div>
-                </li>
-              </ul>
+          <li class="pub" data-featured data-year="2019" data-first="1" data-role="first">
+            <span class="pub__num" aria-hidden="true">[5]</span>
+            <div class="pub__body">
+              <h4 class="pub__title">Optimal design and thermal modelling for liquid-cooled heat sink based on multi-objective topology optimization: an experimental and numerical study <span class="pub__badge">第一作者</span></h4>
+              <p class="pub__authors"><span class="me">Li, H.</span>, Ding, X., Meng, F., Jing, D., Xiong, M.</p>
+              <p class="pub__venue"><em>International Journal of Heat and Mass Transfer</em>, 144, 118638 (2019).</p>
+              <div class="pub__links">
+                <a href="https://doi.org/10.1016/j.ijheatmasstransfer.2019.118638" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.ijheatmasstransfer.2019.118638</a>
+              </div>
             </div>
+          </li>
+        </ul>
 
-            <div class="talk-year" data-group="2025">
-              <p class="talk-year__label">2025 · 6 次</p>
-              <ul>
-                <li class="talk" data-year="2025">
-                  <span class="talk__num" aria-hidden="true">[46]</span>
-                  <div>
-                    <p class="talk__title">Towards multi-scale thermal-fluid topology optimisation</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Jensen, P. D. L., Woldseth, R. V., Jolivet, P., Alexandersen, J. — <em>FreeFEM Days 2025</em>, Paris, France, 18–19 December 2025.</p>
-                    <p class="talk__links"><a href="https://www.youtube.com/watch?v=fa0zIeu8FGU" target="_blank" rel="noopener">YouTube</a></p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2025">
-                  <span class="talk__num" aria-hidden="true">[45]</span>
-                  <div>
-                    <p class="talk__title">Phasor-based dehomogenisation for microchannel cooling topology optimisation</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Jensen, P. D. L., Woldseth, R. V., Alexandersen, J. — <em>IEEE ITherm 2025</em>, Dallas, TX, USA, 27–30 May 2025.</p>
-                    <p class="talk__links"><a href="https://doi.org/10.1109/ITherm55376.2025.11235758" target="_blank" rel="noopener">DOI</a></p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2025">
-                  <span class="talk__num" aria-hidden="true">[44]</span>
-                  <div>
-                    <p class="talk__title">Topology optimisation of conformal cooling channels in injection moulding: a scaling strategy for approximating turbulent forced convection with laminar flow</p>
-                    <p class="talk__meta">Sun, Y., Dastidar, A. G., Agazzi, A., <span class="me">Li, H.</span>, Goff, R. L., Alexandersen, J. — <em>WCSMO-16</em>, Kobe, Japan, 18–23 May 2025.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2025">
-                  <span class="talk__num" aria-hidden="true">[43]</span>
-                  <div>
-                    <p class="talk__title">Towards homogenisation-based topology optimisation and dehomogenisation of convection-dominant heat transfer</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Alexandersen, J. — <em>WCSMO-16</em>, Kobe, Japan, 18–23 May 2025.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2025">
-                  <span class="talk__num" aria-hidden="true">[42]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization for the design of insulating shield on electroplating process using tertiary current distribution</p>
-                    <p class="talk__meta">Otomori, M., <span class="me">Li, H.</span>, Ishida, N., Izui, K., Nishiwaki, S. — <em>WCSMO-16</em>, Kobe, Japan, 18–23 May 2025.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2025">
-                  <span class="talk__num" aria-hidden="true">[41]</span>
-                  <div>
-                    <p class="talk__title">Towards topology optimisation of fluid problems with boundary slip conditions</p>
-                    <p class="talk__meta">Bayat, A., Sun, Y., <span class="me">Li, H.</span>, Alexandersen, J. — <em>WCSMO-16</em>, Kobe, Japan, 18–23 May 2025.</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="talk-year" data-group="2024">
-              <p class="talk-year__label">2024 · 3 次</p>
-              <ul>
-                <li class="talk" data-year="2024">
-                  <span class="talk__num" aria-hidden="true">[40]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization of coated structures infilled with multiple self-connected microstructures</p>
-                    <p class="talk__meta">Hu, T., Wang, Y., <span class="me">Li, H.</span>, Furuta, K., Izui, K., Nishiwaki, S. — <em>ICTAM 2024</em>, Daegu, Korea, 25–30 August 2024.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2024">
-                  <span class="talk__num" aria-hidden="true">[39]</span>
-                  <div>
-                    <p class="talk__title">Towards homogenisation-based topology optimisation of heat exchangers</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Jolivet, P., Alexandersen, J. — <em>ICTAM 2024</em>, Daegu, Korea, 25–30 August 2024.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2024">
-                  <span class="talk__num" aria-hidden="true">[38]</span>
-                  <div>
-                    <p class="talk__title">Towards homogenisation-based topology optimisation of heat exchangers</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Jolivet, P., Alexandersen, J. — <em>19th DCAMM Symposium</em>, Svendborg, Denmark, 6–8 March 2024.</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="talk-year" data-group="2023">
-              <p class="talk-year__label">2023 · 8 次</p>
-              <ul>
-                <li class="talk" data-year="2023">
-                  <span class="talk__num" aria-hidden="true">[37]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization of drag minimization under a projected area constraint</p>
-                    <p class="talk__meta">Umezawa, Y., Ishida, N., <span class="me">Li, H.</span>, Kondoh, T., Furuta, K., Lim, S., Izui, K., Nishiwaki, S. — <em>33rd Design &amp; Systems Conference</em>, Kanazawa, Japan, 19–21 September 2023.</p>
-                    <p class="talk__links"><a href="https://doi.org/10.1299/jsmedsd.2023.33.2401" target="_blank" rel="noopener">DOI</a></p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2023">
-                  <span class="talk__num" aria-hidden="true">[36]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization of fluid problems with a floating island exclusion constraint</p>
-                    <p class="talk__meta">Sasaki, T., Kondoh, T., Ishida, N., <span class="me">Li, H.</span>, Furuta, K., Izui, K., Nishiwaki, S. — <em>Mechanical Engineering Congress</em>, Tokyo, Japan, 3–6 September 2023.</p>
-                    <p class="talk__links"><a href="https://doi.org/10.1299/jsmemecj.2023.J122p-16" target="_blank" rel="noopener">DOI</a></p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2023">
-                  <span class="talk__num" aria-hidden="true">[35]</span>
-                  <div>
-                    <p class="talk__title">An easy-to-use and open-source framework for the density-based topology optimization of multiphysics systems written in FreeFEM–PETSc–ParMmg</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span> — <em>ICIAM 2023</em>, minisymposium “FreeFEM software package for finite element modeling of PDEs”, Tokyo, Japan, 20–25 August 2023.</p>
-                    <p class="talk__links"><a href="https://iciam2023.org/registered_data?id=01221" target="_blank" rel="noopener">Programme</a></p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2023">
-                  <span class="talk__num" aria-hidden="true">[34]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization for the design of three-dimensional fluid and thermal-fluid devices</p>
-                    <p class="talk__meta">Nishiwaki, S., <span class="me">Li, H.</span>, Kondoh, T., Furuta, K., Izui, K. — <em>Sim-AM 2023</em>, Munich, Germany, 26–28 July 2023.</p>
-                    <p class="talk__links"><a href="https://sim-am2023.cimne.com/event/contribution/fda10c2a-bf00-11ed-9760-000c29ddfc0c" target="_blank" rel="noopener">Contribution</a></p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2023">
-                  <span class="talk__num" aria-hidden="true">[33]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization of fluid devices in rotating flow using finite volume method</p>
-                    <p class="talk__meta">Sasaki, T., Furuta, K., Kondoh, T., <span class="me">Li, H.</span>, Hatakenaka, K., Kubo, A., Izui, K., Nishiwaki, S. — <em>WCSMO-15</em>, Cork, Ireland, 5–9 June 2023.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2023">
-                  <span class="talk__num" aria-hidden="true">[32]</span>
-                  <div>
-                    <p class="talk__title">A topology optimization method considering connectivity restriction based on fictitious physics approach</p>
-                    <p class="talk__meta">Furuta, K., Nakayama, H., Kondoh, T., <span class="me">Li, H.</span>, Izui, K., Nishiwaki, S. — <em>WCSMO-15</em>, Cork, Ireland, 5–9 June 2023.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2023">
-                  <span class="talk__num" aria-hidden="true">[31]</span>
-                  <div>
-                    <p class="talk__title">Concurrent multiscale topology optimization of coated structures infilled with layer-wise lattice microstructures for dynamic structural performance</p>
-                    <p class="talk__meta">Hu, T., Wang, Y., Zhang, H., <span class="me">Li, H.</span>, Furuta, K., Izui, K., Nishiwaki, S. — <em>WCSMO-15</em>, Cork, Ireland, 5–9 June 2023.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2023">
-                  <span class="talk__num" aria-hidden="true">[30]</span>
-                  <div>
-                    <p class="talk__title">A fully distributed framework for topology optimization of multiphysics systems using local mesh refinement</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Yu, M., Jolivet, P., Alexandersen, J., Furuta, K., Hu, T., Kondoh, T., Izui, K., Nishiwaki, S. — <em>WCSMO-15</em>, Cork, Ireland, 5–9 June 2023.</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="talk-year" data-group="2022">
-              <p class="talk-year__label">2022 · 19 次</p>
-              <ul>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[29]</span>
-                  <div>
-                    <p class="talk__title">Level-set based topology optimization of large-scale multiphysics systems incorporating mesh adaptation</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Zhang, H., Ding, X., Hu, T., Nakayama, N., Kondoh, T., Jolivet, P., Yamada, T., Nishiwaki, S. — <em>CCTAM 2021+1</em>, Chengdu, China, 5–10 November 2022.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[28]</span>
-                  <div>
-                    <p class="talk__title">Multi-material level set-based topology optimization for maximization of the fundamental eigenfrequency</p>
-                    <p class="talk__meta">Nakayama, N., <span class="me">Li, H.</span>, Jolivet, P., Furuta, K., Nishiwaki, S., Izui, K. — <em>USACM MFEM</em>, Berkeley, CA, USA, 25–27 September 2022.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[27]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization using level-set method for a microfluidic static mixer</p>
-                    <p class="talk__meta">Ishida, N., <span class="me">Li, H.</span>, Kondoh, T., Furuta, K., Izui, K., Nishiwaki, S. — <em>USACM MFEM</em>, Berkeley, CA, USA, 25–27 September 2022.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[26]</span>
-                  <div>
-                    <p class="talk__title">Multiscale topology optimization of coated structures with layer-wise graded lattice infill for maximum fundamental eigenfrequency</p>
-                    <p class="talk__meta">Hu, T., Wang, Y., Zhang, H., <span class="me">Li, H.</span>, Ding, X., Izui, K., Nishiwaki, S. — <em>32nd Design &amp; Systems Conference</em>, Okayama, Japan, 20–22 September 2022.</p>
-                    <p class="talk__links"><a href="https://doi.org/10.1299/jsmedsd.2022.32.2110" target="_blank" rel="noopener">DOI</a></p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[25]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization of an air compressor mount based on harmonic analysis</p>
-                    <p class="talk__meta">Bae, S., Nakayama, N., <span class="me">Li, H.</span>, Furuta, K., Izui, K., Nishiwaki, S. — <em>32nd Design &amp; Systems Conference</em>, Okayama, Japan, 20–22 September 2022.</p>
-                    <p class="talk__links"><a href="https://doi.org/10.1299/jsmedsd.2022.32.2108" target="_blank" rel="noopener">DOI</a></p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[24]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization of high resolution lattice structures using a PDE-filter</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Yu, M., Jolivet, P., Alexandersen, J., Nakayama, N., Ishida, N., Furuta, K., Izui, K., Nishiwaki, S. — <em>32nd Design &amp; Systems Conference</em>, Okayama, Japan, 20–22 September 2022.</p>
-                    <p class="talk__links"><a href="https://doi.org/10.1299/jsmedsd.2022.32.2105" target="_blank" rel="noopener">DOI</a></p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[23]</span>
-                  <div>
-                    <p class="talk__title">Large-scale level set-based topology optimization lattice structure using a PDE-filter</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Yu, M., Jolivet, P., Alexandersen, J., Kondoh, T., Furuta, K., Izui, K., Nishiwaki, S. — <em>JSIAM Annual Meeting</em>, Hokkaido, Japan, 8–10 September 2022.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[22]</span>
-                  <div>
-                    <p class="talk__title">Level-set based topology optimization for a microfluidic static mixer with two flow modelings</p>
-                    <p class="talk__meta">Ishida, N., <span class="me">Li, H.</span>, Kondoh, T., Furuta, K., Izui, K., Nishiwaki, S. — <em>Mechanical Engineering Congress</em>, Toyama, Japan, 11–14 September 2022.</p>
-                    <p class="talk__links"><a href="https://doi.org/10.1299/jsmemecj.2022.J012-16" target="_blank" rel="noopener">DOI</a></p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[21]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization to maximize eigenfrequencies of multi-material structures</p>
-                    <p class="talk__meta">Nakayama, N., <span class="me">Li, H.</span>, Furuta, K., Nishiwaki, S., Izui, K. — <em>Mechanical Engineering Congress</em>, Toyama, Japan, 11–14 September 2022.</p>
-                    <p class="talk__links"><a href="https://doi.org/10.1299/jsmemecj.2022.J012-15" target="_blank" rel="noopener">DOI</a></p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[20]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization for maximizing fracture resistance using crack phase-field and reaction–diffusion-based level-set approach</p>
-                    <p class="talk__meta">Miura, H., Han, J., <span class="me">Li, H.</span>, Furuta, K., Kondoh, T., Nishiwaki, S., Moriguchi, S., Terada, K. — <em>WCCM–APCOM 2022</em>, Yokohama, Japan, 31 July – 5 August 2022.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[19]</span>
-                  <div>
-                    <p class="talk__title">Multi-material topology optimization of an eigenfrequency problem</p>
-                    <p class="talk__meta">Nakayama, N., <span class="me">Li, H.</span>, Jolivet, P., Furuta, K., Nishiwaki, S., Izui, K. — <em>WCCM–APCOM 2022</em>, Yokohama, Japan, 31 July – 5 August 2022.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[18]</span>
-                  <div>
-                    <p class="talk__title">Level-set based topology optimization of a microfluidic mixing problem</p>
-                    <p class="talk__meta">Ishida, N., <span class="me">Li, H.</span>, Kondoh, T., Furuta, K., Izui, K., Nishiwaki, S. — <em>WCCM–APCOM 2022</em>, Yokohama, Japan, 31 July – 5 August 2022.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[17]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization of thermal fluid–structure systems</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Kondoh, T., Jolivet, P., Furuta, K., Zhang, H., Izui, K., Nishiwaki, S. — <em>WCCM–APCOM 2022</em>, Yokohama, Japan, 31 July – 5 August 2022.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[16]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization of biodegradable composite structures with tunable time-changeable stiffness</p>
-                    <p class="talk__meta">Zhang, H., Ding, X., <span class="me">Li, H.</span>, Xu, S., Duan, P., Xiong, W., Takezawa, A. — <em>WCCM–APCOM 2022</em>, Yokohama, Japan, 31 July – 5 August 2022.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[15]</span>
-                  <div>
-                    <p class="talk__title">Multi-material topology optimization of an eigenfrequency problem</p>
-                    <p class="talk__meta">Nakayama, N., <span class="me">Li, H.</span>, Jolivet, P., Furuta, K., Izui, K., Nishiwaki, S. — <em>ACSMO 2022</em>, Matsue, Japan, 22–26 May 2022.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[14]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization for biodegradable metal matrix composite structures with tunable time-changeable stiffness</p>
-                    <p class="talk__meta">Pan, S., Yu, M., <span class="me">Li, H.</span>, Li, Z., Ren, M., Shen, C. — <em>ACSMO 2022</em>, Matsue, Japan, 22–26 May 2022.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[13]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization for a static microfluid mixing problem based on the level-set method</p>
-                    <p class="talk__meta">Ishida, N., <span class="me">Li, H.</span>, Kondoh, T., Furuta, K., Izui, K., Nishiwaki, S. — <em>ACSMO 2022</em>, Matsue, Japan, 22–26 May 2022.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[12]</span>
-                  <div>
-                    <p class="talk__title">Topological design of coated structures with layer-wise graded lattice infill for the maximization of the fundamental eigenfrequency</p>
-                    <p class="talk__meta">Hu, T., Wang, Y., Zhang, H., <span class="me">Li, H.</span>, Ding, X., Izui, K., Nishiwaki, S. — <em>ACSMO 2022</em>, Matsue, Japan, 22–26 May 2022.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2022">
-                  <span class="talk__num" aria-hidden="true">[11]</span>
-                  <div>
-                    <p class="talk__title">Level-set based topology optimization of multi-physics systems incorporating mesh adaptation</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Kondoh, T., Jolivet, P., Furuta, K., Zhang, H., Yamada, T., Izui, K., Nishiwaki, S. — <em>ACSMO 2022</em>, Matsue, Japan, 22–26 May 2022.</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="talk-year" data-group="2021">
-              <p class="talk-year__label">2021 · 3 次</p>
-              <ul>
-                <li class="talk" data-year="2021">
-                  <span class="talk__num" aria-hidden="true">[10]</span>
-                  <div>
-                    <p class="talk__title">Topology optimization of a thermo-fluid system and an eigenfrequency problem</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Nakayama, N., Jolivet, P., Ishida, N., Wano, K., Kondoh, T., Furuta, K., Nishiwaki, S. — <em>FreeFEM Days 2021</em>, Paris, France, 8–10 December 2021.</p>
-                    <p class="talk__links">
-                      <a href="https://www.youtube.com/watch?v=kJrw5l9U4DA&amp;t=1242s" target="_blank" rel="noopener">YouTube</a>
-                      <a href="https://github.com/FreeFem/FreeFem-days/blob/master/2021/pdf/talk-HL.pdf" target="_blank" rel="noopener">Slides</a>
-                    </p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2021">
-                  <span class="talk__num" aria-hidden="true">[9]</span>
-                  <div>
-                    <p class="talk__title">Body-fitted topology optimization: a novel framework for optimal design and thermal modelling of full-scale 3D natural convection problems</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Kondoh, T., Jolivet, P., Wano, K., Furuta, K., Yamada, T., Zhang, H., Izui, K., Nishiwaki, S. — <em>JSIAM Annual Meeting</em>, online, Japan, 7–9 September 2021.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2021">
-                  <span class="talk__num" aria-hidden="true">[8]</span>
-                  <div>
-                    <p class="talk__title">Reaction–diffusion equation-based topology optimization: a novel framework for 2D and 3D thermal fluid–structure system design</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Kondoh, T., Jolivet, P., Furuta, K., Yamada, T., Izui, K., Nishiwaki, S. — <em>WCSMO-14</em>, online, Colorado, USA, 13–18 June 2021.</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="talk-year" data-group="2020">
-              <p class="talk-year__label">2020 · 4 次</p>
-              <ul>
-                <li class="talk" data-year="2020">
-                  <span class="talk__num" aria-hidden="true">[7]</span>
-                  <div>
-                    <p class="talk__title">Three-dimensional topology optimization of fluid–structure system based on the level-set method using body-fitted adaptive mesh refinement</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Yamada, T., Jolivet, P., Wano, K., Kondoh, T., Furuta, K., Izui, K., Nishiwaki, S. — <em>JSIAM Annual Meeting</em>, online, Japan, 18 December 2020.</p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2020">
-                  <span class="talk__num" aria-hidden="true">[6]</span>
-                  <div>
-                    <p class="talk__title">Reaction–diffusion equation-based topology optimization: 3D fluid–structure system design using FreeFEM–PETSc–Mmg</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Yamada, T., Jolivet, P., Wano, K., Kondoh, T., Izui, K., Nishiwaki, S. — <em>FreeFEM Days 2020</em>, online, Paris, France, 10–11 December 2020.</p>
-                    <p class="talk__links"><a href="https://www.youtube.com/watch?v=6NIZ0QI4RmY" target="_blank" rel="noopener">YouTube</a></p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2020">
-                  <span class="talk__num" aria-hidden="true">[5]</span>
-                  <div>
-                    <p class="talk__title">A fully parallel distributed 3D topology optimization framework using adaptive mesh refinement based on level-set method</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Furuta, K., Jolivet, P., Yamada, T., Izui, K., Nishiwaki, S. — <em>ACSMO 2020</em>, Seoul, Korea, 22–26 November 2020.</p>
-                    <p class="talk__links"><a href="https://www.youtube.com/watch?v=ZuqBhxcw53s" target="_blank" rel="noopener">YouTube</a></p>
-                  </div>
-                </li>
-                <li class="talk" data-year="2020">
-                  <span class="talk__num" aria-hidden="true">[4]</span>
-                  <div>
-                    <p class="talk__title">Structural topology optimization of fluid–structure problem using adaptive mesh and parallel computing</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Yamada, T., Jolivet, P., Izui, K., Nishiwaki, S. — <em>JSIAM Annual Meeting</em>, online, Japan, 8–10 September 2020.</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="talk-year" data-group="2019">
-              <p class="talk-year__label">2019 · 1 次</p>
-              <ul>
-                <li class="talk" data-year="2019">
-                  <span class="talk__num" aria-hidden="true">[3]</span>
-                  <div>
-                    <p class="talk__title">Optimal design and thermal modeling for liquid-cooled heat sink based on multi-objective topology optimization: an experimental and numerical study</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Ding, X., Hu, T. — <em>WCSMO-13</em>, Beijing, China, 20–24 May 2019.</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="talk-year" data-group="2018">
-              <p class="talk-year__label">2018 · 1 次</p>
-              <ul>
-                <li class="talk" data-year="2018">
-                  <span class="talk__num" aria-hidden="true">[2]</span>
-                  <div>
-                    <p class="talk__title">Experimental and numerical investigation of micro-fluid channel designed by topology optimization</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Pan, S., Ding, X., Jing, D., Xiong, M. — <em>COMSOL Conference 2018</em>, Shanghai, China, 1–2 November 2018.</p>
-                    <p class="talk__links"><a href="https://www.comsol.com/paper/micro-cooling-channel-heat-sinks-designed-by-topology-optimization-67511" target="_blank" rel="noopener">Technical paper</a></p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="talk-year" data-group="2017">
-              <p class="talk-year__label">2017 · 1 次</p>
-              <ul>
-                <li class="talk" data-year="2017">
-                  <span class="talk__num" aria-hidden="true">[1]</span>
-                  <div>
-                    <p class="talk__title">Design of microchannel heat sink using topology optimization for high power modules cooling</p>
-                    <p class="talk__meta">Xu, L., <span class="me">Li, H.</span>, Ding, X., Liu, S. — <em>18th ICEPT</em>, Harbin, China, 16–19 August 2017.</p>
-                    <p class="talk__links"><a href="https://doi.org/10.1109/ICEPT.2017.8046632" target="_blank" rel="noopener">DOI</a></p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="empty-state" data-empty>
-              <strong>没有匹配的报告</strong>
-              请尝试其他关键词，或重置筛选条件。
-            </div>
-          </div>
-        </div><!-- /.pub-panels -->
+        <p class="more-link"><a class="btn" href="publications/">查看全部成果与报告 <span aria-hidden="true">→</span></a></p>
       </section>
 
-      <!-- ========== 07 TEACHING ========== -->
+      <!-- ========== 06 TEACHING ========== -->
       <section class="section" id="teaching" aria-labelledby="teaching-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">07</span>
+            <span class="section__index" aria-hidden="true">06</span>
             <h2 class="section__title" id="teaching-title">教学与指导</h2>
           </div>
           <p class="section__note">课程、学生指导与竞赛</p>
@@ -2465,11 +846,11 @@
         </div>
       </section>
 
-      <!-- ========== 08 AWARDS ========== -->
+      <!-- ========== 07 AWARDS ========== -->
       <section class="section" id="awards" aria-labelledby="awards-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">08</span>
+            <span class="section__index" aria-hidden="true">07</span>
             <h2 class="section__title" id="awards-title">获奖情况</h2>
           </div>
           <p class="section__note">4 项奖励 · 1 项发明专利</p>
@@ -2551,11 +932,11 @@
         </div>
       </section>
 
-      <!-- ========== 09 SKILLS ========== -->
+      <!-- ========== 08 SKILLS ========== -->
       <section class="section" id="skills" aria-labelledby="skills-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">09</span>
+            <span class="section__index" aria-hidden="true">08</span>
             <h2 class="section__title" id="skills-title">科研能力</h2>
           </div>
           <p class="section__note">方法、软件与实验实践</p>
@@ -2610,11 +991,11 @@
         </div>
       </section>
 
-      <!-- ========== 10 SERVICE ========== -->
+      <!-- ========== 09 SERVICE ========== -->
       <section class="section" id="service" aria-labelledby="service-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">10</span>
+            <span class="section__index" aria-hidden="true">09</span>
             <h2 class="section__title" id="service-title">学术兼职</h2>
           </div>
           <p class="section__note">为 26 个期刊/会议审稿 76 篇</p>
@@ -2701,11 +1082,11 @@
         </div>
       </section>
 
-      <!-- ========== 11 COLLABORATIONS ========== -->
+      <!-- ========== 10 COLLABORATIONS ========== -->
       <section class="section" id="collaborations" aria-labelledby="collaborations-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">11</span>
+            <span class="section__index" aria-hidden="true">10</span>
             <h2 class="section__title" id="collaborations-title">国际合作</h2>
           </div>
           <p class="section__note">按姓氏字母排序</p>
@@ -2724,7 +1105,7 @@
           </article>
 
           <article class="collab" data-org="xjtu">
-            <span class="collab__avatar" aria-hidden="true">LC</span>
+            <img class="collab__avatar" src="../assets/media/collaborators/li-chen.jpg" alt="" width="38" height="38" loading="lazy" decoding="async">
             <div>
               <h3 class="collab__name"><a href="https://gr.xjtu.edu.cn/en/web/lichennht08" target="_blank" rel="noopener">Li Chen</a></h3>
               <p class="collab__role">西安交通大学教授</p>
@@ -2860,90 +1241,11 @@
         </div>
       </section>
 
-      <!-- ========== 12 HOBBIES ========== -->
-      <section class="section" id="hobbies" aria-labelledby="hobbies-title">
-        <div class="section__head">
-          <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">12</span>
-            <h2 class="section__title" id="hobbies-title">兴趣爱好</h2>
-          </div>
-          <p class="section__note">钢琴 · 旅行</p>
-        </div>
-
-        <div class="hobby" id="piano">
-          <h3 class="subhead">钢琴</h3>
-          <div class="piano-intro">
-            <p class="lead">我四岁开始学习钢琴。经过十年较为系统的半专业训练，我最终没有选择将其作为职业，但钢琴早已成为我生活中不可或缺的一部分。这段旅程带给我许多故事，也很愿意与大家分享其中的一些。</p>
-            <figure class="piano-item">
-                <a class="yt" href="https://www.youtube.com/watch?v=HIwpHL1ZsTg" data-yt="HIwpHL1ZsTg" data-title="肖邦：第二谐谑曲，Op. 31" aria-label="播放视频: 肖邦：第二谐谑曲，Op. 31" target="_blank" rel="noopener"><img src="../assets/media/hobbies/yt-HIwpHL1ZsTg.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
-                <figcaption><strong>肖邦</strong> · 第二谐谑曲，Op. 31 <span class="chip chip--accent">精选</span></figcaption>
-              </figure>
-          </div>
-          <div class="piano-group">
-            <h4 class="piano-group__title">海顿 · C 大调钢琴奏鸣曲，Hob. XVI:50 <span>3 个乐章</span></h4>
-            <div class="piano-grid">
-              <figure class="piano-item">
-                <a class="yt yt--small" href="https://www.youtube.com/watch?v=B3X6fgCiUC0" data-yt="B3X6fgCiUC0" data-title="海顿：C 大调钢琴奏鸣曲，Hob. XVI:50，第一乐章" aria-label="播放视频: 海顿：C 大调钢琴奏鸣曲，Hob. XVI:50，第一乐章" target="_blank" rel="noopener"><img src="../assets/media/hobbies/yt-B3X6fgCiUC0.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
-                <figcaption><strong>第一乐章</strong></figcaption>
-              </figure>
-              <figure class="piano-item">
-                <a class="yt yt--small" href="https://www.youtube.com/watch?v=M7gr_2V-lDU" data-yt="M7gr_2V-lDU" data-title="海顿：C 大调钢琴奏鸣曲，Hob. XVI:50，第二乐章" aria-label="播放视频: 海顿：C 大调钢琴奏鸣曲，Hob. XVI:50，第二乐章" target="_blank" rel="noopener"><img src="../assets/media/hobbies/yt-M7gr_2V-lDU.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
-                <figcaption><strong>第二乐章</strong></figcaption>
-              </figure>
-              <figure class="piano-item">
-                <a class="yt yt--small" href="https://www.youtube.com/watch?v=KME5XJrdkUQ" data-yt="KME5XJrdkUQ" data-title="海顿：C 大调钢琴奏鸣曲，Hob. XVI:50，第三乐章" aria-label="播放视频: 海顿：C 大调钢琴奏鸣曲，Hob. XVI:50，第三乐章" target="_blank" rel="noopener"><img src="../assets/media/hobbies/yt-KME5XJrdkUQ.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
-                <figcaption><strong>第三乐章</strong></figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="piano-group">
-            <h4 class="piano-group__title">舒伯特 · C 大调幻想曲，Op. 15, D 760 <span>3 个乐章</span></h4>
-            <div class="piano-grid">
-              <figure class="piano-item">
-                <a class="yt yt--small" href="https://www.youtube.com/watch?v=FZ9M8bagdZ4" data-yt="FZ9M8bagdZ4" data-title="舒伯特：C 大调幻想曲，Op. 15, D 760，第一乐章" aria-label="播放视频: 舒伯特：C 大调幻想曲，Op. 15, D 760，第一乐章" target="_blank" rel="noopener"><img src="../assets/media/hobbies/yt-FZ9M8bagdZ4.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
-                <figcaption><strong>第一乐章</strong></figcaption>
-              </figure>
-              <figure class="piano-item">
-                <a class="yt yt--small" href="https://www.youtube.com/watch?v=X9qhrhuk9lk" data-yt="X9qhrhuk9lk" data-title="舒伯特：C 大调幻想曲，Op. 15, D 760，第二乐章" aria-label="播放视频: 舒伯特：C 大调幻想曲，Op. 15, D 760，第二乐章" target="_blank" rel="noopener"><img src="../assets/media/hobbies/yt-X9qhrhuk9lk.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
-                <figcaption><strong>第二乐章</strong></figcaption>
-              </figure>
-              <figure class="piano-item">
-                <a class="yt yt--small" href="https://www.youtube.com/watch?v=zSFIJ_KPpYM" data-yt="zSFIJ_KPpYM" data-title="舒伯特：C 大调幻想曲，Op. 15, D 760，第四乐章" aria-label="播放视频: 舒伯特：C 大调幻想曲，Op. 15, D 760，第四乐章" target="_blank" rel="noopener"><img src="../assets/media/hobbies/yt-zSFIJ_KPpYM.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
-                <figcaption><strong>第四乐章</strong></figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-
-        <div class="hobby" id="travel">
-          <h3 class="subhead">旅行</h3>
-          <div class="travel">
-            <div class="globe" data-root="../">
-              <div class="globe__stage">
-                <canvas class="globe__canvas" width="460" height="460" tabindex="0" role="img" aria-label="地球仪上的每个标记代表一次旅行。可拖动或用方向键旋转，用加号和减号缩放；旁边的列表列出了全部旅行。"></canvas>
-              </div>
-              <p class="globe__hint" aria-hidden="true">拖动旋转 · 双击或点 + 放大 · 点击标记查看</p>
-            </div>
-            <div class="travel__text">
-              <p class="lead">我很感恩能有机会走遍世界各地。有些旅行是与家人和朋友同行，也有一些是我在出差、参加会议、科研访问或学术交流期间的独自旅程。每到一处，都让我更深入地理解不同文化，也结识到观点多元的人。我也希望能更多地探索自己的祖国中国。中国风景秀丽，发展前景广阔，我诚挚欢迎来自世界各地的朋友来中国走走看看，真的非常值得一来。</p>
-              <p class="travel__list-lead">每个标记都有一个页面，收录照片和一段小故事。</p>
-              <!-- homes:start (generated by tools/build_travel.py; do not edit by hand) -->
-              <!-- homes:end -->
-              <!-- trips:start (generated by tools/build_travel.py; do not edit by hand) -->
-              <ul class="trip-list">
-                <li class="trip-place" data-key="graz" data-lat="47.0707" data-lon="15.4395"><a class="trip-list__item" href="travel/2026-03-graz/" data-start="2026-03-27" data-end="2026-03-29" data-when="2026 年 3 月 27–29 日" data-teaser="一趟火车里经历雨、雪和晴天，一座大胆前卫的美术馆，山顶的风中日落，还有蓝天下的宫殿。" data-cover="../assets/media/travel/2026-03-graz/clock-tower-thumb.jpg"><img src="../assets/media/travel/2026-03-graz/clock-tower-thumb.jpg" alt="" width="640" height="425" loading="lazy" decoding="async"><span><span class="trip-list__place">格拉茨，奥地利</span><span class="trip-list__when">2026 年 3 月 27–29 日</span></span></a></li>
-              </ul>
-              <!-- trips:end -->
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========== 13 CONTACT ========== -->
+      <!-- ========== 11 CONTACT ========== -->
       <section class="section" id="contact" aria-labelledby="contact-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">13</span>
+            <span class="section__index" aria-hidden="true">11</span>
             <h2 class="section__title" id="contact-title">联系方式</h2>
           </div>
         </div>
@@ -3023,8 +1325,6 @@
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="../assets/js/globe.js" defer></script>
-<script src="../assets/js/timeline.js" defer></script>
 <script src="../assets/js/network.js" defer></script>
 <script src="../assets/js/app.js" defer></script>
 </body>

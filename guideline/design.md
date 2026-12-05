@@ -5,8 +5,8 @@ baseline. Treat them as constraints: a change that breaks one of them needs
 an explicit request from the owner.
 
 All values live in [`assets/css/style.css`](../assets/css/style.css). Every
-page (`index.html`, `zh/index.html` and the generated trip pages) shares that
-one stylesheet.
+page (the four pages in each language and the generated trip and home pages)
+shares that one stylesheet.
 
 ## 1. Principles
 
@@ -40,7 +40,7 @@ one stylesheet.
 | `--accent-soft` | `#e4f1ee` | `#122e29` | Accent chip background, hero glow |
 | `--accent-ink` | `#06443e` | `#a9ebdf` | Text on `--accent-soft` |
 | `--gold` | `#a97b2f` | `#d8ae6a` | Rare highlight only; do not use for text |
-| `--series-1` … `--series-6` | teal, gold, indigo, rose, green, violet | lighter versions | Travel timeline only: one colour per place (dots and arcs) |
+| `--series-1` … `--series-6` | teal, gold, indigo, rose, green, violet | lighter versions | Travel timeline only: one colour per place (tile frames and arcs) |
 | `--region-europe` / `--region-asia` / `--region-americas` | `--accent` / `--gold` / `#4f63b0` | same / same / `#97a6ea` | Collaboration logo cloud only: region labels |
 
 Rules:
@@ -119,12 +119,11 @@ Rules:
 
 | Width | What changes |
 | --- | --- |
-| ≤ 1140px | Nav links tighten and the brand subtitle hides |
 | ≤ 1060px | Single content column; the table of contents becomes the section rail (ticks on the left edge; hover, focus or tap shows the titles) |
-| ≤ 960px | Top nav collapses into the menu button |
+| ≤ 760px | The four page links collapse into the menu button |
 | ≤ 900px | Hero becomes one column, portrait hidden, stats become 2 × 2 |
 | ≤ 820px | Card, teaching, collaborator and contact grids become one column; research and piano grids drop to 2 columns; the travel globe stacks above its text |
-| ≤ 760px | Skill and peer-review grids become one column |
+| ≤ 760px | Skill and peer-review grids become one column (and the menu button, above) |
 | ≤ 700px | Metrics drop to 2 columns, section notes move under titles |
 | ≤ 640px | Narrower page gutters |
 | ≤ 620px | Entry date column stacks above the entry |
@@ -138,6 +137,25 @@ toasts) and `--shadow-lg` (portrait). Cards rise by `3px` on hover.
 
 ## 5. Components
 
+### Pages and navigation
+
+- **Header:** brand (links home), then `nav.site-nav` with the four pages:
+  Home · Research · Publications · Hobbies (首页 · 研究 · 成果 · 爱好). The
+  current page has `aria-current="page"` (accent colour and underline); trip
+  and home pages mark Hobbies. Then the language switch (to the same page in
+  the other language), the theme toggle and, on home and publications only,
+  the print button. Same links in the same order on every page (`make check`).
+- **Sidebar:** `aside.toc` lists the numbered sections of the current page
+  only, with scroll-spy; below 1060px it becomes the section rail.
+- **Home** opens with the full hero (portrait, stats). The research,
+  publications and hobbies pages open with a page head, `header.hero.hero--page`:
+  the hero's backdrop with an eyebrow (the old section note), the page title
+  as `h1.hero__name` (smaller) and an optional lead; no portrait or stats.
+- **Short list → full page:** 05 Selected publications ends with
+  `p.more-link > a.btn` to the publications page (hidden in print).
+
+### Component classes
+
 Use the existing component that fits; do not invent a new class for content
 that one of these can hold. See
 [workflow/editing-recipes.md](../workflow/editing-recipes.md) for copy-paste
@@ -145,7 +163,7 @@ markup.
 
 | Component | Class | Used for |
 | --- | --- | --- |
-| Section | `section.section#id` + `.section__head`, `.section__index`, `.section__title`, `.section__note` | Each numbered block (01–13) |
+| Section | `section.section#id` + `.section__head`, `.section__index`, `.section__title`, `.section__note` | Each numbered block of a page (home 01–11, research 01–05, publications 01–02, hobbies 01–02) |
 | Sub-head | `h3.subhead` | Sub-sections inside a section |
 | Entry | `.entry-list > article.entry` (`.entry__when`, `.entry__title`, `.entry__org`, `.entry__desc`, `ul.bullets`; optional `span.entry__logo > img` and `data-org`) | Positions, education, contributor grants, supervision, memberships |
 | Card | `.card-grid--2/3 > article.card` (`.card__kicker`, `.card__title`, `.card__text`, `.card__amount`, `.card__foot`; `.card--media` + `a.card__media > img` for a 16:9 lead photo) | Profile highlights, PI grants, awards, philosophy notes |
@@ -159,11 +177,11 @@ markup.
 | Stats / metrics | `.stats > .stat[data-count]`, `.metrics > .metric` | Hero counters, bibliometrics |
 | Journal grid | `ul.journal-grid[data-covers] > li[data-journal or data-tile]` + `span.count`; `app.js` adds `.journal-grid--covers` and `span.journal__cover` on wide screens | Peer-review counts and cover wall |
 | Contact | `.contact-card`, `.contact-list` | Contact section |
-| Research theme | `.research-theme` (`h3.subhead`, `.research-theme__lead`, `.project-grid`) | A research line in `#research` |
+| Research theme | `section.section` (`h2` theme title, `.research-theme__lead`, `.project-grid`) | A research line on the research page |
 | Project card | `article.project` (`button.project__media[data-video]`, `.project__count`, `.project__meta`, `.project__title`, `.project__text`, `.project__links`, `template.project__more`) | One research project; 16:10 media box, `object-fit: contain` on `--surface-2` |
 | Media dialog | `dialog.media-dialog#mediaDialog` (`.media-grid`, `.media-dialog__text`, `.media-dialog__meta`; `--photo` modifier) | Project media and trip photos; one per page, filled by `app.js` |
 | Piano | `.piano-intro`, `.piano-group`, `.piano-grid > figure.piano-item > a.yt[data-yt]` (`.yt--small`, `.yt__play`) | YouTube tiles, 16:9 |
-| Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom`, `.globe__tip`, `.globe__legend` (added by `globe.js`), `.globe__card` (`--list`, `--visits`, `.globe__card-list`), `div.homes > ul.home-list > li > a.home-card`, `ul.trip-list > li.trip-place > a.trip-list__item` (+ `ul.trip-list__visits` for repeat visits), `.timeline` (added by `timeline.js`) | Globe, home cards, trip list and timeline in `#hobbies` |
+| Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom`, `.globe__tip`, `.globe__legend` (added by `globe.js`), `.globe__card` (`--list`, `--visits`, `.globe__card-list`), `div.homes > ul.home-list > li > a.home-card`, `ul.trip-list > li.trip-place > a.trip-list__item` (+ `ul.trip-list__visits` for repeat visits), `.timeline` (added by `timeline.js`) | Globe, home cards, trip list and timeline in `#travel` on the hobbies page |
 | Trip / home page | `.trip-main`, `.trip-back`, `.trip-head` (`.trip-kicker`, `.trip-title`, `.trip-teaser`), `.trip-cover`, `article.story`, `.photo-grid` (`--single`), `nav.trip-related` (`.trip-related__list` chips, `.trip-related__home`) | Generated `travel/<slug>/` and `places/<key>/` pages; 760px reading column, 1000px cover |
 
 ### Travel globe
@@ -229,27 +247,40 @@ list, without a library:
 
 - **Look:** a `--surface` card with `--radius`. Top row: year chips
   ("All years", then newest year first; the pressed chip in accent-soft) and
-  the + / − zoom buttons. Below, a 96px viewport (76px when there is no home
-  yet): home bands in a gold tint with the city name (kept in view while the
-  band runs past the left edge), the trip dots (12px, coloured by place with
-  `--series-*`, white ring), faint arcs joining visits to the same place, and
-  the axis with a tick per year (labels every year, every second year when
-  narrow; month ticks and initials when zoomed in). A small hint sits
+  the + / − zoom buttons. Below, the viewport (about 110px, 136px once a home
+  exists; a little less on phones): home bands in a gold tint with the city
+  name (kept in view while the band runs past the left edge), the trips as
+  rounded photo tiles standing on the axis (the trip's cover thumbnail,
+  26px, 22px ≤ 620px, radius 24%, a 1.5px frame in the place's `--series-*`
+  colour; a plain tile in that colour when there is no cover), faint arcs
+  joining the tops of tiles of the same place, and the axis with a tick per
+  year (labels every year, every second year when narrow; month ticks and
+  initials when zoomed in). Tiles closer than a tile's width (the same month,
+  a far zoom) sit side by side, centred on their dates. A small hint sits
   bottom-right (hidden on touch screens and ≤ 620px).
+- **Dock magnification:** as the pointer moves over the strip, each tile
+  grows upward from the axis to `1 + (S − 1)·cos²(π/2 · d/R)` (S = 2.3,
+  R = 120px, 90px ≤ 620px; d = distance to the pointer), and neighbours move
+  aside only as far as needed to keep a 4px gap (order kept). Transforms only,
+  one `requestAnimationFrame` per change; the strip eases back when the
+  pointer leaves. Keyboard focus magnifies the focused tile; a pin hovered on
+  the globe magnifies that place's latest tile. On touch screens the first
+  tap magnifies a tile and shows its tooltip, the second opens it.
 - **Interaction:** drag or swipe to scroll; Ctrl/⌘ + wheel, pinch or + / −
   zoom between the whole range and about 18 months; a sideways trackpad swipe
-  scrolls; a plain wheel scrolls the page. Hover or focus a dot: tooltip
+  scrolls; a plain wheel scrolls the page. Hover or focus a tile: tooltip
   (place, dates, teaser) and the globe turns to that pin. Hovering a globe pin
-  highlights that place's dots and arc and dims the rest. Arrow keys move
-  between dots; Enter or a click opens the trip page. A year chip zooms to
-  that year and filters the trip list and the dots to it; "All years" resets.
+  highlights that place's tiles and arc and dims the rest. Arrow keys move
+  between tiles; Enter or a click opens the trip page. A year chip zooms to
+  that year and filters the trip list and the tiles to it; "All years" resets.
 - **Fallback:** without JavaScript the strip is absent. Hidden in print.
-  Reduced motion: no scrolling animation.
+  Reduced motion: the magnification follows the pointer without easing; no
+  scrolling animation.
 
 ### Collaboration logo cloud
 
 `assets/js/network.js` draws a cloud of organisation logos above the
-collaborator cards in section 11, as plain HTML buttons without a library:
+collaborator cards in home section 10, as plain HTML buttons without a library:
 
 - **Data:** the page is the source. Every element with `data-org="<id>"`
   (Professional experience and Education entries, collaborator cards,
@@ -351,7 +382,8 @@ re-rendering when the name, role, affiliation or portrait changes.
 
 ## 7. Print (A4)
 
-The `@media print` block turns either page into a clean paper CV:
+The `@media print` block turns the home and publications pages into a clean
+paper CV:
 
 - white background, black ink, accent kept for links
 - `9.2pt` body text, `14mm × 15mm` margins
@@ -359,16 +391,17 @@ The `@media print` block turns either page into a clean paper CV:
 - every publication panel expanded
 - the hero counters show their final values
 
-Research (02) and Hobbies (12) are web-only and hidden in print, together with
-their TOC entries and the media dialog, so the A4 print stays the paper CV.
-Trip pages print as text plus photos (three per row).
+The research and hobbies pages are web-only (`make print` skips them); the
+media dialog and the "All publications" link are hidden in print. Trip pages
+print as text plus photos (three per row).
 
 Check `make print` after layout changes. The print-only contact line
 (`.print-contact`) must follow the privacy rules (no phone number).
 
 ## 8. Accessibility
 
-- Keep the skip link, the semantic heading order (h1 → h2 per section → h3/h4)
+- Keep the skip link, one `h1` per page (the hero name or the page title), the
+  semantic heading order (h1 → h2 per section → h3/h4)
   and `aria-labelledby` on every section.
 - Publication tabs follow the ARIA tabs pattern: arrow keys, Home and End.
   Keep the `role`, `aria-selected` and `aria-controls` attributes in step when

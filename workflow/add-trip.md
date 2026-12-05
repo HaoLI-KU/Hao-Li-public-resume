@@ -1,8 +1,8 @@
 # Adding a trip
 
 A trip is a visit to a place: a page in each language (`travel/<slug>/` and
-`zh/travel/<slug>/`), a dot on the travel timeline, and a pin on the travel
-globe (section 12 Hobbies). A place visited more than once keeps **one** pin
+`zh/travel/<slug>/`), a photo tile on the travel timeline, and a pin on the
+travel globe (Travel on the hobbies page, `hobbies/#travel`). A place visited more than once keeps **one** pin
 and one list item, with every visit listed under it. Everything is generated
 by `make travel` from one folder per visit, `content/travel/<slug>/`.
 
@@ -77,7 +77,7 @@ the house pin ([add-home.md](add-home.md)).
 9. **Check:** `make check` (also fails on leftover EXIF/GPS and on tracked
    inbox files), then `make serve` and look at `/travel/<slug>/`,
    `/zh/travel/<slug>/`, the globe (pin, preview or visits card, list item)
-   and the timeline under it (dot, tooltip, year chip), in light and dark,
+   and the timeline under it (photo tile, magnification, tooltip, year chip), in light and dark,
    desktop and phone width.
 10. ⏸ **Checkpoint 3: rendered pages.** Send the owner the local URLs or
     screenshots.

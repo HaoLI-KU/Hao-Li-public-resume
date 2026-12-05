@@ -4,14 +4,17 @@
 Run from anywhere:  python3 tools/check_site.py
 or via the Makefile: make check
 
-Checks, per page (the two main pages and every travel/<slug>/ page in both
-languages): tag balance, duplicate ids, local links and assets (href, src,
+Checks, per page (the eight main pages, i.e. home, research, publications and
+hobbies in both languages, and every trip and home page): tag balance, duplicate ids, local links and assets (href, src,
 srcset, poster, data-video, data-full, data-cover), anchors on this and other
 pages, scroll-spy targets, image alt text, <video> attributes, head metadata,
 and the privacy rules in guideline/privacy.md (no phone number on any page).
 
-Site-wide: EN/ZH parity (sections, publication tabs, trip pages and their
-photos), first/corresponding flags against the LaTeX `% role:` tags (when
+Site-wide: EN/ZH parity per page pair (sections, publication tabs, trip pages
+and their photos), the same four-page header navigation on every page with the
+right current page, language switches that land on the counterpart page,
+featured publications on the home page identical to the full list,
+first/corresponding flags against the LaTeX `% role:` tags (when
 ../LI-Hao-Resume is present), no metadata (EXIF/GPS) in any JPEG under assets/media/, no inbox
 originals tracked by git, and media size budgets (warnings).
 """
@@ -31,7 +34,12 @@ VOID = {
     "link", "meta", "param", "source", "track", "wbr",
 }
 
-MAIN_PAGES = ["index.html", "zh/index.html"]
+# The site's pages, as folders below the root ("" is the home page); each exists in
+# English and, under zh/, in Chinese. The header navigation links exactly these.
+SITE_PAGES = ["", "research/", "publications/", "hobbies/"]
+EN_MAIN = [f"{p}index.html" for p in SITE_PAGES]
+ZH_MAIN = [f"zh/{p}index.html" for p in SITE_PAGES]
+MAIN_PAGES = EN_MAIN + ZH_MAIN
 
 
 def _pages(pattern: str) -> list[str]:
@@ -55,9 +63,7 @@ TRIP_BUDGET = 4
 HOME_BUDGET = 6
 LAND_BUDGET_KB = 150      # all assets/data/globe-land*.json together
 
-REQUIRED = [
-    "index.html",
-    "zh/index.html",
+REQUIRED = MAIN_PAGES + [
     "assets/css/style.css",
     "assets/js/app.js",
     "assets/js/globe.js",
@@ -294,13 +300,59 @@ def main() -> int:
     results = {rel: check_page(rel, errors, warnings) for rel in PAGES}
     pages = {rel: results[rel][0] for rel in MAIN_PAGES}
 
-    # Both languages must expose the same sections and navigation targets.
-    ids = {rel: re.findall(r'<section[^>]*\bid="([^"]+)"', html) for rel, html in pages.items()}
-    if len(set(map(tuple, ids.values()))) > 1:
-        errors.append(f"section ids differ between pages: {ids}")
-    tabs = {rel: re.findall(r'data-tab="([^"]+)"', html) for rel, html in pages.items()}
-    if len(set(map(tuple, tabs.values()))) > 1:
-        errors.append(f"publication tabs differ between pages: {tabs}")
+    # Each page and its Chinese counterpart expose the same sections and publication tabs.
+    for en, zh in zip(EN_MAIN, ZH_MAIN):
+        for pattern, label in ((r'<section[^>]*\bid="([^"]+)"', "section ids"),
+                               (r'data-tab="([^"]+)"', "publication tabs"),
+                               (r'data-org="([^"]+)"', "data-org tags")):
+            a, b = re.findall(pattern, pages[en]), re.findall(pattern, pages[zh])
+            if a != b:
+                errors.append(f"{label} differ between {en} and {zh}: {a} vs {b}")
+
+    # Header: every page links the four pages of its language in the same order, marks
+    # the current one (trip and home pages belong to Hobbies), and its language switch
+    # opens the same page in the other language.
+    for rel, result in results.items():
+        html = result[0] if result else ""
+        zh = rel.startswith("zh/")
+        page_dir = (ROOT / rel).parent
+        nav = re.search(r'<nav class="site-nav"[^>]*>(.*?)</nav>', html, re.S)
+        links = re.findall(r'<a href="([^"]+)"( aria-current="page")?>', nav.group(1)) if nav else []
+        expected = [(ROOT / "zh" / p if zh else ROOT / p).resolve() for p in SITE_PAGES]
+        targets = [(page_dir / href).resolve() for href, _ in links]
+        if targets != expected:
+            errors.append(f"{rel}: header navigation must link {['zh/' * zh + p or '/' for p in SITE_PAGES]}")
+            continue
+        own = rel[3:] if zh else rel
+        current = own[:-len("index.html")] if own in EN_MAIN else "hobbies/"
+        marked = [SITE_PAGES[i] for i, (_, cur) in enumerate(links) if cur]
+        if marked != [current]:
+            errors.append(f"{rel}: header navigation must mark {current or 'home'} as aria-current")
+        switch = re.search(r'<a class="icon-btn lang-switch" href="([^"]+)"', html)
+        other = (ROOT / own) if zh else (ROOT / "zh" / rel)
+        if not switch or (page_dir / switch.group(1) / "index.html").resolve() != other.resolve():
+            errors.append(f"{rel}: language switch must open {other.relative_to(ROOT)}")
+    labels = {}
+    for rel in PAGES:
+        nav = re.search(r'<nav class="site-nav"[^>]*>(.*?)</nav>', results[rel][0] if results[rel] else "", re.S)
+        labels.setdefault(rel.startswith("zh/"), set()).add(tuple(re.findall(r">([^<]+)</a>", nav.group(1))) if nav else ())
+    for zh, seen in labels.items():
+        if len(seen) > 1:
+            errors.append(f"header navigation labels differ between {'Chinese' if zh else 'English'} pages: {sorted(seen)}")
+
+    # Featured publications on a home page are copies of items on its publications page.
+    for home, pubs in (("index.html", "publications/index.html"), ("zh/index.html", "zh/publications/index.html")):
+        def norm(item: str) -> str:
+            return re.sub(r"\s+", " ", item.replace(" data-featured", "")).strip()
+        full = {norm(m) for m in re.findall(r'<li class="pub".*?</li>', pages[pubs], re.S)}
+        featured = re.findall(r'<li class="pub" data-featured.*?</li>', pages[home], re.S)
+        for item in featured:
+            if norm(item) not in full:
+                num = re.search(r"\[(\d+)\]", item)
+                errors.append(f"{home}: featured publication [{num.group(1) if num else '?'}] differs from "
+                              f"{pubs} (copy it again)")
+        if not 3 <= len(featured) <= 10:
+            errors.append(f"{home}: {len(featured)} featured publications (expected 5-8)")
 
     # First/corresponding flags follow the LaTeX `% role:` tags.
     if LATEX_EN.is_file():
@@ -331,7 +383,7 @@ def main() -> int:
                 errors.append(f"{rel}: data-journal=\"{cover}\" has no assets/media/journals/{cover}.{ext}")
 
     # Collaboration network: every data-org id is in orgs.json, every logo file exists,
-    # and both pages tag the same organisations in the same order.
+    # and each page tags the same organisations as its Chinese counterpart.
     try:
         orgs = {o["id"]: o for o in json.loads((ROOT / "assets/data/orgs.json").read_text(encoding="utf-8"))["orgs"]}
     except (OSError, ValueError, KeyError) as exc:
@@ -343,12 +395,9 @@ def main() -> int:
                 errors.append(f"assets/data/orgs.json: '{org.get('id')}' has no {key}")
         if org.get("logo") and not (ROOT / "assets/media/logos" / org["logo"]).is_file():
             errors.append(f"assets/data/orgs.json: logo {org['logo']} not in assets/media/logos/")
-    tagged = {rel: re.findall(r'data-org="([^"]+)"', html) for rel, html in pages.items()}
-    for rel, ids_ in tagged.items():
-        for org_id in sorted(set(ids_) - set(orgs)):
+    for rel, html in pages.items():
+        for org_id in sorted(set(re.findall(r'data-org="([^"]+)"', html)) - set(orgs)):
             errors.append(f"{rel}: data-org=\"{org_id}\" is not in assets/data/orgs.json")
-    if len(set(map(tuple, tagged.values()))) > 1:
-        errors.append("data-org tags differ between the English and Chinese pages")
     # Entry logos: class logo--mono exactly when orgs.json says "mono": true (white in the dark theme).
     by_logo = {o["logo"]: o for o in orgs.values() if o.get("logo")}
     for rel, html in pages.items():
@@ -432,7 +481,7 @@ def main() -> int:
             print(f"  - {item}")
         return 1
 
-    print(f"✓ {len(PAGES)} pages ({len(TRIP_PAGES)} trip(s) and {len(HOME_PAGES)} home(s) × 2 languages) "
+    print(f"✓ {len(PAGES)} pages ({len(MAIN_PAGES)} main pages, {len(TRIP_PAGES)} trip(s) and {len(HOME_PAGES)} home(s) × 2 languages) "
           f"— all local links and anchors resolve, privacy checks pass")
     if warnings:
         print(f"  {len(warnings)} warning(s):")

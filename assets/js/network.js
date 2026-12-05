@@ -1,5 +1,5 @@
 /*
- * Collaboration logo cloud (section 11, International Collaborations).
+ * Collaboration logo cloud (home section 10, International Collaborations).
  *
  * Every organisation Hao Li has worked, studied or collaborated with appears
  * as its own logo, in its own shape and colours, floating gently in three

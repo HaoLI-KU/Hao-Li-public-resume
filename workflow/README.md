@@ -41,11 +41,11 @@ Rules for the agent:
 
 | File | Job |
 | --- | --- |
-| [update-from-latex.md](update-from-latex.md) | The LaTeX CV changed: diff → both pages → counts → PDFs |
+| [update-from-latex.md](update-from-latex.md) | The LaTeX CV changed: diff → home and publications pages (EN + ZH) → counts → PDFs |
 | [add-trip.md](add-trip.md) | A new trip: photos + Chinese draft → polished story in Chinese and English → trip pages + globe pin |
 | [add-home.md](add-home.md) | A place the owner lived in: photos + story → home page, home card, house pin and timeline band |
-| [add-research.md](add-research.md) | A new research outcome: animations → research card + details dialog on both pages |
-| [add-piano-video.md](add-piano-video.md) | A new YouTube performance → piano tile on both pages |
+| [add-research.md](add-research.md) | A new research outcome: animations → research card + details dialog on both research pages |
+| [add-piano-video.md](add-piano-video.md) | A new YouTube performance → piano tile on both hobbies pages |
 | [update-images.md](update-images.md) | Logos, journal covers, award photos, portraits: official source → prepared file → owner approval → published, log updated |
 | [editing-recipes.md](editing-recipes.md) | Copy-paste markup for every component, the `trip.json` and `place.json` schemas and the story Markdown subset |
 

@@ -49,7 +49,7 @@ awards 0.6 MB, collaborators 0.4 MB.
 
 **One-colour logos.** If a logo is a single colour (all black, all navy, …),
 set `"mono": true` for it in `assets/data/orgs.json` and add
-`class="logo--mono"` to its `<img>` in every entry on both pages
+`class="logo--mono"` to its `<img>` in every entry on both home pages
 (`make check` compares the two). In the dark theme these logos are shown
 white; multicolour logos keep their colours with a soft glow.
 

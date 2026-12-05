@@ -1,6 +1,7 @@
 # Adding a piano video
 
-The Piano block in section 12 Hobbies shows YouTube performances as tiles.
+The Piano section of the hobbies page (`hobbies/index.html`,
+`zh/hobbies/index.html`) shows YouTube performances as tiles.
 Nothing is loaded from YouTube until a visitor presses play: the tile shows a
 self-hosted thumbnail and swaps in a `youtube-nocookie.com` player on click.
 

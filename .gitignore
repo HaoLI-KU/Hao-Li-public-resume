@@ -5,8 +5,7 @@ dist/
 # (the published PDFs in assets/files/ are tracked).
 /CV_HaoLi_EN.pdf
 /CV_HaoLi_CN.pdf
-/CV_HaoLi_web_print.pdf
-/CV_HaoLi_web_print_zh.pdf
+/CV_HaoLi_web_print*.pdf
 # Raw material for the showcase sections: drafts and original photos/GIFs
 # (originals may carry EXIF/GPS). Only processed copies in assets/media/ are published.
 content/research/inbox/

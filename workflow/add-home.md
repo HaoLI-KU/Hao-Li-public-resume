@@ -1,7 +1,7 @@
 # Adding a home
 
 A home is a city the owner has lived in for a long time (for example Odense,
-Kyoto, Shanghai). It appears inside Travel (section 12 Hobbies) as:
+Kyoto, Shanghai). It appears in Travel on the hobbies page (`hobbies/#travel`) as:
 
 - a page in each language, `places/<key>/` and `zh/places/<key>/`;
 - a card in the **"Places I've called home"** row above the trip list;

@@ -24,8 +24,8 @@ PDF_DEST := assets/files/CV_HaoLi_EN.pdf
 PDF_CN_SRC ?= $(SITE)/CV_HaoLi_CN.pdf
 PDF_CN_ALT := $(PRIVATE)/CV_CN/CV_HaoLi_CN.pdf
 PDF_CN_DEST := assets/files/CV_HaoLi_CN.pdf
-PRINT_PDF := CV_HaoLi_web_print.pdf
-PRINT_PDF_ZH := CV_HaoLi_web_print_zh.pdf
+# Print previews: home and publications pages (research and hobbies are web-only).
+PRINT_PAGES := index.html publications/index.html zh/index.html zh/publications/index.html
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 SITE_URL ?= http://localhost:$(PORT)
 MSG ?= Update web CV
@@ -45,7 +45,7 @@ help:
 	@echo "  make tex-cn     Compile the Chinese LaTeX CV (XeLaTeX) and sync the PDF"
 	@echo "  make travel     Build trip pages + trip list from content/travel/ (photos via ImageMagick)"
 	@echo "  make globe      Rebuild the globe's land dots (assets/data/globe-land*.json)"
-	@echo "  make print      Render A4 print-to-PDF previews of both pages"
+	@echo "  make print      Render A4 print-to-PDF previews of the home and publications pages"
 	@echo "  make og-card    Render assets/img/og-card.png from tools/og-card.html"
 	@echo "  make clean      Remove caches and generated files"
 	@echo "  make package    Create dist/web-cv.zip for drag-and-drop hosting"
@@ -110,15 +110,16 @@ globe:
 	@$(PYTHON) tools/build_globe.py
 
 print:
-	@for page in index.html zh/index.html; do \
-		out="$(PRINT_PDF)"; [ "$$page" = "zh/index.html" ] && out="$(PRINT_PDF_ZH)"; \
+	@for page in $(PRINT_PAGES); do \
+		name=$$(dirname "$$page" | sed 's|^\.$$||; s|/|_|g'); \
+		out="CV_HaoLi_web_print$${name:+_$$name}.pdf"; \
 		"$(CHROME)" --headless=new --no-sandbox --disable-gpu \
 			--disable-crash-reporter --disable-breakpad --no-first-run \
 			--user-data-dir="$${TMPDIR:-/tmp}/cv-print-profile" \
 			--no-pdf-header-footer --virtual-time-budget=10000 \
 			--print-to-pdf="$$out" "file://$(SITE)/$$page" 2>/dev/null; \
 	done
-	@echo "✓ Print previews: $(PRINT_PDF), $(PRINT_PDF_ZH)"
+	@echo "✓ Print previews: CV_HaoLi_web_print*.pdf"
 
 # Social-sharing card (1200 x 630). The template has no metrics, so re-run this
 # only when the name, role, affiliation or portrait changes.
@@ -132,12 +133,13 @@ og-card:
 clean:
 	@find . -name '.DS_Store' -delete
 	@rm -rf __pycache__ tools/__pycache__ .cache dist
-	@rm -f "$(PRINT_PDF)" "$(PRINT_PDF_ZH)"
+	@rm -f CV_HaoLi_web_print*.pdf
 	@echo "✓ Cleaned caches and generated files"
 
 package: clean
 	@mkdir -p dist
-	@zip -qr dist/web-cv.zip index.html zh travel assets .nojekyll LICENSE -x '*.DS_Store'
+	@zip -qr dist/web-cv.zip index.html research publications hobbies zh travel \
+		$$(ls -d places 2>/dev/null) assets .nojekyll LICENSE -x '*.DS_Store'
 	@echo "✓ dist/web-cv.zip"
 
 deploy: check

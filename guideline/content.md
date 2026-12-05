@@ -2,33 +2,34 @@
 
 ## 1. Source of truth
 
-The site has three content sources. Each section has exactly one:
+The site has four pages per language (home, research, publications, hobbies;
+Chinese under `zh/`) and three content sources. Each section has exactly one:
 
 | Content | Source | Workflow |
 | --- | --- | --- |
-| Hero, CV sections 01, 03–11, 13 Contact, both PDFs | The LaTeX CV (this chapter) | [update-from-latex.md](../workflow/update-from-latex.md) |
-| 02 Research (animations, project texts) | The owner's public Notion page, or media and text the owner supplies | [add-research.md](../workflow/add-research.md) |
-| 12 Hobbies: piano videos | The owner's YouTube links | [add-piano-video.md](../workflow/add-piano-video.md) |
-| 12 Hobbies: travel globe and trip pages | `content/travel/<slug>/`, written from the owner's drafts and photos | [add-trip.md](../workflow/add-trip.md) |
-| 12 Hobbies: homes (cities lived in) | `content/places/<key>/`, from the owner's drafts and photos; years and role checked against the CV | [add-home.md](../workflow/add-home.md) |
+| Home page (hero, 01–11, including 05 Selected publications), publications page, both PDFs | The LaTeX CV (this chapter) | [update-from-latex.md](../workflow/update-from-latex.md) |
+| Research page (animations, project texts) | The owner's public Notion page, or media and text the owner supplies | [add-research.md](../workflow/add-research.md) |
+| Hobbies page: piano videos | The owner's YouTube links | [add-piano-video.md](../workflow/add-piano-video.md) |
+| Hobbies page: travel globe and trip pages | `content/travel/<slug>/`, written from the owner's drafts and photos | [add-trip.md](../workflow/add-trip.md) |
+| Hobbies page: homes (cities lived in) | `content/places/<key>/`, from the owner's drafts and photos; years and role checked against the CV | [add-home.md](../workflow/add-home.md) |
 
-The showcase sections (02, 12) follow [§7](#7-showcase-sections-research-and-hobbies).
+The showcase pages (research, hobbies) follow [§7](#7-showcase-pages-research-and-hobbies).
 The rest of this chapter is about the LaTeX.
 
 The CV sections mirror the LaTeX CV in the private repository
 `LI-Hao-Resume`, normally checked out next to this one as `../LI-Hao-Resume`:
 
-| Page | Facts come from | Wording comes from |
+| Pages | Facts come from | Wording comes from |
 | --- | --- | --- |
-| `index.html` (English) | `CV_EN/CV_HaoLi_EN.tex` | `CV_EN/CV_HaoLi_EN.tex` |
-| `zh/index.html` (Chinese) | `CV_EN/CV_HaoLi_EN.tex` | `CV_CN/CV_HaoLi_CN.tex` |
+| `index.html`, `publications/index.html` (English) | `CV_EN/CV_HaoLi_EN.tex` | `CV_EN/CV_HaoLi_EN.tex` |
+| `zh/index.html`, `zh/publications/index.html` (Chinese) | `CV_EN/CV_HaoLi_EN.tex` | `CV_CN/CV_HaoLi_CN.tex` |
 
 Rules:
 
 1. **LaTeX → web, never the reverse.** Every fact on a page (date, title,
    amount, count, name, link) must exist in the LaTeX source. If something
    needs to change, it changes in LaTeX first and the web follows.
-2. **The English LaTeX decides facts for both pages.** The Chinese LaTeX
+2. **The English LaTeX decides facts for both languages.** The Chinese LaTeX
    sometimes lags or disagrees, for example on amounts, dates or missing
    talks. In that case the Chinese page uses the English fact with Chinese
    wording.
@@ -47,27 +48,35 @@ Rules:
 
 ## 2. Section mapping
 
-The web groups the LaTeX sections into 11 numbered blocks, and adds two
-showcase sections (02 Research, 12 Hobbies) that are not in the LaTeX. The
-section ids, order and publication tabs must be identical on both pages
+The home page groups the LaTeX sections into 11 numbered blocks; the full
+publication record has its own page, and the home page shows a selection of
+it. The research and hobbies pages are not in the LaTeX. On every page the
+section ids, order and publication tabs must be identical in both languages
 (`make check` enforces this).
 
-| # | Web section id | English LaTeX source | Chinese LaTeX source |
-| --- | --- | --- | --- |
-| hero | `.hero` | Header (`\title`, `\address`, `\email`), Publication Overview metrics | Header, 发表情况 |
-| 01 | `#profile` | Profile | 个人简介 |
-| 02 | `#research` | *(not in the LaTeX: see §7)* | |
-| 03 | `#experience` | Current Position; Professional Experience → Research Positions, Research Stays | 当前职位; 学术经历 → 研究, 访问学者 |
-| 04 | `#education` | Education | 教育背景 |
-| 05 | `#funding` | Funding → Principal Investigator, Contributor, Travel Grants | 基金项目 → 项目主持人, 项目参与人, 差旅资助 (the 2026 Industrial Project has no partner name or link; see privacy.md) |
-| 06 | `#publications` | Publication Overview; Peer-Reviewed Journal Publications (Under Review, Published); Contributions to Books; Invited Talks; Conference Engagement (Proceedings, Oral Presentations) | 发表情况; 期刊论文; 专著章节; 受邀报告; 学术会议 |
-| 07 | `#teaching` | Professional Experience → Teaching Activities; Pedagogical Skills; Student Supervision | 学术经历 → 教学; 教学能力; 学生指导 |
-| 08 | `#awards` | Prizes & Awards; Granted Patents | 获奖情况; 专利; 其他证书 (zh page only) |
-| 09 | `#skills` | Scientific & Pedagogical Skills → Scientific Skills | 科研与教学能力 → 科研能力 |
-| 10 | `#service` | Academic Services → Peer Review, Memberships, Conference Organisation | 学术兼职 |
-| 11 | `#collaborations` | International Collaborations | 国际合作 |
-| 12 | `#hobbies` | *(not in the LaTeX: see §7)* | |
-| 13 | `#contact` | Header (email, address) + scholarly IDs; the globe row links the SDU researcher profile (owner-approved, see privacy.md), because the LaTeX homepage is this site | Header |
+| Page | # | Web section id | English LaTeX source | Chinese LaTeX source |
+| --- | --- | --- | --- | --- |
+| home | hero | `.hero` | Header (`\title`, `\address`, `\email`), Publication Overview metrics | Header, 发表情况 |
+| home | 01 | `#profile` | Profile | 个人简介 |
+| home | 02 | `#experience` | Current Position; Professional Experience → Research Positions, Research Stays | 当前职位; 学术经历 → 研究, 访问学者 |
+| home | 03 | `#education` | Education | 教育背景 |
+| home | 04 | `#funding` | Funding → Principal Investigator, Contributor, Travel Grants | 基金项目 → 项目主持人, 项目参与人, 差旅资助 (the 2026 Industrial Project has no partner name or link; see privacy.md) |
+| home | 05 | `#publications` | Selected publications: 5–8 journal articles chosen by the owner, copied from the publications page | (same) |
+| home | 06 | `#teaching` | Professional Experience → Teaching Activities; Pedagogical Skills; Student Supervision | 学术经历 → 教学; 教学能力; 学生指导 |
+| home | 07 | `#awards` | Prizes & Awards; Granted Patents | 获奖情况; 专利; 其他证书 (zh page only) |
+| home | 08 | `#skills` | Scientific & Pedagogical Skills → Scientific Skills | 科研与教学能力 → 科研能力 |
+| home | 09 | `#service` | Academic Services → Peer Review, Memberships, Conference Organisation | 学术兼职 |
+| home | 10 | `#collaborations` | International Collaborations | 国际合作 |
+| home | 11 | `#contact` | Header (email, address) + scholarly IDs; the globe row links the SDU researcher profile (owner-approved, see privacy.md), because the LaTeX homepage is this site | Header |
+| publications | 01 | `#overview` | Publication Overview | 发表情况 |
+| publications | 02 | `#browse` | Peer-Reviewed Journal Publications (Under Review, Published); Contributions to Books; Invited Talks; Conference Engagement (Proceedings, Oral Presentations) | 期刊论文; 专著章节; 受邀报告; 学术会议 |
+| research | 01–05 | `#multiscale`, `#time-dependent`, `#density`, `#level-set`, `#cooling-channels` | *(not in the LaTeX: see §7)* | |
+| hobbies | 01–02 | `#piano`, `#travel` | *(not in the LaTeX: see §7)* | |
+
+**Selected publications.** The owner chooses the papers (by their LaTeX
+number). Each is an exact copy of its `li.pub` on the publications page, with
+`data-featured` added; `make check` compares them, so when a featured paper
+changes in the LaTeX, copy it again after updating the publications page.
 
 ### 2a. Facts from the LaTeX, extras for the web
 
@@ -77,22 +86,23 @@ that the LaTeX never contains. Every sync from the LaTeX carries the facts
 *and* checks whether an extra must follow
 ([update-from-latex.md, step 2](../workflow/update-from-latex.md#2-map-each-change-to-the-page)).
 
-| # | Section | Facts from | Web extras (web only) | Extras come from |
-| --- | --- | --- | --- | --- |
-| hero | Hero | LaTeX | portrait, MSOE link, counters | owner (portrait); LaTeX link |
-| 01 | Profile | LaTeX | keyword chips, highlight cards (§5) | restated from the LaTeX |
-| 02 | Research | Notion / owner | animations, stills, project dialogs | [add-research.md](../workflow/add-research.md) |
-| 03 | Experience | LaTeX | institution logos; `data-org` for the logo cloud | [update-images.md](../workflow/update-images.md), `orgs.json` |
-| 04 | Education | LaTeX | institution logos; `data-org` | [update-images.md](../workflow/update-images.md), `orgs.json` |
-| 05 | Funding | LaTeX | `data-org` on industrial grants (never the confidential partner) | `orgs.json` |
-| 06 | Publications | LaTeX | tabs, search, year filter (no pictures) | — |
-| 07 | Teaching | LaTeX | none: plain text, students named as in the LaTeX | — |
-| 08 | Awards | LaTeX | news photo on awards that have a news page | [update-images.md](../workflow/update-images.md) |
-| 09 | Skills | LaTeX | toolbox chips (§5) | restated from the LaTeX |
-| 10 | Service | LaTeX | journal cover wall (covers, or the venue's logo) | [update-images.md](../workflow/update-images.md) |
-| 11 | Collaborations | LaTeX | portraits; the floating logo cloud | [update-from-latex.md](../workflow/update-from-latex.md) (portraits), [update-images.md](../workflow/update-images.md), `orgs.json` |
-| 12 | Hobbies | owner | everything: piano videos, trips, homes, globe, timeline | [add-piano-video.md](../workflow/add-piano-video.md), [add-trip.md](../workflow/add-trip.md), [add-home.md](../workflow/add-home.md) |
-| 13 | Contact | LaTeX | profile links (§5) | owner-approved (privacy.md) |
+| Section | Facts from | Web extras (web only) | Extras come from |
+| --- | --- | --- | --- |
+| Hero | LaTeX | portrait, MSOE link, counters | owner (portrait); LaTeX link |
+| 01 Profile | LaTeX | keyword chips, highlight cards (§5) | restated from the LaTeX |
+| 02 Experience | LaTeX | institution logos; `data-org` for the logo cloud | [update-images.md](../workflow/update-images.md), `orgs.json` |
+| 03 Education | LaTeX | institution logos; `data-org` | [update-images.md](../workflow/update-images.md), `orgs.json` |
+| 04 Funding | LaTeX | `data-org` on industrial grants (never the confidential partner) | `orgs.json` |
+| 05 Selected publications | LaTeX (via the publications page) | the owner's choice of papers | owner |
+| 06 Teaching | LaTeX | none: plain text, students named as in the LaTeX | — |
+| 07 Awards | LaTeX | news photo on awards that have a news page | [update-images.md](../workflow/update-images.md) |
+| 08 Skills | LaTeX | toolbox chips (§5) | restated from the LaTeX |
+| 09 Service | LaTeX | journal cover wall (covers, or the venue's logo) | [update-images.md](../workflow/update-images.md) |
+| 10 Collaborations | LaTeX | portraits; the floating logo cloud | [update-from-latex.md](../workflow/update-from-latex.md) (portraits), [update-images.md](../workflow/update-images.md), `orgs.json` |
+| 11 Contact | LaTeX | profile links (§5) | owner-approved (privacy.md) |
+| Publications page | LaTeX | tabs, search, year filter (no pictures) | — |
+| Research page | Notion / owner | animations, stills, project dialogs | [add-research.md](../workflow/add-research.md) |
+| Hobbies page | owner | everything: piano videos, trips, homes, globe, timeline | [add-piano-video.md](../workflow/add-piano-video.md), [add-trip.md](../workflow/add-trip.md), [add-home.md](../workflow/add-home.md) |
 
 Rules for extras:
 
@@ -113,27 +123,27 @@ page. At present the only case is 其他证书 (TOEFL, Huawei Cup), shown in
 
 ## 3. Numbers that must be kept in sync by hand
 
-Nothing on the page is computed from data files, so update every one of these
-when the LaTeX changes, on **both** pages:
+Nothing on the pages is computed from data files, so update every one of these
+when the LaTeX changes, in **both** languages:
 
-| What | Where |
-| --- | --- |
-| Google Scholar publications, citations, h-index, i10-index | Hero `.stat` (`data-count` attribute **and** text), `#publications .metric__value`, the lead paragraph under the metrics |
-| Web of Science / Scopus counts and h-index | `.profile-links` in `#publications` |
-| "As of" month | Lead paragraph in `#publications`, footer "Last updated" |
-| First/corresponding totals (articles, average citations, conference papers, presentations) | Lead paragraph in `#publications` |
-| Items per publication type | `.tab__count`, `.pub-panel__title (n)`, the initial `#pubCount` text for the journal tab |
-| Talks per year | `.talk-year__label` |
-| Grants as PI / contributor | `#funding .section__note` |
-| Awards and patents | `#awards .section__note` |
-| Manuscripts reviewed per venue, total and venue count | `.journal-grid .count`, `#service .section__note` (the total is the sum of the venue counts) |
-| Research projects | `#research .section__note` ("18 projects" / "18 个项目"), `.project__count` per card |
-| Piano movements per work | `.piano-group__title span` ("3 movements" / "3 个乐章") |
+| What | Page | Where |
+| --- | --- | --- |
+| Google Scholar publications, citations, h-index, i10-index | home, publications | Hero `.stat` (`data-count` attribute **and** text); `#overview .metric__value` and the lead paragraph under the metrics |
+| Web of Science / Scopus counts and h-index | publications | `.profile-links` in `#overview` |
+| "As of" month | publications, every page | Lead paragraph in `#overview`; footer "Last updated" on all eight pages |
+| First/corresponding totals (articles, average citations, conference papers, presentations) | publications | Lead paragraph in `#overview` |
+| Items per publication type | publications | `.tab__count`, `.pub-panel__title (n)`, the initial `#pubCount` text for the journal tab |
+| Talks per year | publications | `.talk-year__label` |
+| Grants as PI / contributor | home | `#funding .section__note` |
+| Awards and patents | home | `#awards .section__note` |
+| Manuscripts reviewed per venue, total and venue count | home | `.journal-grid .count`, `#service .section__note` (the total is the sum of the venue counts) |
+| Research projects | research | page eyebrow ("18 projects" / "18 个项目"), `.project__count` per card |
+| Piano movements per work | hobbies | `.piano-group__title span` ("3 movements" / "3 个乐章") |
 
-The trip list, the home cards and their counts ("3 visits") in `#hobbies` are
-generated by `make travel`; they need no hand counting.
+The trip list, the home cards and their counts ("3 visits") on the hobbies page
+are generated by `make travel`; they need no hand counting.
 
-## 4. Editorial conventions (both pages)
+## 4. Editorial conventions (both languages)
 
 - **Numbering.** Publications and talks keep the LaTeX numbers `[n]`, descending
   within each category, exactly as in the LaTeX. Never renumber.
@@ -163,7 +173,7 @@ generated by `make travel`; they need no hand counting.
 - **People.** Collaborators are listed alphabetically by family name. Card
   text comes from the LaTeX; a portrait is an owner-approved addition (see
   privacy.md), otherwise the card shows initials. People
-  keep their Latin-script names on both pages; the exception is Chinese and
+  keep their Latin-script names in both languages; the exception is Chinese and
   Japanese advisors in `#education` on the Chinese page, written as in the
   Chinese LaTeX.
 
@@ -177,7 +187,9 @@ claims:
 - research keyword chips and the three profile highlight cards in `#profile`
 - the one-line description under the current position
 - the "Toolbox" chips in `#skills` (software names taken from the skills text)
-- section notes (`.section__note`)
+- section notes (`.section__note`) and the page eyebrows of the research,
+  publications and hobbies pages
+- the lead of 05 Selected publications and its link to the publications page
 - the contact-card invitation text
 - the portrait photo, even though `\photo` is commented out in the LaTeX
 - links to Google Scholar, ORCID, Web of Science, Scopus and the GitHub source
@@ -189,20 +201,21 @@ follow.
 ## 6. Metadata to keep in step with content
 
 Each page's `<head>` repeats some facts: `<title>`, `meta description`,
-Open Graph and Twitter tags, and the JSON-LD `Person`. Update them when the job
-title, affiliation or research focus changes. JSON-LD must never contain a
-telephone number.
+canonical and `hreflang` links (to the same page in the other language), Open
+Graph and Twitter tags, and, on the home pages only, the JSON-LD `Person`.
+Update them when the job title, affiliation or research focus changes. JSON-LD
+must never contain a telephone number.
 
-## 7. Showcase sections (Research and Hobbies)
+## 7. Showcase pages (Research and Hobbies)
 
-The LaTeX CV is a paper document; the web can also show media. Sections 02 and
-12 hold that media. They are **web-only**: hidden in the A4 print, absent from
-the PDFs.
+The LaTeX CV is a paper document; the web can also show media. The research
+and hobbies pages hold that media. They are **web-only**: not part of the A4
+print (`make print` renders home and publications only), absent from the PDFs.
 
-Rules for both sections:
+Rules for both showcase pages:
 
 1. **Never contradict the CV.** A paper, award, talk or project cited in a
-   research card must be in the LaTeX and in `#publications`, with the same
+   research card must be in the LaTeX and on the publications page, with the same
    title and the LaTeX number (`Journal article [38]`, `Conference paper [10]`,
    `Oral presentation [49]`). Unpublished work is labelled `In progress` /
    `进行中` and carries no venue.
@@ -210,14 +223,15 @@ Rules for both sections:
    Notion text or the abstract of the cited paper. Trip stories contain only
    what the owner's draft says; the agent polishes and translates, it does not
    research or embellish (no added history, prices, names of buildings).
-3. **Both languages.** Every card, tile and trip exists on both pages, with
+3. **Both languages.** Every card, tile and trip exists in both languages, with
    identical media. Media paths, `id`s and order match.
 4. **Privacy first:** [privacy.md](privacy.md#photos-videos-and-embeds).
 
-### Research (02)
+### Research page
 
-- Five themes, in the Notion order, each an `h3.subhead`, a 1–2 sentence lead
-  and a grid of project cards. Newest project first within a theme.
+- Five themes, in the Notion order, each a numbered `section` (its own entry
+  in the sidebar, with a short label), a 1–2 sentence lead and a grid of
+  project cards. Newest project first within a theme.
 - A card: poster + looping animation, year, optional chip (status or award),
   title (≤ 10 words), one sentence (≤ 25 words), paper link. The dialog adds all
   media with captions, a summary (≤ 60 words) and the citation line.
@@ -226,14 +240,14 @@ Rules for both sections:
 - Projects with only stock images are left out.
 - The lead has no outside link. Notion remains a source for new media, not a link target.
 
-### Piano (12)
+### Piano (hobbies page, 01)
 
 - The intro is the owner's own text (Notion 钢琴 / Piano).
 - One featured performance, then one group per work, movements in order.
 - Labels use standard repertoire names: composer, work, key, catalogue number
   (`Hob. XVI:50`, `Op. 15, D 760`), movement as a Roman numeral.
 
-### Travel (12)
+### Travel (hobbies page, 02)
 
 - The globe shows one pin per place (repeat visits grouped) and one house pin
   per home; the home cards and the trip list next to it are the accessible,

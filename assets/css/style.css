@@ -945,6 +945,8 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   font-family: var(--font-serif);
   font-size: .85rem; font-weight: 600;
 }
+/* Owner-approved portrait in place of the initials (content/collaborators/sources.md). */
+img.collab__avatar { display: block; object-fit: cover; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); }
 .collab__name { font-size: .88rem; font-weight: 600; }
 .collab__name a { border-bottom: 1px solid transparent; }
 .collab__name a:hover { color: var(--accent); border-bottom-color: currentColor; }

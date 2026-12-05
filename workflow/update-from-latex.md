@@ -21,6 +21,8 @@ add it there (or to confirm that you may edit the LaTeX).
 
 - ⏸ **After step 2:** show the owner the list of LaTeX changes and how each
   maps onto the pages (including what is left out for privacy), before editing.
+- ⏸ **New collaborator portrait:** the owner confirms the photo is the right
+  person before it is published (step 2).
 - ⏸ **After step 8:** report what changed, the result of `make check`, and the
   LaTeX typos and EN/CN conflicts found (step 10).
 
@@ -58,6 +60,25 @@ where it lives. Then:
   redact it if needed
 - if the English and Chinese LaTeX disagree, take the fact from the English
   file and note the conflict for the owner
+
+**New collaborator?** Add the card on both pages
+([editing-recipes.md](editing-recipes.md#collaborator-collab)), alphabetical
+by family name, with initials. Then look for a portrait:
+
+1. Search only pages the person or their institution publishes: their
+   homepage, their university or lab profile, or their own Google Scholar or
+   GitHub picture. **Never LinkedIn or social media.**
+2. Check the identity: name, affiliation and research topic must match the
+   card. With a common name, use the profile the card links to. If unsure,
+   leave the initials.
+3. Save the original to `content/collaborators/inbox/originals/<slug>.jpg`
+   (git-ignored), make the crop, and add a row to
+   `content/collaborators/sources.md` with status "awaiting owner approval".
+4. ⏸ **Show the owner the crop with its source.** Only after approval: copy
+   the crop to `assets/media/collaborators/`, swap the initials for the
+   `<img>` on both pages, and set the status to "approved".
+   No usable photo (cartoon, logo, distant or tiny figure): keep the
+   initials and list the reason in `sources.md`.
 
 ## 3. Edit the English page
 

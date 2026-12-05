@@ -121,7 +121,9 @@ counting.
 - **Currency.** The English page uses symbols as the English LaTeX does
   (`€214,934`, `¥21,460,000 (€133,900)`). The Chinese page uses ISO codes with a
   CNY conversion, as the Chinese LaTeX does (`EUR 214,934 (CNY 1,690,200)`).
-- **People.** Collaborators are listed alphabetically by family name. People
+- **People.** Collaborators are listed alphabetically by family name. Card
+  text comes from the LaTeX; a portrait is an owner-approved addition (see
+  privacy.md), otherwise the card shows initials. People
   keep their Latin-script names on both pages; the exception is Chinese and
   Japanese advisors in `#education` on the Chinese page, written as in the
   Chinese LaTeX.

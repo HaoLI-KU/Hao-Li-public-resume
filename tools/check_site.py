@@ -11,7 +11,8 @@ pages, scroll-spy targets, image alt text, <video> attributes, head metadata,
 and the privacy rules in guideline/privacy.md (no phone number on any page).
 
 Site-wide: EN/ZH parity (sections, publication tabs, trip pages and their
-photos), no metadata (EXIF/GPS) in any JPEG under assets/media/, no inbox
+photos), first/corresponding flags against the LaTeX `% role:` tags (when
+../LI-Hao-Resume is present), no metadata (EXIF/GPS) in any JPEG under assets/media/, no inbox
 originals tracked by git, and media size budgets (warnings).
 """
 
@@ -35,7 +36,7 @@ ZH_TRIP_PAGES = sorted(str(p.relative_to(ROOT)) for p in ROOT.glob("zh/travel/*/
 PAGES = MAIN_PAGES + TRIP_PAGES + ZH_TRIP_PAGES
 
 # Media budgets in MB (guideline/design.md); exceeding one is a warning.
-BUDGETS = {"assets/media/research": 15, "assets/media/hobbies": 1}
+BUDGETS = {"assets/media/research": 15, "assets/media/hobbies": 1, "assets/media/collaborators": 0.4}
 TRIP_BUDGET = 4
 LAND_BUDGET_KB = 150      # all assets/data/globe-land*.json together
 
@@ -203,6 +204,54 @@ def check_page(rel: str, errors: list[str], warnings: list[str]) -> str:
     return html, parser.photos
 
 
+LATEX_EN = ROOT.parent / "LI-Hao-Resume" / "CV_EN" / "CV_HaoLi_EN.tex"
+# LaTeX (sub)section title fragment -> publication panel on the web.
+ROLE_SECTIONS = [("Under Review", "review"), ("Published \\& Accepted", "journal"),
+                 ("Contributions to Books", "books"), ("Invited Talks", "invited"),
+                 ("Conference Proceedings", "conference"), ("Oral Presentations", "talks")]
+BADGES = {"first": ("First author", "第一作者"), "corresponding": ("Corresponding", "通讯作者")}
+
+
+def latex_roles() -> dict[tuple[str, int], str | None]:
+    """(panel, number) -> 'first' / 'corresponding' / None, from the `% role:` tags."""
+    roles, panel = {}, None
+    for line in LATEX_EN.read_text(encoding="utf-8").splitlines():
+        text = line.strip()
+        if text.startswith("%"):
+            continue
+        heading = re.match(r"\\(?:sub)?section\{(.*)\}", text)
+        if heading:
+            panel = next((p for key, p in ROLE_SECTIONS if key in heading.group(1)), None)
+            continue
+        entry = re.match(r"\\cvitem\{\\textbf\{\[(\d+)\]\}\}", text)
+        if panel and entry:
+            role = re.search(r"% role: (\w+)\s*$", line)
+            roles[(panel, int(entry.group(1)))] = role.group(1) if role else None
+    return roles
+
+
+def check_roles(rel: str, html: str, roles, errors: list[str]) -> None:
+    """Every publication with data-first must agree with the LaTeX role tag."""
+    for panel in re.finditer(r'data-panel="(\w+)"(.*?)(?=data-panel="|<!-- =====)', html, re.S):
+        for li in re.finditer(r'<li class="pub"([^>]*)>\s*<span class="pub__num"[^>]*>\[(\d+)\]</span>(.*?)</h4>',
+                              panel.group(2), re.S):
+            attrs, num, title = li.group(1), int(li.group(2)), li.group(3)
+            first = re.search(r'data-first="(\d)"', attrs)
+            if not first:
+                continue
+            want = roles.get((panel.group(1), num))
+            where = f"{rel}: {panel.group(1)} [{num}]"
+            if first.group(1) != ("1" if want else "0"):
+                errors.append(f"{where}: data-first={first.group(1)} but LaTeX role is {want or 'none'}")
+            role = re.search(r'data-role="(\w+)"', attrs)
+            if (role.group(1) if role else None) != want:
+                errors.append(f"{where}: data-role={role.group(1) if role else 'none'} but LaTeX role is {want or 'none'}")
+            shown = [r for r, names in BADGES.items() if any(f'pub__badge">{n}<' in title for n in names)]
+            under_review = 'pub__badge">Under review<' in title or 'pub__badge">在审<' in title
+            if shown != ([want] if want else []) and not (under_review and not shown):
+                errors.append(f"{where}: badge {shown or 'none'} but LaTeX role is {want or 'none'}")
+
+
 def jpeg_has_metadata(path: Path) -> bool:
     """True if a JPEG still carries an EXIF (APP1 'Exif') segment, which can hold GPS."""
     data = path.read_bytes()[:131072]
@@ -234,6 +283,14 @@ def main() -> int:
     tabs = {rel: re.findall(r'data-tab="([^"]+)"', html) for rel, html in pages.items()}
     if len(set(map(tuple, tabs.values()))) > 1:
         errors.append(f"publication tabs differ between pages: {tabs}")
+
+    # First/corresponding flags follow the LaTeX `% role:` tags.
+    if LATEX_EN.is_file():
+        roles = latex_roles()
+        for rel, html in pages.items():
+            check_roles(rel, html, roles, errors)
+    else:
+        warnings.append("../LI-Hao-Resume not found: first/corresponding flags not checked")
 
     # Every trip page exists in both languages and shows the same photos in the same order.
     en_slugs = {Path(rel).parent.name for rel in TRIP_PAGES}

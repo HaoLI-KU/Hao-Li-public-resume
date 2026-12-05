@@ -39,7 +39,10 @@ Hao-Li-public-resume/
 ├── content/
 │   ├── travel/<slug>/      one folder per trip: trip.json, story.en.md, story.zh.md
 │   │   └── inbox/          GIT-IGNORED: owner's draft.zh.md and original photos
-│   └── research/inbox/     GIT-IGNORED: original research GIFs/videos/stills
+│   ├── research/inbox/     GIT-IGNORED: original research GIFs/videos/stills
+│   └── collaborators/
+│       ├── sources.md      where each collaborator portrait came from, and owner approval
+│       └── inbox/          GIT-IGNORED: original portraits, crops awaiting approval
 ├── assets/
 │   ├── css/style.css       design tokens, layout, components, zh font rules, print styles
 │   ├── js/app.js           theme, nav, scroll-spy, publication tabs/filters, counters,
@@ -49,6 +52,7 @@ Hao-Li-public-resume/
 │   ├── media/
 │   │   ├── research/       <slug>-<n>.mp4 + .jpg posters (tools/encode_media.sh)
 │   │   ├── hobbies/        yt-<id>.jpg YouTube thumbnails (self-hosted)
+│   │   ├── collaborators/  <slug>.jpg 160 px portraits, owner-approved
 │   │   └── travel/<slug>/  trip photos, 1600 px + -thumb 640 px (make travel)
 │   ├── files/
 │   │   ├── CV_HaoLi_EN.pdf compiled from the English LaTeX (make tex)
@@ -68,7 +72,7 @@ Hao-Li-public-resume/
 │   ├── add-piano-video.md  new YouTube performance → piano tile on both pages
 │   └── editing-recipes.md  copy-paste markup for every component, trip.json schema, story Markdown
 ├── tools/
-│   ├── check_site.py       validator behind `make check` (all pages, links, anchors, parity, privacy, EXIF)
+│   ├── check_site.py       validator behind `make check` (all pages, links, anchors, parity, author roles vs LaTeX, privacy, EXIF)
 │   ├── build_travel.py     content/travel/ → trip pages, web photos, trip list (`make travel`)
 │   ├── build_globe.py      Natural Earth → assets/data/globe-land*.json (`make globe`)
 │   ├── encode_media.sh     GIF/video → web MP4 + poster; photo → stripped JPEG

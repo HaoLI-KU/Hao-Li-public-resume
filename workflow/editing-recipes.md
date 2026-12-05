@@ -173,6 +173,25 @@ Keep the list alphabetical by family name:
 </article>
 ```
 
+With an owner-approved portrait, the initials `<span>` becomes an image (zh
+page: `../assets/…`). `alt` stays empty: the name is right next to it.
+
+```html
+  <img class="collab__avatar" src="assets/media/collaborators/given-family.jpg" alt="" width="38" height="38" loading="lazy" decoding="async">
+```
+
+The web copy is a 160 × 160 crop with metadata stripped, made from the
+original in `content/collaborators/inbox/originals/`:
+
+```bash
+magick content/collaborators/inbox/originals/given-family.jpg -auto-orient \
+  -resize 160x160^ -gravity north -extent 160x160 -strip -quality 82 \
+  assets/media/collaborators/given-family.jpg
+```
+
+Add `-crop WxH+X+Y +repage` after `-auto-orient` when the face is small in
+the original. Record the source in `content/collaborators/sources.md`.
+
 ## Course (`.teach-list`)
 
 ```html

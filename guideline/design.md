@@ -150,7 +150,7 @@ markup.
 | Talk | `.talk-year[data-group] > ul > li.talk` | Oral presentations, grouped by year |
 | Teaching | `article.teach-card > ul.teach-list` | Courses |
 | Skill | `.skill-grid > article.skill` | Scientific skills, with an icon from the sprite |
-| Collaborator | `.collab-grid > article.collab` (`.collab__avatar` initials) | International collaborations |
+| Collaborator | `.collab-grid > article.collab` (`.collab__avatar`: initials `<span>` or a 38px round `<img>` portrait) | International collaborations |
 | Chip | `.tag-row > span.chip` (`.chip--accent` for the first or key item) | Keywords, toolbox |
 | Stats / metrics | `.stats > .stat[data-count]`, `.metrics > .metric` | Hero counters, bibliometrics |
 | Journal grid | `ul.journal-grid > li` + `span.count` | Peer-review counts |
@@ -204,6 +204,7 @@ library:
 | --- | --- | --- |
 | `assets/media/research/` | 15 MB | H.264 MP4, ≤ 960px, CRF 26; posters and stills ≤ 1200px, q82 |
 | `assets/media/hobbies/` | 1 MB | 480 × 270 thumbnails, q80 |
+| `assets/media/collaborators/` | 400 KB | 160 × 160 portraits, q82 |
 | `assets/media/travel/<slug>/` | 4 MB per trip | 1600px q82 + 640px q80 thumbnails |
 | `assets/data/globe-land*.json` | 150 KB in all | Coarse layer loads with the page; mid and fine only on zoom |
 

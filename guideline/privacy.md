@@ -39,7 +39,7 @@ publication and talk author lists.
 | Homepage links | The LaTeX homepage is this site itself (EN root, zh `/zh/`), so Contact links the SDU researcher profile instead, on both pages (approved by the owner; not in the LaTeX since commit 1cbaa37). No Notion link |
 | Published and under-review work, talks, patents, awards | Under-review papers only once the LaTeX lists them as submitted |
 | Grant titles, amounts (excluding salary) and grant IDs | |
-| Collaborator names and public profile links | As listed in the LaTeX |
+| Collaborator names and public profile links | As listed in the LaTeX. Portraits only as in the photo rules below |
 | Teaching: course names, levels, links | Without scores |
 | TOEFL score and the Huawei Cup prize (Chinese page) | In the Chinese LaTeX's 其他证书; approved by the owner |
 | Research animations and figures | From the public Notion homepage or supplied by the owner |
@@ -54,6 +54,7 @@ publication and talk author lists.
 | **Originals stay local.** Drafts and original photos live in `content/**/inbox/` | Git-ignored; `make check` fails if one is tracked |
 | **No other identifiable people** in travel photos, unless the owner approves that photo | The agent views every photo, crops or drops those with faces of companions, hosts or passers-by, and lists borderline cases at the checkpoint. Tiny, unrecognisable figures in the distance are fine |
 | **Companions are never named.** Stories say "we", "my wife", "friends" as the owner writes them | No names, no tags, no faces without approval |
+| **Collaborator portraits** only from pages the person or their institution publishes (homepage, university or lab profile, their own Google Scholar or GitHub picture); never LinkedIn or social media | The owner confirms each photo is the right person before it is published; every source is logged in `content/collaborators/sources.md`; a photo is removed at once if the person asks; no photo → initials |
 | **No precise private locations.** Pins sit on the city centre, not on a hotel or a home; stories name no accommodation, address or host | Coordinates with 4 decimals of the city centre |
 | **No third-party requests before consent.** YouTube loads only after a click, from `youtube-nocookie.com`; thumbnails are self-hosted | The `.yt` facade in `app.js` |
 | **No tracking** | No analytics, pixels or embeds that load on page view |

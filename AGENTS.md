@@ -45,7 +45,7 @@ Hao-Li-public-resume/
 │   ├── js/app.js           theme, nav, scroll-spy, publication tabs/filters, counters,
 │   │                       media dialog, research videos, YouTube facade, trip photos, EN/zh UI strings
 │   ├── js/globe.js         travel globe (canvas, no library), loaded on the two main pages
-│   ├── data/globe-land.json  land dots for the globe (make globe; Natural Earth, public domain)
+│   ├── data/globe-land*.json land dots for the globe: coarse, mid, fine (make globe; Natural Earth, public domain)
 │   ├── media/
 │   │   ├── research/       <slug>-<n>.mp4 + .jpg posters (tools/encode_media.sh)
 │   │   ├── hobbies/        yt-<id>.jpg YouTube thumbnails (self-hosted)
@@ -70,7 +70,7 @@ Hao-Li-public-resume/
 ├── tools/
 │   ├── check_site.py       validator behind `make check` (all pages, links, anchors, parity, privacy, EXIF)
 │   ├── build_travel.py     content/travel/ → trip pages, web photos, trip list (`make travel`)
-│   ├── build_globe.py      Natural Earth → assets/data/globe-land.json (`make globe`)
+│   ├── build_globe.py      Natural Earth → assets/data/globe-land*.json (`make globe`)
 │   ├── encode_media.sh     GIF/video → web MP4 + poster; photo → stripped JPEG
 │   └── og-card.html        source of assets/img/og-card.png (social card, no metrics; `make og-card`)
 ├── Makefile                serve · check · tex · tex-cn · pdf · travel · globe · print · og-card · package · deploy

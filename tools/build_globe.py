@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Build assets/data/globe-land.json, the land dots of the travel globe.
+"""Build the land dots of the travel globe:
+
+    assets/data/globe-land.json        coarse layer, Natural Earth 1:110m, 1.5°
+    assets/data/globe-land-mid.json    mid layer, Natural Earth 1:50m, 0.5°
+    assets/data/globe-land-fine.json   fine layer, Natural Earth 1:50m, 0.2°
+                                       (mid and fine load only when zoomed in)
 
     python3 tools/build_globe.py         (or: make globe)
 
 Run once; re-run only to change the dot density. It downloads the Natural
-Earth 1:110m land polygons (public domain, "Made with Natural Earth") into
-.cache/, lays a grid of evenly spaced dots over the sphere (rows of latitude,
-fewer dots towards the poles) and keeps the dots that fall on land.
+Earth land polygons (public domain, "Made with Natural Earth") into .cache/,
+lays a grid of evenly spaced dots over the sphere (rows of latitude, fewer dots
+towards the poles) and keeps the dots that fall on land.
 
 Output, read by assets/js/globe.js:
     {"step": 1.5, "eq": 240, "rows": [[start, length, start, length, …], …]}
@@ -16,63 +21,63 @@ land dots as (first column, run length) pairs. Standard library only.
 """
 from __future__ import annotations
 
+import bisect
 import json
 import math
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/"
-          "master/geojson/ne_110m_land.geojson")
-CACHE = ROOT / ".cache" / "ne_110m_land.geojson"
-OUT = ROOT / "assets" / "data" / "globe-land.json"
-STEP = 1.5            # degrees between rows
-EQ = 240              # dots around the equator
+BASE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
+DATA = ROOT / "assets" / "data"
+LAYERS = [
+    # (source file, output, degrees between rows, dots around the equator)
+    ("ne_110m_land.geojson", DATA / "globe-land.json", 1.5, 240),
+    ("ne_50m_land.geojson", DATA / "globe-land-mid.json", 0.5, 720),
+    ("ne_50m_land.geojson", DATA / "globe-land-fine.json", 0.2, 1800),
+]
 
 
-def load_rings() -> list[tuple[tuple[float, float, float, float], list[tuple[float, float]]]]:
-    if not CACHE.exists():
-        CACHE.parent.mkdir(parents=True, exist_ok=True)
-        print(f"   downloading {SOURCE}")
-        with urllib.request.urlopen(SOURCE, timeout=60) as response:
-            CACHE.write_bytes(response.read())
-    data = json.loads(CACHE.read_text(encoding="utf-8"))
+def load_rings(name: str) -> list[list[tuple[float, float]]]:
+    cache = ROOT / ".cache" / name
+    if not cache.exists():
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        print(f"   downloading {BASE + name}")
+        with urllib.request.urlopen(BASE + name, timeout=120) as response:
+            cache.write_bytes(response.read())
+    data = json.loads(cache.read_text(encoding="utf-8"))
     rings = []
     for feature in data["features"]:
         geometry = feature["geometry"]
         polygons = geometry["coordinates"] if geometry["type"] == "MultiPolygon" else [geometry["coordinates"]]
         for polygon in polygons:
             for ring in polygon:                       # outer ring and holes: even-odd rule
-                points = [(float(x), float(y)) for x, y in ring]
-                xs, ys = [p[0] for p in points], [p[1] for p in points]
-                rings.append(((min(xs), min(ys), max(xs), max(ys)), points))
+                rings.append([(float(p[0]), float(p[1])) for p in ring])
     return rings
 
 
-def on_land(lon: float, lat: float, rings) -> bool:
-    inside = False
-    for (x0, y0, x1, y1), points in rings:
-        if not (x0 <= lon <= x1 and y0 <= lat <= y1):
-            continue
-        j = len(points) - 1
-        for i in range(len(points)):
-            xi, yi = points[i]
-            xj, yj = points[j]
-            if (yi > lat) != (yj > lat) and lon < (xj - xi) * (lat - yi) / (yj - yi) + xi:
-                inside = not inside
-            j = i
-    return inside
+def crossings(lat: float, edges) -> list[float]:
+    """Longitudes where the parallel `lat` crosses a ring edge, sorted."""
+    xs = []
+    for (xi, yi), (xj, yj) in edges:
+        if (yi > lat) != (yj > lat):
+            xs.append((xj - xi) * (lat - yi) / (yj - yi) + xi)
+    xs.sort()
+    return xs
 
 
-def main() -> None:
-    rings = load_rings()
+def build(name: str, out: Path, step: float, eq: int) -> None:
+    rings = load_rings(name)
+    edges = [(ring[i - 1], ring[i]) for ring in rings for i in range(len(ring))]
     rows, total = [], 0
-    for r in range(round(180 / STEP)):
-        lat = -90 + STEP * (r + 0.5)
-        n = max(1, round(EQ * math.cos(math.radians(lat))))
+    for r in range(round(180 / step)):
+        lat = -90 + step * (r + 0.5)
+        n = max(1, round(eq * math.cos(math.radians(lat))))
+        xs = crossings(lat, edges)
         runs, start = [], None
         for c in range(n):
-            land = on_land(-180 + 360 * (c + 0.5) / n, lat, rings)
+            lon = -180 + 360 * (c + 0.5) / n
+            land = (len(xs) - bisect.bisect_right(xs, lon)) % 2 == 1   # even-odd: edges to the east
             if land and start is None:
                 start = c
             if not land and start is not None:
@@ -82,10 +87,15 @@ def main() -> None:
             runs += [start, n - start]
         total += sum(runs[1::2])
         rows.append(runs)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({"step": STEP, "eq": EQ, "rows": rows}, separators=(",", ":")) + "\n",
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"step": step, "eq": eq, "rows": rows}, separators=(",", ":")) + "\n",
                    encoding="utf-8")
-    print(f"✓ {OUT.relative_to(ROOT)}: {total} land dots, {OUT.stat().st_size / 1024:.1f} KB")
+    print(f"✓ {out.relative_to(ROOT)}: {total} land dots, {out.stat().st_size / 1024:.1f} KB")
+
+
+def main() -> None:
+    for layer in LAYERS:
+        build(*layer)
 
 
 if __name__ == "__main__":

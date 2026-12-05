@@ -159,7 +159,7 @@ markup.
 | Project card | `article.project` (`button.project__media[data-video]`, `.project__count`, `.project__meta`, `.project__title`, `.project__text`, `.project__links`, `template.project__more`) | One research project; 16:10 media box, `object-fit: contain` on `--surface-2` |
 | Media dialog | `dialog.media-dialog#mediaDialog` (`.media-grid`, `.media-dialog__text`, `.media-dialog__meta`; `--photo` modifier) | Project media and trip photos; one per page, filled by `app.js` |
 | Piano | `.piano-intro`, `.piano-group`, `.piano-grid > figure.piano-item > a.yt[data-yt]` (`.yt--small`, `.yt__play`) | YouTube tiles, 16:9 |
-| Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__card`, `ul.trip-list > li > a.trip-list__item` | Globe and trip list in `#hobbies` |
+| Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom` (added by `globe.js`), `.globe__card` (`--list` with `.globe__card-list`), `ul.trip-list > li > a.trip-list__item` | Globe and trip list in `#hobbies` |
 | Trip page | `.trip-main`, `.trip-back`, `.trip-head` (`.trip-kicker`, `.trip-title`, `.trip-teaser`), `.trip-cover`, `article.story`, `.photo-grid` (`--single`) | Generated `travel/<slug>/` pages; 760px reading column, 1000px cover |
 
 ### Travel globe
@@ -172,13 +172,29 @@ library:
   size and opacity grow towards the viewer, and teal teardrop pins with a white
   (dark theme: near-black) ring and a pulsing halo. Colours are read from the
   CSS tokens and re-read when the theme toggles; do not hard-code new colours.
-- **Land:** `assets/data/globe-land.json`, 5,288 dots from Natural Earth 1:110m
-  (public domain), built by `make globe`.
-- **Behaviour:** slow idle spin (≈ 4°/s), drag with inertia, arrow keys when
-  focused, and a pause while dragging, while a card is open, off-screen or in a
-  background tab. Clicking a pin opens the preview card (cover, dates, place,
-  teaser, "Read the story →"); Esc or a click outside closes it. Pointing at
-  or focusing a trip-list item turns the globe to its pin.
+- **Land:** three dot layers built by `make globe` from Natural Earth (public
+  domain). `globe-land.json` (1:110m, 1.5° apart, 5,288 dots, 3 KB) loads with
+  the page; `globe-land-mid.json` (1:50m, 0.5°, 14 KB) and
+  `globe-land-fine.json` (1:50m, 0.2°, 46 KB) load only when the visitor zooms
+  in, and take over from 2× and 5×. Dot size follows the on-screen spacing so
+  the dotted look holds at every zoom.
+- **Zoom:** 1× to 20× with the + / − buttons (bottom-right of the stage; a
+  globe button returns to the whole globe), a double-click or double-tap on
+  the globe, a two-finger pinch, Ctrl/⌘ + wheel (trackpad pinch) and the
+  + / − / 0 keys. A plain mouse wheel always scrolls the page. Zoomed in, the
+  view is a round lens: the rim and halo fade out, a one-finger drag pans
+  (`touch-action: none`), and the idle spin stops.
+- **Clusters:** pins closer than 28px on screen merge into a round accent badge
+  with the number of trips. Clicking a badge zooms in just far enough for it to
+  split; pins that stay together even at 20× (the same city, or very close
+  neighbours such as Kyoto and Osaka) open a list card instead, one row per
+  trip with thumbnail, place and dates.
+- **Behaviour:** slow idle spin (≈ 4°/s, whole globe only), drag with inertia,
+  arrow keys when focused, and a pause while dragging, while a card is open,
+  off-screen or in a background tab. Clicking a pin opens the preview card
+  (cover, dates, place, teaser, "Read the story →"); Esc or a click outside
+  closes it. Pointing at or focusing a trip-list item turns the globe to its
+  pin (and highlights its cluster).
 - **Fallback:** without JavaScript the globe is hidden (`.globe` shows only
   under `.has-globe`) and the trip list carries the section.
 
@@ -189,6 +205,7 @@ library:
 | `assets/media/research/` | 15 MB | H.264 MP4, ≤ 960px, CRF 26; posters and stills ≤ 1200px, q82 |
 | `assets/media/hobbies/` | 1 MB | 480 × 270 thumbnails, q80 |
 | `assets/media/travel/<slug>/` | 4 MB per trip | 1600px q82 + 640px q80 thumbnails |
+| `assets/data/globe-land*.json` | 150 KB in all | Coarse layer loads with the page; mid and fine only on zoom |
 
 `make check` warns when a budget is exceeded.
 
@@ -209,7 +226,7 @@ re-rendering when the name, role, affiliation or portrait changes.
 - Media motion is opt-in by visibility: research animations load and loop
   only while their card is on screen, and stop when it leaves. Under reduced
   motion they never autoplay (posters only; dialog videos get controls), the
-  globe neither spins nor pulses, and turning it to a pin jumps instead of
+  globe neither spins nor pulses, and turning or zooming it jumps instead of
   easing.
 - Nothing moves before the visitor scrolls to it; no autoplaying sound
   anywhere (all videos are `muted`, YouTube starts only on click).

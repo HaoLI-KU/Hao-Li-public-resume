@@ -7,7 +7,7 @@ The site has three content sources. Each section has exactly one:
 | Content | Source | Workflow |
 | --- | --- | --- |
 | Hero, CV sections 01, 03–11, 13 Contact, both PDFs | The LaTeX CV (this chapter) | [update-from-latex.md](../workflow/update-from-latex.md) |
-| 02 Research (animations, project texts) | The owner's public Notion homepage, or media and text the owner supplies | [add-research.md](../workflow/add-research.md) |
+| 02 Research (animations, project texts) | The owner's public Notion page, or media and text the owner supplies | [add-research.md](../workflow/add-research.md) |
 | 12 Hobbies: piano videos | The owner's YouTube links | [add-piano-video.md](../workflow/add-piano-video.md) |
 | 12 Hobbies: travel globe and trip pages | `content/travel/<slug>/`, written from the owner's drafts and photos | [add-trip.md](../workflow/add-trip.md) |
 
@@ -55,7 +55,7 @@ section ids, order and publication tabs must be identical on both pages
 | 02 | `#research` | *(not in the LaTeX: see §7)* | |
 | 03 | `#experience` | Current Position; Professional Experience → Research Positions, Research Stays | 当前职位; 学术经历 → 研究, 访问学者 |
 | 04 | `#education` | Education | 教育背景 |
-| 05 | `#funding` | Funding → Principal Investigator, Contributor, Travel Grants | 基金项目 → 项目主持人, 项目参与人, 差旅资助 |
+| 05 | `#funding` | Funding → Principal Investigator, Contributor, Travel Grants | 基金项目 → 项目主持人, 项目参与人, 差旅资助 (the 2026 Industrial Project has no partner name or link; see privacy.md) |
 | 06 | `#publications` | Publication Overview; Peer-Reviewed Journal Publications (Under Review, Published); Contributions to Books; Invited Talks; Conference Engagement (Proceedings, Oral Presentations) | 发表情况; 期刊论文; 专著章节; 受邀报告; 学术会议 |
 | 07 | `#teaching` | Professional Experience → Teaching Activities; Pedagogical Skills; Student Supervision | 学术经历 → 教学; 教学能力; 学生指导 |
 | 08 | `#awards` | Prizes & Awards; Granted Patents | 获奖情况; 专利; 其他证书 (zh page only) |
@@ -63,7 +63,7 @@ section ids, order and publication tabs must be identical on both pages
 | 10 | `#service` | Academic Services → Peer Review, Memberships, Conference Organisation | 学术兼职 |
 | 11 | `#collaborations` | International Collaborations | 国际合作 |
 | 12 | `#hobbies` | *(not in the LaTeX: see §7)* | |
-| 13 | `#contact` | Header (email, address, homepage) + scholarly IDs | Header |
+| 13 | `#contact` | Header (email, address) + scholarly IDs; the globe row links the SDU researcher profile (owner-approved, see privacy.md), because the LaTeX homepage is this site | Header |
 
 Publication tabs, in this order: `journal`, `review`, `books`, `invited`,
 `conference`, `talks`.
@@ -183,7 +183,7 @@ Rules for both sections:
 - Theme names and project titles in Chinese follow the owner's Notion
   研究方向 page; technical terms follow the glossary.
 - Projects with only stock images are left out.
-- The lead links to the Notion homepage.
+- The lead has no outside link. Notion remains a source for new media, not a link target.
 
 ### Piano (12)
 

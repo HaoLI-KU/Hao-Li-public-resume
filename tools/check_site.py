@@ -37,6 +37,7 @@ PAGES = MAIN_PAGES + TRIP_PAGES + ZH_TRIP_PAGES
 # Media budgets in MB (guideline/design.md); exceeding one is a warning.
 BUDGETS = {"assets/media/research": 15, "assets/media/hobbies": 1}
 TRIP_BUDGET = 4
+LAND_BUDGET_KB = 150      # all assets/data/globe-land*.json together
 
 REQUIRED = [
     "index.html",
@@ -45,6 +46,8 @@ REQUIRED = [
     "assets/js/app.js",
     "assets/js/globe.js",
     "assets/data/globe-land.json",
+    "assets/data/globe-land-mid.json",
+    "assets/data/globe-land-fine.json",
     "assets/files/CV_HaoLi_EN.pdf",
     "assets/files/CV_HaoLi_CN.pdf",
     "assets/img/hao-li.jpg",
@@ -266,6 +269,9 @@ def main() -> int:
         rel = str(trip.relative_to(ROOT))
         if trip.is_dir() and folder_mb(rel) > TRIP_BUDGET:
             warnings.append(f"{rel} is {folder_mb(rel):.1f} MB (budget {TRIP_BUDGET} MB)")
+    land_kb = sum(f.stat().st_size for f in (ROOT / "assets" / "data").glob("globe-land*.json")) / 1024
+    if land_kb > LAND_BUDGET_KB:
+        warnings.append(f"assets/data/globe-land*.json is {land_kb:.0f} KB (budget {LAND_BUDGET_KB} KB)")
 
     if errors:
         print(f"\n✗ {len(errors)} problem(s) found:\n")

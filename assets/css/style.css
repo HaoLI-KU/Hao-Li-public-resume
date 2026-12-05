@@ -1215,6 +1215,40 @@ html.has-dialog { overflow: hidden; }
   background: rgba(13, 18, 17, .6); color: #fff;
 }
 .globe__card-close svg { width: 14px; height: 14px; }
+/* Trips that stay together at full zoom: a list card instead of a cover card. */
+.globe__card--list .globe__card-close { top: .5rem; right: .5rem; background: var(--surface-2); color: var(--ink-soft); }
+.globe__card--list .globe__card-body { padding-top: .25rem; }
+.globe__card-list { display: grid; gap: .15rem; max-height: 236px; margin-top: .35rem; overflow-y: auto; }
+.globe__card-list a {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: .6rem; align-items: center;
+  padding: .3rem; border-radius: 8px;
+  transition: background-color .2s var(--ease);
+}
+.globe__card-list a:hover, .globe__card-list a:focus-visible { background: var(--surface-2); }
+.globe__card-list img { width: 48px; height: 32px; object-fit: cover; border-radius: 6px; }
+.globe__card-place { display: block; font-size: .84rem; font-weight: 600; line-height: 1.3; }
+.globe__card-when { display: block; font-family: var(--font-mono); font-size: .64rem; color: var(--muted); }
+/* Zoom buttons sit in the empty corner of the square stage, outside the disc. */
+.globe__zoom {
+  position: absolute; right: 0; bottom: 0; z-index: 4;
+  display: grid; gap: .35rem;
+}
+.globe__zoom button {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  box-shadow: var(--shadow-sm);
+  transition: color .2s var(--ease), border-color .2s var(--ease), opacity .2s var(--ease);
+}
+.globe__zoom button:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.globe__zoom button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.globe__zoom button:disabled { opacity: .4; cursor: default; }
+.globe__zoom button[hidden] { display: none; }
+.globe__zoom svg { width: 16px; height: 16px; }
+/* Zoomed in, a one-finger drag pans the globe instead of scrolling the page. */
+.globe__stage.is-zoomed canvas { touch-action: none; }
 .trip-list { display: grid; gap: .6rem; margin-top: 1.2rem; }
 .trip-list__item {
   display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: .85rem; align-items: center;

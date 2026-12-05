@@ -21,6 +21,7 @@ The other rules are checked by review.
 | Teaching evaluation scores | `(3.67/4.0)`, `(3.75/4.0)` and the note about evaluations | Omitted |
 | Anything commented out | Lines starting with `%` | Never published, e.g. the "Research Projects" Notion links, "Under Preparation" manuscripts, prospective or future positions, extra collaborators |
 | Anything inside `\begin{comment}` | Cover letters (EN and CN), Piano Playing | Never published, including their content: target positions, funding plans, proposal titles, application text. (The Piano block on the web comes from the public Notion homepage and YouTube, not from this LaTeX block) |
+| Confidential industrial partners | The 2026 multi-scale topology optimisation project (Industrial Project) | No company name and no link: list it as *Industrial Project* / 工业合作项目 only, on the pages and in the PDFs. Never write the partner's name in this repository, not even in docs or checks |
 | Unannounced plans | e.g. planned grant applications, planned positions | Never published, even if they appear in uncommented LaTeX prose. Ask the owner first |
 
 Student names may still appear where they are public anyway: as co-authors in
@@ -35,7 +36,7 @@ publication and talk author lists.
 | Campus address and office (`Campusvej 55, 5230 Odense, Denmark` / `Tekniske Fakultet, Ø32-602-3`) | Approved by the owner |
 | Portrait `assets/img/hao-li.jpg` | Approved by the owner; web only |
 | Scholarly identifiers | Google Scholar, ORCID, Web of Science, Scopus |
-| Homepage links | Notion homepage (EN), SDU researcher portal (zh), as in each LaTeX |
+| Homepage links | The LaTeX homepage is this site itself (EN root, zh `/zh/`), so Contact links the SDU researcher profile instead, on both pages (approved by the owner; not in the LaTeX since commit 1cbaa37). No Notion link |
 | Published and under-review work, talks, patents, awards | Under-review papers only once the LaTeX lists them as submitted |
 | Grant titles, amounts (excluding salary) and grant IDs | |
 | Collaborator names and public profile links | As listed in the LaTeX |

@@ -12,9 +12,9 @@ This repository contains three kinds of material that are licensed differently.
    files in assets/files/.
 
 3. GLOBE LAND DATA — Public domain
-   assets/data/globe-land.json is derived from Natural Earth 1:110m land
-   polygons (https://www.naturalearthdata.com/), which are in the public
-   domain. Made with Natural Earth.
+   assets/data/globe-land*.json are derived from Natural Earth 1:110m and
+   1:50m land polygons (https://www.naturalearthdata.com/), which are in the
+   public domain. Made with Natural Earth.
 
 -------------------------------------------------------------------------------
 1. MIT License (source code)

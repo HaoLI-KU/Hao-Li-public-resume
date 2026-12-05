@@ -29,7 +29,8 @@ and hobbies (piano performances and a travel globe with a page per trip).
 - **Piano:** YouTube performances behind a click-to-load facade (self-hosted
   thumbnails, `youtube-nocookie.com`, nothing loaded before the click).
 - **Travel globe:** a dotted 3D globe drawn on a plain canvas (no library) with
-  a pin per trip, a preview card, and a generated page per trip in both
+  a pin per trip, zoom (buttons, double-tap, pinch), numbered clusters where
+  trips are close together, a preview card, and a generated page per trip in both
   languages, built from a folder of photos and a Markdown story.
 - Print stylesheet that turns either page into a clean A4 CV (the media
   sections are web-only).
@@ -92,8 +93,8 @@ Pages → *Deploy from a branch*). Every push to `main` republishes it. The empt
 - **Code** (HTML structure, CSS, JavaScript, tools, documentation): MIT.
 - **CV content** (text, portrait, social card, PDFs, research media, travel
   stories and photos, piano thumbnails): © Hao Li, all rights reserved.
-- **Globe land data** (`assets/data/globe-land.json`): derived from
-  [Natural Earth](https://www.naturalearthdata.com/) 1:110m land, public
+- **Globe land data** (`assets/data/globe-land*.json`): derived from
+  [Natural Earth](https://www.naturalearthdata.com/) 1:110m and 1:50m land, public
   domain. Made with Natural Earth.
 
 See [LICENSE](LICENSE). If you reuse the template, replace all personal content

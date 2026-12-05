@@ -44,7 +44,7 @@ help:
 	@echo "  make tex        Compile the English LaTeX CV (pdfLaTeX) and sync the PDF"
 	@echo "  make tex-cn     Compile the Chinese LaTeX CV (XeLaTeX) and sync the PDF"
 	@echo "  make travel     Build trip pages + trip list from content/travel/ (photos via ImageMagick)"
-	@echo "  make globe      Rebuild the globe's land dots (assets/data/globe-land.json)"
+	@echo "  make globe      Rebuild the globe's land dots (assets/data/globe-land*.json)"
 	@echo "  make print      Render A4 print-to-PDF previews of both pages"
 	@echo "  make og-card    Render assets/img/og-card.png from tools/og-card.html"
 	@echo "  make clean      Remove caches and generated files"

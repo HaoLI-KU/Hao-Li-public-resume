@@ -395,7 +395,7 @@ player loads in place, from `youtube-nocookie.com`, only after the click.
 A trip lives in `content/travel/<slug>/` (see [add-trip.md](add-trip.md)):
 
 ```text
-content/travel/2026-graz/
+content/travel/2026-03-graz/
 ├── trip.json        committed
 ├── story.en.md      committed
 ├── story.zh.md      committed
@@ -406,7 +406,9 @@ content/travel/2026-graz/
 
 ```json
 {
-  "slug": "2026-graz",
+  "slug": "2026-03-graz",
+  "place": "graz",
+  "redirect_from": ["2026-graz"],
   "place_en": "Graz",            "place_zh": "格拉茨",
   "country_en": "Austria",       "country_zh": "奥地利",
   "lat": 47.0707,                "lon": 15.4395,
@@ -419,10 +421,41 @@ content/travel/2026-graz/
 }
 ```
 
+All keys are required except `place`, `redirect_from` and the two
+`cover_alt_*`. `slug` must equal the folder name and read
+`yyyy-mm-<place>[-N]` with the start month. `place` groups visits (one pin, one
+list item, "Other visits" links); it defaults to the slug without the date and
+`-N`, and may be a home key to attach the trip to that home. `redirect_from`
+lists old slugs after a rename: a `noindex` forwarding page is written at
 each. `cover` and every photo name refer to files in `inbox/photos/`.
 
+## Home: `place.json`
+
+A city the owner lived in lives in `content/places/<key>/` (see
+[add-home.md](add-home.md)), with the same `story.en.md`, `story.zh.md` and
+git-ignored `inbox/` as a trip:
+
+```json
+{
+  "key": "odense",
+  "place_en": "Odense",          "place_zh": "欧登塞",
+  "country_en": "Denmark",       "country_zh": "丹麦",
+  "lat": 55.4038,                "lon": 10.4024,
+  "from": "2023-10",             "to": "",
+  "role_en": "MSCA postdoctoral researcher, then postdoc, at SDU",
+  "role_zh": "南丹麦大学玛丽居里博士后、博士后",
   "cover": "harbour.jpg",
   "cover_alt_en": "…",           "cover_alt_zh": "…",
+  "teaser_en": "One sentence for the home card, the globe card and the page head.",
+  "teaser_zh": "一句话简介。"
+}
+```
+
+`key` equals the folder name (lower case, hyphens). `from` and `to` are `yyyy`
+or `yyyy-mm`; an empty `to` means "now". `role_*` must agree with the CV
+(positions and degrees in the LaTeX). Coordinates are the **city centre**,
+never an address. Output: `places/<key>/`, `zh/places/<key>/`, a card in the
+"Places I've called home" row (between `<!-- homes:start -->` and
 
 Story Markdown (the subset `tools/build_travel.py` understands). Blocks are
 separated by a blank line:

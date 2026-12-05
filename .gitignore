@@ -11,5 +11,6 @@ dist/
 # (originals may carry EXIF/GPS). Only processed copies in assets/media/ are published.
 content/research/inbox/
 content/travel/*/inbox/
+content/places/*/inbox/
 content/collaborators/inbox/
 content/images/inbox/

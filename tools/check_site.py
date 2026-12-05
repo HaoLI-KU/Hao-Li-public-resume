@@ -32,15 +32,32 @@ VOID = {
 }
 
 MAIN_PAGES = ["index.html", "zh/index.html"]
-TRIP_PAGES = sorted(str(p.relative_to(ROOT)) for p in ROOT.glob("travel/*/index.html"))
-ZH_TRIP_PAGES = sorted(str(p.relative_to(ROOT)) for p in ROOT.glob("zh/travel/*/index.html"))
-PAGES = MAIN_PAGES + TRIP_PAGES + ZH_TRIP_PAGES
+
+
+def _pages(pattern: str) -> list[str]:
+    return sorted(str(p.relative_to(ROOT)) for p in ROOT.glob(pattern))
+
+
+def _is_redirect(rel: str) -> bool:
+    return 'http-equiv="refresh"' in (ROOT / rel).read_text(encoding="utf-8")
+
+
+# Generated pages: trips (travel/), homes (places/), and redirect stubs left at
+# the old URL of a renamed trip (trip.json "redirect_from").
+REDIRECT_PAGES = [p for p in _pages("travel/*/index.html") + _pages("zh/travel/*/index.html") if _is_redirect(p)]
+TRIP_PAGES = [p for p in _pages("travel/*/index.html") if p not in REDIRECT_PAGES]
+ZH_TRIP_PAGES = [p for p in _pages("zh/travel/*/index.html") if p not in REDIRECT_PAGES]
+HOME_PAGES = _pages("places/*/index.html")
+ZH_HOME_PAGES = _pages("zh/places/*/index.html")
+PAGES = MAIN_PAGES + TRIP_PAGES + ZH_TRIP_PAGES + HOME_PAGES + ZH_HOME_PAGES
+SLUG_RE = re.compile(r"^\d{4}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 # Media budgets in MB (guideline/design.md); exceeding one is a warning.
 BUDGETS = {"assets/media/research": 15, "assets/media/hobbies": 1, "assets/media/collaborators": 0.4,
            "assets/media/logos": 0.3, "assets/media/journals": 1.5, "assets/media/awards": 0.6}
 IMAGE_SOURCES = ROOT / "content" / "images" / "sources.md"   # logos, covers, award photos
 TRIP_BUDGET = 4
+HOME_BUDGET = 6
 LAND_BUDGET_KB = 150      # all assets/data/globe-land*.json together
 
 REQUIRED = [
@@ -347,6 +364,29 @@ def main() -> int:
                 errors.append(f"{image.relative_to(ROOT)} is not logged as approved in "
                               f"content/images/sources.md")
 
+    # Every home page exists in both languages, from content/places/<key>/place.json.
+    en_keys = {Path(rel).parent.name for rel in HOME_PAGES}
+    zh_keys = {Path(rel).parent.name for rel in ZH_HOME_PAGES}
+    for key in sorted(en_keys ^ zh_keys):
+        errors.append(f"home '{key}' exists in only one language (run make travel)")
+    for key in sorted(en_keys & zh_keys):
+        if results[f"places/{key}/index.html"][1] != results[f"zh/places/{key}/index.html"][1]:
+            errors.append(f"home '{key}': EN and ZH pages show different photos")
+        if not (ROOT / "content" / "places" / key / "place.json").is_file():
+            errors.append(f"home '{key}': content/places/{key}/place.json is missing")
+
+    # Trip folders follow yyyy-mm-<place>; redirect stubs are noindex and point at a trip.
+    for folder in sorted((ROOT / "content" / "travel").glob("*/trip.json")):
+        if not SLUG_RE.match(folder.parent.name):
+            errors.append(f"content/travel/{folder.parent.name}: folder name must be yyyy-mm-<place>")
+    for rel in REDIRECT_PAGES:
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        target = re.search(r'http-equiv="refresh" content="0; url=([^"]+)"', text)
+        if 'name="robots" content="noindex"' not in text:
+            errors.append(f"{rel}: redirect page without noindex")
+        if not target or not ((ROOT / rel).parent / target.group(1) / "index.html").resolve().is_file():
+            errors.append(f"{rel}: redirect target {target.group(1) if target else '?'} does not exist")
+
     # Published photos and posters must be stripped of metadata (GPS, camera, owner).
     for jpeg in sorted((ROOT / "assets" / "media").rglob("*.jp*g")):
         if jpeg_has_metadata(jpeg):
@@ -370,6 +410,10 @@ def main() -> int:
         rel = str(trip.relative_to(ROOT))
         if trip.is_dir() and folder_mb(rel) > TRIP_BUDGET:
             warnings.append(f"{rel} is {folder_mb(rel):.1f} MB (budget {TRIP_BUDGET} MB)")
+    for home in sorted((ROOT / "assets" / "media" / "places").glob("*")):
+        rel = str(home.relative_to(ROOT))
+        if home.is_dir() and folder_mb(rel) > HOME_BUDGET:
+            warnings.append(f"{rel} is {folder_mb(rel):.1f} MB (budget {HOME_BUDGET} MB)")
     land_kb = sum(f.stat().st_size for f in (ROOT / "assets" / "data").glob("globe-land*.json")) / 1024
     if land_kb > LAND_BUDGET_KB:
         warnings.append(f"assets/data/globe-land*.json is {land_kb:.0f} KB (budget {LAND_BUDGET_KB} KB)")
@@ -380,8 +424,8 @@ def main() -> int:
             print(f"  - {item}")
         return 1
 
-    print(f"✓ {len(PAGES)} pages ({len(TRIP_PAGES)} trip(s) × 2 languages) — all local links "
-          f"and anchors resolve, privacy checks pass")
+    print(f"✓ {len(PAGES)} pages ({len(TRIP_PAGES)} trip(s) and {len(HOME_PAGES)} home(s) × 2 languages, "
+          f"{len(REDIRECT_PAGES)} redirect(s)) — all local links and anchors resolve, privacy checks pass")
     if warnings:
         print(f"  {len(warnings)} warning(s):")
         for item in warnings:

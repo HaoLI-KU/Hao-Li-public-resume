@@ -13,6 +13,7 @@ Pick the file from what the owner says or sends:
 | --- | --- |
 | "I updated my CV / the LaTeX", a LaTeX commit hash, a new paper, talk, grant, award, position or citation count | [update-from-latex.md](update-from-latex.md) |
 | Travel photos, a Chinese travel story (游记), "I went to …", "add a trip / a pin on the globe" | [add-trip.md](add-trip.md) |
+| A city the owner lived in, "add Odense / Kyoto / Shanghai as a home", "places I've called home" | [add-home.md](add-home.md) |
 | A GIF, MP4 or still from a simulation, "a new research result / animation", a Notion research page | [add-research.md](add-research.md) |
 | A YouTube link, "a new piano video / performance" | [add-piano-video.md](add-piano-video.md) |
 | A change to look and feel, a bug, a tool | No workflow: follow [../guideline/design.md](../guideline/design.md), run `make check` |
@@ -38,9 +39,10 @@ Rules for the agent:
 | --- | --- |
 | [update-from-latex.md](update-from-latex.md) | The LaTeX CV changed: diff → both pages → counts → PDFs |
 | [add-trip.md](add-trip.md) | A new trip: photos + Chinese draft → polished story in Chinese and English → trip pages + globe pin |
+| [add-home.md](add-home.md) | A place the owner lived in: photos + story → home page, home card, house pin and timeline band |
 | [add-research.md](add-research.md) | A new research outcome: animations → research card + details dialog on both pages |
 | [add-piano-video.md](add-piano-video.md) | A new YouTube performance → piano tile on both pages |
-| [editing-recipes.md](editing-recipes.md) | Copy-paste markup for every component, the `trip.json` schema and the story Markdown subset |
+| [editing-recipes.md](editing-recipes.md) | Copy-paste markup for every component, the `trip.json` and `place.json` schemas and the story Markdown subset |
 
 The rules these workflows enforce are in [../guideline/](../guideline/).
 
@@ -50,7 +52,7 @@ The rules these workflows enforce are in [../guideline/](../guideline/).
 make serve           # preview: http://localhost:8000 and /zh/
 make check           # validate every page (links, anchors, EN/zh parity, privacy, photo metadata)
 make tex tex-cn      # rebuild both PDFs from ../LI-Hao-Resume into assets/files/
-make travel          # rebuild trip pages, web photos and the trip list from content/travel/
+make travel          # rebuild trip and home pages, web photos, the trip list and home cards from content/travel/ and content/places/
 make globe           # rebuild the globe's land dots (rarely needed)
 make print           # A4 print previews of both main pages
 make og-card         # re-render the social card (rarely needed)

@@ -431,6 +431,8 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   display: flex; flex-direction: column; gap: 1.5rem;
 }
 @media (max-width: 1060px) { .toc { display: none; } }
+
+/* Section rail: replaces the table of contents below 1060px (built by app.js
    from .toc__list). Collapsed it is a column of ticks on the left edge; hover,
    focus or a tap opens the numbered section titles. */
 .toc-rail { display: none; }
@@ -1511,6 +1513,85 @@ html.has-dialog { overflow: hidden; }
 .trip-list__item img { width: 76px; height: 57px; object-fit: cover; border-radius: 9px; }
 .trip-list__place { display: block; font-size: .92rem; font-weight: 600; line-height: 1.3; }
 .trip-list__when { display: block; margin-top: .15rem; font-family: var(--font-mono); font-size: .7rem; color: var(--muted); }
+/* A place visited more than once: the latest visit as the item, every visit as a date chip. */
+.trip-list__visits { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0 0 calc(76px + 1.35rem); }
+.trip-list__visits a {
+  padding: .12rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-mono); font-size: .66rem; color: var(--ink-soft);
+  transition: border-color .2s var(--ease), color .2s var(--ease);
+}
+.trip-list__visits a:hover, .trip-list__visits a:focus-visible { border-color: var(--accent); color: var(--accent); }
+.trip-list.is-filtered .trip-place[hidden] { display: none; }
+
+/* Places I've called home: a row of cards above the trip list. */
+.homes { margin-top: 1.2rem; }
+.homes__title { font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.home-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin-top: .55rem; }
+.home-card {
+  display: flex; flex-direction: column; height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.home-card:hover { border-color: var(--gold); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.home-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.home-card__body { display: grid; gap: .1rem; padding: .5rem .65rem .6rem; }
+.home-card__place { font-size: .88rem; font-weight: 600; line-height: 1.3; }
+.home-card__years { font-family: var(--font-mono); font-size: .68rem; color: var(--muted); }
+.home-card__role { font-size: .74rem; color: var(--ink-soft); line-height: 1.35; }
+
+/* Globe: hover tooltip and the home / trip legend. */
+.globe__tip {
+  position: absolute; z-index: 3;
+  transform: translate(-50%, -100%);
+  padding: .22rem .55rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: .72rem; font-weight: 500; white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-sm);
+}
+.globe__tip[hidden] { display: none; }
+.globe__legend {
+  display: flex; justify-content: center; align-items: center; gap: .35rem;
+  margin-top: .35rem;
+  font-size: .72rem; color: var(--muted);
+}
+.globe__legend span:nth-child(2) { margin-right: .7rem; }
+.globe__legend-home, .globe__legend-trip { width: 10px; height: 10px; border-radius: 50%; }
+.globe__legend-home { background: var(--gold); }
+.globe__legend-trip { background: var(--accent); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+.globe__card-kicker--sub { margin-top: .7rem; }
+.globe__card--visits .globe__card-when {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  font-family: var(--font-sans); font-size: .72rem; line-height: 1.35; color: var(--ink-soft);
+}
+
+/* Trip and home pages: other visits to the same place, or trips from a home. */
+.trip-related {
+  max-width: 760px; margin: 2.6rem auto 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.trip-related__title { font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.trip-related__list { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+.trip-related__list a {
+  display: inline-block;
+  padding: .3rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .82rem; color: var(--ink-soft);
+}
+.trip-related__list a:hover { border-color: var(--accent); color: var(--accent); }
+.trip-related__home { display: inline-block; margin-top: .9rem; font-size: .88rem; color: var(--accent); }
+
 @media (max-width: 820px) { .travel.has-globe { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Trip pages (travel/<slug>/) ---------- */

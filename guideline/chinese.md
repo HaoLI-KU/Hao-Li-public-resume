@@ -65,6 +65,12 @@ and `zh` entries. A new tab or label needs both entries. `assets/js/globe.js`
 has its own strings (`阅读故事`, `关闭`, `放大`, `缩小`, `查看全球`, `N 次旅行`); the globe hint
 `拖动旋转 · 双击或点 + 放大 · 点击标记查看` is in `zh/index.html`, and `tools/build_travel.py` holds
 the trip-page labels (`旅行`, `全部旅行`, …) in its `UI` table.
+`globe.js` also has `了解更多`, `生活`, `生活过的地方` / `旅行` (legend),
+`在这里生活期间的旅行`, `N 个地方` and `去过 N 次`. `assets/js/timeline.js` has
+`旅行时间轴`, `全部年份`, `放大`, `缩小`, `生活于` and the hint
+`拖动滚动 · Ctrl/⌘ + 滚轮或双指缩放 · 方向键切换旅行`. `build_travel.py` also
+holds `生活` (home-page kicker), `生活过的地方` (home-card row), `去过 N 次`,
+`其他几次去{地点}`, `在{地点}生活期间的旅行`, `关于我生活过的{地点}` and `至今`.
 `assets/js/network.js` holds the collaboration-network strings (`李昊`;
 card groups `职位与访问`, `教育`, `合作者`, `项目`; legend `欧洲`, `亚洲`,
 `美洲`, `高校`, `企业`; `放大`, `缩小`, `显示全部`, `官网`, `N 项关联`; the hint

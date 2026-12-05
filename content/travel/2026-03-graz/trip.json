@@ -1,5 +1,9 @@
 {
-  "slug": "2026-graz",
+  "slug": "2026-03-graz",
+  "place": "graz",
+  "redirect_from": [
+    "2026-graz"
+  ],
   "place_en": "Graz",
   "place_zh": "格拉茨",
   "country_en": "Austria",

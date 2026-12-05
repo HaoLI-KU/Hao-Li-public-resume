@@ -162,8 +162,7 @@ markup.
 | Project card | `article.project` (`button.project__media[data-video]`, `.project__count`, `.project__meta`, `.project__title`, `.project__text`, `.project__links`, `template.project__more`) | One research project; 16:10 media box, `object-fit: contain` on `--surface-2` |
 | Media dialog | `dialog.media-dialog#mediaDialog` (`.media-grid`, `.media-dialog__text`, `.media-dialog__meta`; `--photo` modifier) | Project media and trip photos; one per page, filled by `app.js` |
 | Piano | `.piano-intro`, `.piano-group`, `.piano-grid > figure.piano-item > a.yt[data-yt]` (`.yt--small`, `.yt__play`) | YouTube tiles, 16:9 |
-| Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom` (added by `globe.js`), `.globe__card` (`--list` with `.globe__card-list`), `ul.trip-list > li > a.trip-list__item` | Globe and trip list in `#hobbies` |
-| Trip page | `.trip-main`, `.trip-back`, `.trip-head` (`.trip-kicker`, `.trip-title`, `.trip-teaser`), `.trip-cover`, `article.story`, `.photo-grid` (`--single`) | Generated `travel/<slug>/` pages; 760px reading column, 1000px cover |
+| Trip / home page | `.trip-main`, `.trip-back`, `.trip-head` (`.trip-kicker`, `.trip-title`, `.trip-teaser`), `.trip-cover`, `article.story`, `.photo-grid` (`--single`), `nav.trip-related` (`.trip-related__list` chips, `.trip-related__home`) | Generated `travel/<slug>/` and `places/<key>/` pages; 760px reading column, 1000px cover |
 
 ### Travel globe
 
@@ -187,9 +186,15 @@ library:
   + / − / 0 keys. A plain mouse wheel always scrolls the page. Zoomed in, the
   view is a round lens: the rim and halo fade out, a one-finger drag pans
   (`touch-action: none`), and the idle spin stops.
+- **One pin per place:** visits to the same place share one teardrop pin with
+  a small white bubble showing the number of visits; its card lists the visits
+  (date, two-line teaser), newest first. A **home** is a round gold marker with
   a house, on a short stem; its card shows cover, years, teaser, "Read more →"
+  and the trips made while living there. With the first home a legend
+  "● Home · ● Trip" appears under the hint. Hovering a pin with a mouse shows
+  a dark tooltip ("Paris · 3 visits", "Graz · 27–29 March 2026").
 - **Clusters:** pins closer than 28px on screen merge into a round accent badge
-  with the number of trips. Clicking a badge zooms in just far enough for it to
+  with the number of places. Clicking a badge zooms in just far enough for it to
   split; pins that stay together even at 20× (the same city, or very close
   neighbours such as Kyoto and Osaka) open a list card instead, one row per
   trip with thumbnail, place and dates.
@@ -201,6 +206,29 @@ library:
   pin (and highlights its cluster).
 - **Fallback:** without JavaScript the globe is hidden (`.globe` shows only
   under `.has-globe`) and the trip list carries the section.
+
+### Home cards and repeat visits
+
+- **Places I've called home:** a small-caps title and a grid of cards
+  (`minmax(150px, 1fr)`) above the trip list: 16:9 cover, place, years in mono,
+  role line; gold top border, gold border on hover. Absent until the first
+  home exists (`content/places/`).
+- **Repeat visits:** the list item shows the latest visit's cover, the place,
+  "N visits · 2023–2025"; below it, one mono date chip per visit, aligned with
+  the text column.
+- **Trip and home pages** end with a `nav.trip-related` block above the
+  footer: "Other visits to …" (date chips), "More about …, where I lived →"
+  for a trip from a home city, or "Trips while living in …" on a home page.
+
+  the + / − zoom buttons. Below, a 96px viewport (76px when there is no home
+  yet): home bands in a gold tint with the city name (kept in view while the
+  band runs past the left edge), the trip dots (12px, coloured by place with
+  (place, dates, teaser) and the globe turns to that pin. Hovering a globe pin
+  highlights that place's dots and arc and dims the rest. Arrow keys move
+  between dots; Enter or a click opens the trip page. A year chip zooms to
+  that year and filters the trip list and the dots to it; "All years" resets.
+- **Fallback:** without JavaScript the strip is absent. Hidden in print.
+  Reduced motion: no scrolling animation.
 
 ### Collaboration network
 
@@ -224,6 +252,17 @@ section 11, as plain SVG without a library:
 - **Layout:** regions in contiguous sectors (Europe left, the Americas below,
   Asia right), heavier nodes nearer the centre, then a fixed-seed relaxation
   that keeps discs and labels apart. It runs to rest before the first paint,
+  so the picture is the same on every visit and nothing moves on its own. The
+  view is fitted to the box, leaving the right edge clear for the zoom
+  buttons. Rebuilt after a real width change.
+- **Interaction:** drag the background to pan; drag a node to move it;
+  Ctrl/⌘ + wheel, pinch, the + / − buttons or the + / − / 0 keys zoom
+  (0.6× to 4× of the fitted view); a plain wheel scrolls the page. Hover or
+  focus a node for its card (region · type, full name, grouped facts with
+  dates, website link); tap or click pins it; Enter pins it and moves focus to
+  the link; Esc or a click outside closes it. The active node's edge takes its
+  region colour and the rest dim.
+- **Fallback:** built when the section comes within 400px of the viewport.
   Without JavaScript (or if `orgs.json` fails to load) the box stays hidden
   and the cards carry the section. Hidden in print. Reduced motion: no card
   fade.
@@ -259,6 +298,7 @@ section 11, as plain SVG without a library:
 | `assets/media/journals/` | 1.5 MB | 240 × 320 covers, q82 |
 | `assets/media/awards/` | 600 KB | 800 × 450, q80 |
 | `assets/media/travel/<slug>/` | 4 MB per trip | 1600px q82 + 640px q80 thumbnails |
+| `assets/media/places/<key>/` | 6 MB per home | same sizes as trips |
 | `assets/data/globe-land*.json` | 150 KB in all | Coarse layer loads with the page; mid and fine only on zoom |
 
 `make check` warns when a budget is exceeded.

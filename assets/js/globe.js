@@ -1,9 +1,14 @@
 /* ==========================================================================
    Hao Li — Academic CV
    Travel globe: a dotted orthographic globe on <canvas>, no library.
-   Pins come from the trip list next to it (a.trip-list__item data-lat /
-   data-lon / data-teaser / data-cover), which stays the no-JS, screen-reader
-   and print fallback.
+   Pins come from the lists next to it, which stay the no-JS, screen-reader
+   and print fallback: one pin per place (li.trip-place data-key / data-lat /
+   data-lon, holding one visit link or several in .trip-list__visits; each
+   visit is an a[data-start] with data-when / data-teaser / data-cover) and
+   one house pin per home (a.home-card). Trips whose place is a home key are
+   attached to the home. Hovering a pin or a list item sends 'travel:hover'
+   ({key}) on document; 'travel:focus' ({key}) turns the globe to that pin
+   (used by the timeline, assets/js/timeline.js).
    Land dots (tools/build_globe.py): assets/data/globe-land.json is loaded at
    once; globe-land-mid.json and globe-land-fine.json only when zoomed in.
    Pins closer than CLUSTER_PX on screen merge into a numbered cluster;
@@ -23,10 +28,14 @@
   var root = document.documentElement;
   var zh = (root.lang || '').toLowerCase().indexOf('zh') === 0;
   var TEXT = zh
-    ? { read: '阅读故事', close: '关闭', zoomIn: '放大', zoomOut: '缩小', reset: '查看全球',
-        trips: function (n) { return n + ' 次旅行'; } }
-    : { read: 'Read the story', close: 'Close', zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Whole globe',
-        trips: function (n) { return n + ' trips'; } };
+    ? { read: '阅读故事', more: '了解更多', close: '关闭', zoomIn: '放大', zoomOut: '缩小', reset: '查看全球',
+        home: '生活', homeKey: '生活过的地方', tripKey: '旅行', tripsHere: '在这里生活期间的旅行',
+        places: function (n) { return n + ' 个地方'; },
+        visits: function (n) { return '去过 ' + n + ' 次'; } }
+    : { read: 'Read the story', more: 'Read more', close: 'Close', zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Whole globe',
+        home: 'Home', homeKey: 'Home', tripKey: 'Trip', tripsHere: 'Trips while living here',
+        places: function (n) { return n + ' places'; },
+        visits: function (n) { return n + ' visits'; } };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RAD = Math.PI / 180;
   var MAX_ZOOM = 20;
@@ -52,24 +61,59 @@
     { file: 'globe-land-fine.json', from: 5, preload: 3.5 }
   ];
 
-  var pins = Array.prototype.slice.call(travel.querySelectorAll('.trip-list__item[data-lat]')).map(function (link) {
-    var place = link.querySelector('.trip-list__place');
-    var when = link.querySelector('.trip-list__when');
-    var lat = parseFloat(link.getAttribute('data-lat'));
-    var lon = parseFloat(link.getAttribute('data-lon'));
-    return {
-      link: link,
-      lat: lat,
-      lon: lon,
-      v: unit(lat, lon),
-      href: link.getAttribute('href'),
-      cover: link.getAttribute('data-cover'),
-      teaser: link.getAttribute('data-teaser') || '',
-      place: place ? place.textContent : '',
-      when: when ? when.textContent : '',
-      x: 0, y: 0, z: -1, shown: false
-    };
-  }).filter(function (pin) { return !isNaN(pin.lat) && !isNaN(pin.lon); });
+  function all(selector, scope) { return Array.prototype.slice.call((scope || travel).querySelectorAll(selector)); }
+  function text(el, selector) { var n = el.querySelector(selector); return n ? n.textContent : ''; }
+  function makePin(el, key) {
+    var lat = parseFloat(el.getAttribute('data-lat'));
+    var lon = parseFloat(el.getAttribute('data-lon'));
+    return { key: key, lat: lat, lon: lon, v: unit(lat, lon), links: [], visits: [], count: 1,
+             x: 0, y: 0, z: -1, shown: false };
+  }
+  function visitOf(a) {
+    return { link: a, href: a.getAttribute('href'), when: a.getAttribute('data-when') || '',
+             start: a.getAttribute('data-start'), cover: a.getAttribute('data-cover'),
+             teaser: a.getAttribute('data-teaser') || '' };
+  }
+
+  var pins = [], byKey = {};
+  all('a.home-card[data-lat]').forEach(function (card) {
+    var pin = makePin(card, card.getAttribute('data-key'));
+    pin.home = { years: card.getAttribute('data-years') || '' };
+    pin.place = text(card, '.home-card__place');
+    pin.when = pin.home.years;
+    pin.href = card.getAttribute('href');
+    pin.cover = card.getAttribute('data-cover');
+    pin.teaser = card.getAttribute('data-teaser') || '';
+    pin.links.push(card);
+    pins.push(pin);
+    byKey[pin.key] = pin;
+  });
+  all('li.trip-place[data-lat]').forEach(function (li) {
+    var main = li.querySelector('.trip-list__item');
+    if (!main) return;
+    var links = all('.trip-list__visits a[data-start]', li);
+    var visits = (links.length ? links : [main]).map(visitOf);
+    var key = li.getAttribute('data-key');
+    var home = byKey[key];
+    if (home) {                         // trips from a home city belong to its house pin
+      home.visits = visits;
+      home.links.push(main);
+      return;
+    }
+    var pin = makePin(li, key);
+    pin.place = text(main, '.trip-list__place');
+    pin.when = text(main, '.trip-list__when');
+    pin.href = main.getAttribute('href');
+    pin.visits = visits;
+    pin.count = visits.length;
+    pin.cover = visits[0].cover;
+    pin.teaser = visits[0].teaser;
+    pin.links.push(main);
+    pins.push(pin);
+    byKey[key] = pin;
+  });
+  pins = pins.filter(function (pin) { return !isNaN(pin.lat) && !isNaN(pin.lon); });
+  var hasHomes = pins.some(function (pin) { return pin.home; });
 
   if (pins.length) {
     view.lon = pins[0].lon - 18;
@@ -99,6 +143,7 @@
       muted: v('--muted', '#6b7270'),
       surface: v('--surface', '#ffffff'),
       surface2: v('--surface-2', '#f1efe9'),
+      gold: v('--gold', '#a97b2f'),
       line: v('--line', '#e2dfd7')
     };
   }
@@ -290,6 +335,7 @@
   }
 
   function drawPin(pin, t) {
+    if (pin.home) { drawHome(pin, t); return; }
     var fade = clamp((pin.z - 0.05) / 0.25, 0, 1);
     var s = isActive([pin]) ? 1.18 : 1;
     var x = pin.x, y = pin.y;
@@ -314,6 +360,51 @@
     ctx.stroke();
     ctx.fillStyle = colors.dark ? 'rgba(13, 18, 17, .9)' : '#ffffff';
     ctx.beginPath(); ctx.arc(x, hy, head * 0.38, 0, Math.PI * 2); ctx.fill();
+    if (pin.count > 1) countBubble(x + head * 0.95, hy - head * 0.75, pin.count);
+    ctx.globalAlpha = 1;
+  }
+
+  /* A place visited several times: the number of visits on the pin's shoulder. */
+  function countBubble(x, y, n) {
+    ctx.fillStyle = colors.dark ? '#0d1211' : '#ffffff';
+    ctx.strokeStyle = colors.accent;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = colors.accent;
+    ctx.font = '700 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(n), x, y + 0.5);
+  }
+
+  /* A home: a round gold marker with a small house, standing on the point. */
+  function drawHome(pin, t) {
+    var fade = clamp((pin.z - 0.05) / 0.25, 0, 1);
+    var s = isActive([pin]) ? 1.18 : 1;
+    var x = pin.x, y = pin.y, r = 10 * s, cy = y - 16 * s;
+    var ring = colors.dark ? 'rgba(13, 18, 17, .9)' : '#ffffff';
+    ctx.globalAlpha = fade;
+    pulse(x, cy, t, pins.indexOf(pin), r);
+    ctx.fillStyle = 'rgba(0, 0, 0, .22)';
+    ctx.beginPath(); ctx.ellipse(x, y, 4.5 * s, 1.8 * s, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = colors.gold;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, y - 1); ctx.lineTo(x, cy + r); ctx.stroke();
+    ctx.fillStyle = colors.gold;
+    ctx.strokeStyle = ring;
+    ctx.beginPath(); ctx.arc(x, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    var h = r * 0.5;                    // house: roof triangle over a square body
+    ctx.fillStyle = ring;
+    ctx.beginPath();
+    ctx.moveTo(x - h * 1.15, cy - h * 0.05);
+    ctx.lineTo(x, cy - h * 1.15);
+    ctx.lineTo(x + h * 1.15, cy - h * 0.05);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillRect(x - h * 0.75, cy - h * 0.1, h * 1.5, h * 1.05);
+    ctx.fillStyle = colors.gold;
+    ctx.fillRect(x - h * 0.2, cy + h * 0.35, h * 0.4, h * 0.6);
+    if (pin.visits.length > 1) countBubble(x + r * 0.95, cy - r * 0.75, pin.visits.length);
     ctx.globalAlpha = 1;
   }
 
@@ -482,6 +573,9 @@
   }
 
   function openCard(pin) {
+    hideTip();
+    if (pin.home) { openHomeCard(pin); return; }
+    if (pin.count > 1) { openVisitsCard(pin); return; }
     newCard(pin.place);
     openTarget = { members: [pin] };
     if (pin.cover) {
@@ -503,43 +597,132 @@
     show(link);
   }
 
-  /* Trips that stay together even at full zoom: one row per trip. */
-  function openListCard(members) {
-    newCard(TEXT.trips(members.length));
-    card.classList.add('globe__card--list');
-    openTarget = { members: members };
+  /* One row per entry: thumbnail, a bold line and a date line, linking to a page. */
+  function rowList(rows) {
+    var list = document.createElement('ul');
+    list.className = 'globe__card-list';
+    rows.forEach(function (row) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = row.href;
+      if (row.cover) {
+        var img = document.createElement('img');
+        img.src = row.cover; img.alt = ''; img.width = 48; img.height = 32;
+        a.appendChild(img);
+      }
+      var span = document.createElement('span');
+      var main = document.createElement('span');
+      main.className = 'globe__card-place';
+      main.textContent = row.title;
+      var sub = document.createElement('span');
+      sub.className = 'globe__card-when';
+      sub.textContent = row.sub;
+      span.appendChild(main); span.appendChild(sub);
+      a.appendChild(span);
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    return list;
+  }
+  function cardBody(kickerText, titleText) {
     var body = document.createElement('div');
     body.className = 'globe__card-body';
     var kicker = document.createElement('p');
     kicker.className = 'globe__card-kicker';
-    kicker.textContent = TEXT.trips(members.length);
+    kicker.textContent = kickerText;
     body.appendChild(kicker);
-    var list = document.createElement('ul');
-    list.className = 'globe__card-list';
-    members.forEach(function (pin) {
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      a.href = pin.href;
-      if (pin.cover) {
-        var img = document.createElement('img');
-        img.src = pin.cover; img.alt = ''; img.width = 48; img.height = 32;
-        a.appendChild(img);
-      }
-      var text = document.createElement('span');
-      var place = document.createElement('span');
-      place.className = 'globe__card-place';
-      place.textContent = pin.place;
-      var when = document.createElement('span');
-      when.className = 'globe__card-when';
-      when.textContent = pin.when;
-      text.appendChild(place); text.appendChild(when);
-      a.appendChild(text);
-      li.appendChild(a);
-      list.appendChild(li);
-    });
+    if (titleText) {
+      var title = document.createElement('p');
+      title.className = 'globe__card-title';
+      title.textContent = titleText;
+      body.appendChild(title);
+    }
+    return body;
+  }
+
+  /* Places that stay together even at full zoom: one row per place. */
+  function openListCard(members) {
+    newCard(TEXT.places(members.length));
+    card.classList.add('globe__card--list');
+    openTarget = { members: members };
+    var body = cardBody(TEXT.places(members.length));
+    var list = rowList(members.map(function (pin) {
+      return { href: pin.href, cover: pin.cover, title: pin.place,
+               sub: pin.home ? TEXT.home + ' · ' + pin.when : pin.when };
+    }));
     body.appendChild(list);
     card.insertBefore(body, card.lastChild);
     show(list.querySelector('a'));
+  }
+
+  /* A place visited several times: one row per visit, newest first. */
+  function openVisitsCard(pin) {
+    newCard(pin.place);
+    card.classList.add('globe__card--list', 'globe__card--visits');
+    openTarget = { members: [pin] };
+    var body = cardBody(TEXT.visits(pin.count), pin.place);
+    var list = rowList(pin.visits.map(function (v) {
+      return { href: v.href, cover: v.cover, title: v.when, sub: v.teaser };
+    }));
+    body.appendChild(list);
+    card.insertBefore(body, card.lastChild);
+    show(list.querySelector('a'));
+  }
+
+  /* A home: cover, years, teaser, "Read more", and the trips made from there. */
+  function openHomeCard(pin) {
+    newCard(pin.place);
+    card.classList.add('globe__card--visits');
+    openTarget = { members: [pin] };
+    if (pin.cover) {
+      var img = document.createElement('img');
+      img.src = pin.cover; img.alt = ''; img.width = 236; img.height = 148;
+      card.insertBefore(img, card.firstChild);
+    }
+    var body = cardBody(TEXT.home + ' · ' + pin.home.years, pin.place);
+    var teaser = document.createElement('p');
+    teaser.className = 'globe__card-text';
+    teaser.textContent = pin.teaser;
+    body.appendChild(teaser);
+    var link = document.createElement('a');
+    link.className = 'globe__card-link';
+    link.href = pin.href;
+    link.textContent = TEXT.more + ' →';
+    body.appendChild(link);
+    if (pin.visits.length) {
+      var label = document.createElement('p');
+      label.className = 'globe__card-kicker globe__card-kicker--sub';
+      label.textContent = TEXT.tripsHere;
+      body.appendChild(label);
+      body.appendChild(rowList(pin.visits.map(function (v) {
+        return { href: v.href, cover: v.cover, title: v.when, sub: v.teaser };
+      })));
+    }
+    card.insertBefore(body, card.lastChild);
+    show(link);
+  }
+
+  /* Hover tooltip: "Paris · 3 visits", "Graz · 27–29 March 2026", "4 places". */
+  var tip = document.createElement('div');
+  tip.className = 'globe__tip';
+  tip.setAttribute('aria-hidden', 'true');
+  tip.hidden = true;
+  stage.appendChild(tip);
+  var tipFor = null;
+  function hideTip() { tip.hidden = true; tipFor = null; }
+  function showTip(c) {
+    if (card || drag || pinch) { hideTip(); return; }
+    var pin = c.members[0];
+    tip.textContent = c.members.length > 1 ? TEXT.places(c.members.length)
+      : pin.place + ' · ' + (pin.home ? TEXT.home + ' ' + pin.when : pin.count > 1 ? TEXT.visits(pin.count) : pin.when);
+    tip.hidden = false;
+    var rect = canvas.getBoundingClientRect(), k = rect.width / size;
+    tip.style.left = (c.members.length > 1 ? c.x : pin.x) * k + 'px';
+    tip.style.top = ((c.members.length > 1 ? c.y - 14 : pin.y - 30)) * k + 'px';
+    if (tipFor !== pin) {
+      tipFor = pin;
+      document.dispatchEvent(new CustomEvent('travel:hover', { detail: { key: pin.key } }));
+    }
   }
 
   function show(focusEl) {
@@ -644,7 +827,10 @@
       return;
     }
     if (!drag) {
-      canvas.style.cursor = hitTest(p.x, p.y) ? 'pointer' : '';
+      var over = hitTest(p.x, p.y);
+      canvas.style.cursor = over ? 'pointer' : '';
+      if (over && event.pointerType === 'mouse') showTip(over);
+      else if (tipFor) { hideTip(); document.dispatchEvent(new CustomEvent('travel:hover', { detail: { key: null } })); }
       return;
     }
     var dx = p.x - drag.x, dy = p.y - drag.y;
@@ -695,6 +881,11 @@
     }
     redraw();
   }
+  canvas.addEventListener('pointerleave', function () {
+    if (!tipFor) return;
+    hideTip();
+    document.dispatchEvent(new CustomEvent('travel:hover', { detail: { key: null } }));
+  });
   canvas.addEventListener('pointerup', endPointer);
   canvas.addEventListener('pointercancel', endPointer);
   canvas.addEventListener('dblclick', function (event) { event.preventDefault(); });
@@ -732,15 +923,46 @@
     if (card && !card.contains(event.target) && event.target !== canvas) closeCard();
   });
 
-  /* Pointing at a trip in the list turns the globe to its pin; a click still opens the page. */
+  /* Pointing at a trip or home in the lists turns the globe to its pin; a click
+     still opens the page. The timeline does the same through 'travel:focus'. */
+  function focusPin(pin) {
+    hoverPin = pin;
+    closeCard();
+    rotateTo(pin);
+    document.dispatchEvent(new CustomEvent('travel:hover', { detail: { key: pin.key } }));
+  }
+  function blurPin(pin) {
+    if (hoverPin !== pin) return;
+    hoverPin = null;
+    redraw();
+    document.dispatchEvent(new CustomEvent('travel:hover', { detail: { key: null } }));
+  }
   pins.forEach(function (pin) {
-    function over() { hoverPin = pin; closeCard(); rotateTo(pin); }
-    function out() { if (hoverPin === pin) { hoverPin = null; redraw(); } }
-    pin.link.addEventListener('mouseenter', over);
-    pin.link.addEventListener('focus', over);
-    pin.link.addEventListener('mouseleave', out);
-    pin.link.addEventListener('blur', out);
+    var links = pin.links.concat(pin.visits.map(function (v) { return v.link; }));
+    links.forEach(function (link) {
+      link.addEventListener('mouseenter', function () { focusPin(pin); });
+      link.addEventListener('focus', function () { focusPin(pin); });
+      link.addEventListener('mouseleave', function () { blurPin(pin); });
+      link.addEventListener('blur', function () { blurPin(pin); });
+    });
   });
+  document.addEventListener('travel:focus', function (event) {
+    var pin = event.detail && byKey[event.detail.key];
+    if (pin && pin.lat !== undefined && hoverPin !== pin) { hoverPin = pin; closeCard(); rotateTo(pin); }
+    else if (!pin && hoverPin) { hoverPin = null; redraw(); }
+  });
+
+  /* Legend, only once there is a home on the globe. */
+  if (hasHomes) {
+    var legend = document.createElement('p');
+    legend.className = 'globe__legend';
+    legend.setAttribute('aria-hidden', 'true');
+    legend.innerHTML = '<span class="globe__legend-home"></span><span></span>' +
+      '<span class="globe__legend-trip"></span><span></span>';
+    legend.children[1].textContent = TEXT.homeKey;
+    legend.children[3].textContent = TEXT.tripKey;
+    globe.appendChild(legend);
+  }
 
   /* --------------------------------------------------------- land data */
   var dataRoot = (globe.getAttribute('data-root') || '') + 'assets/data/';

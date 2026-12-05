@@ -4,14 +4,21 @@
 Run from anywhere:  python3 tools/check_site.py
 or via the Makefile: make check
 
-Checks, per page: tag balance, duplicate ids, local links/assets, in-page
-anchors, scroll-spy targets, image alt text, head metadata, and the privacy
-rules in guideline/privacy.md (no phone number on any page).
+Checks, per page (the two main pages and every travel/<slug>/ page in both
+languages): tag balance, duplicate ids, local links and assets (href, src,
+srcset, poster, data-video, data-full, data-cover), anchors on this and other
+pages, scroll-spy targets, image alt text, <video> attributes, head metadata,
+and the privacy rules in guideline/privacy.md (no phone number on any page).
+
+Site-wide: EN/ZH parity (sections, publication tabs, trip pages and their
+photos), no metadata (EXIF/GPS) in any JPEG under assets/media/, no inbox
+originals tracked by git, and media size budgets (warnings).
 """
 
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -22,13 +29,22 @@ VOID = {
     "link", "meta", "param", "source", "track", "wbr",
 }
 
-PAGES = ["index.html", "zh/index.html"]
+MAIN_PAGES = ["index.html", "zh/index.html"]
+TRIP_PAGES = sorted(str(p.relative_to(ROOT)) for p in ROOT.glob("travel/*/index.html"))
+ZH_TRIP_PAGES = sorted(str(p.relative_to(ROOT)) for p in ROOT.glob("zh/travel/*/index.html"))
+PAGES = MAIN_PAGES + TRIP_PAGES + ZH_TRIP_PAGES
+
+# Media budgets in MB (guideline/design.md); exceeding one is a warning.
+BUDGETS = {"assets/media/research": 15, "assets/media/hobbies": 1}
+TRIP_BUDGET = 4
 
 REQUIRED = [
     "index.html",
     "zh/index.html",
     "assets/css/style.css",
     "assets/js/app.js",
+    "assets/js/globe.js",
+    "assets/data/globe-land.json",
     "assets/files/CV_HaoLi_EN.pdf",
     "assets/files/CV_HaoLi_CN.pdf",
     "assets/img/hao-li.jpg",
@@ -56,15 +72,23 @@ class Collector(HTMLParser):
         self.refs: list[str] = []
         self.spy: list[str] = []
         self.alts: list[str | None] = []
+        self.videos: list[dict] = []
+        self.photos: list[str] = []
         self.errors: list[str] = []
 
     def handle_starttag(self, tag: str, attrs) -> None:
         data = dict(attrs)
         if data.get("id"):
             self.ids.append(data["id"])
-        for key in ("href", "src"):
+        for key in ("href", "src", "poster", "data-video", "data-full", "data-cover"):
             if data.get(key):
                 self.refs.append(data[key])
+        if data.get("srcset"):
+            self.refs += [part.split()[0] for part in data["srcset"].split(",") if part.strip()]
+        if data.get("data-full"):
+            self.photos.append(data["data-full"].rsplit("/", 1)[-1])
+        if tag == "video":
+            self.videos.append(data)
         if data.get("data-spy"):
             self.spy.append(data["data-spy"])
         if tag == "img":
@@ -124,10 +148,23 @@ def check_page(rel: str, errors: list[str], warnings: list[str]) -> str:
         elif ROOT.resolve() not in target.parents and target != ROOT.resolve():
             err(f"link leaves the site: {ref}")
 
-    # Same-page anchors must resolve.
+    # Same-page anchors must resolve, and so must anchors on other local pages.
     for ref in sorted(set(parser.refs)):
         if ref.startswith("#") and len(ref) > 1 and ref[1:] not in seen:
             err(f"broken anchor: {ref}")
+        elif "#" in ref and not ref.startswith(("#", "http://", "https://")):
+            path, frag = ref.split("#", 1)
+            target = (base / path).resolve()
+            if target.is_dir():
+                target = target / "index.html"
+            if frag and target.suffix == ".html" and target.exists():
+                if f'id="{frag}"' not in target.read_text(encoding="utf-8"):
+                    err(f"broken anchor on another page: {ref}")
+
+    # Videos must be silent inline loops that never take over the screen on iOS.
+    for video in parser.videos:
+        if "muted" not in video or "playsinline" not in video:
+            err(f"<video> without muted and playsinline: {video.get('src', '?')}")
 
     # Navigation data-spy targets must exist.
     section_ids = set(re.findall(r'<section[^>]*\bid="([^"]+)"', html))
@@ -160,7 +197,17 @@ def check_page(rel: str, errors: list[str], warnings: list[str]) -> str:
 
     print(f"  {rel}: {len(parser.ids)} ids, {len(set(parser.refs))} unique links, "
           f"{len(section_ids)} sections")
-    return html
+    return html, parser.photos
+
+
+def jpeg_has_metadata(path: Path) -> bool:
+    """True if a JPEG still carries an EXIF (APP1 'Exif') segment, which can hold GPS."""
+    data = path.read_bytes()[:131072]
+    return b"Exif\x00\x00" in data or b"http://ns.adobe.com/xap/" in data
+
+
+def folder_mb(rel: str) -> float:
+    return sum(f.stat().st_size for f in (ROOT / rel).rglob("*") if f.is_file()) / 1e6
 
 
 def main() -> int:
@@ -174,7 +221,8 @@ def main() -> int:
         elif path.stat().st_size == 0 and rel != ".nojekyll":
             errors.append(f"empty file: {rel}")
 
-    pages = {rel: check_page(rel, errors, warnings) for rel in PAGES}
+    results = {rel: check_page(rel, errors, warnings) for rel in PAGES}
+    pages = {rel: results[rel][0] for rel in MAIN_PAGES}
 
     # Both languages must expose the same sections and navigation targets.
     ids = {rel: re.findall(r'<section[^>]*\bid="([^"]+)"', html) for rel, html in pages.items()}
@@ -184,13 +232,49 @@ def main() -> int:
     if len(set(map(tuple, tabs.values()))) > 1:
         errors.append(f"publication tabs differ between pages: {tabs}")
 
+    # Every trip page exists in both languages and shows the same photos in the same order.
+    en_slugs = {Path(rel).parent.name for rel in TRIP_PAGES}
+    zh_slugs = {Path(rel).parent.name for rel in ZH_TRIP_PAGES}
+    for slug in sorted(en_slugs ^ zh_slugs):
+        errors.append(f"trip '{slug}' exists in only one language (run make travel)")
+    for slug in sorted(en_slugs & zh_slugs):
+        if results[f"travel/{slug}/index.html"][1] != results[f"zh/travel/{slug}/index.html"][1]:
+            errors.append(f"trip '{slug}': EN and ZH pages show different photos")
+        if not (ROOT / "content" / "travel" / slug / "trip.json").is_file():
+            errors.append(f"trip '{slug}': content/travel/{slug}/trip.json is missing")
+
+    # Published photos and posters must be stripped of metadata (GPS, camera, owner).
+    for jpeg in sorted((ROOT / "assets" / "media").rglob("*.jp*g")):
+        if jpeg_has_metadata(jpeg):
+            errors.append(f"privacy: {jpeg.relative_to(ROOT)} still has EXIF/XMP metadata "
+                          f"(re-encode with -strip)")
+
+    # Raw originals stay local: nothing under an inbox/ folder may be tracked by git.
+    try:
+        tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "content"],
+                                 capture_output=True, text=True, check=True).stdout.split()
+        for item in tracked:
+            if "/inbox/" in item:
+                errors.append(f"privacy: inbox original is tracked by git: {item}")
+    except (OSError, subprocess.CalledProcessError):
+        warnings.append("git not available: inbox tracking not checked")
+
+    for rel, limit in BUDGETS.items():
+        if (ROOT / rel).is_dir() and folder_mb(rel) > limit:
+            warnings.append(f"{rel} is {folder_mb(rel):.1f} MB (budget {limit} MB)")
+    for trip in sorted((ROOT / "assets" / "media" / "travel").glob("*")):
+        rel = str(trip.relative_to(ROOT))
+        if trip.is_dir() and folder_mb(rel) > TRIP_BUDGET:
+            warnings.append(f"{rel} is {folder_mb(rel):.1f} MB (budget {TRIP_BUDGET} MB)")
+
     if errors:
         print(f"\n✗ {len(errors)} problem(s) found:\n")
         for item in errors:
             print(f"  - {item}")
         return 1
 
-    print(f"✓ {len(PAGES)} pages — all local links and anchors resolve, privacy checks pass")
+    print(f"✓ {len(PAGES)} pages ({len(TRIP_PAGES)} trip(s) × 2 languages) — all local links "
+          f"and anchors resolve, privacy checks pass")
     if warnings:
         print(f"  {len(warnings)} warning(s):")
         for item in warnings:

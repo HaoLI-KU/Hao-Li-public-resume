@@ -1,21 +1,59 @@
 # Workflow
 
-How to change and publish the web CV.
+How to change and publish the site. Every kind of update has its own
+**human-in-the-loop** workflow: the owner says what changed and supplies the
+material, the agent does the work and stops at fixed checkpoints so the owner
+can approve before anything is published.
 
-| File | Use it when |
+## Which workflow?
+
+Pick the file from what the owner says or sends:
+
+| The owner says or sends… | Workflow |
 | --- | --- |
-| [update-site.md](update-site.md) | The LaTeX CV changed, or you are making any content update. It is the end-to-end checklist from LaTeX diff to deploy |
-| [editing-recipes.md](editing-recipes.md) | You need the markup for a specific kind of entry (publication, talk, position, award, collaborator, course, section, tab) |
+| "I updated my CV / the LaTeX", a LaTeX commit hash, a new paper, talk, grant, award, position or citation count | [update-from-latex.md](update-from-latex.md) |
+| Travel photos, a Chinese travel story (游记), "I went to …", "add a trip / a pin on the globe" | [add-trip.md](add-trip.md) |
+| A GIF, MP4 or still from a simulation, "a new research result / animation", a Notion research page | [add-research.md](add-research.md) |
+| A YouTube link, "a new piano video / performance" | [add-piano-video.md](add-piano-video.md) |
+| A change to look and feel, a bug, a tool | No workflow: follow [../guideline/design.md](../guideline/design.md), run `make check` |
 
-The rules these steps enforce are in [../guideline/](../guideline/).
+Rules for the agent:
+
+1. **Ask before starting.** Each workflow begins with a checklist, *What the
+   owner provides*. If anything on it is missing, ask for the missing items in
+   one message, then wait.
+2. **One request, several jobs:** run the workflows one after another, LaTeX
+   first, because the research and piano workflows may cite publications.
+3. **Stop at every checkpoint** (marked **⏸**). Show the owner what the
+   checkpoint names and continue only after approval. Silence is not approval.
+4. **Never publish without being asked.** Every workflow ends with
+   `make check` and a report. Commit, push or `make deploy` only when the owner
+   says so.
+5. **If unsure, ask.** Privacy questions especially: see
+   [../guideline/privacy.md](../guideline/privacy.md).
+
+## Files
+
+| File | Job |
+| --- | --- |
+| [update-from-latex.md](update-from-latex.md) | The LaTeX CV changed: diff → both pages → counts → PDFs |
+| [add-trip.md](add-trip.md) | A new trip: photos + Chinese draft → polished story in Chinese and English → trip pages + globe pin |
+| [add-research.md](add-research.md) | A new research outcome: animations → research card + details dialog on both pages |
+| [add-piano-video.md](add-piano-video.md) | A new YouTube performance → piano tile on both pages |
+| [editing-recipes.md](editing-recipes.md) | Copy-paste markup for every component, the `trip.json` schema and the story Markdown subset |
+
+The rules these workflows enforce are in [../guideline/](../guideline/).
 
 ## Quick reference
 
 ```bash
 make serve           # preview: http://localhost:8000 and /zh/
-make check           # validate both pages (links, anchors, privacy, EN/zh parity)
+make check           # validate every page (links, anchors, EN/zh parity, privacy, photo metadata)
 make tex tex-cn      # rebuild both PDFs from ../LI-Hao-Resume into assets/files/
-make print           # A4 print previews of both pages
+make travel          # rebuild trip pages, web photos and the trip list from content/travel/
+make globe           # rebuild the globe's land dots (rarely needed)
+make print           # A4 print previews of both main pages
 make og-card         # re-render the social card (rarely needed)
 make deploy MSG="…"  # check, commit, push; GitHub Pages republishes
+tools/encode_media.sh <in> <out-base>   # GIF/MP4 → web MP4 + poster; photo → stripped JPEG
 ```

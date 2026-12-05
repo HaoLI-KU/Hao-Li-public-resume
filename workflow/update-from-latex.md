@@ -1,7 +1,28 @@
 # Updating the site after a LaTeX change
 
-Use this checklist whenever the LaTeX CV in `../LI-Hao-Resume` changes, and
-for any other content edit. It applies to people and AI agents alike.
+The CV sections (01 Profile, 03–11, 13 Contact, the hero) mirror the LaTeX CV in
+`../LI-Hao-Resume`. This checklist carries a LaTeX change onto both pages and
+the PDFs. It applies to people and AI agents alike. The showcase sections
+(02 Research, 12 Hobbies) have their own workflows; see [README.md](README.md).
+
+## When to use
+
+The owner says "I updated my CV / the LaTeX", gives a LaTeX commit, or asks to
+add a paper, talk, grant, award, position or new citation numbers. New facts go
+into the LaTeX first: if the owner asks for a fact the LaTeX lacks, ask them to
+add it there (or to confirm that you may edit the LaTeX).
+
+## What the owner provides
+
+- [ ] Confirmation that the LaTeX repository is committed and pulled
+      (optionally the commit to sync to).
+
+## Checkpoints
+
+- ⏸ **After step 2:** show the owner the list of LaTeX changes and how each
+  maps onto the pages (including what is left out for privacy), before editing.
+- ⏸ **After step 8:** report what changed, the result of `make check`, and the
+  LaTeX typos and EN/CN conflicts found (step 10).
 
 ## 0. Prerequisites
 
@@ -91,13 +112,16 @@ this repository's root (git-ignored) and run `make pdf`.
 make check
 ```
 
-This checks both pages for:
+This checks both main pages and every trip page for:
 
 - unbalanced tags, duplicate ids
-- missing local files, broken anchors and broken scroll-spy targets
-- missing `alt` text and missing head metadata
-- section ids or tabs that differ between the two pages
-- privacy violations (phone number, `tel:`, `telephone`, salary wording)
+- missing local files (including posters, videos and photos), broken anchors
+  (also on other pages) and broken scroll-spy targets
+- missing `alt` text, `<video>` without `muted playsinline`, missing head
+  metadata
+- section ids, tabs or trip pages that differ between the two languages
+- privacy violations (phone number, `tel:`, `telephone`, salary wording,
+  EXIF/GPS in published JPEGs, tracked `inbox/` originals)
 
 It does **not** check that counts are correct; step 5 is manual.
 
@@ -114,7 +138,10 @@ Check on both pages:
 - [ ] a narrow window (< 860px: menu button; < 620px: stacked entries)
 - [ ] the publication tabs, search, year filter and "First / corresponding" toggle
 - [ ] the EN ⇄ 中文 switch in the header
-- [ ] the A4 print previews
+- [ ] the A4 print previews (Research and Hobbies are web-only and must not
+      appear in print)
+- [ ] if a cited paper changed, the matching research card's citation line in
+      `#research` (e.g. "Journal article [38]") still points to the right item
 
 If CSS or JS changed, also follow [guideline/design.md](../guideline/design.md).
 
@@ -155,3 +182,12 @@ correct form.
 - **Offline sharing:** `make package` creates `dist/web-cv.zip` (both pages,
   assets, licence) for drag-and-drop hosting, e.g. Netlify Drop. Do not send
   `index.html` on its own: it needs `assets/`.
+
+## Done when
+
+- [ ] every LaTeX change since the last synced commit is on both pages, or
+      deliberately left out under [guideline/privacy.md](../guideline/privacy.md)
+- [ ] the hand-maintained numbers are updated on both pages
+- [ ] both PDFs are rebuilt and `git -C ../LI-Hao-Resume status` is clean
+- [ ] `make check` passes and the browser review is done
+- [ ] report sent; commit and push only if the owner asks

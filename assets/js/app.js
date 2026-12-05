@@ -34,6 +34,8 @@
       showing: function (shown, total, label) { return 'Showing ' + shown + ' of ' + total + ' · ' + label; },
       copied: function (email) { return 'Email address copied: ' + email; },
       copyFailed: function (email) { return 'Could not copy — email is ' + email; },
+      playVideo: 'Play video',
+      photo: function (i, n) { return 'Photo ' + i + ' of ' + n; },
       labels: {
         journal: 'journal articles',
         review: 'preprints under review',
@@ -52,6 +54,8 @@
       showing: function (shown, total, label) { return '显示 ' + shown + ' / ' + total + ' · ' + label; },
       copied: function (email) { return '邮箱地址已复制：' + email; },
       copyFailed: function (email) { return '复制失败，邮箱为 ' + email; },
+      playVideo: '播放视频',
+      photo: function (i, n) { return '照片 ' + i + ' / ' + n; },
       labels: {
         journal: '期刊论文',
         review: '在审论文',
@@ -484,6 +488,159 @@
       }
     });
   }
+
+  /* --------------------------------------------------------- media dialog */
+
+  /* One native <dialog> per page shows project media and trip photos. */
+  var dialog = $('#mediaDialog');
+  var dialogTitle = dialog ? $('.media-dialog__title', dialog) : null;
+  var dialogBody = dialog ? $('.media-dialog__body', dialog) : null;
+  var dialogReturn = null;
+  var photoList = [];
+  var photoIndex = -1;
+
+  function quietVideos(scope) {
+    $$('video', scope).forEach(function (video) {
+      if (reduceMotion) {
+        video.removeAttribute('autoplay');
+        video.autoplay = false;
+        video.controls = true;
+      }
+    });
+  }
+
+  function openDialog(title, content, isPhoto) {
+    if (!dialog || typeof dialog.showModal !== 'function') return false;
+    dialogTitle.textContent = title;
+    dialogBody.innerHTML = '';
+    dialogBody.appendChild(content);
+    dialog.classList.toggle('media-dialog--photo', Boolean(isPhoto));
+    quietVideos(dialogBody);
+    if (!dialog.open) {
+      dialogReturn = document.activeElement;
+      dialog.showModal();
+      root.classList.add('has-dialog');
+    }
+    dialogBody.scrollTop = 0;
+    return true;
+  }
+
+  if (dialog) {
+    dialog.addEventListener('close', function () {
+      dialogBody.innerHTML = '';
+      photoIndex = -1;
+      root.classList.remove('has-dialog');
+      if (dialogReturn && typeof dialogReturn.focus === 'function') dialogReturn.focus();
+    });
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog || event.target.closest('[data-dialog-close]')) dialog.close();
+    });
+    dialog.addEventListener('keydown', function (event) {
+      if (photoIndex < 0) return;
+      if (event.key === 'ArrowRight') { event.preventDefault(); showPhoto(photoIndex + 1); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); showPhoto(photoIndex - 1); }
+    });
+  }
+
+  /* ------------------------------------------------------ research cards */
+
+  $$('.project').forEach(function (card) {
+    var trigger = $('.project__media', card);
+    var more = $('template.project__more', card);
+    var title = $('.project__title', card);
+    if (!trigger || !more || !title) return;
+    trigger.addEventListener('click', function () {
+      openDialog(title.textContent, more.content.cloneNode(true), false);
+    });
+  });
+
+  /* Card animations load and loop only while the card is on screen. */
+  var cardMedia = $$('.project__media[data-video]');
+
+  if (cardMedia.length && !reduceMotion && 'IntersectionObserver' in window) {
+    var videoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var box = entry.target;
+        var video = $('video', box);
+        if (entry.isIntersecting) {
+          if (!video) {
+            video = document.createElement('video');
+            video.muted = true;
+            video.loop = true;
+            video.playsInline = true;
+            video.setAttribute('muted', '');
+            video.setAttribute('playsinline', '');
+            video.setAttribute('aria-hidden', 'true');
+            video.preload = 'auto';
+            video.src = box.getAttribute('data-video');
+            video.addEventListener('playing', function () { video.classList.add('is-ready'); });
+            box.insertBefore(video, $('.project__count', box));
+          }
+          var playing = video.play();
+          if (playing && playing.catch) playing.catch(function () { /* autoplay refused */ });
+        } else if (video) {
+          video.pause();
+        }
+      });
+    }, { rootMargin: '150px 0px', threshold: 0.1 });
+    cardMedia.forEach(function (box) { videoObserver.observe(box); });
+  }
+
+  /* --------------------------------------------------- YouTube on click */
+
+  /* Nothing is requested from YouTube until the visitor presses play. */
+  $$('a.yt[data-yt]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(link.getAttribute('data-yt')) +
+        '?autoplay=1&rel=0&playsinline=1';
+      frame.title = link.getAttribute('data-title') || T.playVideo;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      var box = document.createElement('div');
+      box.className = link.className;
+      box.appendChild(frame);
+      link.parentNode.replaceChild(box, link);
+      frame.focus();
+    });
+  });
+
+  /* ------------------------------------------------- trip photo viewer */
+
+  photoList = $$('.photo-grid [data-full]');
+
+  function showPhoto(index) {
+    if (!photoList.length) return;
+    photoIndex = (index + photoList.length) % photoList.length;
+    var button = photoList[photoIndex];
+    var thumb = $('img', button);
+    var caption = button.getAttribute('data-caption') || '';
+    var grid = document.createElement('div');
+    grid.className = 'media-grid';
+    var figure = document.createElement('figure');
+    var img = document.createElement('img');
+    img.src = button.getAttribute('data-full');
+    img.alt = thumb ? thumb.alt : caption;
+    figure.appendChild(img);
+    if (caption) {
+      var figcaption = document.createElement('figcaption');
+      figcaption.textContent = caption;
+      figure.appendChild(figcaption);
+    }
+    grid.appendChild(figure);
+    openDialog(T.photo(photoIndex + 1, photoList.length), grid, true);
+  }
+
+  photoList.forEach(function (button, index) {
+    button.addEventListener('click', function (event) {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (dialog && typeof dialog.showModal === 'function') event.preventDefault();
+      showPhoto(index);
+    });
+  });
 
   /* --------------------------------------------------- small utilities */
 

@@ -1,4 +1,4 @@
-This repository contains two kinds of material that are licensed differently.
+This repository contains three kinds of material that are licensed differently.
 
 1. SOURCE CODE — MIT License
    Applies to: the HTML markup and structure, assets/css/, assets/js/, tools/,
@@ -6,8 +6,15 @@ This repository contains two kinds of material that are licensed differently.
 
 2. CV CONTENT — All rights reserved
    Applies to: the curriculum-vitae text and data shown on the pages
-   (index.html, zh/index.html), assets/img/hao-li.jpg, assets/img/og-card.png,
-   and the PDF files in assets/files/.
+   (index.html, zh/index.html, travel/, zh/travel/), the trip stories and
+   data in content/, assets/img/hao-li.jpg, assets/img/og-card.png, the
+   research animations, photos and thumbnails in assets/media/, and the PDF
+   files in assets/files/.
+
+3. GLOBE LAND DATA — Public domain
+   assets/data/globe-land.json is derived from Natural Earth 1:110m land
+   polygons (https://www.naturalearthdata.com/), which are in the public
+   domain. Made with Natural Earth.
 
 -------------------------------------------------------------------------------
 1. MIT License (source code)
@@ -40,7 +47,8 @@ SOFTWARE.
 Copyright (c) 2020-2026 Hao Li. All rights reserved.
 
 The personal and professional information, text, portrait photograph, social
-card image and PDF documents in this repository describe a real person and are
+card image, research media, travel stories and photos, and PDF documents in
+this repository describe a real person and are
 not covered by the MIT License. You may view them and link to them. You may
 not copy, modify, redistribute or reuse them, or present them as your own,
 without prior written permission from Hao Li.

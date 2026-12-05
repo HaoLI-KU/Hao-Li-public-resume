@@ -4,8 +4,9 @@ These rules describe the current look of the site, which is the approved
 baseline. Treat them as constraints: a change that breaks one of them needs
 an explicit request from the owner.
 
-All values live in [`assets/css/style.css`](../assets/css/style.css). Both
-pages (`index.html`, `zh/index.html`) share that one stylesheet.
+All values live in [`assets/css/style.css`](../assets/css/style.css). Every
+page (`index.html`, `zh/index.html` and the generated trip pages) shares that
+one stylesheet.
 
 ## 1. Principles
 
@@ -119,12 +120,13 @@ Rules:
 | ≤ 1060px | TOC sidebar hidden, single content column |
 | ≤ 900px | Hero becomes one column, portrait hidden, stats become 2 × 2 |
 | ≤ 860px | Top nav collapses into the menu button |
-| ≤ 820px | Card, teaching, collaborator and contact grids become one column |
+| ≤ 820px | Card, teaching, collaborator and contact grids become one column; research and piano grids drop to 2 columns; the travel globe stacks above its text |
 | ≤ 760px | Skill and peer-review grids become one column |
 | ≤ 700px | Metrics drop to 2 columns, section notes move under titles |
 | ≤ 640px | Narrower page gutters |
 | ≤ 620px | Entry date column stacks above the entry |
-| ≤ 480px | Tighter stat padding |
+| ≤ 560px | Research grid becomes one column |
+| ≤ 480px | Tighter stat padding; piano grid becomes one column |
 
 ### Shadows
 
@@ -140,7 +142,7 @@ markup.
 
 | Component | Class | Used for |
 | --- | --- | --- |
-| Section | `section.section#id` + `.section__head`, `.section__index`, `.section__title`, `.section__note` | Each numbered block (01–11) |
+| Section | `section.section#id` + `.section__head`, `.section__index`, `.section__title`, `.section__note` | Each numbered block (01–13) |
 | Sub-head | `h3.subhead` | Sub-sections inside a section |
 | Entry | `.entry-list > article.entry` (`.entry__when`, `.entry__title`, `.entry__org`, `.entry__desc`, `ul.bullets`) | Positions, education, contributor grants, supervision, memberships |
 | Card | `.card-grid--2/3 > article.card` (`.card__kicker`, `.card__title`, `.card__text`, `.card__amount`, `.card__foot`) | Profile highlights, PI grants, awards, philosophy notes |
@@ -153,6 +155,42 @@ markup.
 | Stats / metrics | `.stats > .stat[data-count]`, `.metrics > .metric` | Hero counters, bibliometrics |
 | Journal grid | `ul.journal-grid > li` + `span.count` | Peer-review counts |
 | Contact | `.contact-card`, `.contact-list` | Contact section |
+| Research theme | `.research-theme` (`h3.subhead`, `.research-theme__lead`, `.project-grid`) | A research line in `#research` |
+| Project card | `article.project` (`button.project__media[data-video]`, `.project__count`, `.project__meta`, `.project__title`, `.project__text`, `.project__links`, `template.project__more`) | One research project; 16:10 media box, `object-fit: contain` on `--surface-2` |
+| Media dialog | `dialog.media-dialog#mediaDialog` (`.media-grid`, `.media-dialog__text`, `.media-dialog__meta`; `--photo` modifier) | Project media and trip photos; one per page, filled by `app.js` |
+| Piano | `.piano-intro`, `.piano-group`, `.piano-grid > figure.piano-item > a.yt[data-yt]` (`.yt--small`, `.yt__play`) | YouTube tiles, 16:9 |
+| Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__card`, `ul.trip-list > li > a.trip-list__item` | Globe and trip list in `#hobbies` |
+| Trip page | `.trip-main`, `.trip-back`, `.trip-head` (`.trip-kicker`, `.trip-title`, `.trip-teaser`), `.trip-cover`, `article.story`, `.photo-grid` (`--single`) | Generated `travel/<slug>/` pages; 760px reading column, 1000px cover |
+
+### Travel globe
+
+`assets/js/globe.js` draws an orthographic globe on a `<canvas>`, without a
+library:
+
+- **Look:** a soft sphere (`--surface` → `--surface-2`) with an accent rim and
+  halo, a faint 30° graticule in `--muted`, land as dots in `--accent` whose
+  size and opacity grow towards the viewer, and teal teardrop pins with a white
+  (dark theme: near-black) ring and a pulsing halo. Colours are read from the
+  CSS tokens and re-read when the theme toggles; do not hard-code new colours.
+- **Land:** `assets/data/globe-land.json`, 5,288 dots from Natural Earth 1:110m
+  (public domain), built by `make globe`.
+- **Behaviour:** slow idle spin (≈ 4°/s), drag with inertia, arrow keys when
+  focused, and a pause while dragging, while a card is open, off-screen or in a
+  background tab. Clicking a pin opens the preview card (cover, dates, place,
+  teaser, "Read the story →"); Esc or a click outside closes it. Pointing at
+  or focusing a trip-list item turns the globe to its pin.
+- **Fallback:** without JavaScript the globe is hidden (`.globe` shows only
+  under `.has-globe`) and the trip list carries the section.
+
+### Media budgets
+
+| Folder | Budget | Notes |
+| --- | --- | --- |
+| `assets/media/research/` | 15 MB | H.264 MP4, ≤ 960px, CRF 26; posters and stills ≤ 1200px, q82 |
+| `assets/media/hobbies/` | 1 MB | 480 × 270 thumbnails, q80 |
+| `assets/media/travel/<slug>/` | 4 MB per trip | 1600px q82 + 640px q80 thumbnails |
+
+`make check` warns when a budget is exceeded.
 
 The social-sharing card `assets/img/og-card.png` (1200 × 630) is rendered from
 `tools/og-card.html` with `make og-card`. It mirrors the hero: same tokens,
@@ -168,6 +206,13 @@ re-rendering when the name, role, affiliation or portrait changes.
 - Honour `prefers-reduced-motion`: animations and smooth scrolling are already
   switched off by the reduced-motion block. Any new animation must be covered
   by it.
+- Media motion is opt-in by visibility: research animations load and loop
+  only while their card is on screen, and stop when it leaves. Under reduced
+  motion they never autoplay (posters only; dialog videos get controls), the
+  globe neither spins nor pulses, and turning it to a pin jumps instead of
+  easing.
+- Nothing moves before the visitor scrolls to it; no autoplaying sound
+  anywhere (all videos are `muted`, YouTube starts only on click).
 
 ## 7. Print (A4)
 
@@ -178,6 +223,10 @@ The `@media print` block turns either page into a clean paper CV:
 - header, TOC, toolbar, buttons and portrait hidden
 - every publication panel expanded
 - the hero counters show their final values
+
+Research (02) and Hobbies (12) are web-only and hidden in print, together with
+their TOC entries and the media dialog, so the A4 print stays the paper CV.
+Trip pages print as text plus photos (three per row).
 
 Check `make print` after layout changes. The print-only contact line
 (`.print-contact`) must follow the privacy rules (no phone number).
@@ -190,7 +239,13 @@ Check `make print` after layout changes. The print-only contact line
   Keep the `role`, `aria-selected` and `aria-controls` attributes in step when
   adding a tab.
 - Every `<img>` has an `alt` (`make check` enforces this). Decorative SVGs get
-  `aria-hidden="true"`.
+  `aria-hidden="true"`. Posters inside a labelled button use `alt=""`.
+- Media controls are real buttons or links: project cards are `<button
+  aria-haspopup="dialog">`, piano tiles are links to YouTube, trip photos are
+  links to the full image. The native `<dialog>` traps focus and returns it on
+  close.
+- The globe canvas has `role="img"` and a label pointing to the trip list,
+  which is the accessible way to reach every trip.
 - Visible focus uses a 2px accent outline. Do not remove `:focus-visible`
   styles.
 - External links: `target="_blank" rel="noopener"`.

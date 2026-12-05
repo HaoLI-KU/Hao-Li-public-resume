@@ -2,11 +2,14 @@
 
 The LaTeX CV is written for job applications and contains information that
 should not be on a public, search-indexed web page. This file decides what
-crosses over. It applies to `index.html`, `zh/index.html`, their `<head>`
-metadata (JSON-LD, Open Graph) and the print-only contact line.
+crosses over. It applies to `index.html`, `zh/index.html`, the trip pages,
+their `<head>` metadata (JSON-LD, Open Graph), the print-only contact line and
+every file under `assets/media/`.
 
 `make check` fails if a page contains the phone number, a `tel:` link, a
-`telephone` field or salary wording. The other rules are checked by review.
+`telephone` field or salary wording, if a JPEG under `assets/media/` still has
+EXIF/XMP metadata, or if a file under an `inbox/` folder is tracked by git.
+The other rules are checked by review.
 
 ## Never publish
 
@@ -17,7 +20,7 @@ metadata (JSON-LD, Open Graph) and the print-only contact line.
 | Student full names | Student Supervision / 学生指导 | Replaced by the level and team size, e.g. "M.Sc. project (2 students)", "IEEE ITherm 2026 — student team (2 students)". Project titles and years stay |
 | Teaching evaluation scores | `(3.67/4.0)`, `(3.75/4.0)` and the note about evaluations | Omitted |
 | Anything commented out | Lines starting with `%` | Never published, e.g. the "Research Projects" Notion links, "Under Preparation" manuscripts, prospective or future positions, extra collaborators |
-| Anything inside `\begin{comment}` | Cover letters (EN and CN), Piano Playing | Never published, including their content: target positions, funding plans, proposal titles, application text |
+| Anything inside `\begin{comment}` | Cover letters (EN and CN), Piano Playing | Never published, including their content: target positions, funding plans, proposal titles, application text. (The Piano block on the web comes from the public Notion homepage and YouTube, not from this LaTeX block) |
 | Unannounced plans | e.g. planned grant applications, planned positions | Never published, even if they appear in uncommented LaTeX prose. Ask the owner first |
 
 Student names may still appear where they are public anyway: as co-authors in
@@ -38,6 +41,21 @@ publication and talk author lists.
 | Collaborator names and public profile links | As listed in the LaTeX |
 | Teaching: course names, levels, links | Without scores |
 | TOEFL score and the Huawei Cup prize (Chinese page) | In the Chinese LaTeX's 其他证书; approved by the owner |
+| Research animations and figures | From the public Notion homepage or supplied by the owner |
+| Piano performance videos | Public YouTube videos on the owner's channel |
+| Travel stories and photos | As approved by the owner at the add-trip checkpoints; photos showing the owner are fine |
+
+## Photos, videos and embeds
+
+| Rule | How |
+| --- | --- |
+| **No metadata.** Published images carry no EXIF, GPS, camera or owner data | Every encoder strips it: `make travel`, `tools/encode_media.sh` (`-strip`); `make check` fails otherwise |
+| **Originals stay local.** Drafts and original photos live in `content/**/inbox/` | Git-ignored; `make check` fails if one is tracked |
+| **No other identifiable people** in travel photos, unless the owner approves that photo | The agent views every photo, crops or drops those with faces of companions, hosts or passers-by, and lists borderline cases at the checkpoint. Tiny, unrecognisable figures in the distance are fine |
+| **Companions are never named.** Stories say "we", "my wife", "friends" as the owner writes them | No names, no tags, no faces without approval |
+| **No precise private locations.** Pins sit on the city centre, not on a hotel or a home; stories name no accommodation, address or host | Coordinates with 4 decimals of the city centre |
+| **No third-party requests before consent.** YouTube loads only after a click, from `youtube-nocookie.com`; thumbnails are self-hosted | The `.yt` facade in `app.js` |
+| **No tracking** | No analytics, pixels or embeds that load on page view |
 
 ## The PDFs are not redacted
 

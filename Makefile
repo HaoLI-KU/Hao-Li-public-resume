@@ -3,11 +3,12 @@
 #
 #   make            show help
 #   make serve      local preview at http://localhost:8000
-#   make check      validate both pages (links, anchors, privacy)
+#   make check      validate all pages (links, anchors, parity, privacy)
 #   make tex tex-cn rebuild both PDFs from the private LaTeX repository
+#   make travel     rebuild the trip pages from content/travel/
 #   make deploy     commit and push (GitHub Pages publishes from main)
 #
-#   See workflow/update-site.md for the full update procedure.
+#   Which procedure to follow for which update: workflow/README.md.
 # ---------------------------------------------------------------------------
 
 SHELL := /bin/bash
@@ -18,10 +19,10 @@ SITE := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 PRIVATE ?= $(SITE)/../LI-Hao-Resume
 BUILD := $(SITE)/.cache
 PDF_SRC ?= $(SITE)/CV_HaoLi_EN.pdf
-PDF_ALT := $(PRIVATE)/CV_HaoLi_EN.pdf
+PDF_ALT := $(PRIVATE)/CV_EN/CV_HaoLi_EN.pdf
 PDF_DEST := assets/files/CV_HaoLi_EN.pdf
 PDF_CN_SRC ?= $(SITE)/CV_HaoLi_CN.pdf
-PDF_CN_ALT := $(PRIVATE)/CV_HaoLi_CN.pdf
+PDF_CN_ALT := $(PRIVATE)/CV_CN/CV_HaoLi_CN.pdf
 PDF_CN_DEST := assets/files/CV_HaoLi_CN.pdf
 PRINT_PDF := CV_HaoLi_web_print.pdf
 PRINT_PDF_ZH := CV_HaoLi_web_print_zh.pdf
@@ -30,7 +31,7 @@ SITE_URL ?= http://localhost:$(PORT)
 MSG ?= Update web CV
 
 .DEFAULT_GOAL := help
-.PHONY: help serve open check pdf tex tex-cn print og-card clean package deploy
+.PHONY: help serve open check pdf tex tex-cn travel globe print og-card clean package deploy
 
 help:
 	@echo ""
@@ -38,10 +39,12 @@ help:
 	@echo ""
 	@echo "  make serve      Local preview at $(SITE_URL) (Chinese page: $(SITE_URL)/zh/)"
 	@echo "  make open       Open the local site in a browser"
-	@echo "  make check      Check both pages: HTML, links, anchors, assets, privacy"
+	@echo "  make check      Check all pages: HTML, links, anchors, assets, parity, privacy"
 	@echo "  make pdf        Copy already-compiled EN + CN PDFs into assets/files"
 	@echo "  make tex        Compile the English LaTeX CV (pdfLaTeX) and sync the PDF"
 	@echo "  make tex-cn     Compile the Chinese LaTeX CV (XeLaTeX) and sync the PDF"
+	@echo "  make travel     Build trip pages + trip list from content/travel/ (photos via ImageMagick)"
+	@echo "  make globe      Rebuild the globe's land dots (assets/data/globe-land.json)"
 	@echo "  make print      Render A4 print-to-PDF previews of both pages"
 	@echo "  make og-card    Render assets/img/og-card.png from tools/og-card.html"
 	@echo "  make clean      Remove caches and generated files"
@@ -98,6 +101,14 @@ tex-cn:
 	@cp "$(BUILD)/cn/CV_HaoLi_CN.pdf" "$(PDF_CN_DEST)"
 	@echo "✓ Chinese LaTeX compiled and PDF synced"
 
+# Trip pages, web photos and the trip list in both main pages (workflow/add-trip.md).
+travel:
+	@$(PYTHON) tools/build_travel.py
+
+# Land dots of the travel globe; needs network once (Natural Earth, cached in .cache/).
+globe:
+	@$(PYTHON) tools/build_globe.py
+
 print:
 	@for page in index.html zh/index.html; do \
 		out="$(PRINT_PDF)"; [ "$$page" = "zh/index.html" ] && out="$(PRINT_PDF_ZH)"; \
@@ -126,7 +137,7 @@ clean:
 
 package: clean
 	@mkdir -p dist
-	@zip -qr dist/web-cv.zip index.html zh assets .nojekyll LICENSE -x '*.DS_Store'
+	@zip -qr dist/web-cv.zip index.html zh travel assets .nojekyll LICENSE -x '*.DS_Store'
 	@echo "✓ dist/web-cv.zip"
 
 deploy: check

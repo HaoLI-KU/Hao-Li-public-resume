@@ -114,6 +114,7 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
     <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
@@ -141,6 +142,7 @@
 
     <nav class="site-nav" id="siteNav" aria-label="Main navigation">
       <a href="#profile" data-spy="profile">Profile</a>
+      <a href="#research" data-spy="research">Research</a>
       <a href="#experience" data-spy="experience">Experience</a>
       <a href="#publications" data-spy="publications">Publications</a>
       <a href="#teaching" data-spy="teaching">Teaching</a>
@@ -231,7 +233,7 @@
           <span class="stat__label">Publications</span>
         </div>
         <div class="stat">
-          <span class="stat__value" data-count="1643" data-format="comma">1,643</span>
+          <span class="stat__value" data-count="1645" data-format="comma">1,645</span>
           <span class="stat__label">Citations</span>
         </div>
         <div class="stat">
@@ -251,16 +253,18 @@
         <p class="toc__title">On this page</p>
         <nav class="toc__list">
           <a href="#profile" data-spy="profile"><span class="toc__num">01</span> Profile</a>
-          <a href="#experience" data-spy="experience"><span class="toc__num">02</span> Experience</a>
-          <a href="#education" data-spy="education"><span class="toc__num">03</span> Education</a>
-          <a href="#funding" data-spy="funding"><span class="toc__num">04</span> Funding</a>
-          <a href="#publications" data-spy="publications"><span class="toc__num">05</span> Publications</a>
-          <a href="#teaching" data-spy="teaching"><span class="toc__num">06</span> Teaching</a>
-          <a href="#awards" data-spy="awards"><span class="toc__num">07</span> Awards</a>
-          <a href="#skills" data-spy="skills"><span class="toc__num">08</span> Skills</a>
-          <a href="#service" data-spy="service"><span class="toc__num">09</span> Service</a>
-          <a href="#collaborations" data-spy="collaborations"><span class="toc__num">10</span> Collaborations</a>
-          <a href="#contact" data-spy="contact"><span class="toc__num">11</span> Contact</a>
+          <a href="#research" data-spy="research"><span class="toc__num">02</span> Research</a>
+          <a href="#experience" data-spy="experience"><span class="toc__num">03</span> Experience</a>
+          <a href="#education" data-spy="education"><span class="toc__num">04</span> Education</a>
+          <a href="#funding" data-spy="funding"><span class="toc__num">05</span> Funding</a>
+          <a href="#publications" data-spy="publications"><span class="toc__num">06</span> Publications</a>
+          <a href="#teaching" data-spy="teaching"><span class="toc__num">07</span> Teaching</a>
+          <a href="#awards" data-spy="awards"><span class="toc__num">08</span> Awards</a>
+          <a href="#skills" data-spy="skills"><span class="toc__num">09</span> Skills</a>
+          <a href="#service" data-spy="service"><span class="toc__num">10</span> Service</a>
+          <a href="#collaborations" data-spy="collaborations"><span class="toc__num">11</span> Collaborations</a>
+          <a href="#hobbies" data-spy="hobbies"><span class="toc__num">12</span> Hobbies</a>
+          <a href="#contact" data-spy="contact"><span class="toc__num">13</span> Contact</a>
         </nav>
       </div>
 
@@ -339,11 +343,415 @@
         </div>
       </section>
 
-      <!-- ========== 02 EXPERIENCE ========== -->
-      <section class="section" id="experience" aria-labelledby="experience-title">
+      <!-- ========== 02 RESEARCH ========== -->
+      <section class="section" id="research" aria-labelledby="research-title">
         <div class="section__head">
           <div class="section__title-wrap">
             <span class="section__index" aria-hidden="true">02</span>
+            <h2 class="section__title" id="research-title">Research</h2>
+          </div>
+          <p class="section__note">18 projects · simulation animations</p>
+        </div>
+
+        <p class="lead">
+          Animations and figures from my simulation and optimisation work, grouped by research line. Select a project to see all its media, a short summary and the paper. Most of this material first appeared on my <a href="https://zenith-engineer-ca0.notion.site/Hao-Li-22e12026c89a80049fe1e1a283696161" target="_blank" rel="noopener">personal homepage</a>.
+        </p>
+
+        <div class="research-theme">
+          <h3 class="subhead">Multi-scale thermal-fluid optimisation</h3>
+          <p class="research-theme__lead">Microchannel cooling needs very thin channel walls that conventional topology optimisation struggles to resolve. Homogenisation-based methods design the channels at the macro-scale, and dehomogenisation turns that design into fine-scale microchannel networks.</p>
+          <div class="project-grid">
+            <article class="project" id="project-nn-surrogate">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Neural-network surrogate modelling for multi-scale pin-fin optimisation" data-video="assets/media/research/nn-surrogate-2.mp4">
+                <img src="assets/media/research/nn-surrogate-2.jpg" alt="" width="319" height="319" loading="lazy" decoding="async">
+                <span class="project__count">3 media</span>
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2026</span> <span class="chip chip--accent">ISSMO/Springer Prize 2025</span></p>
+                <h4 class="project__title">Neural-network surrogate modelling for multi-scale pin-fin optimisation</h4>
+                <p class="project__text">A neural network learns the flow-dependent effective properties of pin-fin cells, so multi-scale designs can be optimised without online homogenisation.</p>
+                <p class="project__links"><a href="https://hal.science/hal-05225454v2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Preprint (HAL)</a></p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/nn-surrogate-1.mp4" poster="assets/media/research/nn-surrogate-1.jpg" width="606" height="596" muted loop playsinline autoplay preload="none"></video></figure>
+                  <figure><video src="assets/media/research/nn-surrogate-2.mp4" poster="assets/media/research/nn-surrogate-2.jpg" width="319" height="319" muted loop playsinline autoplay preload="none"></video></figure>
+                  <figure><video src="assets/media/research/nn-surrogate-3.mp4" poster="assets/media/research/nn-surrogate-3.jpg" width="769" height="596" muted loop playsinline autoplay preload="none"></video></figure>
+                </div>
+                <p class="media-dialog__text">Convection makes the effective diffusion tensor of a unit cell depend nonlinearly on both the cell parameters and the local flow, so it cannot be tabulated in advance. A neural-network surrogate predicts it in real time during optimisation, and automatic differentiation supplies the sensitivities. Cell parameters are optimised at the macro-scale and dehomogenised into micro-scale pin-fin designs.</p>
+                <p class="media-dialog__meta">Preprint under review [1] · <a href="https://hal.science/hal-05225454v2" target="_blank" rel="noopener">Preprint (HAL)</a></p>
+              </template>
+            </article>
+            <article class="project" id="project-phasor-dehom">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Phasor-based dehomogenisation for microchannel cooling" data-video="assets/media/research/phasor-dehom-1.mp4">
+                <img src="assets/media/research/phasor-dehom-1.jpg" alt="" width="318" height="318" loading="lazy" decoding="async">
+                <span class="project__count">4 media</span>
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2025</span> <span class="chip chip--accent">Best Paper · ITherm 2025</span></p>
+                <h4 class="project__title">Phasor-based dehomogenisation for microchannel cooling</h4>
+                <p class="project__text">Homogenised designs on a coarse 50 × 50 mesh become fine-scale microchannel networks on a 3213 × 3213 mesh, about a thousand times cheaper than full-scale optimisation.</p>
+                <p class="project__links"><a href="https://doi.org/10.1109/ITherm55376.2025.11235758" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/phasor-dehom-1.mp4" poster="assets/media/research/phasor-dehom-1.jpg" width="318" height="318" muted loop playsinline autoplay preload="none"></video></figure>
+                  <figure><video src="assets/media/research/phasor-dehom-2.mp4" poster="assets/media/research/phasor-dehom-2.jpg" width="321" height="321" muted loop playsinline autoplay preload="none"></video></figure>
+                  <figure><video src="assets/media/research/phasor-dehom-3.mp4" poster="assets/media/research/phasor-dehom-3.jpg" width="318" height="318" muted loop playsinline autoplay preload="none"></video></figure>
+                  <figure><img src="assets/media/research/phasor-dehom-4.jpg" alt="ITherm 2025 Best Paper Award" width="1200" height="900" loading="lazy" decoding="async"><figcaption>ITherm 2025 Best Paper Award</figcaption></figure>
+                </div>
+                <p class="media-dialog__text">A homogenisation-based topology optimisation framework with on-the-fly phasor-based dehomogenisation maps homogenised designs to fine-scale microchannel networks while keeping channel properties continuous. For an idealised chip with heterogeneous heat generation it cuts the computational cost by three orders of magnitude compared with brute-force full-scale optimisation. The paper received the ITherm 2025 Prof. Avram Bar-Cohen Best Paper Award.</p>
+                <p class="media-dialog__meta">Conference paper [10], ITherm 2025 · <a href="https://doi.org/10.1109/ITherm55376.2025.11235758" target="_blank" rel="noopener">Paper</a> · <a href="https://hal.science/hal-04839124" target="_blank" rel="noopener">Preprint (HAL)</a> · <a href="https://www.youtube.com/watch?v=fa0zIeu8FGU" target="_blank" rel="noopener">Video</a></p>
+              </template>
+            </article>
+            <article class="project" id="project-projection-dehom">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Projection-based dehomogenisation for microchannel cooling" data-video="assets/media/research/projection-dehom-1.mp4">
+                <img src="assets/media/research/projection-dehom-1.jpg" alt="" width="960" height="960" loading="lazy" decoding="async">
+                <span class="project__count">3 media</span>
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2025</span></p>
+                <h4 class="project__title">Projection-based dehomogenisation for microchannel cooling</h4>
+                <p class="project__text">An offline microstructure library and optimised orientation fields yield microchannels that outperform conventional pillar arrays.</p>
+                <p class="project__links"><a href="https://doi.org/10.1007/s00158-024-03931-7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/projection-dehom-1.mp4" poster="assets/media/research/projection-dehom-1.jpg" width="960" height="960" muted loop playsinline autoplay preload="none"></video></figure>
+                  <figure><video src="assets/media/research/projection-dehom-2.mp4" poster="assets/media/research/projection-dehom-2.jpg" width="960" height="960" muted loop playsinline autoplay preload="none"></video></figure>
+                  <figure><video src="assets/media/research/projection-dehom-3.mp4" poster="assets/media/research/projection-dehom-3.jpg" width="960" height="960" muted loop playsinline autoplay preload="none"></video></figure>
+                </div>
+                <p class="media-dialog__text">A single-class microstructure is homogenised numerically to build an offline library, which feeds a macro-scale topology optimisation of both microstructure parameters and local orientation. A sawtooth-function mapping dehomogenises the result into microchannels with fine detail across length scales. The generated microchannels outperform conventional pillar arrays.</p>
+                <p class="media-dialog__meta">Journal article [38], Struct. Multidiscip. Optim. 2025 · <a href="https://doi.org/10.1007/s00158-024-03931-7" target="_blank" rel="noopener">Paper</a></p>
+              </template>
+            </article>
+          </div>
+        </div>
+
+        <div class="research-theme">
+          <h3 class="subhead">Time-dependent topology optimisation</h3>
+          <p class="research-theme__lead">Transient problems are expensive because every design iteration solves the full time history. Space-time and parallel-in-time finite element methods make time-dependent optimisation tractable.</p>
+          <div class="project-grid">
+            <article class="project" id="project-space-time">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Space-time parallelism" data-video="assets/media/research/space-time-1.mp4">
+                <img src="assets/media/research/space-time-1.jpg" alt="" width="960" height="577" loading="lazy" decoding="async">
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2025–</span> <span class="chip">In progress</span></p>
+                <h4 class="project__title">Space-time parallelism</h4>
+                <p class="project__text">Adaptive space-time finite elements for topology optimisation of unsteady heat conduction (COMFORT project).</p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/space-time-1.mp4" poster="assets/media/research/space-time-1.jpg" width="960" height="577" muted loop playsinline autoplay preload="none"></video></figure>
+                </div>
+                <p class="media-dialog__text">Ongoing work within the Sapere Aude project COMFORT: treating time as an extra dimension of the finite element mesh, so that unsteady heat conduction can be solved and optimised with adaptive space-time and parallel-in-time methods. First results were presented at WCCM–ECCOMAS 2026.</p>
+                <p class="media-dialog__meta">Oral presentation [49], WCCM–ECCOMAS 2026</p>
+              </template>
+            </article>
+          </div>
+        </div>
+
+        <div class="research-theme">
+          <h3 class="subhead">Density-based thermal-fluid topology optimisation</h3>
+          <p class="research-theme__lead">Full-scale 3D thermofluidic topology optimisation, from high-resolution conjugate heat transfer design to a graphical user interface, metal 3D-printed prototypes and an educational code in Firedrake.</p>
+          <div class="project-grid">
+            <article class="project" id="project-prototyping-gui">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Towards prototyping and a user interface" data-video="assets/media/research/prototyping-gui-2.mp4">
+                <img src="assets/media/research/prototyping-gui-2.jpg" alt="" width="960" height="553" loading="lazy" decoding="async">
+                <span class="project__count">3 media</span>
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2025</span></p>
+                <h4 class="project__title">Towards prototyping and a user interface</h4>
+                <p class="project__text">High-resolution 3D conjugate heat transfer design with a structural constraint, the TANATLOC interface and metal 3D-printed prototypes.</p>
+                <p class="project__links"><a href="https://doi.org/10.1016/j.advengsoft.2025.103939" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/prototyping-gui-2.mp4" poster="assets/media/research/prototyping-gui-2.jpg" width="960" height="553" muted loop playsinline autoplay preload="none"></video><figcaption>TANATLOC graphical user interface</figcaption></figure>
+                  <figure><img src="assets/media/research/prototyping-gui-1.jpg" alt="Streamlines of the coolant through an optimised heat exchanger" width="1200" height="867" loading="lazy" decoding="async"><figcaption>Streamlines of the coolant through an optimised heat exchanger</figcaption></figure>
+                  <figure><img src="assets/media/research/prototyping-gui-3.jpg" alt="Metal 3D-printed prototypes" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Metal 3D-printed prototypes</figcaption></figure>
+                </div>
+                <p class="media-dialog__text">An integrated workflow for high-resolution 3D topology optimisation of conjugate heat transfer with a mean compliance constraint, using a dual-mesh density-based approach. TANATLOC, a JavaScript graphical user interface, makes the method usable by thermal engineers. A metal 3D-printed prototype was fabricated and reverse-engineered from CT scans for future experiments.</p>
+                <p class="media-dialog__meta">Journal article [39], Adv. Eng. Softw. 2025 · <a href="https://doi.org/10.1016/j.advengsoft.2025.103939" target="_blank" rel="noopener">Paper</a></p>
+              </template>
+            </article>
+            <article class="project" id="project-multilayer-hd">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Ultra-high-resolution design with a multi-layer thermal model" data-video="assets/media/research/multilayer-hd-3.mp4">
+                <img src="assets/media/research/multilayer-hd-3.jpg" alt="" width="600" height="360" loading="lazy" decoding="async">
+                <span class="project__count">3 media</span>
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2025</span></p>
+                <h4 class="project__title">Ultra-high-resolution design with a multi-layer thermal model</h4>
+                <p class="project__text">A multi-layer thermal model brings microchannel heat-sink design to ultra-high resolution with distributed computing.</p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/multilayer-hd-1.mp4" poster="assets/media/research/multilayer-hd-1.jpg" width="600" height="360" muted loop playsinline autoplay preload="none"></video></figure>
+                  <figure><video src="assets/media/research/multilayer-hd-2.mp4" poster="assets/media/research/multilayer-hd-2.jpg" width="300" height="180" muted loop playsinline autoplay preload="none"></video></figure>
+                  <figure><video src="assets/media/research/multilayer-hd-3.mp4" poster="assets/media/research/multilayer-hd-3.jpg" width="600" height="360" muted loop playsinline autoplay preload="none"></video></figure>
+                </div>
+                <p class="media-dialog__text">A multi-layer thermal model reduces 3D microchannel heat sinks to coupled 2D layers, so designs can be optimised at ultra-high resolution. The sequential code was developed by Casper Skjold Buhrkall in his M.Sc. thesis and extended to distributed computing during my research stay with Pierre Jolivet at LIP 6, Sorbonne Université.</p>
+                <p class="media-dialog__meta">DENSO project</p>
+              </template>
+            </article>
+            <article class="project" id="project-firedrake-edu">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Firedrake educational code" data-video="assets/media/research/firedrake-edu-6.mp4">
+                <img src="assets/media/research/firedrake-edu-6.jpg" alt="" width="400" height="400" loading="lazy" decoding="async">
+                <span class="project__count">8 media</span>
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2024–</span> <span class="chip">In progress</span></p>
+                <h4 class="project__title">Firedrake educational code</h4>
+                <p class="project__text">An easy-to-use topology optimisation framework in Firedrake covering structural, thermal, fluid and coupled problems.</p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/firedrake-edu-6.mp4" poster="assets/media/research/firedrake-edu-6.jpg" width="400" height="400" muted loop playsinline autoplay preload="none"></video><figcaption>Minimal thermal compliance</figcaption></figure>
+                  <figure><video src="assets/media/research/firedrake-edu-1.mp4" poster="assets/media/research/firedrake-edu-1.jpg" width="919" height="460" muted loop playsinline autoplay preload="none"></video><figcaption>Multi-material design</figcaption></figure>
+                  <figure><video src="assets/media/research/firedrake-edu-2.mp4" poster="assets/media/research/firedrake-edu-2.jpg" width="400" height="200" muted loop playsinline autoplay preload="none"></video><figcaption>Thermo-mechanical coupled problem</figcaption></figure>
+                  <figure><video src="assets/media/research/firedrake-edu-3.mp4" poster="assets/media/research/firedrake-edu-3.jpg" width="400" height="200" muted loop playsinline autoplay preload="none"></video><figcaption>Minimal mean compliance</figcaption></figure>
+                  <figure><video src="assets/media/research/firedrake-edu-4.mp4" poster="assets/media/research/firedrake-edu-4.jpg" width="600" height="601" muted loop playsinline autoplay preload="none"></video><figcaption>Compliant mechanism</figcaption></figure>
+                  <figure><video src="assets/media/research/firedrake-edu-5.mp4" poster="assets/media/research/firedrake-edu-5.jpg" width="600" height="361" muted loop playsinline autoplay preload="none"></video><figcaption>Conjugate heat transfer</figcaption></figure>
+                  <figure><video src="assets/media/research/firedrake-edu-7.mp4" poster="assets/media/research/firedrake-edu-7.jpg" width="919" height="460" muted loop playsinline autoplay preload="none"></video><figcaption>Mean compliance with a local volume constraint</figcaption></figure>
+                  <figure><video src="assets/media/research/firedrake-edu-8.mp4" poster="assets/media/research/firedrake-edu-8.jpg" width="400" height="267" muted loop playsinline autoplay preload="none"></video><figcaption>Minimal viscous energy dissipation</figcaption></figure>
+                </div>
+                <p class="media-dialog__text">A compact, readable topology optimisation framework written in Firedrake, intended for teaching and as a starting point for research. It covers multi-material design, thermo-mechanical coupling, compliance, compliant mechanisms, conjugate heat transfer and viscous dissipation. Developed with Yupeng Sun, Mojtaba Barzegari, Amirhossein Bayat and Joe Alexandersen, with financial support from CTIPC, France.</p>
+                <p class="media-dialog__meta">CTIPC project</p>
+              </template>
+            </article>
+            <article class="project" id="project-conformal-cooling">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Conformal cooling channels" data-video="assets/media/research/conformal-cooling-1.mp4">
+                <img src="assets/media/research/conformal-cooling-1.jpg" alt="" width="960" height="576" loading="lazy" decoding="async">
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2025</span></p>
+                <h4 class="project__title">Conformal cooling channels</h4>
+                <p class="project__text">Conformal cooling channels for injection moulding, re-implemented in the Firedrake framework.</p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/conformal-cooling-1.mp4" poster="assets/media/research/conformal-cooling-1.jpg" width="960" height="576" muted loop playsinline autoplay preload="none"></video></figure>
+                </div>
+                <p class="media-dialog__text">Topology optimisation of conformal cooling channels in injection moulding, implemented in the Firedrake framework. The problem setting and the scaling strategy for high-Reynolds-number forced convection follow Sun et al. (2025), who used COMSOL Multiphysics; the work was presented at WCSMO-16.</p>
+                <p class="media-dialog__meta">Oral presentation [44], WCSMO-16</p>
+              </template>
+            </article>
+          </div>
+        </div>
+
+        <div class="research-theme">
+          <h3 class="subhead">Level-set-based multiphysics topology optimisation</h3>
+          <p class="research-theme__lead">My doctoral work: a reaction–diffusion level-set method with body-fitted adaptive meshes and distributed computing (FreeFEM, PETSc, Mmg) for structural, fluid, thermal and fluid–structure problems.</p>
+          <div class="project-grid">
+            <article class="project" id="project-architectural">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Architectural design" data-video="assets/media/research/architectural-1.mp4">
+                <img src="assets/media/research/architectural-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+                <span class="project__count">2 media</span>
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2021</span></p>
+                <h4 class="project__title">Architectural design</h4>
+                <p class="project__text">Full-scale 3D structural design with adaptive mesh refinement and a level-set method, on an open-source parallel framework.</p>
+                <p class="project__links"><a href="https://doi.org/10.1016/j.finel.2021.103561" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/architectural-1.mp4" poster="assets/media/research/architectural-1.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video></figure>
+                  <figure><img src="assets/media/research/architectural-2.jpg" alt="Bridge design" width="1200" height="676" loading="lazy" decoding="async"><figcaption>Bridge design</figcaption></figure>
+                </div>
+                <p class="media-dialog__text">An open-source, parallel framework for full-scale 3D structural topology optimisation that combines a reaction–diffusion level-set method with mesh adaptation. The body-fitted tetrahedral meshes give high-resolution designs with clear boundaries that are easy to post-process. Implemented with FreeFEM, PETSc and Mmg, and validated with 3D-printed prototypes.</p>
+                <p class="media-dialog__meta">Journal article [9], Finite Elem. Anal. Des. 2021 · <a href="https://doi.org/10.1016/j.finel.2021.103561" target="_blank" rel="noopener">Paper</a></p>
+              </template>
+            </article>
+            <article class="project" id="project-fsi">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Fluid–structure interaction" data-video="assets/media/research/fsi-1.mp4">
+                <img src="assets/media/research/fsi-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+                <span class="project__count">3 media</span>
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2022</span></p>
+                <h4 class="project__title">Fluid–structure interaction</h4>
+                <p class="project__text">2D and 3D topology optimisation of weakly coupled fluid–structure systems with body-fitted adaptive meshes.</p>
+                <p class="project__links"><a href="https://doi.org/10.1016/j.apm.2021.08.021" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/fsi-1.mp4" poster="assets/media/research/fsi-1.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video></figure>
+                  <figure><img src="assets/media/research/fsi-2.jpg" alt="Fluid–structure interaction" width="1200" height="527" loading="lazy" decoding="async"></figure>
+                  <figure><img src="assets/media/research/fsi-3.jpg" alt="Fluid–structure interaction" width="1200" height="452" loading="lazy" decoding="async"></figure>
+                </div>
+                <p class="media-dialog__text">A framework for 2D and 3D topology optimisation of weakly coupled fluid–structure systems. A body-fitted adaptive mesh represents the fluid and solid subdomains explicitly, and FreeFEM with PETSc solves the large-scale systems. A complete workflow from pre-processing through optimisation and B-Rep conversion to numerical experiments is demonstrated on compliance, power dissipation and FSI problems.</p>
+                <p class="media-dialog__meta">Journal article [15], Appl. Math. Model. 2022 · <a href="https://doi.org/10.1016/j.apm.2021.08.021" target="_blank" rel="noopener">Paper</a> · <a href="https://www.youtube.com/watch?v=6NIZ0QI4RmY" target="_blank" rel="noopener">Video</a></p>
+              </template>
+            </article>
+            <article class="project" id="project-feature-rich">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Feature-rich mono-scale design" data-video="assets/media/research/feature-rich-1.mp4">
+                <img src="assets/media/research/feature-rich-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+                <span class="project__count">3 media</span>
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2023</span></p>
+                <h4 class="project__title">Feature-rich mono-scale design</h4>
+                <p class="project__text">A maximum length-scale constraint turns the level-set method into a generator of lattice-like, feature-rich structures.</p>
+                <p class="project__links"><a href="https://doi.org/10.1016/j.advengsoft.2023.103457" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/feature-rich-1.mp4" poster="assets/media/research/feature-rich-1.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video></figure>
+                  <figure><img src="assets/media/research/feature-rich-2.jpg" alt="Feature-rich mono-scale design" width="1200" height="298" loading="lazy" decoding="async"></figure>
+                  <figure><img src="assets/media/research/feature-rich-3.jpg" alt="Feature-rich mono-scale design" width="1200" height="449" loading="lazy" decoding="async"></figure>
+                </div>
+                <p class="media-dialog__text">A maximum length-scale constraint, realised by a PDE filter, is added to the reaction–diffusion level-set method to grow feature-rich lattice structures from scratch, motivated by biodegradable implants and architecture. Distributed computing with PETSc and FreeFEM handles 3D benchmarks with 20 million tetrahedra, and local mesh refinement brings high-resolution 3D designs to a desktop.</p>
+                <p class="media-dialog__meta">Journal article [30], Adv. Eng. Softw. 2023 · <a href="https://doi.org/10.1016/j.advengsoft.2023.103457" target="_blank" rel="noopener">Paper</a></p>
+              </template>
+            </article>
+            <article class="project" id="project-natural-convection">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Natural convection cooling" data-video="assets/media/research/natural-convection-1.mp4">
+                <img src="assets/media/research/natural-convection-1.jpg" alt="" width="749" height="671" loading="lazy" decoding="async">
+                <span class="project__count">2 media</span>
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2022</span></p>
+                <h4 class="project__title">Natural convection cooling</h4>
+                <p class="project__text">Optimum design and thermal modelling of passive heat sinks cooled by natural convection, in 2D and 3D.</p>
+                <p class="project__links"><a href="https://doi.org/10.1002/nme.6923" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/natural-convection-1.mp4" poster="assets/media/research/natural-convection-1.jpg" width="749" height="671" muted loop playsinline autoplay preload="none"></video></figure>
+                  <figure><video src="assets/media/research/natural-convection-2.mp4" poster="assets/media/research/natural-convection-2.jpg" width="960" height="540" muted loop playsinline autoplay preload="none"></video><figcaption>Transient analysis</figcaption></figure>
+                </div>
+                <p class="media-dialog__text">Passive heat sinks cooled by natural convection are reliable, compact and quiet. A high-fidelity model couples the full Navier–Stokes equations to the energy equation through the Boussinesq approximation and is benchmarked against experiments. The level-set method with body-fitted meshes captures explicit fluid–solid boundaries, and fully transient simulations examine the flow at different Grashof numbers.</p>
+                <p class="media-dialog__meta">Journal article [19], Int. J. Numer. Methods Eng. 2022 · <a href="https://doi.org/10.1002/nme.6923" target="_blank" rel="noopener">Paper</a> · <a href="https://www.youtube.com/watch?v=kJrw5l9U4DA&amp;t=1244s" target="_blank" rel="noopener">Video</a></p>
+              </template>
+            </article>
+            <article class="project" id="project-lift-drag">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Lift–drag trade-off">
+                <img src="assets/media/research/lift-drag-1.jpg" alt="" width="1200" height="537" loading="lazy" decoding="async">
+                <span class="project__count">2 media</span>
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2022</span></p>
+                <h4 class="project__title">Lift–drag trade-off</h4>
+                <p class="project__text">Distributed unstructured mesh adaptation for fluid topology optimisation, compared across two flow-modelling strategies.</p>
+                <p class="project__links"><a href="https://doi.org/10.1007/s00158-022-03314-w" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><img src="assets/media/research/lift-drag-1.jpg" alt="Lift–drag trade-off" width="1200" height="537" loading="lazy" decoding="async"></figure>
+                  <figure><img src="assets/media/research/lift-drag-2.jpg" alt="Lift–drag trade-off" width="1200" height="344" loading="lazy" decoding="async"></figure>
+                </div>
+                <p class="media-dialog__text">Distributed unstructured mesh adaptation (isotropic, anisotropic or body-fitted) is brought into reaction–diffusion fluid topology optimisation for the first time. A “separate” body-fitted model and a “hybrid” monolithic model are compared on lift–drag problems, showing the strengths and weaknesses of each.</p>
+                <p class="media-dialog__meta">Journal article [26], Struct. Multidiscip. Optim. 2022 · <a href="https://doi.org/10.1007/s00158-022-03314-w" target="_blank" rel="noopener">Paper</a></p>
+              </template>
+            </article>
+            <article class="project" id="project-thesis-defence">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Doctoral thesis defence">
+                <img src="assets/media/research/thesis-defence-1.jpg" alt="" width="1200" height="806" loading="lazy" decoding="async">
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2022</span></p>
+                <h4 class="project__title">Doctoral thesis defence</h4>
+                <p class="project__text">Level set-based topology optimization of thermal fluid–structure systems, Kyoto University.</p>
+                <p class="project__links"><a href="https://doi.org/10.14989/doctor.k24226" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><img src="assets/media/research/thesis-defence-1.jpg" alt="Thesis title page" width="1200" height="806" loading="lazy" decoding="async"><figcaption>Thesis title page</figcaption></figure>
+                </div>
+                <p class="media-dialog__text">My Ph.D. thesis at Kyoto University develops topological sensitivities for weakly coupled thermal fluid–structure systems and a reaction–diffusion level-set method that can nucleate new holes, combined with body-fitted mesh adaptation and distributed computing. The recording of the public defence is on YouTube.</p>
+                <p class="media-dialog__meta">Ph.D. thesis, Kyoto University · <a href="https://doi.org/10.14989/doctor.k24226" target="_blank" rel="noopener">Paper</a> · <a href="https://www.youtube.com/watch?v=gc7OLv6nsPM" target="_blank" rel="noopener">Video</a></p>
+              </template>
+            </article>
+            <article class="project" id="project-shape-opt">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Shape optimisation" data-video="assets/media/research/shape-opt-1.mp4">
+                <img src="assets/media/research/shape-opt-1.jpg" alt="" width="960" height="480" loading="lazy" decoding="async">
+              </button>
+              <div class="project__body">
+                <p class="project__meta"> <span class="chip">Side project · in progress</span></p>
+                <h4 class="project__title">Shape optimisation</h4>
+                <p class="project__text">Level-set shape optimisation of fluid flow, explored as a side project.</p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/shape-opt-1.mp4" poster="assets/media/research/shape-opt-1.jpg" width="960" height="480" muted loop playsinline autoplay preload="none"></video></figure>
+                </div>
+                <p class="media-dialog__text">A side project exploring shape optimisation of fluid flow with a level-set method, as a complement to topology optimisation when the layout is already known.</p>
+              </template>
+            </article>
+            <article class="project" id="project-transient-flow">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Transient flow optimisation" data-video="assets/media/research/transient-flow-1.mp4">
+                <img src="assets/media/research/transient-flow-1.jpg" alt="" width="200" height="100" loading="lazy" decoding="async">
+              </button>
+              <div class="project__body">
+                <p class="project__meta"> <span class="chip">Side project · in progress</span></p>
+                <h4 class="project__title">Transient flow optimisation</h4>
+                <p class="project__text">Shape optimisation of transient fluid flow with a level-set method.</p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><video src="assets/media/research/transient-flow-1.mp4" poster="assets/media/research/transient-flow-1.jpg" width="200" height="100" muted loop playsinline autoplay preload="none"></video></figure>
+                </div>
+                <p class="media-dialog__text">A side project on shape optimisation of transient fluid flow using a level-set method, where the design must perform well over the whole time history rather than at a steady state.</p>
+              </template>
+            </article>
+          </div>
+        </div>
+
+        <div class="research-theme">
+          <h3 class="subhead">Numerical and experimental investigations of cooling channels</h3>
+          <p class="research-theme__lead">Experiments and simulations linking the layout of topology-optimised liquid-cooled channels to their flow and thermal performance, for microprocessors, battery packs and LED displays.</p>
+          <div class="project-grid">
+            <article class="project" id="project-multi-objective">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Multi-objective topology optimisation">
+                <img src="assets/media/research/multi-objective-1.jpg" alt="" width="1154" height="1062" loading="lazy" decoding="async">
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2019</span></p>
+                <h4 class="project__title">Multi-objective topology optimisation</h4>
+                <p class="project__text">Liquid-cooled heat sinks that trade off pumping power against heat exchange, verified by CNC-machined prototypes.</p>
+                <p class="project__links"><a href="https://doi.org/10.1016/j.ijheatmasstransfer.2019.118638" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><img src="assets/media/research/multi-objective-1.jpg" alt="Multi-objective topology optimisation" width="1154" height="1062" loading="lazy" decoding="async"></figure>
+                </div>
+                <p class="media-dialog__text">A multi-objective formulation balances fluid power dissipation against heat exchange in liquid-cooled heat sinks. Full 3D conjugate heat transfer models and CNC-machined prototypes show that the optimised channels reach lower thermal resistance and higher Nusselt numbers than conventional parallel channels at minimal pumping power.</p>
+                <p class="media-dialog__meta">Journal article [5], Int. J. Heat Mass Transf. 2019 · <a href="https://doi.org/10.1016/j.ijheatmasstransfer.2019.118638" target="_blank" rel="noopener">Paper</a></p>
+              </template>
+            </article>
+            <article class="project" id="project-design-of-experiment">
+              <button class="project__media" type="button" aria-haspopup="dialog" aria-label="Show details: Design of experiment">
+                <img src="assets/media/research/design-of-experiment-2.jpg" alt="" width="1200" height="811" loading="lazy" decoding="async">
+                <span class="project__count">2 media</span>
+              </button>
+              <div class="project__body">
+                <p class="project__meta"><span class="project__year">2019</span></p>
+                <h4 class="project__title">Design of experiment</h4>
+                <p class="project__text">A test rig compares topology-optimised and S-shaped cooling channels, numerically and experimentally.</p>
+                <p class="project__links"><a href="https://doi.org/10.1016/j.ijthermalsci.2019.106065" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>Paper</a></p>
+              </div>
+              <template class="project__more">
+                <div class="media-grid">
+                  <figure><img src="assets/media/research/design-of-experiment-2.jpg" alt="Test rig" width="1200" height="811" loading="lazy" decoding="async"><figcaption>Test rig</figcaption></figure>
+                  <figure><img src="assets/media/research/design-of-experiment-1.jpg" alt="Cooling channel layouts" width="1200" height="381" loading="lazy" decoding="async"><figcaption>Cooling channel layouts</figcaption></figure>
+                </div>
+                <p class="media-dialog__text">Two topology optimisation problems, flow distribution and heat-exchange maximisation, are solved, and the optimised heat sinks are manufactured and tested against a conventional S-shaped channel. The flow-distribution design gives the lowest hydraulic resistance, while the heat-exchange design keeps the thermal resistance to a minimum.</p>
+                <p class="media-dialog__meta">Journal article [4], Int. J. Therm. Sci. 2019 · <a href="https://doi.org/10.1016/j.ijthermalsci.2019.106065" target="_blank" rel="noopener">Paper</a></p>
+              </template>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 03 EXPERIENCE ========== -->
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="section__head">
+          <div class="section__title-wrap">
+            <span class="section__index" aria-hidden="true">03</span>
             <h2 class="section__title" id="experience-title">Professional Experience</h2>
           </div>
           <p class="section__note">Research positions and international research stays</p>
@@ -447,11 +855,11 @@
         </div>
       </section>
 
-      <!-- ========== 03 EDUCATION ========== -->
+      <!-- ========== 04 EDUCATION ========== -->
       <section class="section" id="education" aria-labelledby="education-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">03</span>
+            <span class="section__index" aria-hidden="true">04</span>
             <h2 class="section__title" id="education-title">Education</h2>
           </div>
         </div>
@@ -466,7 +874,7 @@
                 <li>
                   <em>Advisor:</em> <a href="https://scholar.google.com/citations?user=0Sr04AMAAAAJ&amp;hl=en&amp;oi=aoi" target="_blank" rel="noopener">Prof. Shinji Nishiwaki</a>
                   &nbsp;·&nbsp;
-                  <em>Co-advisor:</em> <a href="http://www.osdel.me.kyoto-u.ac.jp/SMS/index.html" target="_blank" rel="noopener">Prof. Kazuhiro Izui</a>
+                  <em>Co-advisor:</em> <a href="https://www.osdel.me.kyoto-u.ac.jp/" target="_blank" rel="noopener">Prof. Kazuhiro Izui</a>
                 </li>
                 <li>
                   <em>Dissertation:</em> Level set-based topology optimization of thermal fluid–structure systems.
@@ -524,11 +932,11 @@
         </div>
       </section>
 
-      <!-- ========== 04 FUNDING ========== -->
+      <!-- ========== 05 FUNDING ========== -->
       <section class="section" id="funding" aria-labelledby="funding-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">04</span>
+            <span class="section__index" aria-hidden="true">05</span>
             <h2 class="section__title" id="funding-title">Funding &amp; Grants</h2>
           </div>
           <p class="section__note">4 grants as principal investigator · 4 as contributor</p>
@@ -555,7 +963,7 @@
             <p class="card__text">
               Topology optimisation of heat exchanger and development of its user interface.
             </p>
-            <p class="card__amount">¥21,460,000 <span style="font-size:.85rem;color:var(--muted);font-family:var(--font-sans);font-weight:500">(€133,900)</span></p>
+            <p class="card__amount">¥21,460,000 <span style="font-size:.85rem;color:var(--muted);font-family:var(--font-sans);font-weight:500">(€141,200)</span></p>
             <div class="card__foot">
               <a class="link-btn" href="https://www.denso-ts.com/what-we-do/products/heat-exchangers/" target="_blank" rel="noopener">Denso heat exchangers</a>
             </div>
@@ -567,7 +975,7 @@
             <p class="card__text">
               Large-scale topology optimisation of thermal fluid–structure system design.
             </p>
-            <p class="card__amount">¥1,500,000 <span style="font-size:.85rem;color:var(--muted);font-family:var(--font-sans);font-weight:500">(€11,700) research fund</span></p>
+            <p class="card__amount">¥1,500,000 <span style="font-size:.85rem;color:var(--muted);font-family:var(--font-sans);font-weight:500">(€11,500) research fund</span></p>
             <div class="card__foot">
               <a class="link-btn" href="https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-21J13418/" target="_blank" rel="noopener">KAKENHI 21J13418</a>
             </div>
@@ -591,7 +999,7 @@
               <h4 class="entry__title">Industrial Project — multi-scale topology optimisation</h4>
               <p class="entry__org">
                 Principal investigator: Joe Alexandersen · My role: main contributor ·
-                <a href="https://corintis.com/" target="_blank" rel="noopener">CORINTIS</a>
+                <a href="https://corintis.com/" target="_blank" rel="noopener">Link</a>
               </p>
             </div>
           </article>
@@ -624,7 +1032,7 @@
               <h4 class="entry__title">Shanghai Aerospace Science and Technology Innovation Fund</h4>
               <p class="entry__org">
                 Structural bionic design for cold plate used in the high heat flux electronic device.
-                ¥100,000 (€14,700). Principal investigator: Xiaohong Ding · My role: main contributor.
+                ¥100,000 (€12,800). Principal investigator: Xiaohong Ding · My role: main contributor.
               </p>
             </div>
           </article>
@@ -637,7 +1045,7 @@
             <div class="entry__body">
               <h4 class="entry__title">Otto Mønsteds Fond</h4>
               <p class="entry__org">
-                Grant for research visits, 30,000 DKK (€4,013) ·
+                Grant for research visits, 30,000 DKK (€4,000) ·
                 <a href="https://omfonden.dk/information-english/" target="_blank" rel="noopener">Foundation</a>
               </p>
             </div>
@@ -645,11 +1053,11 @@
         </div>
       </section>
 
-      <!-- ========== 05 PUBLICATIONS ========== -->
+      <!-- ========== 06 PUBLICATIONS ========== -->
       <section class="section" id="publications" aria-labelledby="publications-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">05</span>
+            <span class="section__index" aria-hidden="true">06</span>
             <h2 class="section__title" id="publications-title">Publications</h2>
           </div>
           <p class="section__note">Peer-reviewed articles, books, conference papers and talks</p>
@@ -661,7 +1069,7 @@
             <div class="metric__label">Publications</div>
           </div>
           <div class="metric">
-            <div class="metric__value">1,643</div>
+            <div class="metric__value">1,645</div>
             <div class="metric__label">Citations</div>
           </div>
           <div class="metric">
@@ -676,9 +1084,9 @@
 
         <p class="lead" style="margin-top:1.2rem">
           <strong>First or corresponding author:</strong> 11 peer-reviewed journal articles
-          (average citations 78.5), 3 conference/technical papers, and 23 conference or webinar
+          (average citations 85.1), 3 conference/technical papers, and 23 conference or webinar
           presentations. Metrics from Google Scholar as of November 2026 — 51 publications,
-          1,643 citations (mean 32.2), h-index 21, i10-index 32.
+          1,645 citations (mean 32.3), h-index 21, i10-index 32.
         </p>
 
         <div class="profile-links" aria-label="Bibliometric profiles">
@@ -767,7 +1175,7 @@
               <li class="pub" data-year="2026" data-first="0">
                 <span class="pub__num" aria-hidden="true">[42]</span>
                 <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization for the design of insulating shield on electroplating process using tertiary current distribution</h4>
+                  <h4 class="pub__title">Topology optimization of shielding structures in electroplating using tertiary current distribution</h4>
                   <p class="pub__authors">Otomori, M., <span class="me">Li, H.</span>, Ishida, N., Izui, K., Nishiwaki, S.</p>
                   <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 69, 101 (2026).</p>
                   <div class="pub__links">
@@ -817,7 +1225,7 @@
                 <div class="pub__body">
                   <h4 class="pub__title">Multi-scale topology optimisation of microchannel cooling using a homogenisation-based method <span class="pub__badge">First author</span></h4>
                   <p class="pub__authors"><span class="me">Li, H.</span>, Jolivet, P., Alexandersen, J.</p>
-                  <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 68(8) (2025).</p>
+                  <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 68, 8 (2025).</p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.1007/s00158-024-03931-7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s00158-024-03931-7</a>
                   </div>
@@ -827,7 +1235,7 @@
               <li class="pub" data-year="2024" data-first="0">
                 <span class="pub__num" aria-hidden="true">[37]</span>
                 <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization for 3D fluid diode system design considering self-supporting property</h4>
+                  <h4 class="pub__title">Topology optimization for 3D fluid diode design considering wall-connected structures</h4>
                   <p class="pub__authors">Sasaki, T., Furuta, K., Ishida, N., <span class="me">Li, H.</span>, Kondoh, T., Izui, K., Nishiwaki, S.</p>
                   <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 67, 209 (2024).</p>
                   <div class="pub__links">
@@ -836,12 +1244,12 @@
                 </div>
               </li>
 
-              <li class="pub" data-year="2024" data-first="0">
+              <li class="pub" data-year="2025" data-first="0">
                 <span class="pub__num" aria-hidden="true">[36]</span>
                 <div class="pub__body">
                   <h4 class="pub__title">A body-fitted adaptive mesh and Helmholtz-type filter based parameterized level-set method for structural topology optimization</h4>
-                  <p class="pub__authors">Lu, Y., Chang, X., Zhang, Z., Zhou, Y., Liu, H., <span class="me">Li, H.</span></p>
-                  <p class="pub__venue"><em>Acta Mechanica Sinica</em>, 41, 424119 (2024).</p>
+                  <p class="pub__authors">Lu, Y., Chang, X., Zhang, Z., Liu, H., Zhou, Y., <span class="me">Li, H.</span></p>
+                  <p class="pub__venue"><em>Acta Mechanica Sinica</em>, 41, 424119 (2025).</p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.1007/s10409-024-24119-x" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s10409-024-24119-x</a>
                   </div>
@@ -877,7 +1285,7 @@
                 <div class="pub__body">
                   <h4 class="pub__title">Optimum design method for structural configuration and fiber arrangement for fiber-reinforced composites</h4>
                   <p class="pub__authors">Fujimoto, Y., Furuta, K., Kondoh, T., <span class="me">Li, H.</span>, Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Composite Structures: Part C</em>, 13, 100432 (2024).</p>
+                  <p class="pub__venue"><em>Composites Part C: Open Access</em>, 13, 100432 (2024).</p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.1016/j.jcomc.2024.100432" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.jcomc.2024.100432</a>
                   </div>
@@ -888,7 +1296,7 @@
                 <span class="pub__num" aria-hidden="true">[32]</span>
                 <div class="pub__body">
                   <h4 class="pub__title">Topology optimization design of micromixer based on principle of Tesla valve: an experimental and numerical study</h4>
-                  <p class="pub__authors">Xiong, M., Yang, J., Ding, X., <span class="me">Li, H.</span></p>
+                  <p class="pub__authors">Xiong, M., Yang, J., Ding, X., <span class="me">Li, H.</span>, Zhang, H.</p>
                   <p class="pub__venue"><em>Chemical Engineering and Processing — Process Intensification</em>, 193, 109560 (2023).</p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.1016/j.cep.2023.109560" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.cep.2023.109560</a>
@@ -899,8 +1307,8 @@
               <li class="pub" data-year="2023" data-first="0">
                 <span class="pub__num" aria-hidden="true">[31]</span>
                 <div class="pub__body">
-                  <h4 class="pub__title">Concurrent multiscale topological design of coated structures with layer-wise bi-material lattice infill for minimum dynamic compliance</h4>
-                  <p class="pub__authors">Hu, T., Wang, Y., Zhang, H., <span class="me">Li, H.</span>, Ishida, N., Furuta, K., Izui, K., Nishiwaki, S.</p>
+                  <h4 class="pub__title">Multiscale topological design of coated structures with layer-wise bi-material lattice infill for minimum dynamic compliance</h4>
+                  <p class="pub__authors">Hu, T., Wang, Y., Zhang, H., <span class="me">Li, H.</span>, Ishida, N., Sasaki, T., Furuta, K., Izui, K., Nishiwaki, S.</p>
                   <p class="pub__venue"><em>Composite Structures</em>, 323, 117468 (2023).</p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.1016/j.compstruct.2023.117468" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.compstruct.2023.117468</a>
@@ -913,7 +1321,7 @@
                 <div class="pub__body">
                   <h4 class="pub__title">Reaction–diffusion equation driven topology optimization of high-resolution and feature-rich structures using unstructured meshes <span class="pub__badge">First author</span></h4>
                   <p class="pub__authors"><span class="me">Li, H.</span>, Yu, M., Jolivet, P., Alexandersen, J., Kondoh, T., Hu, T., Furuta, K., Izui, K., Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Advances in Engineering Software</em>, 108, 103457 (2023).</p>
+                  <p class="pub__venue"><em>Advances in Engineering Software</em>, 180, 103457 (2023).</p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.1016/j.advengsoft.2023.103457" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.advengsoft.2023.103457</a>
                   </div>
@@ -923,9 +1331,9 @@
               <li class="pub" data-year="2023" data-first="0">
                 <span class="pub__num" aria-hidden="true">[29]</span>
                 <div class="pub__body">
-                  <h4 class="pub__title">Maximization of eigenfrequencies using topology optimization based on multi-material level set method</h4>
-                  <p class="pub__authors">Nakayama, N., <span class="me">Li, H.</span>, Furuta, K., Nishiwaki, S., Izui, K.</p>
-                  <p class="pub__venue"><em>Mechanical Engineering Journal</em> (2023).</p>
+                  <h4 class="pub__title">Maximization of the fundamental eigenfrequency using topology optimization based on multi-material level set method</h4>
+                  <p class="pub__authors">Nakayama, N., <span class="me">Li, H.</span>, Furuta, K., Izui, K., Nishiwaki, S.</p>
+                  <p class="pub__venue"><em>Mechanical Engineering Journal</em>, 10(2), 22-00353 (2023).</p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.1299/mej.22-00353" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1299/mej.22-00353</a>
                   </div>
@@ -948,7 +1356,7 @@
                 <span class="pub__num" aria-hidden="true">[27]</span>
                 <div class="pub__body">
                   <h4 class="pub__title">Improved thermal performance of a serpentine cooling channel by topology optimization infilled with triply periodic minimal surfaces</h4>
-                  <p class="pub__authors">Yeranee, K., Rao, Y., Li, Y., <span class="me">Li, H.</span></p>
+                  <p class="pub__authors">Yeranee, K., Rao, Y., Yang, L., <span class="me">Li, H.</span></p>
                   <p class="pub__venue"><em>Energies</em>, 15(23) (2022).</p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.3390/en15238924" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.3390/en15238924</a>
@@ -996,7 +1404,7 @@
                 <span class="pub__num" aria-hidden="true">[23]</span>
                 <div class="pub__body">
                   <h4 class="pub__title">Enhanced thermal performance of a pin-fin cooling channel for gas turbine blade by density-based topology optimization</h4>
-                  <p class="pub__authors">Yeranee, K., Rao, Y., Li, Y., <span class="me">Li, H.</span></p>
+                  <p class="pub__authors">Yeranee, K., Rao, Y., Yang, L., <span class="me">Li, H.</span></p>
                   <p class="pub__venue"><em>International Journal of Thermal Sciences</em>, 181, 107783 (2022).</p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.1016/j.ijthermalsci.2022.107783" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1016/j.ijthermalsci.2022.107783</a>
@@ -1055,7 +1463,7 @@
               <li class="pub" data-year="2022" data-first="0">
                 <span class="pub__num" aria-hidden="true">[18]</span>
                 <div class="pub__body">
-                  <h4 class="pub__title">Design of compliance mechanism: an explicit topology optimization method using end-constrained spline curves with variable width</h4>
+                  <h4 class="pub__title">Design of compliant mechanisms: an explicit topology optimization method using end-constrained spline curves with variable width</h4>
                   <p class="pub__authors">Zhu, B., Wang, R., Liang, J., Lai, J., Zhang, H., Li, H., <span class="me">Li, H.</span>, Nishiwaki, S., Zhang, X.</p>
                   <p class="pub__venue"><em>Mechanism and Machine Theory</em>, 171, 104713 (2022).</p>
                   <div class="pub__links">
@@ -1068,7 +1476,7 @@
                 <span class="pub__num" aria-hidden="true">[17]</span>
                 <div class="pub__body">
                   <h4 class="pub__title">Concurrent topology optimization of composite plates for minimum dynamic compliance</h4>
-                  <p class="pub__authors">Zhang, H., Ding, X., Chen, Y., Zhang, X., <span class="me">Li, H.</span>, Ni, W.</p>
+                  <p class="pub__authors">Zhang, H., Ding, X., Ni, W., Chen, Y., Zhang, X., <span class="me">Li, H.</span></p>
                   <p class="pub__venue"><em>Materials</em>, 15(2), 538 (2022).</p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.3390/ma15020538" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.3390/ma15020538</a>
@@ -1091,7 +1499,7 @@
               <li class="pub" data-year="2022" data-first="1" data-role="first">
                 <span class="pub__num" aria-hidden="true">[15]</span>
                 <div class="pub__body">
-                  <h4 class="pub__title">Three-dimensional topology optimization of fluid–structure system using body-fitted mesh adaption based on the level-set method <span class="pub__badge">First author</span></h4>
+                  <h4 class="pub__title">Three-dimensional topology optimization of a fluid–structure system using body-fitted mesh adaption based on the level-set method <span class="pub__badge">First author</span></h4>
                   <p class="pub__authors"><span class="me">Li, H.</span>, Kondoh, T., Jolivet, P., Furuta, K., Yamada, T., Zhu, B., Izui, K., Nishiwaki, S.</p>
                   <p class="pub__venue"><em>Applied Mathematical Modelling</em>, 101, 276–308 (2022).</p>
                   <div class="pub__links">
@@ -1163,7 +1571,7 @@
               <li class="pub" data-year="2021" data-first="1" data-role="first">
                 <span class="pub__num" aria-hidden="true">[9]</span>
                 <div class="pub__body">
-                  <h4 class="pub__title">Full-scale 3D structural topology optimization using adaptive mesh refinement based on level-set method <span class="pub__badge">First author</span></h4>
+                  <h4 class="pub__title">Full-scale 3D structural topology optimization using adaptive mesh refinement based on the level-set method <span class="pub__badge">First author</span></h4>
                   <p class="pub__authors"><span class="me">Li, H.</span>, Yamada, T., Jolivet, P., Furuta, K., Kondoh, T., Izui, K., Nishiwaki, S.</p>
                   <p class="pub__venue"><em>Finite Elements in Analysis and Design</em>, 194, 103561 (2021).</p>
                   <div class="pub__links">
@@ -1189,7 +1597,7 @@
                 <div class="pub__body">
                   <h4 class="pub__title">An 89-line code for geometrically nonlinear topology optimization written in FreeFEM</h4>
                   <p class="pub__authors">Zhu, B., Zhang, X., Li, H., Liang, J., Wang, R., <span class="me">Li, H.</span>, Nishiwaki, S.</p>
-                  <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 63, 1015–1027 (2020).</p>
+                  <p class="pub__venue"><em>Structural and Multidisciplinary Optimization</em>, 63, 1015–1027 (2021).</p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.1007/s00158-020-02733-x" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1007/s00158-020-02733-x</a>
                   </div>
@@ -1199,7 +1607,7 @@
               <li class="pub" data-year="2020" data-first="0">
                 <span class="pub__num" aria-hidden="true">[6]</span>
                 <div class="pub__body">
-                  <h4 class="pub__title">Topology optimization of damping composite material with broadband high damping</h4>
+                  <h4 class="pub__title">Topology optimization of composite material with high broadband damping</h4>
                   <p class="pub__authors">Zhang, H., Ding, X., Wang, Q., Ni, W., <span class="me">Li, H.</span></p>
                   <p class="pub__venue"><em>Computers &amp; Structures</em>, 239, 106331 (2020).</p>
                   <div class="pub__links">
@@ -1237,7 +1645,7 @@
                 <div class="pub__body">
                   <h4 class="pub__title">Experimental and numerical investigation of fluid cooling channel layout designed by topology optimization <span class="pub__badge">First author</span></h4>
                   <p class="pub__authors"><span class="me">Li, H.</span>, Ding, X., Jing, D.</p>
-                  <p class="pub__venue"><em>Journal of Mechanical Engineering</em>, 55, 198–206 (2019). <span class="chip" style="margin-left:.3rem">in Chinese</span></p>
+                  <p class="pub__venue"><em>Journal of Mechanical Engineering</em>, 55(10), 198–206 (2019). <span class="chip" style="margin-left:.3rem">in Chinese</span></p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.3901/JME.2019.10.198" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.3901/JME.2019.10.198</a>
                   </div>
@@ -1311,13 +1719,13 @@
               <li class="pub">
                 <span class="pub__num" aria-hidden="true">[2]</span>
                 <div class="pub__body">
-                  <h4 class="pub__title">Topology Optimization — Lecture Course on Computational Mechanics (2nd edition)</h4>
+                  <h4 class="pub__title">Topology Optimization — Lecture Course on Computational Mechanics</h4>
                   <p class="pub__authors">Nishiwaki, S., Izui, K., Kikuchi, N. (Eds.)</p>
-                  <p class="pub__venue">Tokyo: Maruzen Publishing. ISBN <a href="https://www.maruzen-publishing.co.jp/book/b10144620.html" target="_blank" rel="noopener">978-4-621-31193-6</a>.</p>
+                  <p class="pub__venue">Tokyo: Maruzen Publishing, 2nd ed. (2025). ISBN <a href="https://www.maruzen-publishing.co.jp/book/b10144620.html" target="_blank" rel="noopener">978-4-621-31193-6</a>.</p>
                   <p class="pub__note">
                     <strong>Contribution:</strong> drafted the English version of the chapter
-                    “Topology Optimisation of Thermal-Fluid Systems” (to be translated into Japanese
-                    by the publisher).
+                    “Topology Optimisation of Thermal-Fluid Systems” (translated into Japanese by the
+                    publisher).
                   </p>
                 </div>
               </li>
@@ -1402,7 +1810,7 @@
                 <span class="pub__num" aria-hidden="true">[8]</span>
                 <div class="pub__body">
                   <h4 class="pub__title">Topology optimization of fluid problems with a floating island exclusion constraint</h4>
-                  <p class="pub__authors">Sasaki, T., Kondoh, T., Ishida, N., Furuta, K., <span class="me">Li, H.</span>, Izui, K., Nishiwaki, S.</p>
+                  <p class="pub__authors">Sasaki, T., Kondoh, T., Ishida, N., <span class="me">Li, H.</span>, Furuta, K., Izui, K., Nishiwaki, S.</p>
                   <p class="pub__venue">In <em>Proceedings of the Mechanical Engineering Congress</em>, pp. J122p–16. JSME (2023).</p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.1299/jsmemecj.2023.J122p-16" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1299/jsmemecj.2023.J122p-16</a>
@@ -1438,7 +1846,7 @@
                 <span class="pub__num" aria-hidden="true">[5]</span>
                 <div class="pub__body">
                   <h4 class="pub__title">Topology optimization of high resolution lattice structures using a PDE-filter <span class="pub__badge">First author</span></h4>
-                  <p class="pub__authors"><span class="me">Li, H.</span>, Yu, M., Alexandersen, J., Ishida, N., Kondoh, T., Furuta, K., Izui, K., Nishiwaki, S.</p>
+                  <p class="pub__authors"><span class="me">Li, H.</span>, Yu, M., Jolivet, P., Alexandersen, J., Nakayama, N., Ishida, N., Furuta, K., Izui, K., Nishiwaki, S.</p>
                   <p class="pub__venue">In <em>Proceedings of the 32nd Design &amp; Systems Conference</em>, pp. 2105. JSME (2022).</p>
                   <div class="pub__links">
                     <a href="https://doi.org/10.1299/jsmedsd.2022.32.2105" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-external"></use></svg>doi:10.1299/jsmedsd.2022.32.2105</a>
@@ -1449,7 +1857,7 @@
               <li class="pub" data-year="2022" data-first="0">
                 <span class="pub__num" aria-hidden="true">[4]</span>
                 <div class="pub__body">
-                  <h4 class="pub__title">Level-set topology optimization for a microfluidic mixer with two flow modellings</h4>
+                  <h4 class="pub__title">Level-set based topology optimization for a microfluidic static mixer with two flow modelings</h4>
                   <p class="pub__authors">Ishida, N., <span class="me">Li, H.</span>, Kondoh, T., Furuta, K., Izui, K., Nishiwaki, S.</p>
                   <p class="pub__venue">In <em>Proceedings of the Mechanical Engineering Congress</em>, pp. J012–16. JSME (2022).</p>
                   <div class="pub__links">
@@ -1636,7 +2044,7 @@
                   <span class="talk__num" aria-hidden="true">[36]</span>
                   <div>
                     <p class="talk__title">Topology optimization of fluid problems with a floating island exclusion constraint</p>
-                    <p class="talk__meta">Sasaki, T., Kondoh, T., Ishida, N., Furuta, K., <span class="me">Li, H.</span>, Izui, K., Nishiwaki, S. — <em>Mechanical Engineering Congress</em>, Tokyo, Japan, 3–6 September 2023.</p>
+                    <p class="talk__meta">Sasaki, T., Kondoh, T., Ishida, N., <span class="me">Li, H.</span>, Furuta, K., Izui, K., Nishiwaki, S. — <em>Mechanical Engineering Congress</em>, Tokyo, Japan, 3–6 September 2023.</p>
                     <p class="talk__links"><a href="https://doi.org/10.1299/jsmemecj.2023.J122p-16" target="_blank" rel="noopener">DOI</a></p>
                   </div>
                 </li>
@@ -1731,7 +2139,7 @@
                   <span class="talk__num" aria-hidden="true">[24]</span>
                   <div>
                     <p class="talk__title">Topology optimization of high resolution lattice structures using a PDE-filter</p>
-                    <p class="talk__meta"><span class="me">Li, H.</span>, Yu, M., Alexandersen, J., Ishida, N., Kondoh, T., Furuta, K., Izui, K., Nishiwaki, S. — <em>32nd Design &amp; Systems Conference</em>, Okayama, Japan, 20–22 September 2022.</p>
+                    <p class="talk__meta"><span class="me">Li, H.</span>, Yu, M., Jolivet, P., Alexandersen, J., Nakayama, N., Ishida, N., Furuta, K., Izui, K., Nishiwaki, S. — <em>32nd Design &amp; Systems Conference</em>, Okayama, Japan, 20–22 September 2022.</p>
                     <p class="talk__links"><a href="https://doi.org/10.1299/jsmedsd.2022.32.2105" target="_blank" rel="noopener">DOI</a></p>
                   </div>
                 </li>
@@ -1745,7 +2153,7 @@
                 <li class="talk" data-year="2022">
                   <span class="talk__num" aria-hidden="true">[22]</span>
                   <div>
-                    <p class="talk__title">Level-set topology optimization for a microfluidic mixer with two flow modellings</p>
+                    <p class="talk__title">Level-set based topology optimization for a microfluidic static mixer with two flow modelings</p>
                     <p class="talk__meta">Ishida, N., <span class="me">Li, H.</span>, Kondoh, T., Furuta, K., Izui, K., Nishiwaki, S. — <em>Mechanical Engineering Congress</em>, Toyama, Japan, 11–14 September 2022.</p>
                     <p class="talk__links"><a href="https://doi.org/10.1299/jsmemecj.2022.J012-16" target="_blank" rel="noopener">DOI</a></p>
                   </div>
@@ -1947,11 +2355,11 @@
         </div><!-- /.pub-panels -->
       </section>
 
-      <!-- ========== 06 TEACHING ========== -->
+      <!-- ========== 07 TEACHING ========== -->
       <section class="section" id="teaching" aria-labelledby="teaching-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">06</span>
+            <span class="section__index" aria-hidden="true">07</span>
             <h2 class="section__title" id="teaching-title">Teaching &amp; Supervision</h2>
           </div>
           <p class="section__note">Courses, student supervision and competitions</p>
@@ -2032,7 +2440,7 @@
             </div>
           </article>
           <article class="entry">
-            <div class="entry__when">2024 – 2026</div>
+            <div class="entry__when">2024 – now</div>
             <div class="entry__body">
               <h4 class="entry__title">Ph.D. project</h4>
               <p class="entry__org">University of Southern Denmark</p>
@@ -2096,11 +2504,11 @@
         </div>
       </section>
 
-      <!-- ========== 07 AWARDS ========== -->
+      <!-- ========== 08 AWARDS ========== -->
       <section class="section" id="awards" aria-labelledby="awards-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">07</span>
+            <span class="section__index" aria-hidden="true">08</span>
             <h2 class="section__title" id="awards-title">Awards &amp; Honours</h2>
           </div>
           <p class="section__note">4 prizes · 1 granted patent</p>
@@ -2140,9 +2548,6 @@
               University of Shanghai for Science and Technology, for the dissertation
               “High heat flux cooling device designed by topology optimization.”
             </p>
-            <div class="card__foot">
-              <a class="link-btn" href="https://yjs.usst.edu.cn/_upload/article/files/58/fa/3614b13e42f28cbb30431c9c31c3/56a4c380-a71c-4a84-860b-64e1f14c3003.pdf" target="_blank" rel="noopener">Award list (PDF)</a>
-            </div>
           </article>
 
           <article class="card">
@@ -2171,11 +2576,11 @@
         </div>
       </section>
 
-      <!-- ========== 08 SKILLS ========== -->
+      <!-- ========== 09 SKILLS ========== -->
       <section class="section" id="skills" aria-labelledby="skills-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">08</span>
+            <span class="section__index" aria-hidden="true">09</span>
             <h2 class="section__title" id="skills-title">Scientific Skills</h2>
           </div>
           <p class="section__note">Methods, software and experimental practice</p>
@@ -2240,14 +2645,14 @@
         </div>
       </section>
 
-      <!-- ========== 09 SERVICE ========== -->
+      <!-- ========== 10 SERVICE ========== -->
       <section class="section" id="service" aria-labelledby="service-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">09</span>
+            <span class="section__index" aria-hidden="true">10</span>
             <h2 class="section__title" id="service-title">Academic Service</h2>
           </div>
-          <p class="section__note">75 manuscripts reviewed across 26 venues</p>
+          <p class="section__note">76 manuscripts reviewed across 26 venues</p>
         </div>
 
         <h3 class="subhead">Peer review</h3>
@@ -2256,7 +2661,7 @@
           <li><a href="https://www.sciencedirect.com/journal/applied-mathematical-modelling" target="_blank" rel="noopener">Appl. Math. Model.</a> <span class="count"><b>1</b></span></li>
           <li><a href="https://www.sciencedirect.com/org/journal/cmes-computer-modeling-in-engineering-and-sciences" target="_blank" rel="noopener">Comput. Model. Eng. Sci.</a> <span class="count"><b>1</b></span></li>
           <li><a href="https://www.sciencedirect.com/journal/composite-structures" target="_blank" rel="noopener">Compos. Struct.</a> <span class="count"><b>1</b></span></li>
-          <li><a href="https://link.springer.com/journal/158" target="_blank" rel="noopener">Struct. Multidiscip. Optim.</a> <span class="count"><b>23</b></span></li>
+          <li><a href="https://link.springer.com/journal/158" target="_blank" rel="noopener">Struct. Multidiscip. Optim.</a> <span class="count"><b>24</b></span></li>
           <li><a href="https://www.tandfonline.com/journals/geno20" target="_blank" rel="noopener">Eng. Optim.</a> <span class="count"><b>1</b></span></li>
           <li><a href="https://www.aimspress.com/journal/era" target="_blank" rel="noopener">Electron. Res. Arch.</a> <span class="count"><b>1</b></span></li>
           <li><a href="https://www.sciencedirect.com/journal/computer-methods-in-applied-mechanics-and-engineering" target="_blank" rel="noopener">Comput. Methods Appl. Mech. Eng.</a> <span class="count"><b>11</b></span></li>
@@ -2332,11 +2737,11 @@
         </div>
       </section>
 
-      <!-- ========== 10 COLLABORATIONS ========== -->
+      <!-- ========== 11 COLLABORATIONS ========== -->
       <section class="section" id="collaborations" aria-labelledby="collaborations-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">10</span>
+            <span class="section__index" aria-hidden="true">11</span>
             <h2 class="section__title" id="collaborations-title">International Collaborations</h2>
           </div>
           <p class="section__note">Listed alphabetically by family name</p>
@@ -2402,7 +2807,7 @@
             <div>
               <h3 class="collab__name"><a href="https://scholar.google.co.jp/citations?user=gA3AQ7EAAAAJ&amp;hl=ja" target="_blank" rel="noopener">Tsuguo Kondoh</a></h3>
               <p class="collab__role">Research Scientist, Kyoto University</p>
-              <p class="collab__text">Topology optimisation of fluid–thermal problems. Long-term collaborator since my Ph.D.; co-author of 6 joint publications.</p>
+              <p class="collab__text">Topology optimisation of fluid–thermal problems. Long-term collaborator since my Ph.D.; co-author of 9 joint publications.</p>
             </div>
           </article>
 
@@ -2481,19 +2886,96 @@
           <article class="collab">
             <span class="collab__avatar" aria-hidden="true">BZ</span>
             <div>
-              <h3 class="collab__name"><a href="https://scholar.google.co.jp/citations?user=2fRO-aEAAAAJ&amp;hl=ja&amp;oi=ao" target="_blank" rel="noopener">Bengliang Zhu</a></h3>
+              <h3 class="collab__name"><a href="https://scholar.google.co.jp/citations?user=2fRO-aEAAAAJ&amp;hl=ja&amp;oi=ao" target="_blank" rel="noopener">Benliang Zhu</a></h3>
               <p class="collab__role">Professor, South China University of Technology</p>
-              <p class="collab__text">Topology optimisation of compliant mechanisms and feature-driven methodologies. Co-author of 7 joint publications.</p>
+              <p class="collab__text">Topology optimisation of compliant mechanisms and feature-driven methodologies. Co-author of 8 joint publications.</p>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- ========== 11 CONTACT ========== -->
+      <!-- ========== 12 HOBBIES ========== -->
+      <section class="section" id="hobbies" aria-labelledby="hobbies-title">
+        <div class="section__head">
+          <div class="section__title-wrap">
+            <span class="section__index" aria-hidden="true">12</span>
+            <h2 class="section__title" id="hobbies-title">Hobbies</h2>
+          </div>
+          <p class="section__note">Piano · travel</p>
+        </div>
+
+        <div class="hobby" id="piano">
+          <h3 class="subhead">Piano</h3>
+          <div class="piano-intro">
+            <p class="lead">I started learning piano at the age of four. After ten years of semi-professional training, I ultimately chose not to pursue it as a career, but it has become a lasting part of my life. This journey has given me countless stories, and I would love to share some of them with you.</p>
+            <figure class="piano-item">
+                <a class="yt" href="https://www.youtube.com/watch?v=HIwpHL1ZsTg" data-yt="HIwpHL1ZsTg" data-title="Chopin, Scherzo No. 2, Op. 31" aria-label="Play video: Chopin, Scherzo No. 2, Op. 31" target="_blank" rel="noopener"><img src="assets/media/hobbies/yt-HIwpHL1ZsTg.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
+                <figcaption><strong>Chopin</strong> · Scherzo No. 2, Op. 31 <span class="chip chip--accent">Featured</span></figcaption>
+              </figure>
+          </div>
+          <div class="piano-group">
+            <h4 class="piano-group__title">Haydn · Piano Sonata in C major, Hob. XVI:50 <span>3 movements</span></h4>
+            <div class="piano-grid">
+              <figure class="piano-item">
+                <a class="yt yt--small" href="https://www.youtube.com/watch?v=B3X6fgCiUC0" data-yt="B3X6fgCiUC0" data-title="Haydn, Sonata in C major, Hob. XVI:50, Movement I" aria-label="Play video: Haydn, Sonata in C major, Hob. XVI:50, Movement I" target="_blank" rel="noopener"><img src="assets/media/hobbies/yt-B3X6fgCiUC0.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
+                <figcaption><strong>Movement I</strong></figcaption>
+              </figure>
+              <figure class="piano-item">
+                <a class="yt yt--small" href="https://www.youtube.com/watch?v=M7gr_2V-lDU" data-yt="M7gr_2V-lDU" data-title="Haydn, Sonata in C major, Hob. XVI:50, Movement II" aria-label="Play video: Haydn, Sonata in C major, Hob. XVI:50, Movement II" target="_blank" rel="noopener"><img src="assets/media/hobbies/yt-M7gr_2V-lDU.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
+                <figcaption><strong>Movement II</strong></figcaption>
+              </figure>
+              <figure class="piano-item">
+                <a class="yt yt--small" href="https://www.youtube.com/watch?v=KME5XJrdkUQ" data-yt="KME5XJrdkUQ" data-title="Haydn, Sonata in C major, Hob. XVI:50, Movement III" aria-label="Play video: Haydn, Sonata in C major, Hob. XVI:50, Movement III" target="_blank" rel="noopener"><img src="assets/media/hobbies/yt-KME5XJrdkUQ.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
+                <figcaption><strong>Movement III</strong></figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="piano-group">
+            <h4 class="piano-group__title">Schubert · Fantasie in C major, Op. 15, D 760 <span>3 movements</span></h4>
+            <div class="piano-grid">
+              <figure class="piano-item">
+                <a class="yt yt--small" href="https://www.youtube.com/watch?v=FZ9M8bagdZ4" data-yt="FZ9M8bagdZ4" data-title="Schubert, Fantasie in C major, Op. 15, D 760, Movement I" aria-label="Play video: Schubert, Fantasie in C major, Op. 15, D 760, Movement I" target="_blank" rel="noopener"><img src="assets/media/hobbies/yt-FZ9M8bagdZ4.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
+                <figcaption><strong>Movement I</strong></figcaption>
+              </figure>
+              <figure class="piano-item">
+                <a class="yt yt--small" href="https://www.youtube.com/watch?v=X9qhrhuk9lk" data-yt="X9qhrhuk9lk" data-title="Schubert, Fantasie in C major, Op. 15, D 760, Movement II" aria-label="Play video: Schubert, Fantasie in C major, Op. 15, D 760, Movement II" target="_blank" rel="noopener"><img src="assets/media/hobbies/yt-X9qhrhuk9lk.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
+                <figcaption><strong>Movement II</strong></figcaption>
+              </figure>
+              <figure class="piano-item">
+                <a class="yt yt--small" href="https://www.youtube.com/watch?v=zSFIJ_KPpYM" data-yt="zSFIJ_KPpYM" data-title="Schubert, Fantasie in C major, Op. 15, D 760, Movement IV" aria-label="Play video: Schubert, Fantasie in C major, Op. 15, D 760, Movement IV" target="_blank" rel="noopener"><img src="assets/media/hobbies/yt-zSFIJ_KPpYM.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
+                <figcaption><strong>Movement IV</strong></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="hobby" id="travel">
+          <h3 class="subhead">Travel</h3>
+          <div class="travel">
+            <div class="globe" data-root="">
+              <div class="globe__stage">
+                <canvas class="globe__canvas" width="460" height="460" tabindex="0" role="img" aria-label="Globe with a pin for each trip. Drag or use the arrow keys to turn it; the list of trips is next to it."></canvas>
+              </div>
+              <p class="globe__hint" aria-hidden="true">Drag to turn the globe · select a pin</p>
+            </div>
+            <div class="travel__text">
+              <p class="lead">I am grateful to have the chance to explore different places around the world. Some trips are with my wife and friends, and others are solo journeys during business trips, conferences, research stays, or academic visits. Everywhere I go helps me better understand different cultures and meet people with diverse perspectives. I also hope to explore more of my home country, China. It is a beautiful country, and I warmly welcome friends from abroad to visit!</p>
+              <p class="travel__list-lead">Every pin has a page with photos and a short story.</p>
+              <!-- trips:start (generated by tools/build_travel.py; do not edit by hand) -->
+              <ul class="trip-list">
+                <li><a class="trip-list__item" href="travel/2026-graz/" data-lat="47.0707" data-lon="15.4395" data-teaser="Rain, snow and sunshine on one train ride, a bold art museum, a windy sunset over the rooftops and a palace under a clear blue sky." data-cover="assets/media/travel/2026-graz/clock-tower-thumb.jpg"><img src="assets/media/travel/2026-graz/clock-tower-thumb.jpg" alt="" width="640" height="425" loading="lazy" decoding="async"><span><span class="trip-list__place">Graz, Austria</span><span class="trip-list__when">27–29 March 2026</span></span></a></li>
+              </ul>
+              <!-- trips:end -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 13 CONTACT ========== -->
       <section class="section" id="contact" aria-labelledby="contact-title">
         <div class="section__head">
           <div class="section__title-wrap">
-            <span class="section__index" aria-hidden="true">11</span>
+            <span class="section__index" aria-hidden="true">13</span>
             <h2 class="section__title" id="contact-title">Contact</h2>
           </div>
         </div>
@@ -2562,8 +3044,18 @@
   <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
 </button>
 
+<dialog class="media-dialog" id="mediaDialog" aria-labelledby="mediaDialogTitle">
+  <div class="media-dialog__inner">
+    <div class="media-dialog__head">
+      <h3 class="media-dialog__title" id="mediaDialogTitle"></h3>
+      <button class="icon-btn media-dialog__close" type="button" data-dialog-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="media-dialog__body"></div>
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/js/globe.js" defer></script>
 <script src="assets/js/app.js" defer></script>
 </body>
 </html>

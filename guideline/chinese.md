@@ -65,6 +65,13 @@ and `zh` entries. A new tab or label needs both entries. `assets/js/globe.js`
 has its own strings (`阅读故事`, `关闭`, `放大`, `缩小`, `查看全球`, `N 次旅行`); the globe hint
 `拖动旋转 · 双击或点 + 放大 · 点击标记查看` is in `zh/index.html`, and `tools/build_travel.py` holds
 the trip-page labels (`旅行`, `全部旅行`, …) in its `UI` table.
+`assets/js/network.js` holds the collaboration-network strings (`李昊`;
+card groups `职位与访问`, `教育`, `合作者`, `项目`; legend `欧洲`, `亚洲`,
+`美洲`, `高校`, `企业`; `放大`, `缩小`, `显示全部`, `官网`, `N 项关联`; the hint
+`拖动平移 · Ctrl/⌘ + 滚轮或双指缩放 · 悬停或点按标志查看详情`). Organisation
+names and the short labels under each disc (`short_zh`, at most 4 characters
+or an acronym such as `LJMU`, `TU/e`) are in `assets/data/orgs.json` and
+follow the Institutions glossary below.
 
 ## 5. Glossary (see also §6 for travel stories)
 

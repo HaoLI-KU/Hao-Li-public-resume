@@ -40,6 +40,7 @@ one stylesheet.
 | `--accent-soft` | `#e4f1ee` | `#122e29` | Accent chip background, hero glow |
 | `--accent-ink` | `#06443e` | `#a9ebdf` | Text on `--accent-soft` |
 | `--gold` | `#a97b2f` | `#d8ae6a` | Rare highlight only; do not use for text |
+| `--region-europe` / `--region-asia` / `--region-americas` | `--accent` / `--gold` / `#4f63b0` | same / same / `#97a6ea` | Collaboration network only: disc rings, active edges, legend dots |
 
 Rules:
 
@@ -145,13 +146,14 @@ markup.
 | --- | --- | --- |
 | Section | `section.section#id` + `.section__head`, `.section__index`, `.section__title`, `.section__note` | Each numbered block (01–13) |
 | Sub-head | `h3.subhead` | Sub-sections inside a section |
-| Entry | `.entry-list > article.entry` (`.entry__when`, `.entry__title`, `.entry__org`, `.entry__desc`, `ul.bullets`) | Positions, education, contributor grants, supervision, memberships |
+| Entry | `.entry-list > article.entry` (`.entry__when`, `.entry__title`, `.entry__org`, `.entry__desc`, `ul.bullets`; optional `span.entry__logo > img` and `data-org`) | Positions, education, contributor grants, supervision, memberships |
 | Card | `.card-grid--2/3 > article.card` (`.card__kicker`, `.card__title`, `.card__text`, `.card__amount`, `.card__foot`; `.card--media` + `a.card__media > img` for a 16:9 lead photo) | Profile highlights, PI grants, awards, philosophy notes |
 | Publication | `ul.pub-list > li.pub` (`.pub__num`, `.pub__title`, `.pub__badge`, `.pub__authors`, `.pub__venue`, `.pub__note`, `.pub__links`) | Journal, under review, books, invited talks, conference papers |
 | Talk | `.talk-year[data-group] > ul > li.talk` | Oral presentations, grouped by year |
 | Teaching | `article.teach-card > ul.teach-list` | Courses |
 | Skill | `.skill-grid > article.skill` | Scientific skills, with an icon from the sprite |
-| Collaborator | `.collab-grid > article.collab` (`.collab__avatar`: initials `<span>` or a 38px round `<img>` portrait) | International collaborations |
+| Collaborator | `.collab-grid > article.collab[data-org]` (`.collab__avatar`: initials `<span>` or a 38px round `<img>` portrait) | International collaborations |
+| Network | `div.network[data-orgs][data-logos][data-me]` (`.has-network` set by `network.js`; inside: `svg.network__svg`, `.nw-node`, `.nw-edge`, `.nw-me`, `.network__legend`, `.network__hint`, `.network__zoom`, `.network__card`) | Collaboration network above the collaborator cards |
 | Chip | `.tag-row > span.chip` (`.chip--accent` for the first or key item) | Keywords, toolbox |
 | Stats / metrics | `.stats > .stat[data-count]`, `.metrics > .metric` | Hero counters, bibliometrics |
 | Journal grid | `ul.journal-grid[data-covers] > li[data-journal or data-tile]` + `span.count`; `app.js` adds `.journal-grid--covers` and `span.journal__cover` on wide screens | Peer-review counts and cover wall |
@@ -200,9 +202,32 @@ library:
 - **Fallback:** without JavaScript the globe is hidden (`.globe` shows only
   under `.has-globe`) and the trip list carries the section.
 
+### Collaboration network
+
+`assets/js/network.js` draws the network above the collaborator cards in
+section 11, as plain SVG without a library:
+
+- **Data:** the page is the source. Every element with `data-org="<id>"`
+  (Professional experience and Education entries, collaborator cards,
+  industrial project cards) adds a line to that organisation's card and one
   unit of weight to its node. Names, short labels, region, type, logo and
+  website come from `assets/data/orgs.json`. An `id` must exist there
+  (`make check`). The confidential industrial partner has no `data-org` and no
+  entry.
+- **Look:** Hao Li's portrait in the centre with an accent ring; organisations
   as white discs with the logo (grey, colour on hover or focus) and a short
   label below. Disc radius and edge width grow with the weight. Ring colour by
+  region (`--region-*` tokens); companies have a dashed ring. A legend sits
+  bottom-left, the zoom buttons bottom-right, the hint top-left (hidden on
+  touch screens and ≤ 620px). Box: 460px tall (340px ≤ 620px), `--radius-lg`,
+  soft accent glow on `--surface-2`.
+- **Layout:** regions in contiguous sectors (Europe left, the Americas below,
+  Asia right), heavier nodes nearer the centre, then a fixed-seed relaxation
+  that keeps discs and labels apart. It runs to rest before the first paint,
+  Without JavaScript (or if `orgs.json` fails to load) the box stays hidden
+  and the cards carry the section. Hidden in print. Reduced motion: no card
+  fade.
+
 ### Logos, award photos and journal covers
 
 - **Institution logos** (Professional experience and Education entries): a

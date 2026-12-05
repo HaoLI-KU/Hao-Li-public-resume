@@ -35,6 +35,9 @@ and hobbies (piano performances and a travel globe with a page per trip).
 - **Pictures where they help:** grey institution logos on positions and
   degrees (colour on hover), news photos on awards, and a journal cover wall
   for peer review on wide screens, all owner-approved with logged sources.
+- **Collaboration network:** an interactive SVG graph (no library) with Hao Li
+  in the centre and the universities and companies around, grouped by region,
+  with drag, zoom and a card per organisation built from the CV entries.
 - **Section rail:** on narrow windows the table of contents becomes a slim bar
   on the left edge that expands to the section titles.
 - Print stylesheet that turns either page into a clean A4 CV (the media

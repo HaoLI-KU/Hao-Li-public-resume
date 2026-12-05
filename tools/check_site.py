@@ -49,6 +49,8 @@ REQUIRED = [
     "assets/css/style.css",
     "assets/js/app.js",
     "assets/js/globe.js",
+    "assets/js/network.js",
+    "assets/data/orgs.json",
     "assets/data/globe-land.json",
     "assets/data/globe-land-mid.json",
     "assets/data/globe-land-fine.json",
@@ -311,6 +313,26 @@ def main() -> int:
         for cover in re.findall(r'data-journal="([^"]+)"', html):
             if not (ROOT / "assets" / "media" / "journals" / f"{cover}.jpg").is_file():
                 errors.append(f"{rel}: data-journal=\"{cover}\" has no assets/media/journals/{cover}.jpg")
+
+    # Collaboration network: every data-org id is in orgs.json, every logo file exists,
+    # and both pages tag the same organisations in the same order.
+    try:
+        orgs = {o["id"]: o for o in json.loads((ROOT / "assets/data/orgs.json").read_text(encoding="utf-8"))["orgs"]}
+    except (OSError, ValueError, KeyError) as exc:
+        errors.append(f"assets/data/orgs.json: cannot read ({exc})")
+        orgs = {}
+    for org in orgs.values():
+        for key in ("name_en", "name_zh", "short_en", "short_zh", "type", "region", "url"):
+            if not org.get(key):
+                errors.append(f"assets/data/orgs.json: '{org.get('id')}' has no {key}")
+        if org.get("logo") and not (ROOT / "assets/media/logos" / org["logo"]).is_file():
+            errors.append(f"assets/data/orgs.json: logo {org['logo']} not in assets/media/logos/")
+    tagged = {rel: re.findall(r'data-org="([^"]+)"', html) for rel, html in pages.items()}
+    for rel, ids_ in tagged.items():
+        for org_id in sorted(set(ids_) - set(orgs)):
+            errors.append(f"{rel}: data-org=\"{org_id}\" is not in assets/data/orgs.json")
+    if len(set(map(tuple, tagged.values()))) > 1:
+        errors.append("data-org tags differ between the English and Chinese pages")
 
     # Every third-party logo, cover and award photo is logged and owner-approved.
     approved = {}

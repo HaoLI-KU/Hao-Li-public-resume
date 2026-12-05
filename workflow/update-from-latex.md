@@ -63,7 +63,10 @@ where it lives. Then:
 
 **New collaborator?** Add the card on both pages
 ([editing-recipes.md](editing-recipes.md#collaborator-collab)), alphabetical
-by family name, with initials. Then look for a portrait:
+by family name, with initials, and `data-org` for the collaboration network
+([recipe](editing-recipes.md#collaboration-network-data-org-orgsjson)). A new
+organisation also needs an `orgs.json` entry and a logo (⏸ owner, see below).
+Then look for a portrait:
 
 1. Search only pages the person or their institution publishes: their
    homepage, their university or lab profile, or their own Google Scholar or

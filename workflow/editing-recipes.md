@@ -163,7 +163,7 @@ the kicker is `YYYY/MM – YYYY/MM · Funder`. Never show salary amounts
 Keep the list alphabetical by family name:
 
 ```html
-<article class="collab">
+<article class="collab" data-org="org-id">
   <span class="collab__avatar" aria-hidden="true">XY</span>
   <div>
     <h3 class="collab__name"><a href="https://example.org" target="_blank" rel="noopener">Given Family</a></h3>
@@ -197,6 +197,12 @@ the original. Record the source in `content/collaborators/sources.md`.
 Every image here is owner-approved and logged in `content/images/sources.md`
 first (`make check` fails otherwise). zh page: `../assets/…`.
 
+**Entry logo:** first child of `.entry__body`; `data-org` on the article.
+
+```html
+<article class="entry" data-org="kyoto">
+  <div class="entry__when">2022/09</div>
+  <div class="entry__body">
     <span class="entry__logo"><img src="assets/media/logos/kyoto.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>
     <h4 class="entry__title">…</h4>
 ```
@@ -237,6 +243,20 @@ Springer: `https://media.springernature.com/w300/springer-static/cover/journal/<
 magick cover.jpg -resize 240x320^ -gravity center -extent 240x320 -strip -quality 82 assets/media/journals/<id>.jpg
 ```
 
+## Collaboration network (`data-org`, `orgs.json`)
+
+The network in section 11 is built from the page: put `data-org="<id>"` on
+every entry, collaborator card or industrial project card that involves an
+organisation, on **both** pages in the same order (`make check` compares
+them). Never on the confidential industrial project.
+
+```html
+<article class="collab" data-org="kyoto">…</article>
+<article class="entry" data-org="sdu">…</article>
+<article class="card" data-org="denso">…</article>
+```
+
+A new organisation also needs an entry in `assets/data/orgs.json` (logo in
 `assets/media/logos/`, owner-approved; leave `logo` empty for a text disc):
 
 ```json

@@ -52,6 +52,8 @@ Hao-Li-public-resume/
 │   │                       media dialog, research videos, YouTube facade, trip photos, EN/zh UI strings
 │   │                       section rail, journal cover wall, EN/zh UI strings
 │   ├── js/globe.js         travel globe (canvas, no library), loaded on the two main pages
+│   ├── js/network.js       collaboration network (SVG, no library), section 11
+│   ├── data/orgs.json      organisations for the network: names, region, type, logo, website
 │   ├── data/globe-land*.json land dots for the globe: coarse, mid, fine (make globe; Natural Earth, public domain)
 │   ├── media/
 │   │   ├── research/       <slug>-<n>.mp4 + .jpg posters (tools/encode_media.sh)

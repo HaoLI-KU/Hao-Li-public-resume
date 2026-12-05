@@ -67,6 +67,7 @@ REQUIRED = [
     "assets/js/app.js",
     "assets/js/globe.js",
     "assets/js/network.js",
+    "assets/js/timeline.js",
     "assets/data/orgs.json",
     "assets/data/globe-land.json",
     "assets/data/globe-land-mid.json",

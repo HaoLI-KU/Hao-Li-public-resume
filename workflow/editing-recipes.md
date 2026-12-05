@@ -456,6 +456,7 @@ or `yyyy-mm`; an empty `to` means "now". `role_*` must agree with the CV
 (positions and degrees in the LaTeX). Coordinates are the **city centre**,
 never an address. Output: `places/<key>/`, `zh/places/<key>/`, a card in the
 "Places I've called home" row (between `<!-- homes:start -->` and
+`<!-- homes:end -->`), a house pin and a band on the timeline.
 
 Story Markdown (the subset `tools/build_travel.py` understands). Blocks are
 separated by a blank line:

@@ -33,6 +33,7 @@ and hobbies (piano performances and a travel globe with a page per trip).
   the cities the owner has lived in, zoom (buttons, double-tap, pinch), numbered
   clusters, hover tooltips, and a generated page per trip and per home in both
   languages, built from a folder of photos and a Markdown story.
+- **Travel timeline:** an interactive year bar under the globe (drag, zoom,
   year filter) with home bands and trip dots, linked to the globe.
 - **Pictures where they help:** grey institution logos on positions and
   degrees (colour on hover), news photos on awards, and a journal cover wall

@@ -40,6 +40,7 @@ one stylesheet.
 | `--accent-soft` | `#e4f1ee` | `#122e29` | Accent chip background, hero glow |
 | `--accent-ink` | `#06443e` | `#a9ebdf` | Text on `--accent-soft` |
 | `--gold` | `#a97b2f` | `#d8ae6a` | Rare highlight only; do not use for text |
+| `--series-1` … `--series-6` | teal, gold, indigo, rose, green, violet | lighter versions | Travel timeline only: one colour per place (dots and arcs) |
 | `--region-europe` / `--region-asia` / `--region-americas` | `--accent` / `--gold` / `#4f63b0` | same / same / `#97a6ea` | Collaboration network only: disc rings, active edges, legend dots |
 
 Rules:
@@ -162,6 +163,7 @@ markup.
 | Project card | `article.project` (`button.project__media[data-video]`, `.project__count`, `.project__meta`, `.project__title`, `.project__text`, `.project__links`, `template.project__more`) | One research project; 16:10 media box, `object-fit: contain` on `--surface-2` |
 | Media dialog | `dialog.media-dialog#mediaDialog` (`.media-grid`, `.media-dialog__text`, `.media-dialog__meta`; `--photo` modifier) | Project media and trip photos; one per page, filled by `app.js` |
 | Piano | `.piano-intro`, `.piano-group`, `.piano-grid > figure.piano-item > a.yt[data-yt]` (`.yt--small`, `.yt__play`) | YouTube tiles, 16:9 |
+| Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom`, `.globe__tip`, `.globe__legend` (added by `globe.js`), `.globe__card` (`--list`, `--visits`, `.globe__card-list`), `div.homes > ul.home-list > li > a.home-card`, `ul.trip-list > li.trip-place > a.trip-list__item` (+ `ul.trip-list__visits` for repeat visits), `.timeline` (added by `timeline.js`) | Globe, home cards, trip list and timeline in `#hobbies` |
 | Trip / home page | `.trip-main`, `.trip-back`, `.trip-head` (`.trip-kicker`, `.trip-title`, `.trip-teaser`), `.trip-cover`, `article.story`, `.photo-grid` (`--single`), `nav.trip-related` (`.trip-related__list` chips, `.trip-related__home`) | Generated `travel/<slug>/` and `places/<key>/` pages; 760px reading column, 1000px cover |
 
 ### Travel globe
@@ -220,9 +222,23 @@ library:
   footer: "Other visits to …" (date chips), "More about …, where I lived →"
   for a trip from a home city, or "Trips while living in …" on a home page.
 
+### Travel timeline
+
+`assets/js/timeline.js` adds a full-width strip under the globe and the trip
+list, without a library:
+
+- **Look:** a `--surface` card with `--radius`. Top row: year chips
+  ("All years", then newest year first; the pressed chip in accent-soft) and
   the + / − zoom buttons. Below, a 96px viewport (76px when there is no home
   yet): home bands in a gold tint with the city name (kept in view while the
   band runs past the left edge), the trip dots (12px, coloured by place with
+  `--series-*`, white ring), faint arcs joining visits to the same place, and
+  the axis with a tick per year (labels every year, every second year when
+  narrow; month ticks and initials when zoomed in). A small hint sits
+  bottom-right (hidden on touch screens and ≤ 620px).
+- **Interaction:** drag or swipe to scroll; Ctrl/⌘ + wheel, pinch or + / −
+  zoom between the whole range and about 18 months; a sideways trackpad swipe
+  scrolls; a plain wheel scrolls the page. Hover or focus a dot: tooltip
   (place, dates, teaser) and the globe turns to that pin. Hovering a globe pin
   highlights that place's dots and arc and dims the rest. Arrow keys move
   between dots; Enter or a click opens the trip page. A year chip zooms to

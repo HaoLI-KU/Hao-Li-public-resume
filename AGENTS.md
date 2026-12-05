@@ -57,6 +57,7 @@ Hao-Li-public-resume/
 │   │                       media dialog, research videos, YouTube facade, trip photos,
 │   │                       section rail, journal cover wall, EN/zh UI strings
 │   ├── js/globe.js         travel globe (canvas, no library), loaded on the two main pages
+│   ├── js/timeline.js      travel timeline under the globe (no library), linked to the globe
 │   ├── js/network.js       collaboration network (SVG, no library), section 11
 │   ├── data/orgs.json      organisations for the network: names, region, type, logo, website
 │   ├── data/globe-land*.json land dots for the globe: coarse, mid, fine (make globe; Natural Earth, public domain)
@@ -83,6 +84,7 @@ Hao-Li-public-resume/
 │   ├── README.md           router: which workflow for which request + command reference
 │   ├── update-from-latex.md  the LaTeX CV changed: diff → both pages → counts → PDFs → check
 │   ├── add-trip.md         new trip: draft + photos → polished ZH + EN story → make travel
+│   ├── add-home.md         new home city: story + photos → home page, card, house pin, timeline band
 │   ├── add-research.md     new research outcome: media → encode → card on both pages
 │   ├── add-piano-video.md  new YouTube performance → piano tile on both pages
 │   └── editing-recipes.md  copy-paste markup for every component, trip.json schema, story Markdown

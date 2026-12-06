@@ -140,15 +140,15 @@ toasts) and `--shadow-lg` (portrait). Cards rise by `3px` on hover.
 ### Pages and navigation
 
 - **Header:** brand (links home), then `nav.site-nav` with the four pages:
-  Home · Research · Publications · Hobbies (首页 · 研究 · 成果 · 爱好). The
+  Home · Research · Publications · Life (首页 · 研究 · 成果 · 生活). The
   current page has `aria-current="page"` (accent colour and underline); trip
-  and home pages mark Hobbies. Then the language switch (to the same page in
+  and home pages mark Life. Then the language switch (to the same page in
   the other language), the theme toggle and, on home and publications only,
   the print button. Same links in the same order on every page (`make check`).
 - **Sidebar:** `aside.toc` lists the numbered sections of the current page
   only, with scroll-spy; below 1060px it becomes the section rail.
 - **Home** opens with the full hero (portrait, stats). The research,
-  publications and hobbies pages open with a page head, `header.hero.hero--page`:
+  publications and life pages open with a page head, `header.hero.hero--page`:
   the hero's backdrop with an eyebrow (the old section note), the page title
   as `h1.hero__name` (smaller) and an optional lead; no portrait or stats.
 - **Short list → full page:** 05 Selected publications ends with
@@ -163,7 +163,7 @@ markup.
 
 | Component | Class | Used for |
 | --- | --- | --- |
-| Section | `section.section#id` + `.section__head`, `.section__index`, `.section__title`, `.section__note` | Each numbered block of a page (home 01–11, research 01–05, publications 01–02, hobbies 01–03) |
+| Section | `section.section#id` + `.section__head`, `.section__index`, `.section__title`, `.section__note` | Each numbered block of a page (home 01–11, research 01–05, publications 01–02, life 01–03) |
 | Sub-head | `h3.subhead` | Sub-sections inside a section |
 | Entry | `.entry-list > article.entry` (`.entry__when`, `.entry__title`, `.entry__org`, `.entry__desc`, `ul.bullets`; optional `span.entry__logo > img` and `data-org`) | Positions, education, contributor grants, supervision, memberships |
 | Card | `.card-grid--2/3 > article.card` (`.card__kicker`, `.card__title`, `.card__text`, `.card__amount`, `.card__foot`; `.card--media` + `a.card__media > img` for a 16:9 lead photo) | Profile highlights, PI grants, awards, philosophy notes |
@@ -179,10 +179,10 @@ markup.
 | Contact | `.contact-card`, `.contact-list` | Contact section |
 | Research theme | `section.section` (`h2` theme title, `.research-theme__lead`, `.project-grid`) | A research line on the research page |
 | Project card | `article.project` (`button.project__media[data-video]`, `.project__count`, `.project__meta`, `.project__title`, `.project__text`, `.project__links`, `template.project__more`) | One research project; 16:10 media box, `object-fit: contain` on `--surface-2` |
-| Media dialog | `dialog.media-dialog#mediaDialog` (`.media-grid`, `.media-dialog__text`, `.media-dialog__meta`; `--photo` modifier) | Project media and trip photos; one per page, filled by `app.js` |
+| Media dialog | `dialog.media-dialog#mediaDialog` (`.media-grid`, `.media-dialog__text`, `.media-dialog__sub` for `###` chapters in a moment, `.media-dialog__meta`; `--photo` modifier) | Project media and trip photos; one per page, filled by `app.js` |
 | Piano | `.piano-intro`, `.piano-group`, `.piano-grid > figure.piano-item > a.yt[data-yt]` (`.yt--small`, `.yt__play`) | YouTube tiles, 16:9 |
-| Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom`, `.globe__tip`, `.globe__legend` (added by `globe.js`), `.globe__card` (`--list`, `--visits`, `.globe__card-list`), `ul.trip-list > li.trip-place > a.trip-list__item` (+ `ul.trip-list__visits` for repeat visits), `.timeline` (added by `timeline.js`) | Globe, trip list and timeline in `#travel` on the hobbies page |
-| Homes | `ul.home-list > li > a.home-card` (`.home-card__cover`, `__place`, `__years`, `__role`, `__moments`; `data-hometown` on the hometown) | Home cards in `#homes` on the hobbies page |
+| Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom`, `.globe__tip`, `.globe__legend` (added by `globe.js`), `.globe__card` (`--list`, `--visits`, `.globe__card-list`), `ul.trip-list > li.trip-place > a.trip-list__item` (+ `ul.trip-list__visits` for repeat visits; beside the globe the list scrolls in a 24rem box, in full without JavaScript and in print), `.timeline` (added by `timeline.js`) | Globe, trip list and timeline in `#travel` on the life page |
+| Homes | `ul.home-list > li > a.home-card` (`.home-card__cover`, `__place`, `__years`, `__tagline`, `__moments`; `data-hometown` on the hometown) | Home cards in `#homes` on the life page |
 | Trip / home page | `.trip-main`, `.trip-back`, `.trip-head` (`.trip-kicker`, `.trip-title`, `.trip-teaser`, `.trip-event` with `.trip-event__kind`: the mono kind label, the linked event name ↗ and the contribution, only with a trip.json `event`; `.trip-pending`: the muted mono "Story to follow" / "文字待补" label of a photo-only page, also on a pending moment card), `.trip-cover`, `article.story`, `.photo-grid` (`--single`), `nav.trip-related` (`.trip-related__list` chips, `.trip-related__home`) | Generated `travel/<slug>/` and `places/<key>/` pages; 760px reading column, 1000px cover |
 | Moments | `section.moments` (`.moments__head`, `.moments__title`, `.moments__count`, `.moments__chips > button.moments__chip[aria-pressed]` added by `app.js`), `ul.moment-grid > li.moment#m-<date>[data-year] > button.moment__card` (`img` or `.moment__tile`, `.moment__body`, `.moment__date`, `.moment__title`, `.moment__text`) + `template.moment__more` | Moments grid on a home page, 1000px wide; the card opens `#mediaDialog` |
 
@@ -231,9 +231,9 @@ library:
 
 ### Homes, moments and repeat visits
 
-- **Places I've called home** (hobbies section 02): a lead sentence and a grid
+- **Places I've called home** (life section 02): a lead sentence and a grid
   of cards (`auto-fill, minmax(220px, 1fr)`, gap 1rem): 16:9 cover, place,
-  years in mono (or "Hometown"), role line, and the number of moments in gold;
+  years in mono (or "Hometown"), the city's tagline, and the number of moments in gold;
   gold top border, gold border on hover. Until the first home exists
   (`content/places/`), `make travel` hides the section and its sidebar link
   and numbers Travel 02; the section rail and scroll-spy skip hidden sections.
@@ -365,7 +365,7 @@ collaborator cards in home section 10, as plain HTML buttons without a library:
 | Folder | Budget | Notes |
 | --- | --- | --- |
 | `assets/media/research/` | 15 MB | H.264 MP4, ≤ 960px, CRF 26; posters and stills ≤ 1200px, q82 |
-| `assets/media/hobbies/` | 1 MB | 480 × 270 thumbnails, q80 |
+| `assets/media/life/` | 1 MB | 480 × 270 thumbnails, q80 |
 | `assets/media/collaborators/` | 400 KB | 160 × 160 portraits, q82 |
 | `assets/media/logos/` | 600 KB | Transparent PNG, longest side 256px, metadata stripped |
 | `assets/media/journals/` | 1.5 MB | 240 × 320 covers, q82; venue logos as transparent PNG, longest side 400px |
@@ -409,7 +409,7 @@ paper CV:
 - every publication panel expanded
 - the hero counters show their final values
 
-The research and hobbies pages are web-only (`make print` skips them); the
+The research and life pages are web-only (`make print` skips them); the
 media dialog and the "All publications" link are hidden in print. Trip pages
 print as text plus photos (three per row).
 

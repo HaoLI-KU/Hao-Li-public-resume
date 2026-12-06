@@ -13,7 +13,7 @@ Homes: every folder content/places/<key>/ with place.json, story.en.md and
 story.zh.md (cities the owner has lived in), and optionally moments.en.md and
 moments.zh.md: dated entries ('## yyyy-mm-dd · Title', text, photo lines),
 shown newest first as a grid of cards on the home page. They get a page, a
-card in section 02 Homes of the hobbies page, a house pin and a band on the
+card in section 02 Homes of the life page, a house pin and a band on the
 timeline. "hometown": true in place.json marks the hometown: no years, no
 band, "Hometown" instead. Trips whose place is a home key are attached to
 that home.
@@ -31,8 +31,8 @@ For both, this script:
      zh/places/<key>/ index.html;
   3. rewrites the blocks between <!-- homes:start --> … <!-- homes:end --> (section
      02 Homes, hidden with its sidebar link while there is no home) and
-     <!-- trips:start --> … <!-- trips:end --> in hobbies/index.html and
-     zh/hobbies/index.html.
+     <!-- trips:start --> … <!-- trips:end --> in life/index.html and
+     zh/life/index.html.
      The globe (assets/js/globe.js) and the timeline (assets/js/timeline.js)
      read their pins and dots from the data-* attributes of those blocks;
   4. deletes what no content folder needs any more: pages and photo folders of
@@ -64,7 +64,7 @@ FULL_PX, THUMB_PX = 1600, 640
 REQUIRED = ["slug", "place_en", "place_zh", "country_en", "country_zh", "lat", "lon",
             "start", "end", "cover", "teaser_en", "teaser_zh"]
 HOME_REQUIRED = ["key", "place_en", "place_zh", "country_en", "country_zh", "lat", "lon",
-                 "from", "role_en", "role_zh", "cover", "teaser_en", "teaser_zh"]
+                 "from", "tagline_en", "tagline_zh", "cover", "teaser_en", "teaser_zh"]
 SLUG = re.compile(r"^(\d{4})-(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)$")
 KEY = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 YEAR_MONTH = re.compile(r"^\d{4}(-\d{2})?$")
@@ -99,7 +99,7 @@ UI = {
         "story_pending": "Story to follow",
         "sep": ", ", "nav_label": "Main navigation", "menu": "Open menu",
         "nav": [("", "Home"), ("research/", "Research"), ("publications/", "Publications"),
-                ("hobbies/", "Hobbies")],
+                ("life/", "Life")],
     },
     "zh": {
         "html_lang": "zh-CN", "og_locale": "zh_CN", "kicker": "旅行", "home_kicker": "生活",
@@ -123,7 +123,7 @@ UI = {
         "new_tab": "在新标签页打开",
         "story_pending": "文字待补",
         "sep": "，", "nav_label": "主导航", "menu": "打开菜单",
-        "nav": [("", "首页"), ("research/", "研究"), ("publications/", "成果"), ("hobbies/", "爱好")],
+        "nav": [("", "首页"), ("research/", "研究"), ("publications/", "成果"), ("life/", "生活")],
     },
 }
 
@@ -221,7 +221,7 @@ def same_link_count(folder: Path, stem: str) -> None:
 
 
 def parse_story(path: Path) -> list[tuple]:
-    """Split a story into blocks: ('h2', text) · ('p', text) · ('quote', text) · ('photos', [(caption, file)])."""
+    """Split a story into blocks: ('h2', text) · ('h3', text) · ('p', text) · ('quote', text) · ('photos', [(caption, file)])."""
     blocks = []
     for chunk in re.split(r"\n\s*\n", path.read_text(encoding="utf-8").strip()):
         lines = [line.strip() for line in chunk.splitlines() if line.strip()]
@@ -231,6 +231,8 @@ def parse_story(path: Path) -> list[tuple]:
             blocks.append(("photos", [IMAGE_LINE.match(line).groups() for line in lines]))
         elif len(lines) == 1 and lines[0].startswith("## "):
             blocks.append(("h2", lines[0][3:].strip()))
+        elif len(lines) == 1 and lines[0].startswith("### "):
+            blocks.append(("h3", lines[0][4:].strip()))
         elif all(line.startswith(">") for line in lines):
             blocks.append(("quote", " ".join(line.lstrip("> ").strip() for line in lines)))
         elif any(line.startswith(("#", "![")) for line in lines):
@@ -399,6 +401,8 @@ def story_html(blocks, photos, prefix, lang) -> str:
     for kind, value in blocks:
         if kind == "h2":
             parts.append(f"    <h2>{inline(value)}</h2>")
+        elif kind == "h3":
+            parts.append(f"    <h3>{inline(value)}</h3>")
         elif kind == "p":
             parts.append(f"    <p>{inline(value)}</p>")
         elif kind == "quote":
@@ -428,7 +432,9 @@ def moments_html(moments, photos, prefix, lang) -> str:
         if is_pending(mo["blocks"]):
             more.append(f'            <p class="media-dialog__text trip-pending">{ui["story_pending"]}</p>')
         for kind, value in mo["blocks"]:
-            if kind == "p":
+            if kind == "h3":
+                more.append(f'            <h3 class="media-dialog__sub">{inline(value)}</h3>')
+            elif kind == "p":
                 more.append(f'            <p class="media-dialog__text">{inline(value)}</p>')
             elif kind == "quote":
                 more.append(f'            <blockquote class="media-dialog__text"><p>{inline(value)}</p></blockquote>')
@@ -510,11 +516,11 @@ def page(entry, lang, *, section, slug, blocks, photos, title, kicker, related, 
     pdf = (f'<a href="{prefix}assets/files/CV_HaoLi_EN.pdf" download>PDF CV</a>' if lang == "en" else
            f'<a href="{prefix}assets/files/CV_HaoLi_CN.pdf" download>中文 PDF</a>')
     source = "content/travel" if section == "travel" else "content/places"
-    back_href, back = (("hobbies/#travel", ui["back"]) if section == "travel" else
-                       ("hobbies/#homes", ui["back_homes"]))
-    # The same four page links as the main pages; Hobbies is the current section.
+    back_href, back = (("life/#travel", ui["back"]) if section == "travel" else
+                       ("life/#homes", ui["back_homes"]))
+    # The same four page links as the main pages; Life is the current section.
     current = ' aria-current="page"'
-    nav = "\n".join(f'      <a href="{home}{path}"{current if path == "hobbies/" else ""}>{label}</a>'
+    nav = "\n".join(f'      <a href="{home}{path}"{current if path == "life/" else ""}>{label}</a>'
                     for path, label in ui["nav"])
 
     return f"""<!DOCTYPE html>
@@ -663,7 +669,7 @@ def visit_attrs(trip, photos, start, end, lang, prefix) -> str:
 
 def trip_list(groups, lang) -> str:
     """One item per place, newest first; repeat visits as date links under it.
-    Paths are relative to hobbies/index.html or zh/hobbies/index.html."""
+    Paths are relative to life/index.html or zh/life/index.html."""
     prefix = "../" if lang == "en" else "../../"
     ui = UI[lang]
     items = []
@@ -698,8 +704,8 @@ def trip_list(groups, lang) -> str:
 
 
 def homes_block(homes, lang) -> str:
-    """The home cards of section 02 on the hobbies page; empty until the first home exists.
-    Paths are relative to hobbies/index.html or zh/hobbies/index.html."""
+    """The home cards of section 02 on the life page; empty until the first home exists.
+    Paths are relative to life/index.html or zh/life/index.html."""
     start_marker = "<!-- homes:start (generated by tools/build_travel.py; do not edit by hand) -->"
     if not homes:
         return start_marker + "\n        <!-- homes:end -->"
@@ -721,7 +727,7 @@ def homes_block(homes, lang) -> str:
             f'loading="lazy" decoding="async">'
             f'<span class="home-card__body"><span class="home-card__place">{esc(place)}</span>'
             f'<span class="home-card__years">{esc(years(home, lang))}</span>'
-            f'<span class="home-card__role">{esc(home[f"role_{lang}"])}</span>{count}</span></a></li>')
+            f'<span class="home-card__tagline">{esc(home[f"tagline_{lang}"])}</span>{count}</span></a></li>')
     return (start_marker + "\n"
             '        <ul class="home-list">\n' + "\n".join(cards) + "\n        </ul>\n"
             "        <!-- homes:end -->")
@@ -747,6 +753,9 @@ def load_homes() -> list[tuple[dict, dict, dict, dict]]:
         missing = [k for k in required if not home.get(k) and home.get(k) != 0]
         if missing:
             die(f"places/{folder.name}/place.json is missing: {', '.join(missing)}")
+        if "role_en" in home or "role_zh" in home:
+            die(f"places/{folder.name}/place.json: role_en / role_zh are gone; the life page shows no jobs. "
+                f"Use tagline_en / tagline_zh, a short nickname of the city")
         if home["key"] != folder.name or not KEY.match(home["key"]):
             die(f"places/{folder.name}/place.json: key must equal the folder name (lowercase, hyphens)")
         for field in ("from", "to"):
@@ -932,8 +941,8 @@ def main() -> None:
     trip_marker = re.compile(r"<!-- trips:start.*?<!-- trips:end -->", re.S)
     home_marker = re.compile(r"<!-- homes:start.*?<!-- homes:end -->", re.S)
     home_cards = [(h, p, m["en"]) for h, p, _, m in homes]
-    for page_path, lang in ((ROOT / "hobbies" / "index.html", "en"),
-                            (ROOT / "zh" / "hobbies" / "index.html", "zh")):
+    for page_path, lang in ((ROOT / "life" / "index.html", "en"),
+                            (ROOT / "zh" / "life" / "index.html", "zh")):
         text = page_path.read_text(encoding="utf-8")
         if not trip_marker.search(text):
             die(f"{page_path.relative_to(ROOT)} has no <!-- trips:start --> … <!-- trips:end --> block")
@@ -953,7 +962,7 @@ def main() -> None:
 
 
 def toggle_homes_section(text: str, has_homes: bool, page_path: Path) -> str:
-    """Hide hobbies section 02 (homes) and its sidebar link until the first home
+    """Hide life section 02 (homes) and its sidebar link until the first home
     exists, and number Travel 02 meanwhile (03 once homes are shown)."""
     hidden = "" if has_homes else " hidden"
     travel = "03" if has_homes else "02"

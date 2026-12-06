@@ -4,11 +4,12 @@ A home is a city the owner has lived in for a long time: Odense and Kyoto,
 plus Shanghai as the **hometown**. Each home gets:
 
 - a **hub page** in each language, `places/<key>/` and `zh/places/<key>/`:
-  an intro story, then a grid of dated **moments**
+  a short intro about life in the city over the whole period, then a grid
+  of dated **moments** (the first arrival is a moment too)
   ([add-moments.md](add-moments.md)), then the trips to that city;
-- a card in section **02 "Places I've called home"** on the hobbies page
-  (`hobbies/#homes`), showing the cover, the years (or "Hometown") and the
-  number of moments;
+- a card in section **02 "Places I've called home"** on the life page
+  (`life/#homes`), showing the cover, the years (or "Hometown"), the
+  city's tagline and the number of moments;
 - a gold **house pin** on the globe in section 03 Travel (the legend
   "Home · Trip" appears with the first home), whose card lists the trips to
   that city;
@@ -32,13 +33,18 @@ Ask for anything missing before starting.
 - [ ] **City and country**, and the **years**: moved in (`yyyy` or
       `yyyy-mm`), moved out (empty = still living there). For the
       **hometown**, no years: it is marked `"hometown": true`.
-- [ ] **What brought them there**, in one line: the position or degree, as in
-      the CV (for example "Ph.D. and JSPS postdoc, Kyoto University"). The
-      agent checks it against the LaTeX; it must not contradict the CV. For
-      the hometown, a short line such as "born and raised".
+- [ ] **A tagline**: a short, well-known nickname of the city, never a job
+      title (the life page is about life beyond work; owner decision
+      2026-12-06). Odense is "The fairy-tale city" / "童话之城"; ideas for
+      later: Shanghai "The Paris of the East" / "东方巴黎", Kyoto "The
+      thousand-year capital" / "千年古都". The agent proposes two or three
+      if the owner has none.
 - [ ] **A draft intro** in `content/places/<key>/inbox/draft.zh.md` (Chinese
-      or English). `##` chapters are welcome: neighbourhoods are fine to
-      describe in general terms, but no addresses.
+      or English), about life in the city over the whole period: what the
+      city is like, daily life, the people. Neighbourhoods are fine to
+      describe in general terms, but no addresses. A dated episode (the
+      arrival, a festival, a visit) belongs in a moment instead
+      ([add-moments.md](add-moments.md)).
 - [ ] **Photos** in a dated folder such as
       `content/places/<key>/inbox/photos/2023-10-arrival/`, and the cover choice
       ([folder convention](editing-recipes.md#inbox-photo-folders)).
@@ -55,7 +61,7 @@ The key is the city name in lower-case ASCII (`odense`, `kyoto`, `shanghai`).
 
 1. **Create the folder** `content/places/<key>/` (its `inbox/` is
    git-ignored).
-2. **Check the facts.** Compare the years and the role with
+2. **Check the facts.** Compare the years with
    `../LI-Hao-Resume/CV_EN/CV_HaoLi_EN.tex` (positions, education). Use the
    CV's wording; report any mismatch to the owner instead of guessing.
 3. **Polish the Chinese** draft into `story.zh.md` and **translate** it into
@@ -65,7 +71,7 @@ The key is the city name in lower-case ASCII (`odense`, `kyoto`, `shanghai`).
    Moments, if any, go into `moments.zh.md` / `moments.en.md` the same way.
    Add reference links to the official pages of places the texts name
    ([guideline/content.md, References in stories](../guideline/content.md#references-in-stories)).
-4. ⏸ **Checkpoint 1: texts.** Show both intros, the moments and the role line.
+4. ⏸ **Checkpoint 1: texts.** Show both intros, the moments and the tagline.
 5. **Choose photos** as for a trip (contact sheet, descriptive names, no
    identifiable people without approval). **Privacy:** no photo that shows the
    owner's home, street sign, house number or anything that locates where they
@@ -73,7 +79,7 @@ The key is the city name in lower-case ASCII (`odense`, `kyoto`, `shanghai`).
 6. **Write `place.json`** (schema in
    [editing-recipes.md](editing-recipes.md#home-placejson)): names in both
    languages, **city-centre** coordinates (4 decimals), `from` / `to` (or
-   `"hometown": true`), `role_en` / `role_zh`, cover and alt text,
+   `"hometown": true`), `tagline_en` / `tagline_zh`, cover and alt text,
    one-sentence teasers.
 7. **Attach trips** the owner named: set `"place": "<key>"` in their
    `trip.json`.
@@ -82,7 +88,7 @@ The key is the city name in lower-case ASCII (`odense`, `kyoto`, `shanghai`).
 9. **Build:** `make travel`, then `make check`.
 10. **Look:** `make serve` and check `/places/<key>/`, `/zh/places/<key>/`
     (intro, moments grid, year chips, the viewer), the card in
-    `hobbies/#homes`, the house pin and its card, the legend, and the
+    `life/#homes`, the house pin and its card, the legend, and the
     timeline band (none for the hometown), in light and dark, desktop and
     phone width.
 11. ⏸ **Checkpoint 3: rendered pages.** Send screenshots or local URLs.
@@ -90,7 +96,7 @@ The key is the city name in lower-case ASCII (`odense`, `kyoto`, `shanghai`).
 ## Done when
 
 - [ ] the owner approved the texts, the photos and the rendered pages
-- [ ] years and role agree with the CV
+- [ ] the years agree with the CV; no job title on the card, the page head or the teaser
 - [ ] `make travel` run twice changes nothing; `make check` passes
 - [ ] `git status` shows no file under any `inbox/`
 - [ ] `assets/media/places/<key>/` stays under 25 MB (`du -sh`; `make check`

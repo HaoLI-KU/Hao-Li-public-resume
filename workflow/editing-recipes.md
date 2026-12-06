@@ -28,7 +28,7 @@ The site has four pages per language. All share the same skeleton, top to bottom
      such as `<!-- ========== 06 TEACHING ========== -->`
 6. Footer, back-to-top button, the media `<dialog>`, toast and the page's
    scripts: home `network.js` + `app.js`; research and publications `app.js`;
-   hobbies `globe.js` + `timeline.js` + `app.js`.
+   life `globe.js` + `timeline.js` + `app.js`.
 
 | Page (EN · ZH) | # | id | Title (EN / 中文) | Source |
 | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ The site has four pages per language. All share the same skeleton, top to bottom
 | `research/` · `zh/research/` | 01–05 | `multiscale`, `time-dependent`, `density`, `level-set`, `cooling-channels` | the five research lines | Notion + owner ([add-research.md](add-research.md)) |
 | `publications/` · `zh/publications/` | 01 | `overview` | Overview / 成果概览 | LaTeX |
 | | 02 | `browse` | Browse the record / 浏览全部成果 | LaTeX |
-| `hobbies/` · `zh/hobbies/` | 01 | `piano` | Piano / 钢琴 | Owner ([add-piano-video.md](add-piano-video.md)) |
+| `life/` · `zh/life/` | 01 | `piano` | Piano / 钢琴 | Owner ([add-piano-video.md](add-piano-video.md)) |
 | | 02 | `homes` | Places I’ve called home / 生活过的地方 (sidebar: Homes / 生活) | Owner ([add-home.md](add-home.md), [add-moments.md](add-moments.md)) |
 | | 03 | `travel` | Travel / 旅行 | Owner ([add-trip.md](add-trip.md)) |
 
@@ -389,7 +389,7 @@ short label; see "Adding or reordering a section"):
 
 ## Piano tile (`.yt`)
 
-Thumbnail first: `assets/media/hobbies/yt-ID.jpg` (see
+Thumbnail first: `assets/media/life/yt-ID.jpg` (see
 [add-piano-video.md](add-piano-video.md)). A movement inside a group:
 
 ```html
@@ -397,7 +397,7 @@ Thumbnail first: `assets/media/hobbies/yt-ID.jpg` (see
   <a class="yt yt--small" href="https://www.youtube.com/watch?v=ID" data-yt="ID"
      data-title="Haydn, Sonata in C major, Hob. XVI:50, Movement II"
      aria-label="Play video: Haydn, Sonata in C major, Hob. XVI:50, Movement II"
-     target="_blank" rel="noopener"><img src="assets/media/hobbies/yt-ID.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
+     target="_blank" rel="noopener"><img src="assets/media/life/yt-ID.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
   <figcaption><strong>Movement II</strong></figcaption>
 </figure>
 ```
@@ -512,8 +512,8 @@ git-ignored `inbox/` as a trip:
   "country_en": "Denmark",       "country_zh": "丹麦",
   "lat": 55.4038,                "lon": 10.4024,
   "from": "2023-10",             "to": "",
-  "role_en": "MSCA postdoctoral researcher, then postdoc, at SDU",
-  "role_zh": "南丹麦大学玛丽居里博士后、博士后",
+  "tagline_en": "The fairy-tale city",
+  "tagline_zh": "童话之城",
   "cover": "harbour.jpg",
   "cover_alt_en": "…",           "cover_alt_zh": "…",
   "teaser_en": "One sentence for the home card, the globe card and the page head.",
@@ -524,11 +524,12 @@ git-ignored `inbox/` as a trip:
 `key` equals the folder name (lower case, hyphens). `from` and `to` are `yyyy`
 or `yyyy-mm`; an empty `to` means "now". For the hometown, replace `from` and
 `to` with `"hometown": true`: its card and globe label read "Hometown" /
-"故乡", it has no timeline band, and it is listed last. `role_*` must agree with the CV
-(positions and degrees in the LaTeX). Coordinates are the **city centre**,
+"故乡", it has no timeline band, and it is listed last. `tagline_*` is a short
+nickname of the city shown on the card, never a job title (the build rejects
+the old `role_*` keys); the years must agree with the CV. Coordinates are the **city centre**,
 never an address. Output: `places/<key>/`, `zh/places/<key>/`, a card in the
 "Places I've called home" row (between `<!-- homes:start -->` and
-`<!-- homes:end -->` in hobbies section 02), a house pin and a band on the
+`<!-- homes:end -->` in life section 02), a house pin and a band on the
 timeline.
 
 ## Home moments
@@ -545,6 +546,10 @@ Markdown below:
 The first paragraph is shown on the card (two lines).
 
 Further paragraphs appear only in the viewer.
+
+### A chapter inside a long moment
+
+`##` starts the next moment, so chapters inside one use `###`.
 
 ![Caption](harbour-bike-1.jpg)
 ![Caption](harbour-bike-2.jpg)

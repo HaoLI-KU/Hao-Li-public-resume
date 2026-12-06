@@ -2,7 +2,7 @@
 
 The LaTeX CV is written for job applications and contains information that
 should not be on a public, search-indexed web page. This file decides what
-crosses over. It applies to every page (home, research, publications and hobbies in both
+crosses over. It applies to every page (home, research, publications and life in both
 languages), the trip and home pages,
 their `<head>` metadata (JSON-LD, Open Graph), the print-only contact line and
 every file under `assets/media/`.

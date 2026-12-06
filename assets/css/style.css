@@ -289,7 +289,7 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
 }
 .hero__name em { font-style: normal; color: var(--accent); }
 
-/* Page head of the research, publications and hobbies pages: the hero's
+/* Page head of the research, publications and life pages: the hero's
    backdrop with a smaller title and no portrait or stats. */
 .hero--page { padding-bottom: .4rem; }
 .hero--page .hero__name { margin-top: .9rem; font-size: clamp(2.4rem, 5.6vw, 3.6rem); }
@@ -1343,11 +1343,14 @@ img.collab__avatar { display: block; object-fit: cover; background: var(--surfac
 .media-dialog__body > .media-dialog__meta:first-child { margin-top: 0; }
 .media-dialog__text + .media-grid, .media-grid + .media-dialog__text { margin-top: 1rem; }
 blockquote.media-dialog__text { padding-left: .9rem; border-left: 3px solid var(--gold); font-style: italic; }
+/* A chapter inside a long moment ('### Heading' in moments.*.md) */
+.media-dialog__sub { margin-top: 1.6rem; font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+.media-grid + .media-dialog__sub { margin-top: 1.8rem; }
 .media-dialog--photo .media-grid { grid-template-columns: minmax(0, 1fr); }
 .media-dialog--photo .media-grid img { max-height: 76vh; }
 html.has-dialog { overflow: hidden; }
 
-/* ---------- Hobbies: piano ---------- */
+/* ---------- Life: piano ---------- */
 .piano-intro {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -1393,7 +1396,7 @@ html.has-dialog { overflow: hidden; }
 }
 @media (max-width: 480px) { .piano-grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- Hobbies: travel globe ---------- */
+/* ---------- Life: travel globe ---------- */
 .travel { display: grid; gap: clamp(1.5rem, 4vw, 2.5rem); align-items: center; }
 /* Without JavaScript the globe stays hidden and the trip list carries the section. */
 .travel.has-globe { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -1482,6 +1485,13 @@ html.has-dialog { overflow: hidden; }
 /* Zoomed in, a one-finger drag pans the globe instead of scrolling the page. */
 .globe__stage.is-zoomed canvas { touch-action: none; }
 .trip-list { display: grid; gap: .6rem; margin-top: 1.2rem; }
+/* Beside the globe the list scrolls in a box about the globe's height; without
+   JavaScript (no .has-globe) and in print it shows in full. */
+.has-globe .trip-list {
+  max-height: 24rem; overflow-y: auto; overscroll-behavior: contain;
+  padding: 2px 6px 4px 2px;              /* room for the hover lift and focus ring */
+  scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+}
 .trip-list__item {
   display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: .85rem; align-items: center;
   padding: .5rem;
@@ -1507,7 +1517,7 @@ html.has-dialog { overflow: hidden; }
 .trip-list__visits a:hover, .trip-list__visits a:focus-visible { border-color: var(--accent); color: var(--accent); }
 .trip-list.is-filtered .trip-place[hidden] { display: none; }
 
-/* Section 02 Homes (hobbies page): one card per city lived in. */
+/* Section 02 Homes (life page): one card per city lived in. */
 .home-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.3rem; }
 .home-card {
   display: flex; flex-direction: column; height: 100%;
@@ -1523,7 +1533,7 @@ html.has-dialog { overflow: hidden; }
 .home-card__body { display: grid; gap: .15rem; padding: .7rem .85rem .85rem; }
 .home-card__place { font-size: .98rem; font-weight: 600; line-height: 1.3; }
 .home-card__years { font-family: var(--font-mono); font-size: .7rem; color: var(--muted); }
-.home-card__role { font-size: .8rem; color: var(--ink-soft); line-height: 1.4; }
+.home-card__tagline { font-size: .8rem; color: var(--ink-soft); line-height: 1.4; }
 .home-card__moments { margin-top: .3rem; font-size: .74rem; font-weight: 600; color: var(--gold); }
 
 /* Globe: hover tooltip and the home / trip legend. */
@@ -1745,7 +1755,7 @@ html.has-dialog { overflow: hidden; }
   border-left: 3px solid var(--accent);
   font-family: var(--font-serif); font-size: 1.1rem; color: var(--ink);
 }
-.story a { color: var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.story a, .media-dialog__text a { color: var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 
 /* Home pages: the moments grid. Each card opens the media dialog (app.js) with
    the moment's full text and photos; app.js adds the year chips. */
@@ -1896,6 +1906,7 @@ html.has-dialog { overflow: hidden; }
    Print — a clean paper CV
    ========================================================================== */
 @media print {
+  .has-globe .trip-list { max-height: none; overflow: visible; }
   :root {
     --bg: #fff; --surface: #fff; --surface-2: #fff;
     --ink: #000; --ink-soft: #222; --muted: #555;

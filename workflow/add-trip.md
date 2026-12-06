@@ -2,7 +2,7 @@
 
 A trip is a visit to a place: a page in each language (`travel/<slug>/` and
 `zh/travel/<slug>/`), a photo tile on the travel timeline, and a pin on the
-travel globe (Travel on the hobbies page, `hobbies/#travel`). A place visited more than once keeps **one** pin
+travel globe (Travel on the life page, `life/#travel`). A place visited more than once keeps **one** pin
 and one list item, with every visit listed under it. Everything is generated
 by `make travel` from one folder per visit, `content/travel/<slug>/`.
 

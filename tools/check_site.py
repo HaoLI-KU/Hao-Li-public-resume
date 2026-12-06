@@ -5,7 +5,7 @@ Run from anywhere:  python3 tools/check_site.py
 or via the Makefile: make check
 
 Checks, per page (the eight main pages, i.e. home, research, publications and
-hobbies in both languages, and every trip and home page): tag balance, duplicate ids, local links and assets (href, src,
+life in both languages, and every trip and home page): tag balance, duplicate ids, local links and assets (href, src,
 srcset, poster, data-video, data-full, data-cover), anchors on this and other
 pages, scroll-spy targets, image alt text, <video> attributes, head metadata,
 and the privacy rules in guideline/privacy.md (no phone number on any page).
@@ -38,7 +38,7 @@ VOID = {
 
 # The site's pages, as folders below the root ("" is the home page); each exists in
 # English and, under zh/, in Chinese. The header navigation links exactly these.
-SITE_PAGES = ["", "research/", "publications/", "hobbies/"]
+SITE_PAGES = ["", "research/", "publications/", "life/"]
 EN_MAIN = [f"{p}index.html" for p in SITE_PAGES]
 ZH_MAIN = [f"zh/{p}index.html" for p in SITE_PAGES]
 MAIN_PAGES = EN_MAIN + ZH_MAIN
@@ -58,7 +58,7 @@ PAGES = MAIN_PAGES + TRIP_PAGES + ZH_TRIP_PAGES + HOME_PAGES + ZH_HOME_PAGES
 SLUG_RE = re.compile(r"^\d{4}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 # Media budgets in MB (guideline/design.md); exceeding one is a warning.
-BUDGETS = {"assets/media/research": 15, "assets/media/hobbies": 1, "assets/media/collaborators": 0.4,
+BUDGETS = {"assets/media/research": 15, "assets/media/life": 1, "assets/media/collaborators": 0.4,
            "assets/media/logos": 0.6, "assets/media/journals": 1.5, "assets/media/awards": 0.6}
 IMAGE_SOURCES = ROOT / "content" / "images" / "sources.md"   # logos, covers, award photos
 TRIP_BUDGET = 4
@@ -324,7 +324,7 @@ def main() -> int:
                 errors.append(f"{label} differ between {en} and {zh}: {a} vs {b}")
 
     # Header: every page links the four pages of its language in the same order, marks
-    # the current one (trip and home pages belong to Hobbies), and its language switch
+    # the current one (trip and home pages belong to Life), and its language switch
     # opens the same page in the other language.
     for rel, result in results.items():
         html = result[0] if result else ""
@@ -338,7 +338,7 @@ def main() -> int:
             errors.append(f"{rel}: header navigation must link {['zh/' * zh + p or '/' for p in SITE_PAGES]}")
             continue
         own = rel[3:] if zh else rel
-        current = own[:-len("index.html")] if own in EN_MAIN else "hobbies/"
+        current = own[:-len("index.html")] if own in EN_MAIN else "life/"
         marked = [SITE_PAGES[i] for i, (_, cur) in enumerate(links) if cur]
         if marked != [current]:
             errors.append(f"{rel}: header navigation must mark {current or 'home'} as aria-current")

@@ -3,7 +3,7 @@
 The home page (the hero and sections 01–11) and the publications page mirror
 the LaTeX CV in `../LI-Hao-Resume`. This checklist carries a LaTeX change onto
 those pages in both languages and into the PDFs. It applies to people and AI
-agents alike. The research and hobbies pages have their own workflows; see
+agents alike. The research and life pages have their own workflows; see
 [README.md](README.md).
 
 Where a LaTeX section lives on the web: positions, education, funding,

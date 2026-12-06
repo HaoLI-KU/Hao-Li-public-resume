@@ -27,14 +27,14 @@
   deleted, with no redirects or stubs (AGENTS.md hard rule 11).
 - Each language has four pages: home (`index.html`, about 1,400 lines: CV
   sections and the selected publications), `research/`, `publications/`
-  (about 1,500 lines) and `hobbies/`; Chinese under `zh/`. Jump to a block
+  (about 1,500 lines) and `life/`; Chinese under `zh/`. Jump to a block
   with Grep (`id="browse"`, `<!-- ========== 06 TEACHING`) and read only
   that range instead of the whole file. A new page needs the header navigation
   on every page and an entry in `SITE_PAGES` in `tools/check_site.py`.
 - After editing, run `make check`. To see the result:
   - **Browser:** run `make serve` in the background and open
     `http://127.0.0.1:8000/` and `/zh/` (plus `research/`, `publications/`,
-    `hobbies/`).
+    `life/`).
   - **Headless Chrome:** take screenshots with
     `--headless=new --screenshot --window-size=…`. Headless Chrome enforces a
     minimum 500px viewport (narrower window sizes are cropped, not reflowed),

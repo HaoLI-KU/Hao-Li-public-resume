@@ -1,7 +1,7 @@
 # Adding a piano video
 
-The Piano section of the hobbies page (`hobbies/index.html`,
-`zh/hobbies/index.html`) shows YouTube performances as tiles.
+The Piano section of the life page (`life/index.html`,
+`zh/life/index.html`) shows YouTube performances as tiles.
 Nothing is loaded from YouTube until a visitor presses play: the tile shows a
 self-hosted thumbnail and swaps in a `youtube-nocookie.com` player on click.
 
@@ -32,7 +32,7 @@ Ask for anything missing before starting.
    ```bash
    curl -sfL -o /tmp/yt.jpg "https://i.ytimg.com/vi/<ID>/hqdefault.jpg"
    magick /tmp/yt.jpg -gravity center -crop 480x270+0+0 +repage -strip -quality 80 \
-     assets/media/hobbies/yt-<ID>.jpg
+     assets/media/life/yt-<ID>.jpg
    ```
    (`hqdefault` is 480 × 360 with black bars; the crop removes them.)
 5. **Add the tile** on **both** pages with the markup in

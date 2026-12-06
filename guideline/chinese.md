@@ -1,7 +1,7 @@
 # Chinese page guideline
 
 The Chinese pages (`zh/index.html`, `zh/research/`, `zh/publications/`,
-`zh/hobbies/`) are the Chinese version of the site. They are hand-maintained
+`zh/life/`) are the Chinese version of the site. They are hand-maintained
 static pages with the **same structure** as their English counterparts: the
 same section ids, classes, publication tabs, components and header links.
 They share `assets/` (CSS, JS, images, PDFs) through `../` paths (`../../`
@@ -65,7 +65,7 @@ theme and menu labels, the copy-email toast, the photo counter `照片 i / n`,
 `播放视频`) comes from the `STRINGS` table at the top of that file. It has `en`
 and `zh` entries. A new tab or label needs both entries. `assets/js/globe.js`
 has its own strings (`阅读故事`, `关闭`, `放大`, `缩小`, `查看全球`, `N 次旅行`); the globe hint
-`拖动旋转 · 双击或点 + 放大 · 点击标记查看` is in `zh/hobbies/index.html`, and `tools/build_travel.py` holds
+`拖动旋转 · 双击或点 + 放大 · 点击标记查看` is in `zh/life/index.html`, and `tools/build_travel.py` holds
 the trip-page labels (`旅行`, `全部旅行`, …) in its `UI` table.
 `globe.js` also has `了解更多`, `生活`, `生活过的地方` / `旅行` (legend),
 `在这里生活期间的旅行`, `N 个地方` and `去过 N 次`. `assets/js/timeline.js` has
@@ -235,8 +235,8 @@ Use these renderings consistently. They come from `CV_HaoLi_CN.tex`.
 
 | English | 中文 |
 | --- | --- |
-| Header links: Home · Research · Publications · Hobbies | 首页 · 研究 · 成果 · 爱好 |
-| Page titles: Research / Publications / Hobbies | 研究方向 / 发表情况 / 兴趣爱好 |
+| Header links: Home · Research · Publications · Life | 首页 · 研究 · 成果 · 生活 |
+| Page titles: Research / Publications / Life | 研究方向 / 发表情况 / 生活 |
 | Selected publications · All publications and talks | 代表性论文 · 查看全部成果与报告 |
 | Overview · Browse the record (publications page) | 成果概览 · 浏览全部成果 |
 | Research lines in the sidebar: Multi-scale, Time-dependent, Density-based, Level-set, Cooling channels | 多尺度、瞬态、密度法、水平集法、液冷通道 |

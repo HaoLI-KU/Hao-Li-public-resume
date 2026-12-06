@@ -49,7 +49,7 @@ Rules for the agent:
 | [add-moments.md](add-moments.md) | Everyday moments in a home: dated drafts + photos → polished ZH + EN moments → cards and viewer on the hub page |
 | [photos-first.md](photos-first.md) | Photos now, story later: photo-only trip pages and moments with a "Story to follow" note, tracked in `content/BACKLOG.md` |
 | [add-research.md](add-research.md) | A new research outcome: animations → research card + details dialog on both research pages |
-| [add-piano-video.md](add-piano-video.md) | A new YouTube performance → piano tile on both hobbies pages |
+| [add-piano-video.md](add-piano-video.md) | A new YouTube performance → piano tile on both life pages |
 | [update-images.md](update-images.md) | Logos, journal covers, award photos, portraits: official source → prepared file → owner approval → published, log updated |
 | [editing-recipes.md](editing-recipes.md) | Copy-paste markup for every component, the `trip.json` and `place.json` schemas, the moments format and the story Markdown subset |
 

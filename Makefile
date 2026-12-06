@@ -24,7 +24,7 @@ PDF_DEST := assets/files/CV_HaoLi_EN.pdf
 PDF_CN_SRC ?= $(SITE)/CV_HaoLi_CN.pdf
 PDF_CN_ALT := $(PRIVATE)/CV_CN/CV_HaoLi_CN.pdf
 PDF_CN_DEST := assets/files/CV_HaoLi_CN.pdf
-# Print previews: home and publications pages (research and hobbies are web-only).
+# Print previews: home and publications pages (research and life are web-only).
 PRINT_PAGES := index.html publications/index.html zh/index.html zh/publications/index.html
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 SITE_URL ?= http://localhost:$(PORT)
@@ -138,7 +138,7 @@ clean:
 
 package: clean
 	@mkdir -p dist
-	@zip -qr dist/web-cv.zip index.html research publications hobbies zh travel \
+	@zip -qr dist/web-cv.zip index.html research publications life zh travel \
 		$$(ls -d places 2>/dev/null) assets .nojekyll LICENSE -x '*.DS_Store'
 	@echo "✓ dist/web-cv.zip"
 

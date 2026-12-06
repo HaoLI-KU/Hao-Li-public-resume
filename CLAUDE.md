@@ -31,7 +31,9 @@
   with Grep (`id="browse"`, `<!-- ========== 06 TEACHING`) and read only
   that range instead of the whole file. A new page needs the header navigation
   on every page and an entry in `SITE_PAGES` in `tools/check_site.py`.
-- After editing, run `make check`. To see the result:
+- After editing page text, run `make search` (the site search index;
+  `make check` fails when it is stale; `make travel` runs it too). Then run
+  `make check`. To see the result:
   - **Browser:** run `make serve` in the background and open
     `http://127.0.0.1:8000/` and `/zh/` (plus `research/`, `publications/`,
     `life/`).

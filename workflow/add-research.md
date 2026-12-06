@@ -50,7 +50,7 @@ Ask for anything missing before starting.
    and a sidebar entry (short label), in both languages.
 6. **Update the count** in the research page eyebrow ("N projects" /
    "N 个项目") in both languages.
-7. **Check:** `make check`, then `make serve`: the card animates when
+7. **Check:** `make search`, `make check`, then `make serve`: the card animates when
    scrolled into view, the dialog opens with all media, Esc and the close
    button work, light and dark, phone width.
 8. ⏸ **Checkpoint 2: rendered card.** Send the URL or a screenshot of the card

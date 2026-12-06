@@ -5,7 +5,8 @@
 #   make serve      local preview at http://localhost:8000
 #   make check      validate all pages (links, anchors, parity, privacy)
 #   make tex tex-cn rebuild both PDFs from the private LaTeX repository
-#   make travel     rebuild the trip pages from content/travel/
+#   make travel     rebuild the trip and home pages from content/ (and the search index)
+#   make search     rebuild the site search index after changing page text
 #   make deploy     commit and push (GitHub Pages publishes from main)
 #
 #   Which procedure to follow for which update: workflow/README.md.
@@ -31,7 +32,7 @@ SITE_URL ?= http://localhost:$(PORT)
 MSG ?= Update web CV
 
 .DEFAULT_GOAL := help
-.PHONY: help serve open check pdf tex tex-cn travel globe print og-card clean package deploy
+.PHONY: help serve open check pdf tex tex-cn travel search globe print og-card clean package deploy
 
 help:
 	@echo ""
@@ -43,7 +44,8 @@ help:
 	@echo "  make pdf        Copy already-compiled EN + CN PDFs into assets/files"
 	@echo "  make tex        Compile the English LaTeX CV (pdfLaTeX) and sync the PDF"
 	@echo "  make tex-cn     Compile the Chinese LaTeX CV (XeLaTeX) and sync the PDF"
-	@echo "  make travel     Build trip pages + trip list from content/travel/ (photos via ImageMagick)"
+	@echo "  make travel     Build trip and home pages from content/ (photos via ImageMagick), then the search index"
+	@echo "  make search     Rebuild the site search index (assets/data/search.*.json) from the pages"
 	@echo "  make globe      Rebuild the globe's land dots (assets/data/globe-land*.json)"
 	@echo "  make print      Render A4 print-to-PDF previews of the home and publications pages"
 	@echo "  make og-card    Render assets/img/og-card.png from tools/og-card.html"
@@ -104,6 +106,11 @@ tex-cn:
 # Trip pages, web photos and the trip list in both main pages (workflow/add-trip.md).
 travel:
 	@$(PYTHON) tools/build_travel.py
+	@$(PYTHON) tools/build_search.py
+
+# Site search index from the published pages; make check fails when it is stale.
+search:
+	@$(PYTHON) tools/build_search.py
 
 # Land dots of the travel globe; needs network once (Natural Earth, cached in .cache/).
 globe:

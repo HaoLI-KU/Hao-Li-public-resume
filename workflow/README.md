@@ -61,7 +61,8 @@ The rules these workflows enforce are in [../guideline/](../guideline/).
 make serve           # preview: http://localhost:8000 and /zh/
 make check           # validate every page (links, anchors, EN/zh parity, privacy, photo metadata)
 make tex tex-cn      # rebuild both PDFs from ../LI-Hao-Resume into assets/files/
-make travel          # rebuild trip and home pages, web photos, the trip list and home cards from content/travel/ and content/places/
+make travel          # rebuild trip and home pages, web photos, the trip list and home cards from content/travel/ and content/places/, then the search index
+make search          # rebuild the site search index after changing page text (make check fails when it is stale)
 make globe           # rebuild the globe's land dots (rarely needed)
 make print           # A4 print previews of both main pages
 make og-card         # re-render the social card (rarely needed)

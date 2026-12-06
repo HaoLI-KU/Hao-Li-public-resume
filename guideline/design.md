@@ -142,9 +142,10 @@ toasts) and `--shadow-lg` (portrait). Cards rise by `3px` on hover.
 - **Header:** brand (links home), then `nav.site-nav` with the four pages:
   Home · Research · Publications · Life (首页 · 研究 · 成果 · 生活). The
   current page has `aria-current="page"` (accent colour and underline); trip
-  and home pages mark Life. Then the language switch (to the same page in
-  the other language), the theme toggle and, on home and publications only,
-  the print button. Same links in the same order on every page (`make check`).
+  and home pages mark Life. Then the search button (`#searchBtn`, opens
+  the site search), the language switch (to the same page in the other
+  language), the theme toggle and, on home and publications only, the
+  print button. Same links in the same order on every page (`make check`).
 - **Sidebar:** `aside.toc` lists the numbered sections of the current page
   only, with scroll-spy; below 1060px it becomes the section rail.
 - **Home** opens with the full hero (portrait, stats). The research,
@@ -179,6 +180,7 @@ markup.
 | Contact | `.contact-card`, `.contact-list` | Contact section |
 | Research theme | `section.section` (`h2` theme title, `.research-theme__lead`, `.project-grid`) | A research line on the research page |
 | Project card | `article.project` (`button.project__media[data-video]`, `.project__count`, `.project__meta`, `.project__title`, `.project__text`, `.project__links`, `template.project__more`) | One research project; 16:10 media box, `object-fit: contain` on `--surface-2` |
+| Site search | `#searchBtn` in the header; `dialog.search-dialog` built by `search.js` (`__bar`, `__input`, `__results`, `__group-title`, `a.search-hit` with `__title`, `__context`, `__snippet` and `<mark>`, `__hint`) | One box for every page: index `assets/data/search.<lang>.json`, fetched on first open; `/` or Ctrl/⌘ K; groups ordered by best hit; full width below 600px; hidden in print |
 | Media dialog | `dialog.media-dialog#mediaDialog` (`.media-grid`, `.media-dialog__text`, `.media-dialog__sub` for `###` chapters in a moment, `.media-dialog__meta`; `--photo` modifier) | Project media and trip photos; one per page, filled by `app.js` |
 | Piano | `.piano-intro`, `.piano-group`, `.piano-grid > figure.piano-item > a.yt[data-yt]` (`.yt--small`, `.yt__play`) | YouTube tiles, 16:9 |
 | Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom`, `.globe__tip`, `.globe__legend` (added by `globe.js`), `.globe__card` (`--list`, `--visits`, `.globe__card-list`), `ul.trip-list > li.trip-place > a.trip-list__item` (+ `ul.trip-list__visits` for repeat visits; beside the globe the list scrolls in a 24rem box, in full without JavaScript and in print), `.timeline` (added by `timeline.js`) | Globe, trip list and timeline in `#travel` on the life page |

@@ -15,8 +15,8 @@ The site has four pages per language. All share the same skeleton, top to bottom
 2. **Icon sprite**: a hidden `<svg>` of `<symbol id="i-…">` icons. Use one with
    `<svg aria-hidden="true"><use href="#i-mail"></use></svg>`.
 3. **Header**: brand (links home), `nav.site-nav` with the four page links
-   (current one `aria-current="page"`), language switch (to the counterpart
-   page), theme toggle, print button (home and publications only), mobile
+   (current one `aria-current="page"`), the search button, language switch
+   (to the counterpart page), theme toggle, print button (home and publications only), mobile
    menu button. Identical links on every page (`make check`).
 4. **Hero**: on home the full `.hero` (name, role, bio, meta line,
    call-to-action buttons, portrait, four `.stat` counters); on the other
@@ -28,7 +28,19 @@ The site has four pages per language. All share the same skeleton, top to bottom
      such as `<!-- ========== 06 TEACHING ========== -->`
 6. Footer, back-to-top button, the media `<dialog>`, toast and the page's
    scripts: home `network.js` + `app.js`; research and publications `app.js`;
-   life `globe.js` + `timeline.js` + `app.js`.
+   life `globe.js` + `timeline.js` + `app.js`; every page also `search.js`.
+
+The search button, right before the language switch (`data-root` is the
+path to the site root: `""`, `"../"`, `"../../"`; Chinese: `aria-label="全站搜索"`,
+`title="搜索（/ 或 Ctrl K）"`):
+
+```html
+<button class="icon-btn" id="searchBtn" type="button" aria-label="Search the site" title="Search (/ or Ctrl K)" aria-keyshortcuts="/ Control+K Meta+K" data-root="../"><svg aria-hidden="true"><use href="#i-search"></use></svg></button>
+```
+
+Search results come from `assets/data/search.<lang>.json`; after changing page
+text run `make search`. A publication result links to
+`publications/?tab=<panel>&q=<title>#browse`, which opens that tab filtered.
 
 | Page (EN · ZH) | # | id | Title (EN / 中文) | Source |
 | --- | --- | --- | --- | --- |

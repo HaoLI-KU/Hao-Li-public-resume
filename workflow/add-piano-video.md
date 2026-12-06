@@ -39,7 +39,7 @@ Ask for anything missing before starting.
    [editing-recipes.md](editing-recipes.md#piano-tile-yt). Update the group's
    movement count (`3 movements` / `3 个乐章`). A new featured video replaces
    the old one, which moves into its work's group.
-6. **Check:** `make check`, then `make serve`: the tile shows the thumbnail,
+6. **Check:** `make search`, `make check`, then `make serve`: the tile shows the thumbnail,
    plays in place on click, and nothing is requested from YouTube before the
    click (browser network tab).
 7. ⏸ **Checkpoint 2: rendered tile.** Send the URL or a screenshot.

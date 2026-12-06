@@ -159,6 +159,7 @@ this repository's root (git-ignored) and run `make pdf`.
 ## 7. Validate
 
 ```bash
+make search   # the site search index follows the changed pages
 make check
 ```
 

@@ -53,6 +53,7 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
     <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
@@ -78,6 +79,7 @@
     </nav>
 
     <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" type="button" aria-label="Search the site" title="Search (/ or Ctrl K)" aria-keyshortcuts="/ Control+K Meta+K" data-root="../../"><svg aria-hidden="true"><use href="#i-search"></use></svg></button>
       <a class="icon-btn lang-switch" href="../../zh/travel/2026-06-vienna/" hreflang="zh-CN" lang="zh-CN" title="中文版" aria-label="切换到中文版 / Chinese version">中文</a>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle light / dark theme">
         <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
@@ -155,5 +157,6 @@
 </dialog>
 
 <script src="../../assets/js/app.js" defer></script>
+<script src="../../assets/js/search.js" defer></script>
 </body>
 </html>

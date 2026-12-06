@@ -76,7 +76,8 @@
     return value
       .toLowerCase()
       .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, ' ');
   }
 
   function showToast(message) {
@@ -479,7 +480,16 @@
       });
     });
 
+    /* A result of the site search (search.js) links here as ?tab=<panel>&q=<title>:
+       open that tab, filtered to the paper. */
+    var params = new URLSearchParams(location.search);
+    if (params.get('tab') && panelFor(params.get('tab'))) activeTab = params.get('tab');
     activateTab(activeTab, false);
+    if (params.get('q') && searchInput) {
+      searchInput.value = params.get('q');
+      if (searchWrap) searchWrap.classList.add('has-value');
+      applyFilters();
+    }
   }
 
   var debounceTimer = null;

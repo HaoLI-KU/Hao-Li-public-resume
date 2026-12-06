@@ -74,8 +74,10 @@ Hao-Li-public-resume/
 │   ├── js/globe.js         travel globe (canvas, no library), loaded on the two life pages
 │   ├── js/timeline.js      travel timeline under the globe: dock of trip photo tiles (no library), linked to the globe
 │   ├── js/network.js       collaboration logo cloud (floating logos, no library), home section 10
+│   ├── js/search.js        site search: header button on every page, / or Ctrl/⌘ K, results grouped by page
 │   ├── data/orgs.json      organisations for the logo cloud and entry logos: names, region, type, logo, mono, website
 │   ├── data/globe-land*.json land dots for the globe: coarse, mid, fine (make globe; Natural Earth, public domain)
+│   ├── data/search.{en,zh}.json site search index, built from the published pages (make search)
 │   ├── media/
 │   │   ├── research/       <slug>-<n>.mp4 + .jpg posters (tools/encode_media.sh)
 │   │   ├── life/           yt-<id>.jpg YouTube thumbnails (self-hosted)
@@ -107,13 +109,14 @@ Hao-Li-public-resume/
 │   ├── update-images.md    logos, journal covers, award photos, portraits: source → approve → publish
 │   └── editing-recipes.md  copy-paste markup for every component, trip.json / place.json schemas, moments, story Markdown
 ├── tools/
-│   ├── check_site.py       validator behind `make check` (all pages, links, anchors, parity, author roles vs LaTeX, privacy, EXIF, no photo outside inbox/, backlog reminder)
+│   ├── check_site.py       validator behind `make check` (all pages, links, anchors, parity, author roles vs LaTeX, privacy, EXIF, no photo outside inbox/, search index up to date, backlog reminder)
 │   ├── build_travel.py     content/travel/ + content/places/ → trip and home pages, web photos,
 │   │                       trip list, home cards, moments; deletes leftovers of renamed trips (`make travel`)
 │   ├── build_globe.py      Natural Earth → assets/data/globe-land*.json (`make globe`)
+│   ├── build_search.py     published pages → assets/data/search.{en,zh}.json (`make search`, also run by `make travel`)
 │   ├── encode_media.sh     GIF/video → web MP4 + poster; photo → stripped JPEG
 │   └── og-card.html        source of assets/img/og-card.png (social card, no metrics; `make og-card`)
-├── Makefile                serve · check · tex · tex-cn · pdf · travel · globe · print · og-card · package · deploy
+├── Makefile                serve · check · tex · tex-cn · pdf · travel · search · globe · print · og-card · package · deploy
 ├── AGENTS.md               this file
 ├── CLAUDE.md               Claude Code entry point (imports this file)
 ├── README.md               overview for visitors and maintainers
@@ -163,7 +166,9 @@ Keep this tree up to date when you add, move or delete files.
 7. **Report LaTeX problems.** If the English and Chinese LaTeX conflict or
    contain typos, use the correct or English fact on the web and list the
    problem (file and line) in your report.
-8. **Validate before finishing.** Run `make check`; it must pass.
+8. **Validate before finishing.** Run `make check`; it must pass. After
+   changing any page text, run `make search` first: `make check` fails when
+   the site search index no longer matches the pages.
 9. **Do not commit or push unless asked.** `make deploy` publishes publicly.
 10. **English for repository documents.** All Markdown, code comments and
    commit messages are in English. Chinese appears only on the Chinese pages,
@@ -185,7 +190,8 @@ make check          # validate every page; must pass
 make tex            # compile English LaTeX → assets/files/CV_HaoLi_EN.pdf (via .cache/)
 make tex-cn         # compile Chinese LaTeX → assets/files/CV_HaoLi_CN.pdf (via .cache/)
 make pdf            # copy already-compiled PDFs instead
-make travel         # trip and home pages + web photos + lists from content/travel/ and content/places/
+make travel         # trip and home pages + web photos + lists from content/travel/ and content/places/, then make search
+make search        # site search index (assets/data/search.*.json) from the published pages
 make globe          # globe land dots (rarely; needs network once)
 make print          # A4 print previews of the home and publications pages, both languages
 make og-card        # re-render the social card (only if name/role/affiliation/photo changes)

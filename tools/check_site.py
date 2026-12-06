@@ -17,8 +17,10 @@ featured publications on the home page identical to the full list,
 first/corresponding flags against the LaTeX `% role:` tags (when
 ../LI-Hao-Resume is present), no metadata (EXIF/GPS) in any JPEG under assets/media/, no inbox
 originals tracked by git, no photo or video under content/ outside an inbox/
-folder, media size budgets (warnings) and a reminder of the photo-only pages
-listed in content/BACKLOG.md.
+folder, a search button on every page and a site search index
+(assets/data/search.*.json) that matches the pages (else: make search), media
+size budgets (warnings) and a reminder of the photo-only pages listed in
+content/BACKLOG.md.
 """
 
 from __future__ import annotations
@@ -66,6 +68,7 @@ HOME_BUDGET = 25          # per home: intro story plus its moments
 RAW_MEDIA = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".gif", ".webp", ".tif", ".tiff",
              ".dng", ".raf", ".mp4", ".mov", ".m4v"}
 LAND_BUDGET_KB = 150      # all assets/data/globe-land*.json together
+SEARCH_BUDGET_KB = 300    # each assets/data/search.<lang>.json
 
 REQUIRED = MAIN_PAGES + [
     "assets/css/style.css",
@@ -342,6 +345,9 @@ def main() -> int:
         marked = [SITE_PAGES[i] for i, (_, cur) in enumerate(links) if cur]
         if marked != [current]:
             errors.append(f"{rel}: header navigation must mark {current or 'home'} as aria-current")
+        if not re.search(r'<button class="icon-btn" id="searchBtn"[^>]*data-root="[^"]*"', html) \
+                or "assets/js/search.js" not in html:
+            errors.append(f"{rel}: the header needs the site search button (#searchBtn) and search.js")
         switch = re.search(r'<a class="icon-btn lang-switch" href="([^"]+)"', html)
         other = (ROOT / own) if zh else (ROOT / "zh" / rel)
         if not switch or (page_dir / switch.group(1) / "index.html").resolve() != other.resolve():
@@ -499,6 +505,17 @@ def main() -> int:
     land_kb = sum(f.stat().st_size for f in (ROOT / "assets" / "data").glob("globe-land*.json")) / 1024
     if land_kb > LAND_BUDGET_KB:
         warnings.append(f"assets/data/globe-land*.json is {land_kb:.0f} KB (budget {LAND_BUDGET_KB} KB)")
+
+    # The site search index must match the pages as they are now.
+    sys.path.insert(0, str(ROOT / "tools"))
+    sys.dont_write_bytecode = True               # no tools/__pycache__
+    import build_search
+    for lang, _ in build_search.LANGS:
+        path = ROOT / "assets" / "data" / f"search.{lang}.json"
+        if not path.exists() or path.read_text(encoding="utf-8") != build_search.build(lang):
+            errors.append(f"{path.relative_to(ROOT)} is out of date: run make search")
+        elif path.stat().st_size / 1024 > SEARCH_BUDGET_KB:
+            warnings.append(f"{path.relative_to(ROOT)} is {path.stat().st_size / 1024:.0f} KB (budget {SEARCH_BUDGET_KB} KB)")
 
     if errors:
         print(f"\n✗ {len(errors)} problem(s) found:\n")

@@ -97,6 +97,7 @@ UI = {
                         "visit": "Visit"},
         "new_tab": "opens in a new tab",
         "story_pending": "Story to follow",
+        "search": "Search the site", "search_title": "Search (/ or Ctrl K)",
         "sep": ", ", "nav_label": "Main navigation", "menu": "Open menu",
         "nav": [("", "Home"), ("research/", "Research"), ("publications/", "Publications"),
                 ("life/", "Life")],
@@ -122,6 +123,7 @@ UI = {
                         "research-stay": "学术访问", "visit": "访问"},
         "new_tab": "在新标签页打开",
         "story_pending": "文字待补",
+        "search": "全站搜索", "search_title": "搜索（/ 或 Ctrl K）",
         "sep": "，", "nav_label": "主导航", "menu": "打开菜单",
         "nav": [("", "首页"), ("research/", "研究"), ("publications/", "成果"), ("life/", "生活")],
     },
@@ -470,6 +472,7 @@ SPRITE = """<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hi
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
     <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
@@ -579,6 +582,7 @@ def page(entry, lang, *, section, slug, blocks, photos, title, kicker, related, 
     </nav>
 
     <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" type="button" aria-label="{ui["search"]}" title="{ui["search_title"]}" aria-keyshortcuts="/ Control+K Meta+K" data-root="{prefix}"><svg aria-hidden="true"><use href="#i-search"></use></svg></button>
       {switch}
       <button class="icon-btn" id="themeToggle" type="button" aria-label="{ui["theme"]}" aria-pressed="false" title="{ui["theme_title"]}">
         <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
@@ -638,6 +642,7 @@ def page(entry, lang, *, section, slug, blocks, photos, title, kicker, related, 
 </dialog>
 
 <script src="{prefix}assets/js/app.js" defer></script>
+<script src="{prefix}assets/js/search.js" defer></script>
 </body>
 </html>
 """

@@ -97,6 +97,7 @@ Each kind of update has its own human-in-the-loop workflow; start at
 - a new trip → [add-trip.md](workflow/add-trip.md)
 - a city lived in → [add-home.md](workflow/add-home.md)
 - everyday moments in a home city → [add-moments.md](workflow/add-moments.md)
+- photos now, story later → [photos-first.md](workflow/photos-first.md) (what is still to write: [content/BACKLOG.md](content/BACKLOG.md))
 - a new research animation → [add-research.md](workflow/add-research.md)
 - a new piano video → [add-piano-video.md](workflow/add-piano-video.md)
 - a logo, cover or photo to fix or add → [update-images.md](workflow/update-images.md)

@@ -430,6 +430,16 @@ content/travel/2026-03-graz/
 └── inbox/           git-ignored: draft.zh.md, photos/ (originals with EXIF)
 ```
 
+Never put a photo at the top of the folder: only `inbox/` is git-ignored, and
+`make check` fails on a photo or video anywhere else under `content/`.
+
+**Photo-only stories.** A story (or a moment) may hold photo lines only, while
+the owner's text is still to come ([photos-first.md](photos-first.md)). Such a
+page is *pending*: it shows "Story to follow" / "文字待补" under the teaser
+(on a moment card: in place of the first paragraph) and is listed in
+`content/BACKLOG.md`. The first paragraph of text ends that, with no flag to
+change.
+
 `trip.json`:
 
 ```json

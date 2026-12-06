@@ -1,3 +1,15 @@
+## 2026-06-07 · 菲英岛农牧展（Det Fynske Dyrskue）
+
+![和一匹白马打招呼](show-white-horse.jpg)
+![马厩里的一匹棕马](show-bay-horse.jpg)
+![展示场上的马](show-horses-ring.jpg)
+![一只公鸡](show-rooster.jpg)
+![趴在稻草上休息的牛](show-cow-resting.jpg)
+![正在梳理毛发的海福特牛](show-hereford.jpg)
+![和牛打个招呼](show-cattle-stall.jpg)
+![从马厩里探出头的马](show-horse-stall.jpg)
+![小马列队入场](show-pony-parade.jpg)
+
 ## 2026-08 · 给办公室做软装
 
 从 2026 年 5 月起，我花了大约三个月，一点一点给自己在 SDU 的办公室做了软装。这些小物件有的淘自二手店，有的来自老朋友，有的是妻子的作品，还有的出自同事之手。

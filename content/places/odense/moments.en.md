@@ -1,3 +1,15 @@
+## 2026-06-07 · Det Fynske Dyrskue
+
+![Saying hello to a white horse](show-white-horse.jpg)
+![A bay horse in its stall](show-bay-horse.jpg)
+![Horses in the show ring](show-horses-ring.jpg)
+![A rooster](show-rooster.jpg)
+![A cow resting in the straw](show-cow-resting.jpg)
+![A Hereford heifer being groomed](show-hereford.jpg)
+![Meeting the cattle](show-cattle-stall.jpg)
+![A horse looking over its stall](show-horse-stall.jpg)
+![A parade of ponies](show-pony-parade.jpg)
+
 ## 2026-08 · Soft furnishings for my office
 
 From May 2026, over about three months, I slowly furnished my office at SDU. Some of the pieces came from second-hand shops, some from old friends, some were made by my wife, and some by colleagues.

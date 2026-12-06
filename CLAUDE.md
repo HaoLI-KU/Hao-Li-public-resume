@@ -15,6 +15,10 @@
   show both texts and the chosen photos to the owner before running
   `make travel`. View every photo yourself; leave out other identifiable
   people unless the owner approves.
+- At the start of a content session, read `content/BACKLOG.md` and remind the
+  owner which pages still wait for their story and which month the photos
+  have reached (`workflow/photos-first.md`). Photos dropped at the top of a
+  `content/` folder go into its `inbox/photos/` first: they carry GPS data.
 - Trip and home pages and the `<!-- trips:start -->` /
   `<!-- homes:start -->` blocks are generated: edit `content/travel/` or
   `content/places/`, then run `make travel`. Never hand-edit the output.

@@ -15,6 +15,7 @@ Pick the file from what the owner says or sends:
 | Travel photos, a Chinese travel story (游记), "I went to …", "add a trip / a pin on the globe" | [add-trip.md](add-trip.md) |
 | A city the owner lived in, "add Odense / Kyoto / Shanghai as a home", "places I've called home" | [add-home.md](add-home.md) |
 | A dated note or photos about daily life in a home city, "add a moment to Odense", "something nice happened today" | [add-moments.md](add-moments.md) |
+| Photo folders without a story, "place these photos, I'll write later", "what's left to describe?" | [photos-first.md](photos-first.md) |
 | A GIF, MP4 or still from a simulation, "a new research result / animation", a Notion research page | [add-research.md](add-research.md) |
 | A YouTube link, "a new piano video / performance" | [add-piano-video.md](add-piano-video.md) |
 | "This logo / cover / photo is wrong or missing", a new or rebranded logo, a cover the owner downloaded | [update-images.md](update-images.md) |
@@ -46,6 +47,7 @@ Rules for the agent:
 | [add-trip.md](add-trip.md) | A new trip: photos + Chinese draft → polished story in Chinese and English → trip pages + globe pin |
 | [add-home.md](add-home.md) | A place the owner lived in (or the hometown): photos + intro → hub page, home card, house pin and timeline band |
 | [add-moments.md](add-moments.md) | Everyday moments in a home: dated drafts + photos → polished ZH + EN moments → cards and viewer on the hub page |
+| [photos-first.md](photos-first.md) | Photos now, story later: photo-only trip pages and moments with a "Story to follow" note, tracked in `content/BACKLOG.md` |
 | [add-research.md](add-research.md) | A new research outcome: animations → research card + details dialog on both research pages |
 | [add-piano-video.md](add-piano-video.md) | A new YouTube performance → piano tile on both hobbies pages |
 | [update-images.md](update-images.md) | Logos, journal covers, award photos, portraits: official source → prepared file → owner approval → published, log updated |

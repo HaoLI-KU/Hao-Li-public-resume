@@ -1,0 +1,24 @@
+{
+  "slug": "2026-07-munich",
+  "place_en": "Munich",
+  "place_zh": "慕尼黑",
+  "country_en": "Germany",
+  "country_zh": "德国",
+  "lat": 48.1373,
+  "lon": 11.5755,
+  "start": "2026-07-20",
+  "end": "2026-07-24",
+  "cover": "residenz-antiquarium.jpg",
+  "cover_alt_en": "The Antiquarium of the Munich Residence",
+  "cover_alt_zh": "慕尼黑王宫的古物厅",
+  "teaser_en": "Photos from Munich, July 2026, during WCCM-ECCOMAS 2026.",
+  "teaser_zh": "2026 年 7 月，在慕尼黑参加 WCCM-ECCOMAS 2026 期间的照片。",
+  "event": {
+    "kind": "conference",
+    "name_en": "17th World Congress on Computational Mechanics and 10th European Congress on Computational Methods in Applied Sciences and Engineering (WCCM-ECCOMAS 2026)",
+    "name_zh": "第十七届世界计算力学大会暨第十届欧洲应用科学与工程计算方法大会（WCCM-ECCOMAS 2026）",
+    "url": "https://wccm-eccomas2026.org/",
+    "contribution_en": "Oral presentation [49]",
+    "contribution_zh": "口头报告 [49]"
+  }
+}

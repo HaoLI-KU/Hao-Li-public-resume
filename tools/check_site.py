@@ -16,7 +16,9 @@ right current page, language switches that land on the counterpart page,
 featured publications on the home page identical to the full list,
 first/corresponding flags against the LaTeX `% role:` tags (when
 ../LI-Hao-Resume is present), no metadata (EXIF/GPS) in any JPEG under assets/media/, no inbox
-originals tracked by git, and media size budgets (warnings).
+originals tracked by git, no photo or video under content/ outside an inbox/
+folder, media size budgets (warnings) and a reminder of the photo-only pages
+listed in content/BACKLOG.md.
 """
 
 from __future__ import annotations
@@ -61,6 +63,8 @@ BUDGETS = {"assets/media/research": 15, "assets/media/hobbies": 1, "assets/media
 IMAGE_SOURCES = ROOT / "content" / "images" / "sources.md"   # logos, covers, award photos
 TRIP_BUDGET = 4
 HOME_BUDGET = 25          # per home: intro story plus its moments
+RAW_MEDIA = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".gif", ".webp", ".tif", ".tiff",
+             ".dng", ".raf", ".mp4", ".mov", ".m4v"}
 LAND_BUDGET_KB = 150      # all assets/data/globe-land*.json together
 
 REQUIRED = MAIN_PAGES + [
@@ -282,6 +286,16 @@ def jpeg_has_metadata(path: Path) -> bool:
     return b"Exif\x00\x00" in data or b"http://ns.adobe.com/xap/" in data
 
 
+def backlog_items() -> list[str]:
+    """The pending entries make travel lists in content/BACKLOG.md (first column of each table row)."""
+    path = ROOT / "content" / "BACKLOG.md"
+    if not path.is_file():
+        return []
+    block = re.search(r"<!-- pending:start -->(.*?)<!-- pending:end -->", path.read_text(encoding="utf-8"), re.S)
+    rows = [line for line in (block.group(1) if block else "").splitlines() if line.startswith("| `")]
+    return [row.split("|")[1].strip().strip("`") for row in rows]
+
+
 def folder_mb(rel: str) -> float:
     return sum(f.stat().st_size for f in (ROOT / rel).rglob("*") if f.is_file()) / 1e6
 
@@ -464,6 +478,13 @@ def main() -> int:
     except (OSError, subprocess.CalledProcessError):
         warnings.append("git not available: inbox tracking not checked")
 
+    # Originals dropped straight into a content folder would be committed with their EXIF/GPS:
+    # every photo or video under content/ must sit inside a (git-ignored) inbox/ folder.
+    for item in sorted((ROOT / "content").rglob("*")):
+        if item.is_file() and item.suffix.lower() in RAW_MEDIA and "inbox" not in item.relative_to(ROOT).parts:
+            errors.append(f"privacy: {item.relative_to(ROOT)} is outside inbox/ and would be committed "
+                          f"with its metadata; move it to that folder's inbox/photos/")
+
     for rel, limit in BUDGETS.items():
         if (ROOT / rel).is_dir() and folder_mb(rel) > limit:
             warnings.append(f"{rel} is {folder_mb(rel):.1f} MB (budget {limit} MB)")
@@ -491,6 +512,10 @@ def main() -> int:
         print(f"  {len(warnings)} warning(s):")
         for item in warnings:
             print(f"  - {item}")
+    pending = backlog_items()
+    if pending:
+        print(f"  Reminder: {len(pending)} photo-only page(s) await the owner's story "
+              f"(content/BACKLOG.md): {', '.join(pending)}")
     return 0
 
 

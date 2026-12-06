@@ -96,6 +96,7 @@ UI = {
                         "summer-school": "Summer school", "research-stay": "Research stay",
                         "visit": "Visit"},
         "new_tab": "opens in a new tab",
+        "story_pending": "Story to follow",
         "sep": ", ", "nav_label": "Main navigation", "menu": "Open menu",
         "nav": [("", "Home"), ("research/", "Research"), ("publications/", "Publications"),
                 ("hobbies/", "Hobbies")],
@@ -120,6 +121,7 @@ UI = {
         "event_kinds": {"conference": "会议", "workshop": "研讨会", "summer-school": "暑期学校",
                         "research-stay": "学术访问", "visit": "访问"},
         "new_tab": "在新标签页打开",
+        "story_pending": "文字待补",
         "sep": "，", "nav_label": "主导航", "menu": "打开菜单",
         "nav": [("", "首页"), ("research/", "研究"), ("publications/", "成果"), ("hobbies/", "爱好")],
     },
@@ -385,6 +387,13 @@ def photo_grid(items, photos, prefix, lang) -> str:
     return f'    <div class="{cls}">\n' + "\n".join(figures) + "\n    </div>"
 
 
+def is_pending(blocks) -> bool:
+    """Photos placed, story not yet written: no paragraph or quote, only photo lines
+    (workflow/photos-first.md). Pending pages carry a small note and are listed in
+    content/BACKLOG.md until the owner's text arrives."""
+    return not any(kind in ("p", "quote") for kind, _ in blocks)
+
+
 def story_html(blocks, photos, prefix, lang) -> str:
     parts = []
     for kind, value in blocks:
@@ -416,6 +425,8 @@ def moments_html(moments, photos, prefix, lang) -> str:
         else:
             art = '<span class="moment__tile" aria-hidden="true"></span>'
         more = [f'            <p class="media-dialog__meta"><time datetime="{mo["date"]}">{date}</time></p>']
+        if is_pending(mo["blocks"]):
+            more.append(f'            <p class="media-dialog__text trip-pending">{ui["story_pending"]}</p>')
         for kind, value in mo["blocks"]:
             if kind == "p":
                 more.append(f'            <p class="media-dialog__text">{inline(value)}</p>')
@@ -434,7 +445,8 @@ def moments_html(moments, photos, prefix, lang) -> str:
             f'aria-label="{ui["show_moment"]}: {esc(title)}, {date}">{art}'
             f'<span class="moment__body"><time class="moment__date" datetime="{mo["date"]}">{date}</time>'
             f'<span class="moment__title">{esc(title)}</span>'
-            + (f'<span class="moment__text">{plain(first)}</span>' if first else "")
+            + (f'<span class="moment__text">{plain(first)}</span>' if first else
+               f'<span class="moment__text trip-pending">{ui["story_pending"]}</span>')
             + '</span></button>\n'
             f'          <template class="moment__more">\n' + "\n".join(more) + '\n          </template>\n'
             f'        </li>')
@@ -490,6 +502,7 @@ def page(entry, lang, *, section, slug, blocks, photos, title, kicker, related, 
     teaser = entry[f"teaser_{lang}"]
     cover = photos[entry["cover"]]
     cover_alt = entry.get(f"cover_alt_{lang}", place)
+    pending_note = (f'\n      <p class="trip-pending">{ui["story_pending"]}</p>' if is_pending(blocks) else "")
     switch = ('<a class="icon-btn lang-switch" href="{href}" hreflang="zh-CN" lang="zh-CN" title="中文版" '
               'aria-label="切换到中文版 / Chinese version">中文</a>' if lang == "en" else
               '<a class="icon-btn lang-switch" href="{href}" hreflang="en" lang="en" title="English version" '
@@ -580,7 +593,7 @@ def page(entry, lang, *, section, slug, blocks, photos, title, kicker, related, 
     <header class="trip-head">
       <p class="trip-kicker">{esc(kicker)}</p>
       <h1 class="trip-title">{esc(place)}</h1>
-      <p class="trip-teaser">{esc(teaser)}</p>{event_html(entry.get("event"), lang, home)}
+      <p class="trip-teaser">{esc(teaser)}</p>{event_html(entry.get("event"), lang, home)}{pending_note}
     </header>
 
     <figure class="trip-cover">
@@ -833,6 +846,43 @@ def prune(section: str, keep: set[str]) -> None:
         print(f"   removed {folder.relative_to(ROOT)}/ (no content folder)")
 
 
+BACKLOG = ROOT / "content" / "BACKLOG.md"
+
+
+def write_backlog(trips, homes) -> list[str]:
+    """Rewrite the generated table in content/BACKLOG.md: every photo-only trip, home intro
+    and moment, newest first. Returns the entries, for the reminder at the end of the build."""
+    rows = []
+    for trip, photos, start, end, stories in trips:
+        if is_pending(stories["en"]):
+            rows.append((str(start), f'`{trip["slug"]}`', "trip", when(start, end, "en"), len(photos),
+                         f'`content/travel/{trip["slug"]}/inbox/draft.zh.md`'))
+    for home, photos, stories, moments in homes:
+        if is_pending(stories["en"]):
+            rows.append((home.get("from", "0000"), f'`{home["key"]}`', "home intro", years(home, "en"),
+                         len(photos), f'`content/places/{home["key"]}/inbox/draft.zh.md`'))
+        for mo in moments["en"]:
+            if is_pending(mo["blocks"]):
+                rows.append((mo["date"], f'`{home["key"]}/#{mo["id"]}`', "moment",
+                             moment_date(mo["date"], "en"), len(mo["photos"]),
+                             f'`content/places/{home["key"]}/inbox/moments-draft.zh.md`'))
+    rows.sort(key=lambda r: r[0], reverse=True)
+    table = ["| Page | Kind | Dates | Photos | Owner's draft goes in |",
+             "| --- | --- | --- | --- | --- |"]
+    table += [f"| {page} | {kind} | {dates} | {n} | {draft} |" for _, page, kind, dates, n, draft in rows]
+    body = "\n".join(table) if rows else "Nothing is waiting: every page has its story."
+    if not BACKLOG.is_file():
+        die("content/BACKLOG.md is missing (see workflow/photos-first.md)")
+    text = BACKLOG.read_text(encoding="utf-8")
+    marker = re.compile(r"<!-- pending:start -->.*?<!-- pending:end -->", re.S)
+    if not marker.search(text):
+        die("content/BACKLOG.md has no <!-- pending:start --> … <!-- pending:end --> block")
+    block = ("<!-- pending:start -->\n<!-- Generated by make travel; do not edit by hand. -->\n\n"
+             + body + "\n\n<!-- pending:end -->")
+    write_if_changed(BACKLOG, marker.sub(lambda _m: block, text, count=1))
+    return [r[1].strip("`") for r in rows]
+
+
 def main() -> None:
     homes = load_homes()
     home_by_key = {h[0]["key"]: h for h in homes}
@@ -895,7 +945,11 @@ def main() -> None:
         write_if_changed(page_path, text)
     prune("travel", slugs)
     prune("places", set(home_by_key))
+    pending = write_backlog(trips, homes)
     print(f"✓ {len(trips)} trip(s) in {len(groups)} place(s), {len(homes)} home(s) built")
+    if pending:
+        print(f"  {len(pending)} photo-only page(s) await the owner's story (content/BACKLOG.md): "
+              + ", ".join(pending))
 
 
 def toggle_homes_section(text: str, has_homes: bool, page_path: Path) -> str:

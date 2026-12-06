@@ -1,0 +1,17 @@
+{
+  "key": "shanghai",
+  "place_en": "Shanghai",
+  "place_zh": "上海",
+  "country_en": "China",
+  "country_zh": "中国",
+  "lat": 31.2304,
+  "lon": 121.4737,
+  "hometown": true,
+  "tagline_en": "The Paris of the East",
+  "tagline_zh": "东方巴黎",
+  "cover": "bund-night.jpg",
+  "cover_alt_en": "The Lujiazui skyline lit up across the Huangpu River at night, seen from the Bund",
+  "cover_alt_zh": "夜晚从外滩望向黄浦江对岸灯火通明的陆家嘴天际线",
+  "teaser_en": "My hometown, the great city on the Huangpu River.",
+  "teaser_zh": "我的故乡，黄浦江畔的大都市。"
+}

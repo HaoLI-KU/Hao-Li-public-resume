@@ -1,0 +1,18 @@
+{
+  "key": "kyoto",
+  "place_en": "Kyoto",
+  "place_zh": "京都",
+  "country_en": "Japan",
+  "country_zh": "日本",
+  "lat": 35.0116,
+  "lon": 135.7681,
+  "from": "2019-10",
+  "to": "2023-09",
+  "tagline_en": "The city of a thousand temples",
+  "tagline_zh": "千寺之城",
+  "cover": "yasaka-pagoda.jpg",
+  "cover_alt_en": "The five-storey Yasaka Pagoda against an evening sky, with tiled roofs and an orange tree below",
+  "cover_alt_zh": "傍晚天空下的八坂塔（法观寺五重塔），下方是瓦屋顶和一棵橘子树",
+  "teaser_en": "Japan's old imperial capital of temples, shrines and quiet lanes, and my home from 2019 to 2023.",
+  "teaser_zh": "日本的千年古都，寺社林立、小巷幽静，2019 至 2023 年是我的家。"
+}

@@ -38,5 +38,7 @@ Each row disappears by itself once its story has a paragraph of text and
 | `2026-06-vienna` | trip | 24 June 2026 | 5 | `content/travel/2026-06-vienna/inbox/draft.zh.md` |
 | `odense/#m-2026-06-07` | moment | 7 June 2026 | 9 | `content/places/odense/inbox/moments-draft.zh.md` |
 | `2026-06-copenhagen` | trip | 5–6 June 2026 | 7 | `content/travel/2026-06-copenhagen/inbox/draft.zh.md` |
+| `kyoto` | home intro | 2019 – 2023 | 1 | `content/places/kyoto/inbox/draft.zh.md` |
+| `shanghai` | home intro | Hometown | 1 | `content/places/shanghai/inbox/draft.zh.md` |
 
 <!-- pending:end -->

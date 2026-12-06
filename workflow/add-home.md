@@ -35,10 +35,10 @@ Ask for anything missing before starting.
       **hometown**, no years: it is marked `"hometown": true`.
 - [ ] **A tagline**: a short, well-known nickname of the city, never a job
       title (the life page is about life beyond work; owner decision
-      2026-12-06). Odense is "The fairy-tale city" / "童话之城"; ideas for
-      later: Shanghai "The Paris of the East" / "东方巴黎", Kyoto "The
-      thousand-year capital" / "千年古都". The agent proposes two or three
-      if the owner has none.
+      2026-12-06). Odense is "The fairy-tale city" / "童话之城", Kyoto "The
+      city of a thousand temples" / "千寺之城", Shanghai "The Paris of the
+      East" / "东方巴黎". The agent proposes two or three if the owner has
+      none.
 - [ ] **A draft intro** in `content/places/<key>/inbox/draft.zh.md` (Chinese
       or English), about life in the city over the whole period: what the
       city is like, daily life, the people. Neighbourhoods are fine to

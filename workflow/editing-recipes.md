@@ -486,7 +486,9 @@ A trip made for a conference or another work event adds `event`:
 
 `kind` is one of `conference`, `workshop`, `summer-school`, `research-stay`,
 `visit` (shown as Conference / 会议, Workshop / 研讨会, Summer school / 暑期学校,
-Research stay / 学术访问, Visit / 访问). `name_*` and `url` are required; the
+Research stay / 学术访问, Visit / 访问). `name_*` are required; `url` links the
+name and may be left out only when the official page has no https (the DCAMM
+symposia, for example), then the name shows unlinked; the
 two `contribution_*` go together and copy the CV's label and number;
 `contribution_url` (the DOI from the LaTeX) is optional, without it the
 contribution links the publications page. URLs are https without tracking

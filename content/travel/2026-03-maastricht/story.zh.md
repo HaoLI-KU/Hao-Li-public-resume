@@ -1,0 +1,5 @@
+![马斯河与圣瑟法斯桥](maas-sint-servaasbrug.jpg)
+![开在哥特式教堂里的多米尼加书店](dominicanen-bookshop.jpg)
+![广场上看多米尼加教堂](dominican-church.jpg)
+![林堡的奶酪](limburg-cheeses.jpg)
+![插着华夫饼的冰淇淋](ice-cream.jpg)

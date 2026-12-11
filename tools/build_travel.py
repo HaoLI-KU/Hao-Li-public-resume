@@ -814,7 +814,7 @@ def check_event(folder: Path, event) -> None:
         die(f"{where} has unknown keys: {', '.join(sorted(unknown))}")
     if event.get("kind") not in EVENT_KINDS:
         die(f"{where}.kind must be one of: {', '.join(EVENT_KINDS)}")
-    for key in ("name_en", "name_zh", "url"):
+    for key in ("name_en", "name_zh"):            # url is optional: some official sites lack https
         if not event.get(key):
             die(f"{where}.{key} is missing")
     for key in ("url", "contribution_url"):
@@ -828,13 +828,16 @@ def check_event(folder: Path, event) -> None:
 
 
 def event_html(event, lang: str, home: str) -> str:
-    """The event line under the teaser: kind · linked name ↗ · the owner's contribution."""
+    """The event line under the teaser: kind · name (linked ↗ when it has a url) · the owner's contribution."""
     if not event:
         return ""
     ui = UI[lang]
+    name = esc(event[f"name_{lang}"])
+    if event.get("url"):
+        name = (f'<a href="{esc(event["url"])}" target="_blank" rel="noopener">{name}'
+                f'<span aria-hidden="true"> ↗</span><span class="sr-only"> ({esc(ui["new_tab"])})</span></a>')
     out = (f'\n      <p class="trip-event"><span class="trip-event__kind">{esc(ui["event_kinds"][event["kind"]])}</span> '
-           f'<a href="{esc(event["url"])}" target="_blank" rel="noopener">{esc(event[f"name_{lang}"])}'
-           f'<span aria-hidden="true"> ↗</span><span class="sr-only"> ({esc(ui["new_tab"])})</span></a>')
+           + name)
     contribution = event.get(f"contribution_{lang}")
     if contribution:
         url = event.get("contribution_url")

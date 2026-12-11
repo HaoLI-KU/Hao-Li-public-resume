@@ -1,3 +1,17 @@
+## 2026-02 · Snow
+
+![Snow on the SDU campus at night](snow-campus-night.jpg)
+![Gulls on the river after snowfall](gulls-river-snow.jpg)
+![A lecture at SDU](sdu-lecture.jpg)
+
+## 2025-11-15 · Christmas
+
+![Hand-carved wooden spoons and spatulas](wooden-spoons.jpg)
+![Father Christmas on a fire-engine ladder](father-christmas-ladder.jpg)
+![Crowds in front of the City Hall](christmas-crowd.jpg)
+![The Christmas tree, lit](christmas-tree-lit.jpg)
+![A pub in the evening](pub-evening.jpg)
+
 ## 2026-06-07 · Det Fynske Dyrskue
 
 ![Saying hello to a white horse](show-white-horse.jpg)

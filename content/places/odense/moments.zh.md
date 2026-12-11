@@ -1,3 +1,17 @@
+## 2026-02 · 下雪
+
+![雪夜的南丹麦大学校园](snow-campus-night.jpg)
+![雪后河上的海鸥](gulls-river-snow.jpg)
+![南丹麦大学的一堂课](sdu-lecture.jpg)
+
+## 2025-11-15 · 圣诞
+
+![手工木勺和木铲](wooden-spoons.jpg)
+![站在消防车云梯上的圣诞老人](father-christmas-ladder.jpg)
+![市政厅前的人群](christmas-crowd.jpg)
+![点亮的圣诞树](christmas-tree-lit.jpg)
+![晚上的小酒馆](pub-evening.jpg)
+
 ## 2026-06-07 · 菲英岛农牧展（Det Fynske Dyrskue）
 
 ![和一匹白马打招呼](show-white-horse.jpg)

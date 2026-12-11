@@ -1,0 +1,24 @@
+{
+  "slug": "2026-03-eindhoven",
+  "place_en": "Eindhoven",
+  "place_zh": "埃因霍温",
+  "country_en": "Netherlands",
+  "country_zh": "荷兰",
+  "lat": 51.4416,
+  "lon": 5.4697,
+  "start": "2026-03-04",
+  "end": "2026-03-07",
+  "cover": "tue-building.jpg",
+  "cover_alt_en": "A glass tower of Eindhoven University of Technology under a blue sky",
+  "cover_alt_zh": "蓝天下埃因霍温理工大学的一栋玻璃大楼",
+  "teaser_en": "Photos from Eindhoven, March 2026, during a visit to TU/e.",
+  "teaser_zh": "2026 年 3 月，访问埃因霍温理工大学期间的照片。",
+  "event": {
+    "kind": "research-stay",
+    "name_en": "Department of Chemical Engineering and Chemistry, Eindhoven University of Technology (TU/e)",
+    "name_zh": "埃因霍温理工大学化学工程系",
+    "url": "https://www.tue.nl/en/our-university/departments/chemical-engineering-and-chemistry",
+    "contribution_en": "Visiting scholar",
+    "contribution_zh": "访问学者"
+  }
+}

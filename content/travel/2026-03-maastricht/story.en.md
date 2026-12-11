@@ -1,0 +1,5 @@
+![The Maas and the Sint Servaasbrug](maas-sint-servaasbrug.jpg)
+![Boekhandel Dominicanen, a bookshop in a Gothic church](dominicanen-bookshop.jpg)
+![The Dominican church from the square](dominican-church.jpg)
+![Limburg cheeses](limburg-cheeses.jpg)
+![An ice-cream sundae with a waffle](ice-cream.jpg)

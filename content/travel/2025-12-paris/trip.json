@@ -1,0 +1,25 @@
+{
+  "slug": "2025-12-paris",
+  "place_en": "Paris",
+  "place_zh": "巴黎",
+  "country_en": "France",
+  "country_zh": "法国",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "start": "2025-12-18",
+  "end": "2025-12-23",
+  "cover": "notre-dame-rose.jpg",
+  "cover_alt_en": "The south rose window of Notre-Dame de Paris",
+  "cover_alt_zh": "巴黎圣母院南侧的玫瑰花窗",
+  "teaser_en": "Photos from Paris, December 2025, around FreeFEM Days 2025.",
+  "teaser_zh": "2025 年 12 月，在巴黎参加 FreeFEM Days 2025 前后的照片。",
+  "event": {
+    "kind": "conference",
+    "name_en": "FreeFEM Days 2025",
+    "name_zh": "FreeFEM Days 2025",
+    "url": "https://freefem.org/ffdays",
+    "contribution_en": "Oral presentation [46]",
+    "contribution_zh": "口头报告 [46]",
+    "contribution_url": "https://www.youtube.com/watch?v=fa0zIeu8FGU"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "2026-03-viborg",
+  "place_en": "Viborg",
+  "place_zh": "维堡",
+  "country_en": "Denmark",
+  "country_zh": "丹麦",
+  "lat": 56.4532,
+  "lon": 9.402,
+  "start": "2026-03-11",
+  "end": "2026-03-13",
+  "cover": "viborg-cathedral.jpg",
+  "cover_alt_en": "The twin towers of Viborg Cathedral beyond bare trees",
+  "cover_alt_zh": "光秃树枝后维堡大教堂的双塔",
+  "teaser_en": "Photos from Viborg, March 2026, during the 20th DCAMM Symposium.",
+  "teaser_zh": "2026 年 3 月，在维堡参加第二十届 DCAMM 研讨会期间的照片。",
+  "event": {
+    "kind": "conference",
+    "name_en": "20th Internal Symposium of the Danish Center for Applied Mathematics and Mechanics (DCAMM)",
+    "name_zh": "第二十届丹麦应用数学与力学中心（DCAMM）内部研讨会",
+    "contribution_en": "Co-authored presentation [47]",
+    "contribution_zh": "合作报告 [47]"
+  }
+}

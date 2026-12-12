@@ -6,8 +6,10 @@
 
 - For any content update, read `workflow/README.md` first, pick the workflow
   it routes to, ask the owner for the inputs that workflow lists, and stop at
-  each ⏸ checkpoint for approval. Read the relevant file in `guideline/`
-  before editing a page. The private LaTeX repository is at
+  each ⏸ checkpoint for approval. A workflow calls skills
+  (`skills/<name>/SKILL.md`): follow each skill's steps and the guideline
+  sections it links. Read the relevant file in
+  `guideline/` before editing a page. The private LaTeX repository is at
   `../LI-Hao-Resume`; read it, but do not modify it unless asked.
 - New trip (`workflow/add-trip.md`): read `content/travel/<slug>/inbox/draft.zh.md`,
   polish the Chinese (keep the owner's voice and facts, fix grammar and flow;
@@ -25,18 +27,18 @@
   Trip slugs are `yyyy-mm-place`; a new home city follows `workflow/add-home.md`.
 - No legacy files: whatever a change renames, replaces or stops using is
   deleted, with no redirects or stubs (AGENTS.md hard rule 11).
-- The website is in `site/` (the only folder published, by
-  `.github/workflows/pages.yml`); page and asset paths in the docs are relative
-  to it. Each language has four pages: home (`site/index.html`, about 1,400
+- The website is in `docs/` (the only folder GitHub Pages publishes, from
+  `main`; despite the name it is not documentation); page and asset paths in
+  the documents are relative to it. Each language has four pages: home (`docs/index.html`, about 1,400
   lines: CV sections and the selected publications), `research/`,
-  `publications/` (about 1,500 lines) and `life/`; Chinese under `site/zh/`. Jump to a block
+  `publications/` (about 1,500 lines) and `life/`; Chinese under `docs/zh/`. Jump to a block
   with Grep (`id="browse"`, `<!-- ========== 06 TEACHING`) and read only
   that range instead of the whole file. A new page needs the header navigation
   on every page and an entry in `SITE_PAGES` in `tools/check_site.py`.
 - After editing page text, run `make search` (the site search index;
   `make check` fails when it is stale; `make travel` runs it too). Then run
   `make check`. To see the result:
-  - **Browser:** run `make serve` (it serves `site/`) in the background and open
+  - **Browser:** run `make serve` (it serves `docs/`) in the background and open
     `http://127.0.0.1:8000/` and `/zh/` (plus `research/`, `publications/`,
     `life/`).
   - **Headless Chrome:** take screenshots with

@@ -4,7 +4,7 @@
 Run from anywhere:  python3 tools/check_site.py
 or via the Makefile: make check
 
-Page and asset paths are relative to site/, the published website.
+Page and asset paths are relative to docs/, the published website.
 
 Checks, per page (the eight main pages, i.e. home, research, publications and
 life in both languages, and every trip and home page): tag balance, duplicate ids, local links and assets (href, src,
@@ -24,6 +24,13 @@ folder, a search button on every page and a site search index
 size budgets (warnings), no website file left at the repository root, the
 globe's detail land matching the pins, and a reminder of the photo-only pages listed in
 content/BACKLOG.md.
+
+Documentation: every relative link in AGENTS.md, README.md, CLAUDE.md, guideline/,
+workflow/ and skills/ resolves (Markdown #anchors included); every skill has a
+SKILL.md with its name and a description and is in skills/README.md; every ## / ###
+section of guideline/ has a row in the coverage table of skills/README.md, and each
+skill a row names links that section; the workflow → skills matrix matches the
+workflows' links; and every workflow uses a skill and every skill a workflow.
 """
 
 from __future__ import annotations
@@ -36,7 +43,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SITE = REPO / "site"       # the published website; page paths below are relative to it
+SITE = REPO / "docs"       # the published website; page paths below are relative to it
 VOID = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
     "link", "meta", "param", "source", "track", "wbr",
@@ -61,7 +68,7 @@ ZH_TRIP_PAGES = _pages("zh/travel/*/index.html")
 HOME_PAGES = _pages("places/*/index.html")
 ZH_HOME_PAGES = _pages("zh/places/*/index.html")
 PAGES = MAIN_PAGES + TRIP_PAGES + ZH_TRIP_PAGES + HOME_PAGES + ZH_HOME_PAGES
-STRAY_SITE_DIRS = {"assets", "zh", "travel", "places", "research", "publications", "life"}
+STRAY_SITE_DIRS = {"site", "assets", "zh", "travel", "places", "research", "publications", "life"}
 SLUG_RE = re.compile(r"^\d{4}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 # Media budgets in MB (guideline/design.md); exceeding one is a warning.
@@ -309,6 +316,143 @@ def folder_mb(rel: str) -> float:
     return sum(f.stat().st_size for f in (SITE / rel).rglob("*") if f.is_file()) / 1e6
 
 
+# ---------------------------------------------------------------------------
+# Documentation: rules (guideline/) → skills (skills/) → workflows (workflow/).
+
+DOC_FILES = ["AGENTS.md", "README.md", "CLAUDE.md"]
+DOC_DIRS = ["guideline", "workflow", "skills"]
+NOT_WORKFLOWS = {"README.md", "editing-recipes.md"}
+
+
+def _strip_code(text: str) -> list[str]:
+    """Lines outside fenced code blocks, with inline code spans removed."""
+    lines, fence = [], False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            fence = not fence
+            lines.append("")
+            continue
+        lines.append("" if fence else re.sub(r"`[^`]*`", "", line))
+    return lines
+
+
+def md_anchors(path: Path) -> set[str]:
+    """GitHub heading anchors of a Markdown file (duplicates get -1, -2, …)."""
+    anchors: set[str] = set()
+    counts: dict[str, int] = {}
+    fence = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.lstrip().startswith("```"):
+            fence = not fence
+            continue
+        heading = None if fence else re.match(r"#{1,6} (.+?)\s*#*\s*$", line)
+        if not heading:
+            continue
+        text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading.group(1)).strip().lower()
+        slug = re.sub(r"[^\w\- ]", "", text).replace(" ", "-")
+        n = counts.get(slug, 0)
+        anchors.add(f"{slug}-{n}" if n else slug)
+        counts[slug] = n + 1
+    return anchors
+
+
+def md_links(path: Path) -> list[str]:
+    return [m for line in _strip_code(path.read_text(encoding="utf-8"))
+            for m in re.findall(r"\]\(([^)\s]+)\)", line)]
+
+
+def guideline_sections() -> list[tuple[str, str]]:
+    """(file, anchor) of every ## and ### heading in guideline/."""
+    out = []
+    for path in sorted((REPO / "guideline").glob("*.md")):
+        fence = False
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.lstrip().startswith("```"):
+                fence = not fence
+            elif not fence and re.match(r"#{2,3} ", line):
+                text = line.lstrip("#").strip().lower()
+                out.append((path.name, re.sub(r"[^\w\- ]", "", text).replace(" ", "-")))
+    return out
+
+
+def check_docs(errors: list[str]) -> None:
+    docs = [REPO / f for f in DOC_FILES] + [p for d in DOC_DIRS for p in sorted((REPO / d).rglob("*.md"))]
+    anchors: dict[Path, set[str]] = {}
+    for doc in docs:
+        for link in md_links(doc):
+            if re.match(r"[a-z]+:", link):
+                continue
+            target, _, anchor = link.partition("#")
+            dest = (doc.parent / target).resolve() if target else doc.resolve()
+            where = f"{doc.relative_to(REPO)}: link {link}"
+            if not dest.exists():
+                errors.append(f"{where}: no such file")
+            elif anchor and dest.suffix == ".md":
+                if dest not in anchors:
+                    anchors[dest] = md_anchors(dest)
+                if anchor not in anchors[dest]:
+                    errors.append(f"{where}: no heading with that anchor")
+
+    skills_dir = REPO / "skills"
+    index = (skills_dir / "README.md").read_text(encoding="utf-8") if (skills_dir / "README.md").exists() else ""
+    if not index:
+        errors.append("skills/README.md is missing")
+    skills = sorted(d.name for d in skills_dir.iterdir() if d.is_dir())
+    texts = {}
+    for name in skills:
+        path = skills_dir / name / "SKILL.md"
+        if not path.is_file():
+            errors.append(f"skills/{name}/ has no SKILL.md")
+            continue
+        texts[name] = path.read_text(encoding="utf-8")
+        front = re.match(r"---\n(.*?)\n---\n", texts[name], re.S)
+        fields = dict(re.findall(r"^(\w+): *(.*)$", front.group(1), re.M)) if front else {}
+        if fields.get("name") != name:
+            errors.append(f"skills/{name}/SKILL.md: frontmatter name must be '{name}'")
+        if not fields.get("description", "").strip():
+            errors.append(f"skills/{name}/SKILL.md: frontmatter needs a description")
+        if f"]({name}/SKILL.md)" not in index:
+            errors.append(f"skills/README.md: skill '{name}' is not in the index")
+
+    # Every guideline section has a coverage row; a skill named in a row links that section.
+    rows = {}
+    for line in index.splitlines():
+        row = re.match(r"\| \[[^\]]*\]\(\.\./guideline/([\w.-]+)#([^)]+)\) \|([^|]*)\|", line)
+        if row:
+            rows[(row.group(1), row.group(2))] = re.findall(r"\]\(([\w-]+)/SKILL\.md\)", row.group(3))
+    for file, anchor in guideline_sections():
+        if (file, anchor) not in rows:
+            errors.append(f"skills/README.md: guideline/{file}#{anchor} has no row in the coverage table")
+    for (file, anchor), names in rows.items():
+        for name in names:
+            if name in texts and f"guideline/{file}#{anchor}" not in texts[name]:
+                errors.append(f"skills/README.md: coverage row guideline/{file}#{anchor} names "
+                              f"{name}, but skills/{name}/SKILL.md does not link it")
+
+    # The workflow → skills matrix matches the skills each workflow links.
+    header = re.search(r"^\| Workflow \|(.*)\|$", index, re.M)
+    columns = [c.strip() for c in header.group(1).split("|")] if header else []
+    used: set[str] = set()
+    for wf in sorted((REPO / "workflow").glob("*.md")):
+        if wf.name in NOT_WORKFLOWS:
+            continue
+        linked = set(re.findall(r"\.\./skills/([\w-]+)/SKILL\.md", wf.read_text(encoding="utf-8")))
+        used |= linked
+        if not linked:
+            errors.append(f"workflow/{wf.name} links no skill")
+        row = re.search(rf"^\| \[[^\]]*\]\(\.\./workflow/{re.escape(wf.name)}\) \|(.*)\|$", index, re.M)
+        if not row:
+            errors.append(f"skills/README.md: workflow {wf.name} has no row in the matrix")
+            continue
+        ticked = {c for c, cell in zip(columns, row.group(1).split("|")) if cell.strip()}
+        if ticked != linked:
+            errors.append(f"skills/README.md: matrix row {wf.name} ticks {sorted(ticked)}, "
+                          f"but the workflow links {sorted(linked)}")
+    for name in skills:
+        if name not in used:
+            errors.append(f"skills/{name} is used by no workflow")
+
+
 def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
@@ -319,6 +463,9 @@ def main() -> int:
             errors.append(f"missing file: {rel}")
         elif path.stat().st_size == 0:
             errors.append(f"empty file: {rel}")
+    # GitHub Pages publishes docs/ from the branch; without .nojekyll it runs Jekyll first.
+    if not (SITE / ".nojekyll").is_file():
+        errors.append("docs/.nojekyll is missing: GitHub Pages would process the site with Jekyll")
 
     results = {rel: check_page(rel, errors, warnings) for rel in PAGES}
     pages = {rel: results[rel][0] for rel in MAIN_PAGES}
@@ -480,12 +627,12 @@ def main() -> int:
             errors.append(f"privacy: {jpeg.relative_to(SITE)} still has EXIF/XMP metadata "
                           f"(re-encode with -strip)")
 
-    # The website lives in site/ only (the folder GitHub Pages publishes): a page or
+    # The website lives in docs/ only (the folder GitHub Pages publishes): a page or
     # asset folder at the repository root would never go online.
     for item in sorted(REPO.iterdir()):
         if (item.suffix == ".html" or (item.is_dir() and item.name in STRAY_SITE_DIRS)):
             errors.append(f"{item.name}{'/' if item.is_dir() else ''} is at the repository root: "
-                          f"website files belong in site/")
+                          f"website files belong in docs/")
 
     # Raw originals stay local: nothing under an inbox/ folder may be tracked by git.
     try:
@@ -534,6 +681,8 @@ def main() -> int:
             errors.append(f"{path.relative_to(SITE)} is out of date: run make search")
         elif path.stat().st_size / 1024 > SEARCH_BUDGET_KB:
             warnings.append(f"{path.relative_to(SITE)} is {path.stat().st_size / 1024:.0f} KB (budget {SEARCH_BUDGET_KB} KB)")
+
+    check_docs(errors)
 
     if errors:
         print(f"\n✗ {len(errors)} problem(s) found:\n")

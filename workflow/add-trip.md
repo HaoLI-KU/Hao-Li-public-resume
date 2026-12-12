@@ -30,82 +30,58 @@ Ask for anything missing before starting.
 
 `inbox/` folders are git-ignored: drafts and originals never leave this
 machine. The slug is `<yyyy>-<mm>-<place>` with the **start** month, in
-lower-case ASCII, e.g. `2026-03-graz`, `2025-06-paris`; it becomes the URL.
-A second visit to the same place in the same month gets `-2`
-(`2025-06-paris-2`). `make travel` refuses a slug whose month does not match
-the start date.
+lower-case ASCII (`2026-03-graz`); it becomes the URL.
 
-**Been there before?** Use the same place for every visit: `make travel`
-takes it from the slug (`2025-06-paris` → `paris`; the `-2` is dropped), or
-from `"place"` in `trip.json` when the slugs differ (`2024-05-kyoto-osaka`
-with `"place": "kyoto"`). Visits to one place share the pin, the list item
+**Been there before?** Every visit to one place shares one pin, one list item
 (newest visit first, every visit as a date chip) and an "Other visits" block
-on each trip page. Use the **same coordinates** for every visit. A trip from
-a city the owner lived in uses that home's key as `place`: it is attached to
-the house pin ([add-home.md](add-home.md)).
+on each trip page; a trip from a city the owner lived in is attached to the
+house pin ([add-home.md](add-home.md)). The slug, `place` and coordinate rules
+that make this work are in
+[trip-and-home-data](../skills/trip-and-home-data/SKILL.md).
 
 ## What the agent does
 
+Each step names the skill that does it; follow that skill's steps.
+
 1. **Create the folder** `content/travel/<slug>/` if the owner has not.
-2. **Polish the Chinese.** Read `inbox/draft.zh.md` and write
-   `story.zh.md`: keep the owner's voice, facts and first person; fix grammar,
-   flow and punctuation; split into short sections with `##` headings. Keep
-   the owner's feelings and insights; do not add history, prices or
-   anecdotes. Factual statements are checked in step 3a.
-   Style: [guideline/chinese.md §6](../guideline/chinese.md#6-polishing-and-translating-travel-stories).
-3. **Translate** into natural British English as `story.en.md`, paragraph for
-   paragraph, same headings, same photos in the same order.
-3a. **Add references** ([guideline/content.md, References in stories](../guideline/content.md#references-in-stories)):
-   link each museum, exhibition, sight, venue or conference the story names, at
-   its first mention, in both stories, to its official page (open each link and
-   check it loads). Where the owner only describes a place ("the modern art
-   museum"), propose its official name and link and let the owner confirm.
-   Check every fact the draft states against the linked official page and
-   write it as the page gives it (the official version replaces the owner's
-   memory); list each correction for the checkpoint.
-   For a work trip, prepare the `event` object (step 6).
-4. ⏸ **Checkpoint 1: texts.** Show the owner both stories in full and a table
-   of every link (name · URL · why it is the official page). Apply their
-   corrections.
-5. **Choose photos.** View every photo (make a contact sheet with
-   `magick montage`). Pick 6–15 that follow the story; skip near-duplicates,
-   blurred shots and anything with other identifiable people unless the owner
-   approved. Give them descriptive names (`clock-tower.jpg`, not `IMG_4021.jpg`)
-   by copying them inside `inbox/photos/` (dated subfolders such as
-   `inbox/photos/2026-11-naval-museum/` are optional; names stay unique). If a good photo has a person at the
-   edge, crop a copy instead of dropping it. Place them in the stories as
-   `![caption](name.jpg)` lines; consecutive lines form one grid.
-6. **Write `trip.json`** (schema in
-   [editing-recipes.md](editing-recipes.md#trip-trip-json-and-story-markdown)):
-   place and country in both languages, coordinates of the city centre (4
-   decimals; for a repeat visit copy them from the earlier trip), ISO dates,
-   cover file, cover alt text, and a one-sentence teaser per language
-   (≤ 140 characters EN, ≤ 60 characters ZH). Add `"place"` only when the
-   slug does not give it, and `"event"` for a conference or other work trip.
-7. ⏸ **Checkpoint 2: photos and pin.** Show the contact sheet of the chosen
-   photos with captions, the cover, the coordinates and the teaser. Mention
-   every photo that shows a person, even small.
-8. **Build:** `make travel`. It writes the web photos (1600 px and 640 px,
-   metadata stripped) to `assets/media/travel/<slug>/`, both trip pages and the
-   trip list in both main pages. A new place also rebuilds the globe's detail
-   land around the pins (`site/assets/data/globe-land-local.json` and
-   `-street.json`; the first time on a machine it downloads Natural Earth into
-   `.cache/`). Never edit those outputs by hand; change the folder and run
-   `make travel` again.
-9. **Check:** `make check` (also fails on leftover EXIF/GPS and on tracked
-   inbox files), then `make serve` and look at `/travel/<slug>/`,
+2. **Photos in:** [photo-intake](../skills/photo-intake/SKILL.md) steps 1–4
+   (secure the originals, contact sheets and EXIF, view every photo, screen).
+   People rule: other identifiable people only in photos the owner approved.
+3. **Texts:** [bilingual-story](../skills/bilingual-story/SKILL.md), from
+   `inbox/draft.zh.md` to `story.zh.md` (polished, `##` sections) and
+   `story.en.md` (British English), with official reference links and facts
+   checked against those pages. For a work trip, check the event and any
+   contribution against the CV.
+4. ⏸ **Checkpoint 1: texts.** The skill's texts checkpoint: both stories in
+   full, a table of every link (name · URL · why it is the official page) and
+   every fact correction. Apply the owner's corrections.
+5. **Choose, name and caption photos:** [photo-intake](../skills/photo-intake/SKILL.md)
+   steps 5–7 (6–15 photos that follow the story; a person at the edge is
+   cropped, not dropped), and place them in both stories as
+   `![caption](name.jpg)` lines.
+6. **Write `trip.json`:** [trip-and-home-data](../skills/trip-and-home-data/SKILL.md)
+   (slug and place, city-centre coordinates, copied for a repeat visit, ISO
+   dates, cover and alt, teasers, the `event` for a work trip).
+7. ⏸ **Checkpoint 2: photos and pin.** The contact sheet of the chosen photos
+   with captions ([photo-intake](../skills/photo-intake/SKILL.md) step 8), the
+   cover, the coordinates and the teaser. Mention every photo that shows a
+   person, even a small one.
+8. **Build, check and look:** [build-and-preview](../skills/build-and-preview/SKILL.md):
+   `make travel` (twice), `make check`, then `/travel/<slug>/`,
    `/zh/travel/<slug>/`, the globe (pin, preview or visits card, list item)
-   and the timeline under it (photo tile, magnification, tooltip, year chip), in light and dark,
-   desktop and phone width.
-10. ⏸ **Checkpoint 3: rendered pages.** Send the owner the local URLs or
-    screenshots.
+   and the timeline (photo tile, magnification, tooltip, year chip), in light
+   and dark, desktop and phone width.
+9. ⏸ **Checkpoint 3: rendered pages.** Send the owner the local URLs or
+   screenshots.
+10. **Publish** only when the owner asks:
+    [commit-and-publish](../skills/commit-and-publish/SKILL.md).
 
 ## Done when
 
 - [ ] the owner approved the texts, the photos and the rendered pages
 - [ ] `make travel` run twice changes nothing; `make check` passes
 - [ ] `git status` shows no file under any `inbox/`
-- [ ] `site/assets/media/travel/<slug>/` stays under 4 MB (`du -sh`)
+- [ ] `docs/assets/media/travel/<slug>/` stays under 4 MB (`du -sh`)
 - [ ] report sent; commit and push only if the owner asks
 
 ## Changing or removing a trip

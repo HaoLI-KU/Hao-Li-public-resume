@@ -59,39 +59,39 @@ The key is the city name in lower-case ASCII (`odense`, `kyoto`, `shanghai`).
 
 ## What the agent does
 
+Each step names the skill that does it; follow that skill's steps.
+
 1. **Create the folder** `content/places/<key>/` (its `inbox/` is
    git-ignored).
 2. **Check the facts.** Compare the years with
    `../LI-Hao-Resume/CV_EN/CV_HaoLi_EN.tex` (positions, education). Use the
    CV's wording; report any mismatch to the owner instead of guessing.
-3. **Polish the Chinese** draft into `story.zh.md` and **translate** it into
-   British English as `story.en.md`, exactly as for a trip
-   ([add-trip.md](add-trip.md), steps 2–3;
-   [guideline/chinese.md §6](../guideline/chinese.md#6-polishing-and-translating-travel-stories)).
-   Moments, if any, go into `moments.zh.md` / `moments.en.md` the same way.
-   Add reference links to the official pages of places the texts name
-   ([guideline/content.md, References in stories](../guideline/content.md#references-in-stories)).
+3. **Texts:** [bilingual-story](../skills/bilingual-story/SKILL.md): the
+   intro into `story.zh.md` and `story.en.md`, and any first moments into
+   `moments.zh.md` / `moments.en.md`, with reference links to the official
+   pages of the places the texts name. Propose two or three taglines if the
+   owner has none ([trip-and-home-data](../skills/trip-and-home-data/SKILL.md#steps-a-home)).
 4. ⏸ **Checkpoint 1: texts.** Show both intros, the moments and the tagline.
-5. **Choose photos** as for a trip (contact sheet, descriptive names, no
-   identifiable people without approval). **Privacy:** no photo that shows the
-   owner's home, street sign, house number or anything that locates where they
-   live or lived; see [guideline/privacy.md](../guideline/privacy.md).
-6. **Write `place.json`** (schema in
-   [editing-recipes.md](editing-recipes.md#home-placejson)): names in both
-   languages, **city-centre** coordinates (4 decimals), `from` / `to` (or
-   `"hometown": true`), `tagline_en` / `tagline_zh`, cover and alt text,
-   one-sentence teasers.
+5. **Photos:** [photo-intake](../skills/photo-intake/SKILL.md). People rule:
+   a photo the owner chose counts as approval of that photo; otherwise leave
+   people out. **No photo that locates where the owner lives or lived** (the
+   home, its street sign, house number, the view from its windows).
+6. **Write `place.json`:** [trip-and-home-data](../skills/trip-and-home-data/SKILL.md)
+   (names, city-centre coordinates, years or `"hometown": true`, tagline,
+   cover and alt, teasers).
 7. **Attach trips** the owner named: set `"place": "<key>"` in their
    `trip.json`.
 8. ⏸ **Checkpoint 2: photos, pin, years.** Show the chosen photos with
    captions, the coordinates, the years and the teaser.
-9. **Build:** `make travel`, then `make check`.
-10. **Look:** `make serve` and check `/places/<key>/`, `/zh/places/<key>/`
-    (intro, moments grid, year chips, the viewer), the card in
-    `life/#homes`, the house pin and its card, the legend, and the
-    timeline band (none for the hometown), in light and dark, desktop and
-    phone width.
-11. ⏸ **Checkpoint 3: rendered pages.** Send screenshots or local URLs.
+9. **Build, check and look:** [build-and-preview](../skills/build-and-preview/SKILL.md):
+   `make travel` (twice), `make check`, then `/places/<key>/`,
+   `/zh/places/<key>/` (intro, moments grid, year chips, the viewer), the
+   card in `life/#homes`, the house pin and its card, the legend, and the
+   timeline band (none for the hometown), in light and dark, desktop and
+   phone width.
+10. ⏸ **Checkpoint 3: rendered pages.** Send screenshots or local URLs.
+11. **Publish** only when the owner asks:
+    [commit-and-publish](../skills/commit-and-publish/SKILL.md).
 
 ## Done when
 
@@ -99,7 +99,7 @@ The key is the city name in lower-case ASCII (`odense`, `kyoto`, `shanghai`).
 - [ ] the years agree with the CV; no job title on the card, the page head or the teaser
 - [ ] `make travel` run twice changes nothing; `make check` passes
 - [ ] `git status` shows no file under any `inbox/`
-- [ ] `site/assets/media/places/<key>/` stays under 25 MB (`du -sh`; `make check`
+- [ ] `docs/assets/media/places/<key>/` stays under 25 MB (`du -sh`; `make check`
       warns above it)
 - [ ] report sent; commit and push only if the owner asks
 

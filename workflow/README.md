@@ -5,10 +5,16 @@ How to change and publish the site. Every kind of update has its own
 material, the agent does the work and stops at fixed checkpoints so the owner
 can approve before anything is published.
 
+A workflow says *what* to do and *where to stop*; the *how* is in the reusable
+[skills](../skills/README.md) it calls (photo intake, bilingual story, page
+edit, build and preview, commit and publish, …), which apply the rules in
+[../guideline/](../guideline/). Follow each linked skill's steps. Precedence:
+guideline, then skill, then workflow.
+
 Paths to pages and assets in these workflows (`index.html`, `zh/…`,
-`assets/…`, `travel/<slug>/`) are relative to `site/`, the published website;
+`assets/…`, `travel/<slug>/`) are relative to `docs/`, the published website;
 `content/`, `tools/` and the other top-level folders are named as they are.
-Shell commands run from the repository root and spell out `site/`.
+Shell commands run from the repository root and spell out `docs/`.
 
 ## Which workflow?
 
@@ -58,19 +64,20 @@ Rules for the agent:
 | [update-images.md](update-images.md) | Logos, journal covers, award photos, portraits: official source → prepared file → owner approval → published, log updated |
 | [editing-recipes.md](editing-recipes.md) | Copy-paste markup for every component, the `trip.json` and `place.json` schemas, the moments format and the story Markdown subset |
 
-The rules these workflows enforce are in [../guideline/](../guideline/).
+The rules these workflows enforce are in [../guideline/](../guideline/); the skills they call are listed in [../skills/README.md](../skills/README.md).
 
 ## Quick reference
 
 ```bash
 make serve           # preview: http://localhost:8000 and /zh/
 make check           # validate every page (links, anchors, EN/zh parity, privacy, photo metadata)
-make tex tex-cn      # rebuild both PDFs from ../LI-Hao-Resume into site/assets/files/
+make tex tex-cn      # rebuild both PDFs from ../LI-Hao-Resume into docs/assets/files/
 make travel          # rebuild trip and home pages, web photos, the trip list and home cards from content/travel/ and content/places/, then the search index
 make search          # rebuild the site search index after changing page text (make check fails when it is stale)
 make globe           # rebuild the globe's land dots (rarely needed)
 make print           # A4 print previews of both main pages
 make og-card         # re-render the social card (rarely needed)
-make deploy MSG="…"  # check, commit, push; the Pages workflow publishes site/
+make deploy MSG="…"  # check, commit, push; GitHub Pages then publishes docs/
 tools/encode_media.sh <in> <out-base>   # GIF/MP4 → web MP4 + poster; photo → stripped JPEG
+python3 tools/contact_sheet.py <folder> # numbered contact sheet + EXIF times/GPS → .cache/sheets/
 ```

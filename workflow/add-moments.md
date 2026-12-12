@@ -43,28 +43,32 @@ Ask for anything missing before starting.
 
 ## What the agent does
 
+Each step names the skill that does it; follow that skill's steps.
+
 1. **Check the date.** For a home with `from` / `to`, the moment must fall
    inside them (the build fails otherwise). The hometown has no range.
-2. **Polish the Chinese** into `moments.zh.md` and **translate** it into
-   British English as `moments.en.md`, as for a trip story (keep the owner's
-   voice and facts; [guideline/chinese.md §6](../guideline/chinese.md#6-polishing-and-translating-travel-stories)).
-   The title after the date is short (a few words). The first paragraph is
-   what the card shows (two lines), so it should stand alone. Link a museum,
-   sight or event the moment names to its official page, at its first mention
-   ([guideline/content.md, References in stories](../guideline/content.md#references-in-stories)).
-3. **Choose photos** (contact sheet, descriptive names such as
-   `harbour-bike-1.jpg` copied next to the originals, no identifiable people
-   without approval, nothing that locates where the owner lives, no view from
-   the home's windows; blur a companion's handwritten name or signature;
-   [guideline/privacy.md](../guideline/privacy.md)).
-   The first photo of a moment is its card thumbnail.
+2. **Texts:** [bilingual-story](../skills/bilingual-story/SKILL.md), from
+   `inbox/moments-draft.zh.md` into `moments.zh.md` and `moments.en.md`: a
+   short title after the date; a first paragraph that stands alone (the card
+   shows two lines); official links for a museum, sight or event the moment
+   names, at its first mention.
+3. **Photos:** [photo-intake](../skills/photo-intake/SKILL.md) (descriptive
+   names such as `harbour-bike-1.jpg` copied next to the originals). People
+   rule: a photo the owner chose counts as approval of that photo. Nothing that
+   locates where the owner lives, no view from the home's windows; blur a
+   companion's handwritten name or signature. The first photo of a moment is
+   its card thumbnail. The entry itself follows
+   [trip-and-home-data](../skills/trip-and-home-data/SKILL.md#steps-a-moment).
 4. ⏸ **Checkpoint 1: texts and photos.** Show both texts, the chosen photos
    with captions, and a table of any links.
-5. **Build:** `make travel`, then `make check`. Both fail if the two languages
+5. **Build:** [build-and-preview](../skills/build-and-preview/SKILL.md):
+   `make travel` (twice), then `make check`. Both fail if the two languages
    differ in dates, order or photos.
-6. **Look:** `make serve`, open `/places/<key>/` and `/zh/places/<key>/`, click
-   the new card, step with ← / →, try a year chip.
+6. **Look:** open `/places/<key>/` and `/zh/places/<key>/`, click the new
+   card, step with ← / →, try a year chip.
 7. ⏸ **Checkpoint 2: rendered page.** Send screenshots or the local URL.
+8. **Publish** only when the owner asks:
+   [commit-and-publish](../skills/commit-and-publish/SKILL.md).
 
 The draft in `inbox/` may be emptied once the moments are published.
 
@@ -79,7 +83,7 @@ ids `m-<date>` and `m-<date>-2`.
 - [ ] the owner approved the texts, the photos and the rendered page
 - [ ] `make travel` run twice changes nothing; `make check` passes
 - [ ] `git status` shows no file under any `inbox/`
-- [ ] `site/assets/media/places/<key>/` stays under 25 MB (`du -sh`)
+- [ ] `docs/assets/media/places/<key>/` stays under 25 MB (`du -sh`)
 - [ ] report sent; commit and push only if the owner asks
 
 ## Changing or removing a moment

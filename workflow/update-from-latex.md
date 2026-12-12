@@ -89,68 +89,45 @@ adds pictures and links that must follow the facts
 The logo cloud in home section 10 needs no editing: it reads `data-org` from the
 page and `orgs.json`.
 
-**Collaborator portraits.**
-
-1. Search only pages the person or their institution publishes: their
-   homepage, their university or lab profile, or their own Google Scholar or
-   GitHub picture. **Never LinkedIn or social media.**
-2. Check the identity: name, affiliation and research topic must match the
-   card. With a common name, use the profile the card links to. If unsure,
-   leave the initials.
-3. Save the original to `content/collaborators/inbox/originals/<slug>.jpg`
-   (git-ignored), make the crop, and add a row to
-   `content/collaborators/sources.md` with status "awaiting owner approval".
-4. ⏸ **Show the owner the crop with its source.** Only after approval: copy
-   the crop to `assets/media/collaborators/`, swap the initials for the
-   `<img>` on both home pages, and set the status to "approved".
-   No usable photo (cartoon, logo, distant or tiny figure): keep the
-   initials and list the reason in `sources.md`.
+**New pictures** (logo, cover, award photo, collaborator portrait):
+[third-party-images](../skills/third-party-images/SKILL.md), including its
+⏸ approval checkpoint, before the picture appears on any page. A collaborator
+without a usable portrait keeps the initials.
 
 ## 3. Edit the English pages
 
 Edit `index.html` (CV sections) and/or `publications/index.html`
-(publications, talks, metrics). Copy-paste markup for every kind of entry is in
-[editing-recipes.md](editing-recipes.md). Keep the existing classes and
-attributes; never restyle in-line.
+(publications, talks, metrics) with
+[bilingual-page-edit](../skills/bilingual-page-edit/SKILL.md) steps 1–2 and
+the markup in [editing-recipes.md](editing-recipes.md).
 
 ## 4. Make the same change on the Chinese pages
 
-Edit `zh/index.html` and/or `zh/publications/index.html` at the same place,
-with:
-
-- Chinese wording from `CV_CN/CV_HaoLi_CN.tex`, or a translation that follows
-  the [glossary](../guideline/chinese.md#5-glossary) if the Chinese LaTeX
-  lacks the item
-- publications, talks and proceedings copied **verbatim in English** from
-  `publications/index.html`, with only the badge text translated
-- asset paths prefixed with `../` (`../../` on the publications page)
-
-Each page and its counterpart must keep identical section ids and
-publication tabs, and the home page's selected publications must be exact
-copies of items on the publications page. `make check` fails otherwise.
+Edit `zh/index.html` and/or `zh/publications/index.html` at the same place
+([bilingual-page-edit](../skills/bilingual-page-edit/SKILL.md) steps 3–4):
+Chinese wording from `CV_CN/CV_HaoLi_CN.tex` or the glossary, publications
+verbatim in English with only the badge translated, `../` asset paths
+(`../../` on the publications page), identical ids and tabs, and selected
+publications that are exact copies.
 
 ## 5. Update the hand-maintained numbers
 
 Go through the table in
 [guideline/content.md §3](../guideline/content.md#3-numbers-that-must-be-kept-in-sync-by-hand)
-in **both** languages. The usual suspects are:
-
-- home: hero stats (`data-count` **and** the visible number), section notes
-  (grants, awards, manuscripts reviewed)
-- publications page: `.metric__value`, the metrics lead paragraph and its
-  "as of" month, `.tab__count`, `.pub-panel__title (n)`, the initial
-  `#pubCount` text, `.talk-year__label` counts
-- footer "Last updated" month on all eight pages
+in **both** languages ([bilingual-page-edit](../skills/bilingual-page-edit/SKILL.md)
+step 5 lists the usual suspects: hero stats, section notes, metrics and their
+"as of" month, tab counts, panel titles, `#pubCount`, talk-year labels, and
+the footer month on all eight pages).
 
 ## 6. Rebuild the PDFs
 
 ```bash
-make tex       # English, pdfLaTeX  → site/assets/files/CV_HaoLi_EN.pdf
-make tex-cn    # Chinese, XeLaTeX   → site/assets/files/CV_HaoLi_CN.pdf
+make tex       # English, pdfLaTeX  → docs/assets/files/CV_HaoLi_EN.pdf
+make tex-cn    # Chinese, XeLaTeX   → docs/assets/files/CV_HaoLi_CN.pdf
 ```
 
 Both targets compile into `.cache/` in this repository, which is git-ignored,
-and copy the result into `site/assets/files/`. Nothing is written into the private
+and copy the result into `docs/assets/files/`. Nothing is written into the private
 repository; confirm with `git -C ../LI-Hao-Resume status`.
 
 If you only have compiled PDFs, put `CV_HaoLi_EN.pdf` / `CV_HaoLi_CN.pdf` in
@@ -158,34 +135,14 @@ this repository's root (git-ignored) and run `make pdf`.
 
 ## 7. Validate
 
-```bash
-make search   # the site search index follows the changed pages
-make check
-```
-
-This checks the eight main pages and every trip and home page for:
-
-- unbalanced tags, duplicate ids
-- missing local files (including posters, videos and photos), broken anchors
-  (also on other pages) and broken scroll-spy targets
-- missing `alt` text, `<video>` without `muted playsinline`, missing head
-  metadata
-- section ids, tabs or trip pages that differ between the two languages
-- the header navigation (same four links everywhere, the right current page)
-  and language switches that do not open the counterpart page
-- selected publications on the home page that differ from the publications page
-- privacy violations (phone number, `tel:`, `telephone`, salary wording,
-  EXIF/GPS in published JPEGs, tracked `inbox/` originals)
-
-It does **not** check that counts are correct; step 5 is manual.
+[build-and-preview](../skills/build-and-preview/SKILL.md) steps 1–2:
+`make search`, then `make check`. It does **not** check that counts are
+correct; step 5 is manual.
 
 ## 8. Review in a browser
 
-```bash
-make serve     # http://localhost:8000 and http://localhost:8000/zh/ (+ publications/)
-make print     # CV_HaoLi_web_print*.pdf: home and publications, both languages (git-ignored)
-```
-
+[build-and-preview](../skills/build-and-preview/SKILL.md) steps 3–6, including
+`make print` (A4 previews of the home and publications pages, both languages).
 Check the changed pages in both languages:
 
 - [ ] the changed content, in light **and** dark theme (moon/sun button)
@@ -200,19 +157,17 @@ If CSS or JS changed, also follow [guideline/design.md](../guideline/design.md).
 
 ## 9. Publish
 
-```bash
-make deploy MSG="Sync with LaTeX <short-hash>: <what changed>"
-```
-
-`make deploy` runs `make check`, then commits everything and pushes to `main`.
-The workflow `.github/workflows/pages.yml` publishes `site/` to GitHub Pages in
-one or two minutes:
+Only when the owner asks:
+[commit-and-publish](../skills/commit-and-publish/SKILL.md), with the message
+`Sync with LaTeX <short-hash>: <what changed>` (the next sync reads the last
+synced commit from it, step 1). GitHub Pages publishes `docs/` in one or
+two minutes:
 
 - English: <https://haoli-ku.github.io/Hao-Li-public-resume/>
 - Chinese: <https://haoli-ku.github.io/Hao-Li-public-resume/zh/>
 
-AI agents: do not commit or push unless the owner asks. Stop after step 8 and
-report what changed, plus any LaTeX typos or conflicts found.
+AI agents: stop after step 8 and report what changed, plus any LaTeX typos or
+conflicts found.
 
 ## 10. Report LaTeX problems back
 
@@ -225,18 +180,18 @@ correct form.
 ## One-time setup notes
 
 - **GitHub Pages:** Settings → Pages → Build and deployment → Source:
-  *GitHub Actions*. The workflow `.github/workflows/pages.yml` uploads `site/`
-  as it is on every push to `main` (no build step, no Jekyll); nothing outside
-  `site/` is published.
-- **Custom domain:** add a `CNAME` file to `site/`, point DNS at GitHub Pages, then update
+  *Deploy from a branch*, branch `main`, folder `/docs`. Every push to `main`
+  republishes `docs/` as it is (no build step; the empty `docs/.nojekyll` turns
+  Jekyll off); nothing outside `docs/` is published.
+- **Custom domain:** add a `CNAME` file to `docs/`, point DNS at GitHub Pages, then update
   every absolute URL on all eight pages: `canonical`, the `hreflang` alternates,
   `og:url`, `og:image`, `twitter:image` and the JSON-LD `url` (home pages), and
   `SITE_URL` in `tools/build_travel.py`.
-- **Social card:** `site/assets/img/og-card.png` is rendered from
+- **Social card:** `docs/assets/img/og-card.png` is rendered from
   `tools/og-card.html` by `make og-card`. It has no metrics, so it only needs
   re-rendering when the name, role, affiliation or portrait changes.
 - **Offline sharing:** `make package` creates `dist/web-cv.zip` (the contents
-  of `site/` plus the licence) for drag-and-drop hosting, e.g. Netlify Drop. Do
+  of `docs/` plus the licence) for drag-and-drop hosting, e.g. Netlify Drop. Do
   not send `index.html` on its own: it needs `assets/`.
 
 ## Done when

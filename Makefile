@@ -7,7 +7,7 @@
 #   make tex tex-cn rebuild both PDFs from the private LaTeX repository
 #   make travel     rebuild the trip and home pages from content/ (and the search index)
 #   make search     rebuild the site search index after changing page text
-#   make deploy     commit and push (a GitHub Actions workflow publishes site/)
+#   make deploy     commit and push (GitHub Pages then publishes docs/ from main)
 #
 #   Which procedure to follow for which update: workflow/README.md.
 # ---------------------------------------------------------------------------
@@ -18,7 +18,7 @@ PORT ?= 8000
 
 REPO := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 PRIVATE ?= $(REPO)/../LI-Hao-Resume
-WEB := $(REPO)/site
+WEB := $(REPO)/docs
 BUILD := $(REPO)/.cache
 PDF_SRC ?= $(REPO)/CV_HaoLi_EN.pdf
 PDF_ALT := $(PRIVATE)/CV_EN/CV_HaoLi_EN.pdf
@@ -26,7 +26,7 @@ PDF_DEST := $(WEB)/assets/files/CV_HaoLi_EN.pdf
 PDF_CN_SRC ?= $(REPO)/CV_HaoLi_CN.pdf
 PDF_CN_ALT := $(PRIVATE)/CV_CN/CV_HaoLi_CN.pdf
 PDF_CN_DEST := $(WEB)/assets/files/CV_HaoLi_CN.pdf
-# Print previews: home and publications pages under site/ (research and life are web-only).
+# Print previews: home and publications pages under docs/ (research and life are web-only).
 PRINT_PAGES := index.html publications/index.html zh/index.html zh/publications/index.html
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 SITE_URL ?= http://localhost:$(PORT)
@@ -42,21 +42,21 @@ help:
 	@echo "  make serve      Local preview at $(SITE_URL) (Chinese page: $(SITE_URL)/zh/)"
 	@echo "  make open       Open the local site in a browser"
 	@echo "  make check      Check all pages: HTML, links, anchors, assets, parity, privacy"
-	@echo "  make pdf        Copy already-compiled EN + CN PDFs into site/assets/files"
+	@echo "  make pdf        Copy already-compiled EN + CN PDFs into docs/assets/files"
 	@echo "  make tex        Compile the English LaTeX CV (pdfLaTeX) and sync the PDF"
 	@echo "  make tex-cn     Compile the Chinese LaTeX CV (XeLaTeX) and sync the PDF"
 	@echo "  make travel     Build trip and home pages from content/ (photos via ImageMagick), then the search index"
-	@echo "  make search     Rebuild the site search index (site/assets/data/search.*.json) from the pages"
-	@echo "  make globe      Rebuild the globe's land dots (site/assets/data/globe-land*.json)"
+	@echo "  make search     Rebuild the site search index (docs/assets/data/search.*.json) from the pages"
+	@echo "  make globe      Rebuild the globe's land dots (docs/assets/data/globe-land*.json)"
 	@echo "  make print      Render A4 print-to-PDF previews of the home and publications pages"
-	@echo "  make og-card    Render site/assets/img/og-card.png from tools/og-card.html"
+	@echo "  make og-card    Render docs/assets/img/og-card.png from tools/og-card.html"
 	@echo "  make clean      Remove caches and generated files"
-	@echo "  make package    Create dist/web-cv.zip of site/ for drag-and-drop hosting"
+	@echo "  make package    Create dist/web-cv.zip of docs/ for drag-and-drop hosting"
 	@echo "  make deploy     Commit and push (Pages publishes from main)"
 	@echo ""
 
 serve:
-	$(PYTHON) -m http.server $(PORT) --bind 127.0.0.1 --directory site
+	$(PYTHON) -m http.server $(PORT) --bind 127.0.0.1 --directory docs
 
 open:
 	@open "$(SITE_URL)" 2>/dev/null || xdg-open "$(SITE_URL)" 2>/dev/null || echo "Open $(SITE_URL)"
@@ -138,7 +138,7 @@ og-card:
 		--user-data-dir="$${TMPDIR:-/tmp}/cv-og-profile" \
 		--window-size=1200,630 --virtual-time-budget=8000 \
 		--screenshot="$(WEB)/assets/img/og-card.png" "file://$(REPO)/tools/og-card.html" 2>/dev/null
-	@echo "✓ site/assets/img/og-card.png"
+	@echo "✓ docs/assets/img/og-card.png"
 
 clean:
 	@find . -name '.DS_Store' -delete
@@ -148,7 +148,7 @@ clean:
 
 package: clean
 	@mkdir -p dist
-	@cd site && zip -qr ../dist/web-cv.zip . -x '*.DS_Store'
+	@cd docs && zip -qr ../dist/web-cv.zip . -x '*.DS_Store'
 	@zip -qj dist/web-cv.zip LICENSE
 	@echo "✓ dist/web-cv.zip"
 
@@ -164,4 +164,4 @@ deploy: check
 		git -C "$(REPO)" commit -m "$(MSG)"; \
 	fi
 	@git -C "$(REPO)" push
-	@echo "✓ Pushed — the GitHub Actions workflow publishes site/ to GitHub Pages"
+	@echo "✓ Pushed — GitHub Pages publishes docs/ from main in a minute or two"

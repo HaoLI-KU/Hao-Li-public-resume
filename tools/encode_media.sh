@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Encode showcase media into web-sized files under site/assets/media/.
+# Encode showcase media into web-sized files under docs/assets/media/.
 #
 #   tools/encode_media.sh <input> <output-base>
 #
@@ -10,7 +10,7 @@
 # Every output is stripped of metadata (EXIF, GPS, colour-profile junk).
 # Requires ffmpeg and ImageMagick 7 (`magick`).
 # Example:
-#   tools/encode_media.sh content/research/inbox/fsi/1.gif site/assets/media/research/fsi-1
+#   tools/encode_media.sh content/research/inbox/fsi/1.gif docs/assets/media/research/fsi-1
 set -euo pipefail
 
 if [ $# -ne 2 ]; then

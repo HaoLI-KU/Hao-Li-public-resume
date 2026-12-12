@@ -4,7 +4,7 @@ Rules for how the web CV looks and what it says. Read the relevant file before
 changing a page.
 
 Paths to pages and assets in these guidelines (`index.html`, `zh/…`,
-`assets/…`) are relative to `site/`, the published website.
+`assets/…`) are relative to `docs/`, the published website.
 
 | File | Covers |
 | --- | --- |
@@ -23,4 +23,10 @@ When rules conflict, apply them in this order:
 3. **chinese.md.** Applies to the Chinese pages only.
 4. **design.md.** The approved look; change it only on request.
 
-How to carry out an update is described in [../workflow/](../workflow/).
+These files are the only place a rule is written. The reusable procedures in
+[../skills/](../skills/README.md) apply them, and the workflows in
+[../workflow/](../workflow/) run those skills for each kind of request. A
+guideline wins over a skill, and a skill over a workflow. A new `##` or `###`
+section here needs a row in the coverage table of
+[skills/README.md](../skills/README.md#coverage-every-guideline-section-and-who-applies-it)
+(`make check` fails otherwise).

@@ -27,7 +27,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"                  # the published website
+SITE = ROOT / "docs"                  # the published website
 OUT = SITE / "assets" / "data"
 LANGS = (("en", ""), ("zh", "zh/"))
 CAP = 1500                       # characters of text kept per entry

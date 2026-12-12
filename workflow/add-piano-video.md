@@ -28,21 +28,21 @@ Ask for anything missing before starting.
    Put movements of one work in one `.piano-group`, in movement order.
 3. ⏸ **Checkpoint 1: titles and grouping.** Show the EN and ZH labels and where
    each tile goes (new group, existing group, or featured).
-4. **Download the thumbnail** and strip it:
-   ```bash
-   curl -sfL -o /tmp/yt.jpg "https://i.ytimg.com/vi/<ID>/hqdefault.jpg"
-   magick /tmp/yt.jpg -gravity center -crop 480x270+0+0 +repage -strip -quality 80 \
-     site/assets/media/life/yt-<ID>.jpg
-   ```
-   (`hqdefault` is 480 × 360 with black bars; the crop removes them.)
-5. **Add the tile** on **both** pages with the markup in
-   [editing-recipes.md](editing-recipes.md#piano-tile-yt). Update the group's
+4. **Thumbnail:** [web-media](../skills/web-media/SKILL.md) (the
+   `hqdefault` image, cropped to 480 × 270 and stripped, saved as
+   `docs/assets/media/life/yt-<ID>.jpg`).
+5. **Add the tile** on **both** pages:
+   [bilingual-page-edit](../skills/bilingual-page-edit/SKILL.md) with the
+   [piano tile recipe](editing-recipes.md#piano-tile-yt). Update the group's
    movement count (`3 movements` / `3 个乐章`). A new featured video replaces
    the old one, which moves into its work's group.
-6. **Check:** `make search`, `make check`, then `make serve`: the tile shows the thumbnail,
-   plays in place on click, and nothing is requested from YouTube before the
-   click (browser network tab).
+6. **Check:** [build-and-preview](../skills/build-and-preview/SKILL.md):
+   `make search`, `make check`, then the tile shows the thumbnail, plays in
+   place on click, and nothing is requested from YouTube before the click
+   (browser network tab).
 7. ⏸ **Checkpoint 2: rendered tile.** Send the URL or a screenshot.
+8. **Publish** only when the owner asks:
+   [commit-and-publish](../skills/commit-and-publish/SKILL.md).
 
 ## Done when
 

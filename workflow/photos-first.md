@@ -37,52 +37,41 @@ draft.
 
 ## What the agent does
 
-1. **Secure the originals.** Photos dropped at the top of a trip folder are
-   outside the git-ignored `inbox/` and would be committed with their
-   GPS data: move them into `<folder>/inbox/photos/` first. `make check` fails on
-   any photo or video under `content/` outside an `inbox/` folder. Make the folder
-   name lower case (`yyyy-mm-place`).
-2. **Read the dates and places** from EXIF (`magick identify -format
-   '%[EXIF:DateTimeOriginal]'`; GPS only to identify places, never published).
-3. **View every photo** (a contact sheet per folder). Leave out, and list for
-   the owner:
-   - a photo whose main subject is a stranger's child
-   - a screen or sign showing strangers' faces or private data
-   - anything that locates where the owner lives
+Each step names the skill that does it; follow that skill's steps.
 
-   Crop or blur name badges, screens and documents where needed.
-4. **Name and caption.** Copy each photo next to its original under a
-   descriptive name (`little-mermaid.jpg`). Write a short literal caption in
-   English and Chinese: what is visible, with names checked against the
-   official page (museum, church, event). Order the photos by time and group
-   them by day.
-5. **Write the files** (schemas in [editing-recipes.md](editing-recipes.md)):
-   - **A trip:** `trip.json` with:
-     - dates from EXIF
-     - city-centre coordinates
-     - a cover
-     - a factual teaser ("Photos from Copenhagen, June 2026." /
-       "2026 年 6 月，哥本哈根的照片。")
-     - for a work trip, the `event` line from the CV
-
-     Then `story.en.md` and `story.zh.md` with photo lines only.
-   - **A moment:** a `## yyyy-mm-dd · Title` entry with a placeholder title
+1. **Photos in:** [photo-intake](../skills/photo-intake/SKILL.md) for every
+   folder: secure the originals into `<folder>/inbox/photos/` (they carry GPS
+   data), use lower-case folder names, read the dates and places from EXIF
+   (GPS only to identify), view every photo, screen it, and name and caption it.
+   People rule: photos the owner placed count as approved. Take every approved
+   photo, ordered by time and grouped by day.
+2. **Write the files:** [trip-and-home-data](../skills/trip-and-home-data/SKILL.md):
+   - **a trip:** `trip.json` (dates from EXIF, city-centre coordinates, a
+     cover, the factual teaser, and the `event` line from the CV for a work
+     trip), then `story.en.md` and `story.zh.md` with photo lines only (day
+     headings for a multi-day trip);
+   - **a moment:** a `## yyyy-mm-dd · Title` entry with a placeholder title
      and photo lines only, in both `moments.*.md` files.
-6. **Update "Where we are"** in `content/BACKLOG.md`.
-7. ⏸ **Checkpoint 1: contact sheets.** For each folder show:
+3. **Update "Where we are"** in `content/BACKLOG.md`
+   ([trip-and-home-data](../skills/trip-and-home-data/SKILL.md#steps-the-backlog)).
+4. ⏸ **Checkpoint 1: contact sheets.** For each folder show:
    - the photos with names and captions
    - the trip table (slug, dates, coordinates, cover)
    - what was left out, cropped or blurred
-8. **Build:** `make travel` (it rewrites the backlog table), run it again (no
-   changes), then `make check`.
-9. ⏸ **Checkpoint 2: rendered pages.** Screenshots of a pending trip page and
-   the globe and timeline. Commit and push only when the owner asks.
+5. **Build:** [build-and-preview](../skills/build-and-preview/SKILL.md):
+   `make travel` (it rewrites the backlog table), run it again (no changes),
+   then `make check`.
+6. ⏸ **Checkpoint 2: rendered pages.** Screenshots of a pending trip page and
+   the globe and timeline.
+7. **Publish** only when the owner asks:
+   [commit-and-publish](../skills/commit-and-publish/SKILL.md).
 
 ## Writing the story later
 
 When the owner sends the text (`content/travel/<slug>/inbox/draft.zh.md`, or
 the moments draft), continue with [add-trip.md](add-trip.md) from step 3
-(polish, translate, references, facts) or with [add-moments.md](add-moments.md).
+([bilingual-story](../skills/bilingual-story/SKILL.md): polish, translate,
+references, facts) or with [add-moments.md](add-moments.md).
 Keep or rewrite the captions, recheck the dates and the cover, and add an
 `event` line if it was a work trip. Once a story has a paragraph of text, the
 page is no longer pending: the note disappears, and the next `make travel`

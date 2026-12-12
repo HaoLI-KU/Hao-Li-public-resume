@@ -60,7 +60,8 @@ from the pages.
 ## Repository layout
 
 ```
-site/               the website, and the only folder that is published:
+docs/               the website, and the only folder that is published (GitHub Pages'
+                    folder name: it holds the pages, not the documentation):
   index.html          English home page
   research/, publications/, life/   the other English pages
   zh/                 Chinese pages, same structure
@@ -69,11 +70,11 @@ site/               the website, and the only folder that is published:
   assets/             CSS, JavaScript, images, media, globe data and the downloadable PDFs
 content/travel/     one folder per trip: trip.json, story.en.md, story.zh.md
 content/places/     one folder per home city: place.json, story.*.md, moments.*.md
-guideline/          design, content, privacy and Chinese-page rules
-workflow/           one workflow per kind of update, plus a router (README.md)
-tools/              validator, travel and globe builders, media encoder, social-card source
+guideline/          the rules: design, content, privacy and Chinese-page conventions
+skills/             reusable procedures (photo intake, bilingual story, …) that apply the rules
+workflow/           one workflow per kind of update, calling the skills, plus a router (README.md)
+tools/              validator, travel and globe builders, media encoder, contact sheets, social-card source
 Makefile            serve · check · tex · tex-cn · pdf · travel · search · globe · print · og-card · package · deploy
-.github/workflows/  pages.yml: publishes site/ to GitHub Pages on every push to main
 AGENTS.md           instructions for AI agents and contributors (full folder tree)
 CLAUDE.md           Claude Code entry point
 ```
@@ -86,7 +87,7 @@ make serve      # preview at http://localhost:8000 (Chinese: /zh/)
 make check      # validate every page
 make tex tex-cn # rebuild both PDFs from the private LaTeX repository
 make travel     # rebuild the trip and home pages from content/travel/ and content/places/
-make deploy     # check, commit and push; the Pages workflow publishes site/
+make deploy     # check, commit and push; GitHub Pages then publishes docs/
 ```
 
 ## Updating
@@ -104,7 +105,9 @@ Each kind of update has its own human-in-the-loop workflow; start at
 - a new piano video → [add-piano-video.md](workflow/add-piano-video.md)
 - a logo, cover or photo to fix or add → [update-images.md](workflow/update-images.md)
 
-Copy-paste markup is in [workflow/editing-recipes.md](workflow/editing-recipes.md).
+Each workflow runs a few reusable [skills](skills/README.md) (photo intake,
+bilingual story, page edit, build and preview, …). Copy-paste markup is in
+[workflow/editing-recipes.md](workflow/editing-recipes.md).
 
 Rules about how the site looks and what it may contain are in
 [guideline/](guideline/). In particular, [guideline/privacy.md](guideline/privacy.md)
@@ -112,19 +115,20 @@ lists what is deliberately left out of the public pages.
 
 ## Publishing
 
-GitHub Pages serves the `site/` folder only. The workflow
-`.github/workflows/pages.yml` uploads `site/` as it is (no build step) on every
-push to `main`; the repository's Settings → Pages → Source is set to
-*GitHub Actions*. Everything else (`content/`, `tools/`, the documents) stays in
-the repository and is not published. Run `make check` before pushing: it needs
-the private LaTeX repository, so it does not run in the workflow.
+GitHub Pages serves the `docs/` folder of `main` and nothing else: the
+repository's Settings → Pages → Source is *Deploy from a branch*, branch
+`main`, folder `/docs`. Every push to `main` republishes it within a minute or
+two, as it is (no build step; `docs/.nojekyll` turns GitHub's Jekyll off).
+Everything else (`content/`, `tools/`, the documents) stays in the repository
+and is not published. Run `make check` before pushing: it needs the private
+LaTeX repository, so GitHub cannot run it.
 
 ## Licence
 
 - **Code** (HTML structure, CSS, JavaScript, tools, documentation): MIT.
 - **CV content** (text, portrait, social card, PDFs, research media, travel
   stories and photos, piano thumbnails): © Hao Li, all rights reserved.
-- **Globe land data** (`site/assets/data/globe-land*.json`): derived from
+- **Globe land data** (`docs/assets/data/globe-land*.json`): derived from
   [Natural Earth](https://www.naturalearthdata.com/) 1:110m, 1:50m and 1:10m land, public
   domain. Made with Natural Earth.
 - **Third-party images** (logos, journal covers, collaborator portraits, award

@@ -4,6 +4,8 @@
 Run from anywhere:  python3 tools/check_site.py
 or via the Makefile: make check
 
+Page and asset paths are relative to site/, the published website.
+
 Checks, per page (the eight main pages, i.e. home, research, publications and
 life in both languages, and every trip and home page): tag balance, duplicate ids, local links and assets (href, src,
 srcset, poster, data-video, data-full, data-cover), anchors on this and other
@@ -19,7 +21,8 @@ first/corresponding flags against the LaTeX `% role:` tags (when
 originals tracked by git, no photo or video under content/ outside an inbox/
 folder, a search button on every page and a site search index
 (assets/data/search.*.json) that matches the pages (else: make search), media
-size budgets (warnings) and a reminder of the photo-only pages listed in
+size budgets (warnings), no website file left at the repository root, the
+globe's detail land matching the pins, and a reminder of the photo-only pages listed in
 content/BACKLOG.md.
 """
 
@@ -32,7 +35,8 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+REPO = Path(__file__).resolve().parent.parent
+SITE = REPO / "site"       # the published website; page paths below are relative to it
 VOID = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
     "link", "meta", "param", "source", "track", "wbr",
@@ -47,7 +51,7 @@ MAIN_PAGES = EN_MAIN + ZH_MAIN
 
 
 def _pages(pattern: str) -> list[str]:
-    return sorted(str(p.relative_to(ROOT)) for p in ROOT.glob(pattern))
+    return sorted(str(p.relative_to(SITE)) for p in SITE.glob(pattern))
 
 
 # Generated pages: trips (travel/) and homes (places/). There are no redirect
@@ -57,12 +61,13 @@ ZH_TRIP_PAGES = _pages("zh/travel/*/index.html")
 HOME_PAGES = _pages("places/*/index.html")
 ZH_HOME_PAGES = _pages("zh/places/*/index.html")
 PAGES = MAIN_PAGES + TRIP_PAGES + ZH_TRIP_PAGES + HOME_PAGES + ZH_HOME_PAGES
+STRAY_SITE_DIRS = {"assets", "zh", "travel", "places", "research", "publications", "life"}
 SLUG_RE = re.compile(r"^\d{4}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 # Media budgets in MB (guideline/design.md); exceeding one is a warning.
 BUDGETS = {"assets/media/research": 15, "assets/media/life": 1, "assets/media/collaborators": 0.4,
            "assets/media/logos": 0.6, "assets/media/journals": 1.5, "assets/media/awards": 0.6}
-IMAGE_SOURCES = ROOT / "content" / "images" / "sources.md"   # logos, covers, award photos
+IMAGE_SOURCES = REPO / "content" / "images" / "sources.md"   # logos, covers, award photos
 TRIP_BUDGET = 4
 HOME_BUDGET = 25          # per home: intro story plus its moments
 RAW_MEDIA = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".gif", ".webp", ".tif", ".tiff",
@@ -88,7 +93,6 @@ REQUIRED = MAIN_PAGES + [
     "assets/img/favicon.svg",
     "assets/img/apple-touch-icon.png",
     "assets/img/og-card.png",
-    ".nojekyll",
 ]
 
 
@@ -144,7 +148,7 @@ class Collector(HTMLParser):
 
 def check_page(rel: str, errors: list[str], warnings: list[str]) -> str:
     """Check one HTML page; append problems prefixed with the page path."""
-    page = ROOT / rel
+    page = SITE / rel
     if not page.is_file():
         errors.append(f"{rel}: page not found")
         return ""
@@ -182,7 +186,7 @@ def check_page(rel: str, errors: list[str], warnings: list[str]) -> str:
         target = (base / ref.split("#")[0]).resolve()
         if not target.exists():
             err(f"missing local asset: {ref}")
-        elif ROOT.resolve() not in target.parents and target != ROOT.resolve():
+        elif SITE.resolve() not in target.parents and target != SITE.resolve():
             err(f"link leaves the site: {ref}")
 
     # Same-page anchors must resolve, and so must anchors on other local pages.
@@ -237,7 +241,7 @@ def check_page(rel: str, errors: list[str], warnings: list[str]) -> str:
     return html, parser.photos
 
 
-LATEX_EN = ROOT.parent / "LI-Hao-Resume" / "CV_EN" / "CV_HaoLi_EN.tex"
+LATEX_EN = REPO.parent / "LI-Hao-Resume" / "CV_EN" / "CV_HaoLi_EN.tex"
 # LaTeX (sub)section title fragment -> publication panel on the web.
 ROLE_SECTIONS = [("Under Review", "review"), ("Published \\& Accepted", "journal"),
                  ("Contributions to Books", "books"), ("Invited Talks", "invited"),
@@ -293,7 +297,7 @@ def jpeg_has_metadata(path: Path) -> bool:
 
 def backlog_items() -> list[str]:
     """The pending entries make travel lists in content/BACKLOG.md (first column of each table row)."""
-    path = ROOT / "content" / "BACKLOG.md"
+    path = REPO / "content" / "BACKLOG.md"
     if not path.is_file():
         return []
     block = re.search(r"<!-- pending:start -->(.*?)<!-- pending:end -->", path.read_text(encoding="utf-8"), re.S)
@@ -302,7 +306,7 @@ def backlog_items() -> list[str]:
 
 
 def folder_mb(rel: str) -> float:
-    return sum(f.stat().st_size for f in (ROOT / rel).rglob("*") if f.is_file()) / 1e6
+    return sum(f.stat().st_size for f in (SITE / rel).rglob("*") if f.is_file()) / 1e6
 
 
 def main() -> int:
@@ -310,10 +314,10 @@ def main() -> int:
     warnings: list[str] = []
 
     for rel in REQUIRED:
-        path = ROOT / rel
+        path = SITE / rel
         if not path.is_file():
             errors.append(f"missing file: {rel}")
-        elif path.stat().st_size == 0 and rel != ".nojekyll":
+        elif path.stat().st_size == 0:
             errors.append(f"empty file: {rel}")
 
     results = {rel: check_page(rel, errors, warnings) for rel in PAGES}
@@ -334,10 +338,10 @@ def main() -> int:
     for rel, result in results.items():
         html = result[0] if result else ""
         zh = rel.startswith("zh/")
-        page_dir = (ROOT / rel).parent
+        page_dir = (SITE / rel).parent
         nav = re.search(r'<nav class="site-nav"[^>]*>(.*?)</nav>', html, re.S)
         links = re.findall(r'<a href="([^"]+)"( aria-current="page")?>', nav.group(1)) if nav else []
-        expected = [(ROOT / "zh" / p if zh else ROOT / p).resolve() for p in SITE_PAGES]
+        expected = [(SITE / "zh" / p if zh else SITE / p).resolve() for p in SITE_PAGES]
         targets = [(page_dir / href).resolve() for href, _ in links]
         if targets != expected:
             errors.append(f"{rel}: header navigation must link {['zh/' * zh + p or '/' for p in SITE_PAGES]}")
@@ -351,9 +355,9 @@ def main() -> int:
                 or "assets/js/search.js" not in html:
             errors.append(f"{rel}: the header needs the site search button (#searchBtn) and search.js")
         switch = re.search(r'<a class="icon-btn lang-switch" href="([^"]+)"', html)
-        other = (ROOT / own) if zh else (ROOT / "zh" / rel)
+        other = (SITE / own) if zh else (SITE / "zh" / rel)
         if not switch or (page_dir / switch.group(1) / "index.html").resolve() != other.resolve():
-            errors.append(f"{rel}: language switch must open {other.relative_to(ROOT)}")
+            errors.append(f"{rel}: language switch must open {other.relative_to(SITE)}")
     labels = {}
     for rel in PAGES:
         nav = re.search(r'<nav class="site-nav"[^>]*>(.*?)</nav>', results[rel][0] if results[rel] else "", re.S)
@@ -392,7 +396,7 @@ def main() -> int:
     for slug in sorted(en_slugs & zh_slugs):
         if results[f"travel/{slug}/index.html"][1] != results[f"zh/travel/{slug}/index.html"][1]:
             errors.append(f"trip '{slug}': EN and ZH pages show different photos")
-        if not (ROOT / "content" / "travel" / slug / "trip.json").is_file():
+        if not (REPO / "content" / "travel" / slug / "trip.json").is_file():
             errors.append(f"trip '{slug}': content/travel/{slug}/trip.json is missing")
 
     # Journal covers named by data-journal exist (<id>.jpg; a venue logo, data-cover-kind="logo",
@@ -401,13 +405,13 @@ def main() -> int:
         for item in re.findall(r"<li [^>]*data-journal=[^>]*>", html):
             cover = re.search(r'data-journal="([^"]+)"', item).group(1)
             ext = "png" if 'data-cover-kind="logo"' in item else "jpg"
-            if not (ROOT / "assets" / "media" / "journals" / f"{cover}.{ext}").is_file():
+            if not (SITE / "assets" / "media" / "journals" / f"{cover}.{ext}").is_file():
                 errors.append(f"{rel}: data-journal=\"{cover}\" has no assets/media/journals/{cover}.{ext}")
 
     # Collaboration network: every data-org id is in orgs.json, every logo file exists,
     # and each page tags the same organisations as its Chinese counterpart.
     try:
-        orgs = {o["id"]: o for o in json.loads((ROOT / "assets/data/orgs.json").read_text(encoding="utf-8"))["orgs"]}
+        orgs = {o["id"]: o for o in json.loads((SITE / "assets/data/orgs.json").read_text(encoding="utf-8"))["orgs"]}
     except (OSError, ValueError, KeyError) as exc:
         errors.append(f"assets/data/orgs.json: cannot read ({exc})")
         orgs = {}
@@ -415,7 +419,7 @@ def main() -> int:
         for key in ("name_en", "name_zh", "short_en", "short_zh", "type", "region", "url"):
             if not org.get(key):
                 errors.append(f"assets/data/orgs.json: '{org.get('id')}' has no {key}")
-        if org.get("logo") and not (ROOT / "assets/media/logos" / org["logo"]).is_file():
+        if org.get("logo") and not (SITE / "assets/media/logos" / org["logo"]).is_file():
             errors.append(f"assets/data/orgs.json: logo {org['logo']} not in assets/media/logos/")
     for rel, html in pages.items():
         for org_id in sorted(set(re.findall(r'data-org="([^"]+)"', html)) - set(orgs)):
@@ -439,9 +443,9 @@ def main() -> int:
             if len(cells) > 2 and line.startswith("|"):
                 approved[cells[0]] = cells[-1].startswith("approved")
     for folder in ("logos", "journals", "awards"):
-        for image in sorted((ROOT / "assets" / "media" / folder).glob("*.*")):
+        for image in sorted((SITE / "assets" / "media" / folder).glob("*.*")):
             if not approved.get(image.stem):
-                errors.append(f"{image.relative_to(ROOT)} is not logged as approved in "
+                errors.append(f"{image.relative_to(SITE)} is not logged as approved in "
                               f"content/images/sources.md")
 
     # Every home page exists in both languages, from content/places/<key>/place.json.
@@ -456,29 +460,36 @@ def main() -> int:
                       for rel in (f"places/{key}/index.html", f"zh/places/{key}/index.html")]
         if moment_ids[0] != moment_ids[1]:
             errors.append(f"home '{key}': EN and ZH pages have different moments (run make travel)")
-        if not (ROOT / "content" / "places" / key / "place.json").is_file():
+        if not (REPO / "content" / "places" / key / "place.json").is_file():
             errors.append(f"home '{key}': content/places/{key}/place.json is missing")
 
     # Trip folders follow yyyy-mm-<place>; no leftover folders of renamed or removed trips and homes.
-    for folder in sorted((ROOT / "content" / "travel").glob("*/trip.json")):
+    for folder in sorted((REPO / "content" / "travel").glob("*/trip.json")):
         if not SLUG_RE.match(folder.parent.name):
             errors.append(f"content/travel/{folder.parent.name}: folder name must be yyyy-mm-<place>")
     for section, source in (("travel", "trip.json"), ("places", "place.json")):
-        for base in (ROOT / section, ROOT / "zh" / section, ROOT / "assets" / "media" / section):
+        for base in (SITE / section, SITE / "zh" / section, SITE / "assets" / "media" / section):
             for folder in sorted(p for p in base.glob("*") if p.is_dir()):
-                if not (ROOT / "content" / section / folder.name / source).is_file():
-                    errors.append(f"{folder.relative_to(ROOT)}/: orphan with no content/{section}/"
+                if not (REPO / "content" / section / folder.name / source).is_file():
+                    errors.append(f"{folder.relative_to(SITE)}/: orphan with no content/{section}/"
                                   f"{folder.name}/ (run make travel)")
 
     # Published photos and posters must be stripped of metadata (GPS, camera, owner).
-    for jpeg in sorted((ROOT / "assets" / "media").rglob("*.jp*g")):
+    for jpeg in sorted((SITE / "assets" / "media").rglob("*.jp*g")):
         if jpeg_has_metadata(jpeg):
-            errors.append(f"privacy: {jpeg.relative_to(ROOT)} still has EXIF/XMP metadata "
+            errors.append(f"privacy: {jpeg.relative_to(SITE)} still has EXIF/XMP metadata "
                           f"(re-encode with -strip)")
+
+    # The website lives in site/ only (the folder GitHub Pages publishes): a page or
+    # asset folder at the repository root would never go online.
+    for item in sorted(REPO.iterdir()):
+        if (item.suffix == ".html" or (item.is_dir() and item.name in STRAY_SITE_DIRS)):
+            errors.append(f"{item.name}{'/' if item.is_dir() else ''} is at the repository root: "
+                          f"website files belong in site/")
 
     # Raw originals stay local: nothing under an inbox/ folder may be tracked by git.
     try:
-        tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "content"],
+        tracked = subprocess.run(["git", "-C", str(REPO), "ls-files", "content"],
                                  capture_output=True, text=True, check=True).stdout.split()
         for item in tracked:
             if "/inbox/" in item:
@@ -488,41 +499,41 @@ def main() -> int:
 
     # Originals dropped straight into a content folder would be committed with their EXIF/GPS:
     # every photo or video under content/ must sit inside a (git-ignored) inbox/ folder.
-    for item in sorted((ROOT / "content").rglob("*")):
-        if item.is_file() and item.suffix.lower() in RAW_MEDIA and "inbox" not in item.relative_to(ROOT).parts:
-            errors.append(f"privacy: {item.relative_to(ROOT)} is outside inbox/ and would be committed "
+    for item in sorted((REPO / "content").rglob("*")):
+        if item.is_file() and item.suffix.lower() in RAW_MEDIA and "inbox" not in item.relative_to(REPO).parts:
+            errors.append(f"privacy: {item.relative_to(REPO)} is outside inbox/ and would be committed "
                           f"with its metadata; move it to that folder's inbox/photos/")
 
     for rel, limit in BUDGETS.items():
-        if (ROOT / rel).is_dir() and folder_mb(rel) > limit:
+        if (SITE / rel).is_dir() and folder_mb(rel) > limit:
             warnings.append(f"{rel} is {folder_mb(rel):.1f} MB (budget {limit} MB)")
-    for trip in sorted((ROOT / "assets" / "media" / "travel").glob("*")):
-        rel = str(trip.relative_to(ROOT))
+    for trip in sorted((SITE / "assets" / "media" / "travel").glob("*")):
+        rel = str(trip.relative_to(SITE))
         if trip.is_dir() and folder_mb(rel) > TRIP_BUDGET:
             warnings.append(f"{rel} is {folder_mb(rel):.1f} MB (budget {TRIP_BUDGET} MB)")
-    for home in sorted((ROOT / "assets" / "media" / "places").glob("*")):
-        rel = str(home.relative_to(ROOT))
+    for home in sorted((SITE / "assets" / "media" / "places").glob("*")):
+        rel = str(home.relative_to(SITE))
         if home.is_dir() and folder_mb(rel) > HOME_BUDGET:
             warnings.append(f"{rel} is {folder_mb(rel):.1f} MB (budget {HOME_BUDGET} MB)")
-    land_kb = sum(f.stat().st_size for f in (ROOT / "assets" / "data").glob("globe-land*.json")) / 1024
+    land_kb = sum(f.stat().st_size for f in (SITE / "assets" / "data").glob("globe-land*.json")) / 1024
     if land_kb > LAND_BUDGET_KB:
         warnings.append(f"assets/data/globe-land*.json is {land_kb:.0f} KB (budget {LAND_BUDGET_KB} KB)")
 
     # The site search index must match the pages as they are now.
-    sys.path.insert(0, str(ROOT / "tools"))
+    sys.path.insert(0, str(REPO / "tools"))
     sys.dont_write_bytecode = True               # no tools/__pycache__
     import build_globe
     import build_search
     # The globe's detail land layers must be built for the current pins.
     for layer in build_globe.DETAIL:
         if not build_globe.detail_current(layer[1], build_globe.pins()):
-            errors.append(f"{layer[1].relative_to(ROOT)} does not match the trip and home pins: run make travel")
+            errors.append(f"{layer[1].relative_to(SITE)} does not match the trip and home pins: run make travel")
     for lang, _ in build_search.LANGS:
-        path = ROOT / "assets" / "data" / f"search.{lang}.json"
+        path = SITE / "assets" / "data" / f"search.{lang}.json"
         if not path.exists() or path.read_text(encoding="utf-8") != build_search.build(lang):
-            errors.append(f"{path.relative_to(ROOT)} is out of date: run make search")
+            errors.append(f"{path.relative_to(SITE)} is out of date: run make search")
         elif path.stat().st_size / 1024 > SEARCH_BUDGET_KB:
-            warnings.append(f"{path.relative_to(ROOT)} is {path.stat().st_size / 1024:.0f} KB (budget {SEARCH_BUDGET_KB} KB)")
+            warnings.append(f"{path.relative_to(SITE)} is {path.stat().st_size / 1024:.0f} KB (budget {SEARCH_BUDGET_KB} KB)")
 
     if errors:
         print(f"\n✗ {len(errors)} problem(s) found:\n")

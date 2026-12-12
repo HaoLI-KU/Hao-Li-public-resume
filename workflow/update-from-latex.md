@@ -145,12 +145,12 @@ in **both** languages. The usual suspects are:
 ## 6. Rebuild the PDFs
 
 ```bash
-make tex       # English, pdfLaTeX  → assets/files/CV_HaoLi_EN.pdf
-make tex-cn    # Chinese, XeLaTeX   → assets/files/CV_HaoLi_CN.pdf
+make tex       # English, pdfLaTeX  → site/assets/files/CV_HaoLi_EN.pdf
+make tex-cn    # Chinese, XeLaTeX   → site/assets/files/CV_HaoLi_CN.pdf
 ```
 
 Both targets compile into `.cache/` in this repository, which is git-ignored,
-and copy the result into `assets/files/`. Nothing is written into the private
+and copy the result into `site/assets/files/`. Nothing is written into the private
 repository; confirm with `git -C ../LI-Hao-Resume status`.
 
 If you only have compiled PDFs, put `CV_HaoLi_EN.pdf` / `CV_HaoLi_CN.pdf` in
@@ -205,7 +205,8 @@ make deploy MSG="Sync with LaTeX <short-hash>: <what changed>"
 ```
 
 `make deploy` runs `make check`, then commits everything and pushes to `main`.
-GitHub Pages republishes in one or two minutes:
+The workflow `.github/workflows/pages.yml` publishes `site/` to GitHub Pages in
+one or two minutes:
 
 - English: <https://haoli-ku.github.io/Hao-Li-public-resume/>
 - Chinese: <https://haoli-ku.github.io/Hao-Li-public-resume/zh/>
@@ -223,19 +224,20 @@ correct form.
 
 ## One-time setup notes
 
-- **GitHub Pages:** Settings → Pages → *Deploy from a branch*, branch `main`,
-  folder `/ (root)`. The empty `.nojekyll` file makes Pages serve the files
-  as-is.
-- **Custom domain:** add a `CNAME` file, point DNS at GitHub Pages, then update
+- **GitHub Pages:** Settings → Pages → Build and deployment → Source:
+  *GitHub Actions*. The workflow `.github/workflows/pages.yml` uploads `site/`
+  as it is on every push to `main` (no build step, no Jekyll); nothing outside
+  `site/` is published.
+- **Custom domain:** add a `CNAME` file to `site/`, point DNS at GitHub Pages, then update
   every absolute URL on all eight pages: `canonical`, the `hreflang` alternates,
   `og:url`, `og:image`, `twitter:image` and the JSON-LD `url` (home pages), and
   `SITE_URL` in `tools/build_travel.py`.
-- **Social card:** `assets/img/og-card.png` is rendered from
+- **Social card:** `site/assets/img/og-card.png` is rendered from
   `tools/og-card.html` by `make og-card`. It has no metrics, so it only needs
   re-rendering when the name, role, affiliation or portrait changes.
-- **Offline sharing:** `make package` creates `dist/web-cv.zip` (all pages,
-  assets, licence) for drag-and-drop hosting, e.g. Netlify Drop. Do not send
-  `index.html` on its own: it needs `assets/`.
+- **Offline sharing:** `make package` creates `dist/web-cv.zip` (the contents
+  of `site/` plus the licence) for drag-and-drop hosting, e.g. Netlify Drop. Do
+  not send `index.html` on its own: it needs `assets/`.
 
 ## Done when
 

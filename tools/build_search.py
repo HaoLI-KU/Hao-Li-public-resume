@@ -27,7 +27,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets" / "data"
+SITE = ROOT / "site"                  # the published website
+OUT = SITE / "assets" / "data"
 LANGS = (("en", ""), ("zh", "zh/"))
 CAP = 1500                       # characters of text kept per entry
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
@@ -163,7 +164,7 @@ def short_query(title: str, limit: int = 60) -> str:
 # ------------------------------------------------------------------ pages
 
 def home_entries(base: str) -> list[dict]:
-    page = parse(ROOT / base / "index.html")
+    page = parse(SITE / base / "index.html")
     out = []
     for sec in sections(page):
         sid = sec.attrs["id"]
@@ -185,7 +186,7 @@ def home_entries(base: str) -> list[dict]:
 
 
 def research_entries(base: str) -> list[dict]:
-    page = parse(ROOT / base / "research" / "index.html")
+    page = parse(SITE / base / "research" / "index.html")
     out = []
     for sec in sections(page):
         sid = sec.attrs["id"]
@@ -202,7 +203,7 @@ def research_entries(base: str) -> list[dict]:
 
 
 def publication_entries(base: str) -> list[dict]:
-    page = parse(ROOT / base / "publications" / "index.html")
+    page = parse(SITE / base / "publications" / "index.html")
     labels = {tab.attrs["data-tab"]: tab.text(exclude=[cls("tab__count")])
               for tab in page.find_all(lambda n: n.tag == "button" and n.has("tab") and "data-tab" in n.attrs)}
     out = []
@@ -219,7 +220,7 @@ def publication_entries(base: str) -> list[dict]:
 
 
 def life_entries(base: str) -> list[dict]:
-    page = parse(ROOT / base / "life" / "index.html")
+    page = parse(SITE / base / "life" / "index.html")
     out = []
     for sec in sections(page):
         sid = sec.attrs["id"]
@@ -231,7 +232,7 @@ def life_entries(base: str) -> list[dict]:
             out.append(entry("life", video.attrs["data-title"], title, f"{base}life/#{sid}",
                              video.attrs["data-title"]))
     for section, kind in (("travel", "trip"), ("places", "home")):
-        for path in sorted((ROOT / base / section).glob("*/index.html"), reverse=True):
+        for path in sorted((SITE / base / section).glob("*/index.html"), reverse=True):
             slug = path.parent.name
             page = parse(path)
             head = page.find(cls("trip-head"))

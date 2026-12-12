@@ -3,6 +3,9 @@
 Rules for how the web CV looks and what it says. Read the relevant file before
 changing a page.
 
+Paths to pages and assets in these guidelines (`index.html`, `zh/…`,
+`assets/…`) are relative to `site/`, the published website.
+
 | File | Covers |
 | --- | --- |
 | [design.md](design.md) | Colours, typography, spacing, breakpoints, components (including research cards, piano tiles, the globe and trip pages), motion, media budgets, print, accessibility |

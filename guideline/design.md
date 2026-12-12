@@ -4,7 +4,7 @@ These rules describe the current look of the site, which is the approved
 baseline. Treat them as constraints: a change that breaks one of them needs
 an explicit request from the owner.
 
-All values live in [`assets/css/style.css`](../assets/css/style.css). Every
+All values live in [`site/assets/css/style.css`](../site/assets/css/style.css). Every
 page (the four pages in each language and the generated trip and home pages)
 shares that one stylesheet.
 

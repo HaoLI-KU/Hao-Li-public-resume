@@ -88,7 +88,7 @@ the house pin ([add-home.md](add-home.md)).
 8. **Build:** `make travel`. It writes the web photos (1600 px and 640 px,
    metadata stripped) to `assets/media/travel/<slug>/`, both trip pages and the
    trip list in both main pages. A new place also rebuilds the globe's detail
-   land around the pins (`assets/data/globe-land-local.json` and
+   land around the pins (`site/assets/data/globe-land-local.json` and
    `-street.json`; the first time on a machine it downloads Natural Earth into
    `.cache/`). Never edit those outputs by hand; change the folder and run
    `make travel` again.
@@ -105,7 +105,7 @@ the house pin ([add-home.md](add-home.md)).
 - [ ] the owner approved the texts, the photos and the rendered pages
 - [ ] `make travel` run twice changes nothing; `make check` passes
 - [ ] `git status` shows no file under any `inbox/`
-- [ ] `assets/media/travel/<slug>/` stays under 4 MB (`du -sh`)
+- [ ] `site/assets/media/travel/<slug>/` stays under 4 MB (`du -sh`)
 - [ ] report sent; commit and push only if the owner asks
 
 ## Changing or removing a trip

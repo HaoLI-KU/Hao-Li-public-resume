@@ -25,16 +25,18 @@
   Trip slugs are `yyyy-mm-place`; a new home city follows `workflow/add-home.md`.
 - No legacy files: whatever a change renames, replaces or stops using is
   deleted, with no redirects or stubs (AGENTS.md hard rule 11).
-- Each language has four pages: home (`index.html`, about 1,400 lines: CV
-  sections and the selected publications), `research/`, `publications/`
-  (about 1,500 lines) and `life/`; Chinese under `zh/`. Jump to a block
+- The website is in `site/` (the only folder published, by
+  `.github/workflows/pages.yml`); page and asset paths in the docs are relative
+  to it. Each language has four pages: home (`site/index.html`, about 1,400
+  lines: CV sections and the selected publications), `research/`,
+  `publications/` (about 1,500 lines) and `life/`; Chinese under `site/zh/`. Jump to a block
   with Grep (`id="browse"`, `<!-- ========== 06 TEACHING`) and read only
   that range instead of the whole file. A new page needs the header navigation
   on every page and an entry in `SITE_PAGES` in `tools/check_site.py`.
 - After editing page text, run `make search` (the site search index;
   `make check` fails when it is stale; `make travel` runs it too). Then run
   `make check`. To see the result:
-  - **Browser:** run `make serve` in the background and open
+  - **Browser:** run `make serve` (it serves `site/`) in the background and open
     `http://127.0.0.1:8000/` and `/zh/` (plus `research/`, `publications/`,
     `life/`).
   - **Headless Chrome:** take screenshots with

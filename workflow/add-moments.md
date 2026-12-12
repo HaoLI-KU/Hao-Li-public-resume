@@ -79,7 +79,7 @@ ids `m-<date>` and `m-<date>-2`.
 - [ ] the owner approved the texts, the photos and the rendered page
 - [ ] `make travel` run twice changes nothing; `make check` passes
 - [ ] `git status` shows no file under any `inbox/`
-- [ ] `assets/media/places/<key>/` stays under 25 MB (`du -sh`)
+- [ ] `site/assets/media/places/<key>/` stays under 25 MB (`du -sh`)
 - [ ] report sent; commit and push only if the owner asks
 
 ## Changing or removing a moment

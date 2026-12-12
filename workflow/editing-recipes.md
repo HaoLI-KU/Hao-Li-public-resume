@@ -3,7 +3,9 @@
 Copy-paste markup for the common edits. Every recipe applies to both
 languages: add the entry to the English page, then the same entry to its
 Chinese counterpart under `zh/` with Chinese wording (see
-[guideline/chinese.md](../guideline/chinese.md)).
+[guideline/chinese.md](../guideline/chinese.md)). Page and asset paths are
+relative to `site/`, the published website (the markup's `src` and `href`
+values are relative to the page, as always).
 
 ## How a page is organised
 
@@ -340,7 +342,7 @@ publications page and copy it again (`make check` compares them).
 
 ## Research card (`.project`)
 
-Media first: `tools/encode_media.sh <file> assets/media/research/<slug>-<n>`
+Media first: `tools/encode_media.sh <file> site/assets/media/research/<slug>-<n>`
 for each file (see [add-research.md](add-research.md)). Then, inside the
 theme's `.project-grid` in `research/index.html` (paths with `../`; the
 Chinese page `zh/research/index.html` with `../../`):

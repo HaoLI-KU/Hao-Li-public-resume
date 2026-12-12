@@ -7,7 +7,7 @@
 #   make tex tex-cn rebuild both PDFs from the private LaTeX repository
 #   make travel     rebuild the trip and home pages from content/ (and the search index)
 #   make search     rebuild the site search index after changing page text
-#   make deploy     commit and push (GitHub Pages publishes from main)
+#   make deploy     commit and push (a GitHub Actions workflow publishes site/)
 #
 #   Which procedure to follow for which update: workflow/README.md.
 # ---------------------------------------------------------------------------
@@ -16,16 +16,17 @@ SHELL := /bin/bash
 PYTHON ?= python3
 PORT ?= 8000
 
-SITE := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
-PRIVATE ?= $(SITE)/../LI-Hao-Resume
-BUILD := $(SITE)/.cache
-PDF_SRC ?= $(SITE)/CV_HaoLi_EN.pdf
+REPO := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+PRIVATE ?= $(REPO)/../LI-Hao-Resume
+WEB := $(REPO)/site
+BUILD := $(REPO)/.cache
+PDF_SRC ?= $(REPO)/CV_HaoLi_EN.pdf
 PDF_ALT := $(PRIVATE)/CV_EN/CV_HaoLi_EN.pdf
-PDF_DEST := assets/files/CV_HaoLi_EN.pdf
-PDF_CN_SRC ?= $(SITE)/CV_HaoLi_CN.pdf
+PDF_DEST := $(WEB)/assets/files/CV_HaoLi_EN.pdf
+PDF_CN_SRC ?= $(REPO)/CV_HaoLi_CN.pdf
 PDF_CN_ALT := $(PRIVATE)/CV_CN/CV_HaoLi_CN.pdf
-PDF_CN_DEST := assets/files/CV_HaoLi_CN.pdf
-# Print previews: home and publications pages (research and life are web-only).
+PDF_CN_DEST := $(WEB)/assets/files/CV_HaoLi_CN.pdf
+# Print previews: home and publications pages under site/ (research and life are web-only).
 PRINT_PAGES := index.html publications/index.html zh/index.html zh/publications/index.html
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 SITE_URL ?= http://localhost:$(PORT)
@@ -41,21 +42,21 @@ help:
 	@echo "  make serve      Local preview at $(SITE_URL) (Chinese page: $(SITE_URL)/zh/)"
 	@echo "  make open       Open the local site in a browser"
 	@echo "  make check      Check all pages: HTML, links, anchors, assets, parity, privacy"
-	@echo "  make pdf        Copy already-compiled EN + CN PDFs into assets/files"
+	@echo "  make pdf        Copy already-compiled EN + CN PDFs into site/assets/files"
 	@echo "  make tex        Compile the English LaTeX CV (pdfLaTeX) and sync the PDF"
 	@echo "  make tex-cn     Compile the Chinese LaTeX CV (XeLaTeX) and sync the PDF"
 	@echo "  make travel     Build trip and home pages from content/ (photos via ImageMagick), then the search index"
-	@echo "  make search     Rebuild the site search index (assets/data/search.*.json) from the pages"
-	@echo "  make globe      Rebuild the globe's land dots (assets/data/globe-land*.json)"
+	@echo "  make search     Rebuild the site search index (site/assets/data/search.*.json) from the pages"
+	@echo "  make globe      Rebuild the globe's land dots (site/assets/data/globe-land*.json)"
 	@echo "  make print      Render A4 print-to-PDF previews of the home and publications pages"
-	@echo "  make og-card    Render assets/img/og-card.png from tools/og-card.html"
+	@echo "  make og-card    Render site/assets/img/og-card.png from tools/og-card.html"
 	@echo "  make clean      Remove caches and generated files"
-	@echo "  make package    Create dist/web-cv.zip for drag-and-drop hosting"
+	@echo "  make package    Create dist/web-cv.zip of site/ for drag-and-drop hosting"
 	@echo "  make deploy     Commit and push (Pages publishes from main)"
 	@echo ""
 
 serve:
-	$(PYTHON) -m http.server $(PORT) --bind 127.0.0.1
+	$(PYTHON) -m http.server $(PORT) --bind 127.0.0.1 --directory site
 
 open:
 	@open "$(SITE_URL)" 2>/dev/null || xdg-open "$(SITE_URL)" 2>/dev/null || echo "Open $(SITE_URL)"
@@ -126,7 +127,7 @@ print:
 			--disable-crash-reporter --disable-breakpad --no-first-run \
 			--user-data-dir="$${TMPDIR:-/tmp}/cv-print-profile" \
 			--no-pdf-header-footer --virtual-time-budget=10000 \
-			--print-to-pdf="$$out" "file://$(SITE)/$$page" 2>/dev/null; \
+			--print-to-pdf="$$out" "file://$(WEB)/$$page" 2>/dev/null; \
 	done
 	@echo "✓ Print previews: CV_HaoLi_web_print*.pdf"
 
@@ -136,8 +137,8 @@ og-card:
 	@"$(CHROME)" --headless=new --disable-gpu --no-first-run --hide-scrollbars \
 		--user-data-dir="$${TMPDIR:-/tmp}/cv-og-profile" \
 		--window-size=1200,630 --virtual-time-budget=8000 \
-		--screenshot="$(SITE)/assets/img/og-card.png" "file://$(SITE)/tools/og-card.html" 2>/dev/null
-	@echo "✓ assets/img/og-card.png"
+		--screenshot="$(WEB)/assets/img/og-card.png" "file://$(REPO)/tools/og-card.html" 2>/dev/null
+	@echo "✓ site/assets/img/og-card.png"
 
 clean:
 	@find . -name '.DS_Store' -delete
@@ -147,20 +148,20 @@ clean:
 
 package: clean
 	@mkdir -p dist
-	@zip -qr dist/web-cv.zip index.html research publications life zh travel \
-		$$(ls -d places 2>/dev/null) assets .nojekyll LICENSE -x '*.DS_Store'
+	@cd site && zip -qr ../dist/web-cv.zip . -x '*.DS_Store'
+	@zip -qj dist/web-cv.zip LICENSE
 	@echo "✓ dist/web-cv.zip"
 
 deploy: check
-	@if ! git -C "$(SITE)" config user.email >/dev/null 2>&1; then \
-		git -C "$(SITE)" config user.name "$$(git -C "$(SITE)" log -1 --format=%an)"; \
-		git -C "$(SITE)" config user.email "$$(git -C "$(SITE)" log -1 --format=%ae)"; \
+	@if ! git -C "$(REPO)" config user.email >/dev/null 2>&1; then \
+		git -C "$(REPO)" config user.name "$$(git -C "$(REPO)" log -1 --format=%an)"; \
+		git -C "$(REPO)" config user.email "$$(git -C "$(REPO)" log -1 --format=%ae)"; \
 	fi
-	@git -C "$(SITE)" add .
-	@if git -C "$(SITE)" diff --cached --quiet; then \
+	@git -C "$(REPO)" add .
+	@if git -C "$(REPO)" diff --cached --quiet; then \
 		echo "Nothing to commit."; \
 	else \
-		git -C "$(SITE)" commit -m "$(MSG)"; \
+		git -C "$(REPO)" commit -m "$(MSG)"; \
 	fi
-	@git -C "$(SITE)" push
-	@echo "✓ Pushed — GitHub Pages will republish from main"
+	@git -C "$(REPO)" push
+	@echo "✓ Pushed — the GitHub Actions workflow publishes site/ to GitHub Pages"

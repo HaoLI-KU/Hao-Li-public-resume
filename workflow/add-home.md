@@ -99,7 +99,7 @@ The key is the city name in lower-case ASCII (`odense`, `kyoto`, `shanghai`).
 - [ ] the years agree with the CV; no job title on the card, the page head or the teaser
 - [ ] `make travel` run twice changes nothing; `make check` passes
 - [ ] `git status` shows no file under any `inbox/`
-- [ ] `assets/media/places/<key>/` stays under 25 MB (`du -sh`; `make check`
+- [ ] `site/assets/media/places/<key>/` stays under 25 MB (`du -sh`; `make check`
       warns above it)
 - [ ] report sent; commit and push only if the owner asks
 

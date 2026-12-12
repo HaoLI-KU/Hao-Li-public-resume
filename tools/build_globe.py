@@ -43,7 +43,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
-DATA = ROOT / "assets" / "data"
+DATA = ROOT / "site" / "assets" / "data"
 LAYERS = [
     # (source file, output, degrees between rows, dots around the equator)
     ("ne_110m_land.geojson", DATA / "globe-land.json", 1.5, 240),

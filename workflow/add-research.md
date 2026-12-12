@@ -32,7 +32,7 @@ Ask for anything missing before starting.
    [38]`). If it is not there, ask: the LaTeX workflow comes first. Awards and
    talks in the chip or meta line must also be in the LaTeX.
 2. **Encode** every file:
-   `tools/encode_media.sh content/research/inbox/<slug>/1.gif assets/media/research/<slug>-1`.
+   `tools/encode_media.sh content/research/inbox/<slug>/1.gif site/assets/media/research/<slug>-1`.
    A GIF or video becomes an H.264 `.mp4` (≤ 960 px, silent) plus a `.jpg`
    poster of the last frame; a still becomes a `.jpg` (≤ 1200 px). All outputs
    are stripped of metadata. Check the sizes: a card's first animation should be
@@ -61,6 +61,6 @@ Ask for anything missing before starting.
 - [ ] the owner approved the texts and the rendered card
 - [ ] `make check` passes (it checks `poster`, `data-video`, `muted playsinline`
       and JPEG metadata)
-- [ ] `du -sh assets/media/research` stays under 15 MB
+- [ ] `du -sh site/assets/media/research` stays under 15 MB
 - [ ] `git status` shows no file under `content/research/inbox/`
 - [ ] report sent; commit and push only if the owner asks

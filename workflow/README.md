@@ -5,6 +5,11 @@ How to change and publish the site. Every kind of update has its own
 material, the agent does the work and stops at fixed checkpoints so the owner
 can approve before anything is published.
 
+Paths to pages and assets in these workflows (`index.html`, `zh/…`,
+`assets/…`, `travel/<slug>/`) are relative to `site/`, the published website;
+`content/`, `tools/` and the other top-level folders are named as they are.
+Shell commands run from the repository root and spell out `site/`.
+
 ## Which workflow?
 
 Pick the file from what the owner says or sends:
@@ -60,12 +65,12 @@ The rules these workflows enforce are in [../guideline/](../guideline/).
 ```bash
 make serve           # preview: http://localhost:8000 and /zh/
 make check           # validate every page (links, anchors, EN/zh parity, privacy, photo metadata)
-make tex tex-cn      # rebuild both PDFs from ../LI-Hao-Resume into assets/files/
+make tex tex-cn      # rebuild both PDFs from ../LI-Hao-Resume into site/assets/files/
 make travel          # rebuild trip and home pages, web photos, the trip list and home cards from content/travel/ and content/places/, then the search index
 make search          # rebuild the site search index after changing page text (make check fails when it is stale)
 make globe           # rebuild the globe's land dots (rarely needed)
 make print           # A4 print previews of both main pages
 make og-card         # re-render the social card (rarely needed)
-make deploy MSG="…"  # check, commit, push; GitHub Pages republishes
+make deploy MSG="…"  # check, commit, push; the Pages workflow publishes site/
 tools/encode_media.sh <in> <out-base>   # GIF/MP4 → web MP4 + poster; photo → stripped JPEG
 ```

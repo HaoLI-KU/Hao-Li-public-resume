@@ -76,7 +76,7 @@ Hao-Li-public-resume/
 │   ├── js/network.js       collaboration logo cloud (floating logos, no library), home section 10
 │   ├── js/search.js        site search: header button on every page, / or Ctrl/⌘ K, results grouped by page
 │   ├── data/orgs.json      organisations for the logo cloud and entry logos: names, region, type, logo, mono, website
-│   ├── data/globe-land*.json land dots for the globe: coarse, mid, fine (make globe; Natural Earth, public domain)
+│   ├── data/globe-land*.json land dots for the globe: coarse, mid, fine, plus local and street detail around the pins (make globe; Natural Earth, public domain)
 │   ├── data/search.{en,zh}.json site search index, built from the published pages (make search)
 │   ├── media/
 │   │   ├── research/       <slug>-<n>.mp4 + .jpg posters (tools/encode_media.sh)
@@ -112,7 +112,7 @@ Hao-Li-public-resume/
 │   ├── check_site.py       validator behind `make check` (all pages, links, anchors, parity, author roles vs LaTeX, privacy, EXIF, no photo outside inbox/, search index up to date, backlog reminder)
 │   ├── build_travel.py     content/travel/ + content/places/ → trip and home pages, web photos,
 │   │                       trip list, home cards, moments; deletes leftovers of renamed trips (`make travel`)
-│   ├── build_globe.py      Natural Earth → assets/data/globe-land*.json (`make globe`)
+│   ├── build_globe.py      Natural Earth → assets/data/globe-land*.json (`make globe`; detail layers also by `make travel` when a pin changes)
 │   ├── build_search.py     published pages → assets/data/search.{en,zh}.json (`make search`, also run by `make travel`)
 │   ├── encode_media.sh     GIF/video → web MP4 + poster; photo → stripped JPEG
 │   └── og-card.html        source of assets/img/og-card.png (social card, no metrics; `make og-card`)

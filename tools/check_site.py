@@ -67,7 +67,7 @@ TRIP_BUDGET = 4
 HOME_BUDGET = 25          # per home: intro story plus its moments
 RAW_MEDIA = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".gif", ".webp", ".tif", ".tiff",
              ".dng", ".raf", ".mp4", ".mov", ".m4v"}
-LAND_BUDGET_KB = 150      # all assets/data/globe-land*.json together
+LAND_BUDGET_KB = 250      # all assets/data/globe-land*.json together (detail layers load only on deep zoom)
 SEARCH_BUDGET_KB = 300    # each assets/data/search.<lang>.json
 
 REQUIRED = MAIN_PAGES + [
@@ -80,6 +80,8 @@ REQUIRED = MAIN_PAGES + [
     "assets/data/globe-land.json",
     "assets/data/globe-land-mid.json",
     "assets/data/globe-land-fine.json",
+    "assets/data/globe-land-local.json",
+    "assets/data/globe-land-street.json",
     "assets/files/CV_HaoLi_EN.pdf",
     "assets/files/CV_HaoLi_CN.pdf",
     "assets/img/hao-li.jpg",
@@ -509,7 +511,12 @@ def main() -> int:
     # The site search index must match the pages as they are now.
     sys.path.insert(0, str(ROOT / "tools"))
     sys.dont_write_bytecode = True               # no tools/__pycache__
+    import build_globe
     import build_search
+    # The globe's detail land layers must be built for the current pins.
+    for layer in build_globe.DETAIL:
+        if not build_globe.detail_current(layer[1], build_globe.pins()):
+            errors.append(f"{layer[1].relative_to(ROOT)} does not match the trip and home pins: run make travel")
     for lang, _ in build_search.LANGS:
         path = ROOT / "assets" / "data" / f"search.{lang}.json"
         if not path.exists() or path.read_text(encoding="utf-8") != build_search.build(lang):

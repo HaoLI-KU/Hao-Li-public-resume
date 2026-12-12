@@ -103,16 +103,18 @@ tex-cn:
 	@cp "$(BUILD)/cn/CV_HaoLi_CN.pdf" "$(PDF_CN_DEST)"
 	@echo "✓ Chinese LaTeX compiled and PDF synced"
 
-# Trip pages, web photos and the trip list in both main pages (workflow/add-trip.md).
+# Trip pages, web photos and the trip list in both main pages (workflow/add-trip.md),
+# then the globe's detail land around the pins (only when a pin changed) and the search index.
 travel:
 	@$(PYTHON) tools/build_travel.py
+	@$(PYTHON) tools/build_globe.py --detail
 	@$(PYTHON) tools/build_search.py
 
 # Site search index from the published pages; make check fails when it is stale.
 search:
 	@$(PYTHON) tools/build_search.py
 
-# Land dots of the travel globe; needs network once (Natural Earth, cached in .cache/).
+# Land dots of the travel globe, all five layers; needs network once (Natural Earth, cached in .cache/).
 globe:
 	@$(PYTHON) tools/build_globe.py
 

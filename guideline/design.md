@@ -183,7 +183,7 @@ markup.
 | Site search | `#searchBtn` in the header; `dialog.search-dialog` built by `search.js` (`__bar`, `__input`, `__results`, `__group-title`, `a.search-hit` with `__title`, `__context`, `__snippet` and `<mark>`, `__hint`) | One box for every page: index `assets/data/search.<lang>.json`, fetched on first open; `/` or Ctrl/⌘ K; groups ordered by best hit; full width below 600px; hidden in print |
 | Media dialog | `dialog.media-dialog#mediaDialog` (`.media-grid`, `.media-dialog__text`, `.media-dialog__sub` for `###` chapters in a moment, `.media-dialog__meta`; `--photo` modifier) | Project media and trip photos; one per page, filled by `app.js` |
 | Piano | `.piano-intro`, `.piano-group`, `.piano-grid > figure.piano-item > a.yt[data-yt]` (`.yt--small`, `.yt__play`) | YouTube tiles, 16:9 |
-| Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom`, `.globe__tip`, `.globe__legend` (added by `globe.js`), `.globe__card` (`--list`, `--visits`, `.globe__card-list`), `ul.trip-list > li.trip-place > a.trip-list__item` (+ `ul.trip-list__visits` for repeat visits; beside the globe the list scrolls in a 24rem box, in full without JavaScript and in print), `.timeline` (added by `timeline.js`) | Globe, trip list and timeline in `#travel` on the life page |
+| Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom`, `.globe__tip`, `.globe__legend` (added by `globe.js`), `.globe__card` (`--list`, `--visits`, `.globe__card-list`), `p.lead.travel__intro` (the intro, across the full width above the globe), `ul.trip-list > li.trip-place > a.trip-list__item` (+ `ul.trip-list__visits` for repeat visits; beside the globe the list fills a narrower column exactly as tall as the globe and scrolls; stacked on narrow screens it scrolls in a 24rem box; in full without JavaScript and in print), `.timeline` (added by `timeline.js`) | Globe, trip list and timeline in `#travel` on the life page |
 | Homes | `ul.home-list > li > a.home-card` (`.home-card__cover`, `__place`, `__years`, `__tagline`, `__moments`; `data-hometown` on the hometown) | Home cards in `#homes` on the life page |
 | Trip / home page | `.trip-main`, `.trip-back`, `.trip-head` (`.trip-kicker`, `.trip-title`, `.trip-teaser`, `.trip-event` with `.trip-event__kind`: the mono kind label, the linked event name ↗ and the contribution, only with a trip.json `event`; `.trip-pending`: the muted mono "Story to follow" / "文字待补" label of a photo-only page, also on a pending moment card), `.trip-cover`, `article.story`, `.photo-grid` (`--single`), `nav.trip-related` (`.trip-related__list` chips, `.trip-related__home`) | Generated `travel/<slug>/` and `places/<key>/` pages; 760px reading column, 1000px cover |
 | Moments | `section.moments` (`.moments__head`, `.moments__title`, `.moments__count`, `.moments__chips > button.moments__chip[aria-pressed]` added by `app.js`), `ul.moment-grid > li.moment#m-<date>[data-year] > button.moment__card` (`img` or `.moment__tile`, `.moment__body`, `.moment__date`, `.moment__title`, `.moment__text`) + `template.moment__more` | Moments grid on a home page, 1000px wide; the card opens `#mediaDialog` |
@@ -198,13 +198,21 @@ library:
   size and opacity grow towards the viewer, and teal teardrop pins with a white
   (dark theme: near-black) ring and a pulsing halo. Colours are read from the
   CSS tokens and re-read when the theme toggles; do not hard-code new colours.
-- **Land:** three dot layers built by `make globe` from Natural Earth (public
+- **Size:** the globe takes the wider column (about 1.65 : 1 with the trip
+  list), up to 560px.
+- **Land:** five dot layers built by `make globe` from Natural Earth (public
   domain). `globe-land.json` (1:110m, 1.5° apart, 5,288 dots, 3 KB) loads with
   the page; `globe-land-mid.json` (1:50m, 0.5°, 14 KB) and
   `globe-land-fine.json` (1:50m, 0.2°, 46 KB) load only when the visitor zooms
-  in, and take over from 2× and 5×. Dot size follows the on-screen spacing so
+  in, and take over from 2× and 5×. Two detail layers cover only boxes around
+  the pins (every trip and home): `globe-land-local.json` (1:10m, 0.04°,
+  ±8° boxes, 53 KB) from 14× and `globe-land-street.json` (1:10m, 0.015°,
+  ±2.5° boxes, 57 KB) from 40×. A detail layer is drawn only where its boxes
+  cover the whole view; elsewhere the fine layer stays. `make travel`
+  rebuilds them when a pin is added, moved or removed (`build_globe.py
+  --detail`), and `make check` fails if they do not match the pins. Dot size follows the on-screen spacing so
   the dotted look holds at every zoom.
-- **Zoom:** 1× to 20× with the + / − buttons (bottom-right of the stage; a
+- **Zoom:** 1× to 100× (a view about 100–150 km across) with the + / − buttons (bottom-right of the stage; a
   globe button returns to the whole globe), a double-click or double-tap on
   the globe, a two-finger pinch, Ctrl/⌘ + wheel (trackpad pinch) and the
   + / − / 0 keys. A plain mouse wheel always scrolls the page. Zoomed in, the
@@ -216,12 +224,15 @@ library:
   a house, on a short stem; its card shows cover, years (or "Hometown" /
   "故乡"), teaser, "Read more →" and the trips to that city. With the first home a legend
   "● Home · ● Trip" appears under the hint. Hovering a pin with a mouse shows
-  a dark tooltip ("Paris · 3 visits", "Graz · 27–29 March 2026").
+  a photo preview (`.globe__tip`, a light card: the cover and the place name,
+  no date; repeat visits add "2 visits", homes a gold "Home" / "Hometown"),
+  above the pin or below it near the top edge; a cluster shows "3 places".
 - **Clusters:** pins closer than 28px on screen merge into a round accent badge
   with the number of places. Clicking a badge zooms in just far enough for it to
-  split; pins that stay together even at 20× (the same city, or very close
-  neighbours such as Kyoto and Osaka) open a list card instead, one row per
-  trip with thumbnail, place and dates.
+  split (towns 15–20 km apart, such as Odense, Kerteminde and Fyns Hoved,
+  split at about 60×). Pins that stay together even at 100× (the same city)
+  fan out on a small ring around their centre, each with a thin `--muted`
+  line and a dot at its true point, and open their own cards.
 - **Behaviour:** slow idle spin (≈ 4°/s, whole globe only), drag with inertia,
   arrow keys when focused, and a pause while dragging, while a card is open,
   off-screen or in a background tab. Clicking a pin opens the preview card
@@ -374,7 +385,7 @@ collaborator cards in home section 10, as plain HTML buttons without a library:
 | `assets/media/awards/` | 600 KB | 800 × 450, q80 |
 | `assets/media/travel/<slug>/` | 4 MB per trip | 1600px q82 + 640px q80 thumbnails |
 | `assets/media/places/<key>/` | 25 MB per home, intro and moments together (`make check` warns) | same sizes as trips |
-| `assets/data/globe-land*.json` | 150 KB in all | Coarse layer loads with the page; mid and fine only on zoom |
+| `assets/data/globe-land*.json` | 250 KB in all (now 172 KB) | Coarse layer loads with the page; mid and fine on zoom; local and street (detail around the pins) only on deep zoom |
 
 `make check` warns when a budget is exceeded.
 

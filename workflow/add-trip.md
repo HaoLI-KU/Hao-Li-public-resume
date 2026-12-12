@@ -87,8 +87,11 @@ the house pin ([add-home.md](add-home.md)).
    every photo that shows a person, even small.
 8. **Build:** `make travel`. It writes the web photos (1600 px and 640 px,
    metadata stripped) to `assets/media/travel/<slug>/`, both trip pages and the
-   trip list in both main pages. Never edit those outputs by hand; change the
-   folder and run `make travel` again.
+   trip list in both main pages. A new place also rebuilds the globe's detail
+   land around the pins (`assets/data/globe-land-local.json` and
+   `-street.json`; the first time on a machine it downloads Natural Earth into
+   `.cache/`). Never edit those outputs by hand; change the folder and run
+   `make travel` again.
 9. **Check:** `make check` (also fails on leftover EXIF/GPS and on tracked
    inbox files), then `make serve` and look at `/travel/<slug>/`,
    `/zh/travel/<slug>/`, the globe (pin, preview or visits card, list item)

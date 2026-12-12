@@ -120,7 +120,7 @@ Pages → *Deploy from a branch*). Every push to `main` republishes it. The empt
 - **CV content** (text, portrait, social card, PDFs, research media, travel
   stories and photos, piano thumbnails): © Hao Li, all rights reserved.
 - **Globe land data** (`assets/data/globe-land*.json`): derived from
-  [Natural Earth](https://www.naturalearthdata.com/) 1:110m and 1:50m land, public
+  [Natural Earth](https://www.naturalearthdata.com/) 1:110m, 1:50m and 1:10m land, public
   domain. Made with Natural Earth.
 - **Third-party images** (logos, journal covers, collaborator portraits, award
   news photos): owned by their respective holders; see `content/images/sources.md`

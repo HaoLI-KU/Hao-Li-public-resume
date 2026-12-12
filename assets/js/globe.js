@@ -11,10 +11,12 @@
    ({key}) on document; 'travel:focus' ({key}) turns the globe to that pin
    (used by the timeline, assets/js/timeline.js).
    Land dots (tools/build_globe.py): assets/data/globe-land.json is loaded at
-   once; globe-land-mid.json and globe-land-fine.json only when zoomed in.
+   once; globe-land-mid.json and globe-land-fine.json only when zoomed in;
+   globe-land-local.json and globe-land-street.json (detail around the pins
+   only) when zoomed in further, and drawn only where they cover the view.
    Pins closer than CLUSTER_PX on screen merge into a numbered cluster;
-   clicking it zooms in until they separate, or lists the trips if they
-   never do (same city, or neighbours even at full zoom).
+   clicking it zooms in until they separate. Pins still together at full
+   zoom (the same city) fan out on a small ring, with lines to their points.
    ========================================================================== */
 (function () {
   'use strict';
@@ -39,7 +41,7 @@
         visits: function (n) { return n + ' visits'; } };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RAD = Math.PI / 180;
-  var MAX_ZOOM = 20;
+  var MAX_ZOOM = 100;                       // about 100–150 km across: nearby towns split
   var CLUSTER_PX = 28;                      // pins nearer than this on screen merge
 
   /* ------------------------------------------------------------- state */
@@ -53,13 +55,16 @@
   var clusters = [];
   var frame = 0, lastTime = 0;
 
-  /* Land layers, coarse to fine: 1.5°, 0.5° and 0.2° between dots. Each takes
-     over before the previous one's dots spread too far apart, and is fetched
-     a little before it is needed. */
+  /* Land layers, coarse to fine: 1.5°, 0.5°, 0.2° (whole Earth), then 0.04°
+     and 0.015° (boxes around the pins only). Each takes over before the
+     previous one's dots spread too far apart, and is fetched a little before
+     it is needed; a detail layer is used only where its boxes cover the view. */
   var tiers = [
     { file: 'globe-land.json', from: 1, preload: 0 },
     { file: 'globe-land-mid.json', from: 2, preload: 1.4 },
-    { file: 'globe-land-fine.json', from: 5, preload: 3.5 }
+    { file: 'globe-land-fine.json', from: 5, preload: 3.5 },
+    { file: 'globe-land-local.json', from: 14, preload: 9 },
+    { file: 'globe-land-street.json', from: 40, preload: 26 }
   ];
 
   function all(selector, scope) { return Array.prototype.slice.call((scope || travel).querySelectorAll(selector)); }
@@ -260,10 +265,20 @@
       }
       clusters.push({ ax: pin.x, ay: pin.y, members: [pin] });
     });
-    clusters.forEach(function (c, i) {
+    var full = view.zoom >= MAX_ZOOM - 0.01, drawn = [];
+    clusters.forEach(function (c) {
       var sx = 0, sy = 0, sz = 0;
       c.members.forEach(function (p) { sx += p.x; sy += p.y; sz += p.z; });
       c.x = sx / c.members.length; c.y = sy / c.members.length; c.z = sz / c.members.length;
+      if (full && c.members.length > 1) {
+        fanOut(c);
+        c.members.forEach(function (p) { drawn.push({ x: p.x, y: p.y, z: p.z, members: [p] }); });
+      } else {
+        drawn.push(c);
+      }
+    });
+    clusters = drawn;
+    clusters.forEach(function (c, i) {
       c.index = i;
       if (c.members.length === 1) drawPin(c.members[0], t); else drawCluster(c, t);
     });
@@ -275,8 +290,29 @@
 
   function pickTier() {
     var best = tiers[0];
-    tiers.forEach(function (tier) { if (tier.data && view.zoom >= tier.from) best = tier; });
+    tiers.forEach(function (tier) {
+      if (tier.data && view.zoom >= tier.from && covers(tier.data.boxes)) best = tier;
+    });
     return best.data;
+  }
+
+  /* Does a detail layer cover the view? Tests the centre, corners and edge
+     midpoints of the visible square; layers without boxes cover everything. */
+  function covers(boxes) {
+    if (!boxes) return true;
+    var hw = Math.min(1, (size / 2) / (baseRadius() * view.zoom)) / RAD;
+    var dl = hw / Math.cos(Math.min(89, Math.abs(view.lat) + hw) * RAD);
+    for (var i = -1; i <= 1; i++) {
+      for (var j = -1; j <= 1; j++) {
+        if (!inBoxes(boxes, view.lat + i * hw, view.lon + j * dl)) return false;
+      }
+    }
+    return true;
+  }
+  function inBoxes(boxes, lat, lon) {
+    return boxes.some(function (b) {
+      return lat >= b[0] && lat <= b[1] && Math.abs(wrap(lon - (b[2] + b[3]) / 2)) <= (b[3] - b[2]) / 2;
+    });
   }
 
   /* Land dots, nearer dots larger and stronger; four depth buckets keep it fast.
@@ -286,6 +322,8 @@
     if (!layer) return;
     var half = Math.min(1, (size * 0.7072) / r);
     var cap = (half >= 1 ? 90 : Math.asin(half) / RAD) + layer.step;
+    /* Zoomed in, runs of dots far east or west of the view are skipped too. */
+    var lonCap = cap < 45 ? cap / Math.cos(Math.min(89, Math.abs(view.lat) + cap) * RAD) : 360;
     var spacing = layer.step * RAD * r;
     var dot = clamp(spacing * 0.21, 0.9, 3.2);
     var buckets = [[], [], [], []];
@@ -293,6 +331,7 @@
     for (var row = 0; row < layer.rows.length; row++) {
       var info = layer.rows[row];
       if (Math.abs(info.lat - view.lat) > cap) continue;
+      if (lonCap < 180 && Math.abs(wrap(info.mid - view.lon)) > info.half + lonCap) continue;
       for (var i = info.start; i < info.end; i += 3) {
         project(xyz[i], xyz[i + 1], xyz[i + 2], tmp);
         if (tmp.z <= 0.02) continue;
@@ -408,6 +447,25 @@
     ctx.fillStyle = colors.gold;
     ctx.fillRect(x - h * 0.2, cy + h * 0.35, h * 0.4, h * 0.6);
     if (pin.visits.length > 1) countBubble(x + r * 0.95, cy - r * 0.75, pin.visits.length);
+    ctx.globalAlpha = 1;
+  }
+
+  /* Pins that still overlap at full zoom: spread them on a small ring around
+     their centre, each with a thin line and a dot at its true point. The
+     pins' screen positions move to the ring, so clicks and cards follow. */
+  function fanOut(c) {
+    var n = c.members.length, ring = 22 + 6 * n;
+    ctx.globalAlpha = clamp((c.z - 0.05) / 0.25, 0, 1);
+    ctx.strokeStyle = colorAlpha(colors.muted, 0.7);
+    ctx.fillStyle = colors.accent;
+    ctx.lineWidth = 1;
+    c.members.forEach(function (p, i) {
+      var a = -Math.PI / 2 + Math.PI / n + (2 * Math.PI * i) / n;
+      var x = c.x + ring * Math.cos(a), y = c.y + ring * Math.sin(a);
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(x, y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2); ctx.fill();
+      p.x = x; p.y = y;
+    });
     ctx.globalAlpha = 1;
   }
 
@@ -643,21 +701,6 @@
     return body;
   }
 
-  /* Places that stay together even at full zoom: one row per place. */
-  function openListCard(members) {
-    newCard(TEXT.places(members.length));
-    card.classList.add('globe__card--list');
-    openTarget = { members: members };
-    var body = cardBody(TEXT.places(members.length));
-    var list = rowList(members.map(function (pin) {
-      return { href: pin.href, cover: pin.cover, title: pin.place,
-               sub: pin.home ? homeLabel(pin) : pin.when };
-    }));
-    body.appendChild(list);
-    card.insertBefore(body, card.lastChild);
-    show(list.querySelector('a'));
-  }
-
   /* A place visited several times: one row per visit, newest first. */
   function openVisitsCard(pin) {
     newCard(pin.place);
@@ -705,23 +748,54 @@
     show(link);
   }
 
-  /* Hover tooltip: "Paris · 3 visits", "Graz · 27–29 March 2026", "4 places". */
+  /* Hover preview: the cover photo and the place name ("2 visits" for a repeat
+     visit, "Home" / "Hometown" for a home); a cluster shows "4 places". It sits
+     above the pin, or below it when there is no room above. */
   var tip = document.createElement('div');
   tip.className = 'globe__tip';
   tip.setAttribute('aria-hidden', 'true');
   tip.hidden = true;
   stage.appendChild(tip);
-  var tipFor = null;
+  var tipFor = null, tipKey = null;
   function hideTip() { tip.hidden = true; tipFor = null; }
+  function fillTip(c) {
+    var pin = c.members[0], key = c.members.length > 1 ? 'n' + c.members.length : pin.key;
+    if (key === tipKey) return;
+    tipKey = key;
+    tip.textContent = '';
+    var cluster = c.members.length > 1;
+    tip.classList.toggle('globe__tip--text', cluster || !pin.cover);
+    if (!cluster && pin.cover) {
+      var img = document.createElement('img');
+      img.src = pin.cover; img.alt = ''; img.width = 168; img.height = 105; img.decoding = 'async';
+      tip.appendChild(img);
+    }
+    var line = document.createElement('span');
+    line.className = 'globe__tip-place';
+    line.textContent = cluster ? TEXT.places(c.members.length) : pin.place;
+    tip.appendChild(line);
+    var sub = cluster ? '' : pin.home ? (pin.home.hometown ? TEXT.hometown : TEXT.home)
+      : pin.count > 1 ? TEXT.visits(pin.count) : '';
+    if (sub) {
+      var small = document.createElement('span');
+      small.className = 'globe__tip-sub' + (pin.home ? ' globe__tip-sub--home' : '');
+      small.textContent = sub;
+      line.appendChild(small);
+    }
+  }
   function showTip(c) {
     if (card || drag || pinch) { hideTip(); return; }
-    var pin = c.members[0];
-    tip.textContent = c.members.length > 1 ? TEXT.places(c.members.length)
-      : pin.place + ' · ' + (pin.home ? homeLabel(pin) : pin.count > 1 ? TEXT.visits(pin.count) : pin.when);
+    var pin = c.members[0], cluster = c.members.length > 1;
+    fillTip(c);
     tip.hidden = false;
     var rect = canvas.getBoundingClientRect(), k = rect.width / size;
-    tip.style.left = (c.members.length > 1 ? c.x : pin.x) * k + 'px';
-    tip.style.top = ((c.members.length > 1 ? c.y - 14 : pin.y - 30)) * k + 'px';
+    var x = (cluster ? c.x : pin.x) * k;
+    var top = (cluster ? c.y - 14 : pin.y - 30) * k;
+    var below = top - tip.offsetHeight - 8 < 0;
+    tip.classList.toggle('is-below', below);
+    var half = tip.offsetWidth / 2;
+    tip.style.left = clamp(x, half, rect.width - half) + 'px';
+    tip.style.top = (below ? (cluster ? c.y + 14 : pin.y + 6) * k : top) + 'px';
     if (tipFor !== pin) {
       tipFor = pin;
       document.dispatchEvent(new CustomEvent('travel:hover', { detail: { key: pin.key } }));
@@ -754,8 +828,8 @@
   }
 
   /* Clicking a cluster zooms in just far enough for it to split (its widest
-     pair drifts apart); click again to split further. Pins that stay
-     together even at full zoom are listed instead. */
+     pair drifts apart); click again to split further. Pins that would need
+     more than full zoom are taken to full zoom, where they fan out. */
   function openCluster(c) {
     var members = c.members;
     var maxSep = 0, sx = 0, sy = 0, sz = 0;
@@ -768,11 +842,10 @@
       }
     }
     var need = (CLUSTER_PX * 1.25) / (baseRadius() * Math.max(maxSep, 1e-9));
-    if (need > MAX_ZOOM || view.zoom >= MAX_ZOOM - 0.01) { openListCard(members); return; }
     closeCard();
     var lat = Math.atan2(sy, Math.hypot(sx, sz)) / RAD;
     var lon = Math.atan2(sx, sz) / RAD;
-    flyTo(lat, lon, Math.max(need, view.zoom * 1.5), 1000);
+    flyTo(lat, lon, Math.min(MAX_ZOOM, Math.max(need, view.zoom * 1.5)), 1000);
   }
 
   function hitTest(x, y) {
@@ -973,21 +1046,25 @@
   function parseLayer(data) {
     var rows = data.rows || [], total = 0, r, i;
     for (r = 0; r < rows.length; r++) for (i = 1; i < rows[r].length; i += 2) total += rows[r][i];
-    var xyz = new Float32Array(total * 3), info = [], o = 0;
+    /* One entry per run of land dots, with its latitude and the middle and
+       half-width of its longitudes, so drawLand can skip it cheaply. */
+    var xyz = new Float32Array(total * 3), info = [], o = 0, row0 = data.row0 || 0;
     for (r = 0; r < rows.length; r++) {
-      var lat = -90 + data.step * (r + 0.5);
+      var lat = -90 + data.step * (row0 + r + 0.5);
       var n = Math.max(1, Math.round(data.eq * Math.cos(lat * RAD)));
       var cl = Math.cos(lat * RAD), sl = Math.sin(lat * RAD);
-      var start = o, runs = rows[r];
+      var runs = rows[r];
       for (i = 0; i < runs.length; i += 2) {
+        var start = o;
         for (var c = runs[i]; c < runs[i] + runs[i + 1]; c++) {
           var lon = (-180 + 360 * (c + 0.5) / n) * RAD;
           xyz[o++] = cl * Math.sin(lon); xyz[o++] = sl; xyz[o++] = cl * Math.cos(lon);
         }
+        var lon0 = -180 + 360 * (runs[i] + 0.5) / n, lon1 = -180 + 360 * (runs[i] + runs[i + 1] - 0.5) / n;
+        info.push({ lat: lat, start: start, end: o, mid: (lon0 + lon1) / 2, half: (lon1 - lon0) / 2 + 360 / n });
       }
-      if (o > start) info.push({ lat: lat, start: start, end: o });
     }
-    return { step: data.step, rows: info, xyz: xyz };
+    return { step: data.step, rows: info, xyz: xyz, boxes: data.boxes || null };
   }
 
   /* Fetch the layers the current (or upcoming) zoom needs, once each. */

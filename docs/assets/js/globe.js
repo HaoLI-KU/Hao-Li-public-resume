@@ -69,8 +69,9 @@
 
   function all(selector, scope) { return Array.prototype.slice.call((scope || travel).querySelectorAll(selector)); }
   function text(el, selector) { var n = el.querySelector(selector); return n ? n.textContent : ''; }
-  /* "Home · 2023 – now"; the hometown is just "Hometown". */
-  function homeLabel(pin) { return pin.home.hometown ? TEXT.hometown : TEXT.home + ' · ' + pin.home.years; }
+  /* "Home · 2023 – now"; a hometown shows its own label ("Hometown", "My wife's hometown"),
+     which the card carries in data-years. */
+  function homeLabel(pin) { return pin.home.hometown ? (pin.home.years || TEXT.hometown) : TEXT.home + ' · ' + pin.home.years; }
   function makePin(el, key) {
     var lat = parseFloat(el.getAttribute('data-lat'));
     var lon = parseFloat(el.getAttribute('data-lon'));
@@ -774,7 +775,7 @@
     line.className = 'globe__tip-place';
     line.textContent = cluster ? TEXT.places(c.members.length) : pin.place;
     tip.appendChild(line);
-    var sub = cluster ? '' : pin.home ? (pin.home.hometown ? TEXT.hometown : TEXT.home)
+    var sub = cluster ? '' : pin.home ? (pin.home.hometown ? (pin.home.years || TEXT.hometown) : TEXT.home)
       : pin.count > 1 ? TEXT.visits(pin.count) : '';
     if (sub) {
       var small = document.createElement('span');

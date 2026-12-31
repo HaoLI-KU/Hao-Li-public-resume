@@ -14,8 +14,9 @@ story.zh.md (cities the owner has lived in), and optionally moments.en.md and
 moments.zh.md: dated entries ('## yyyy-mm-dd · Title', text, photo lines),
 shown newest first as a grid of cards on the home page. They get a page, a
 card in section 02 Homes of the life page, a house pin and a band on the
-timeline. "hometown": true in place.json marks the hometown: no years, no
-band, "Hometown" instead. Trips whose place is a home key are attached to
+timeline. "hometown": true in place.json marks the owner's hometown, and
+"hometown": "wife" the owner's wife's hometown: no years, no band, "Hometown" or
+"My wife's hometown" instead. Trips whose place is a home key are attached to
 that home.
 
 For both, this script:
@@ -97,6 +98,8 @@ UI = {
         "about_home": "More about {place}, where I lived",
         "about_hometown": "More about {place}, my hometown",
         "visits": "{n} visits", "now": "now", "hometown": "Hometown",
+        "hometown_wife": "My wife's hometown",
+        "about_hometown_wife": "More about {place}, my wife's hometown",
         "back_homes": "Places I’ve called home", "moments": "Moments",
         "n_moments": lambda n: f"{n} moment" if n == 1 else f"{n} moments",
         "show_moment": "Show moment",
@@ -124,6 +127,8 @@ UI = {
         "about_home": "关于我生活过的{place}",
         "about_hometown": "关于我的故乡{place}",
         "visits": "去过 {n} 次", "now": "至今", "hometown": "故乡",
+        "hometown_wife": "妻子的故乡",
+        "about_hometown_wife": "关于妻子的故乡{place}",
         "back_homes": "生活过的地方", "moments": "生活点滴",
         "n_moments": lambda n: f"{n} 个瞬间",
         "show_moment": "查看",
@@ -176,10 +181,19 @@ def month(day: dt.date, lang: str) -> str:
     return f"{MONTHS[day.month - 1]} {day.year}" if lang == "en" else f"{day.year} 年 {day.month} 月"
 
 
+HOMETOWN_KINDS = {True: "hometown", "wife": "hometown_wife"}
+
+
+def hometown_key(home: dict) -> str | None:
+    """The UI key of a hometown's label ('hometown', 'hometown_wife'), or None for a city lived in."""
+    return HOMETOWN_KINDS.get(home.get("hometown")) if home.get("hometown") else None
+
+
 def years(home: dict, lang: str) -> str:
-    """'2023 – now' / '2023 – 至今'; '2016 – 2019'; a hometown: 'Hometown' / '故乡'."""
+    """'2023 – now' / '2023 – 至今'; '2016 – 2019'; a hometown: 'Hometown' / '故乡',
+    the wife's hometown: 'My wife's hometown' / '妻子的故乡'."""
     if home.get("hometown"):
-        return UI[lang]["hometown"]
+        return UI[lang][hometown_key(home)]
     start = home["from"][:4]
     end = (home.get("to") or "")[:4] or UI[lang]["now"]
     return start if start == end else f"{start} – {end}"
@@ -821,6 +835,8 @@ def load_homes() -> list[tuple[dict, dict, dict, dict]]:
         missing = [k for k in required if not home.get(k) and home.get(k) != 0]
         if missing:
             die(f"places/{folder.name}/place.json is missing: {', '.join(missing)}")
+        if home.get("hometown") and home["hometown"] not in HOMETOWN_KINDS:
+            die(f"places/{folder.name}/place.json: hometown must be true (mine) or \"wife\" (my wife's)")
         if "role_en" in home or "role_zh" in home:
             die(f"places/{folder.name}/place.json: role_en / role_zh are gone; the life page shows no jobs. "
                 f"Use tagline_en / tagline_zh, a short nickname of the city")
@@ -834,8 +850,10 @@ def load_homes() -> list[tuple[dict, dict, dict, dict]]:
         print(f"-- home {home['key']}")
         photos = make_photos("places", home["key"], names + [n for n in moment_names if n not in names], folder)
         homes.append((home, photos, stories, moments))
-    # Current home first, then by the year moving in; a hometown (no years) last.
-    homes.sort(key=lambda h: (not h[0].get("hometown"), h[0].get("from") or ""), reverse=True)
+    # Current home first, then by the year moving in; then my hometown, then my wife's.
+    rank = {None: 0, "hometown": 1, "hometown_wife": 2}
+    homes.sort(key=lambda h: h[0].get("from") or "", reverse=True)
+    homes.sort(key=lambda h: rank[hometown_key(h[0])])
     return homes
 
 
@@ -983,7 +1001,7 @@ def main() -> None:
             ui = UI[lang]
             sep = " · "
             links = [(f'../{t["slug"]}/', when(s, e, lang)) for t, _, s, e in siblings]
-            about = ui["about_hometown" if home and home[0].get("hometown") else "about_home"]
+            about = ui[f"about_{hometown_key(home[0])}" if home and home[0].get("hometown") else "about_home"]
             home_link = ((f'../../places/{home[0]["key"]}/',
                           about.format(place=home[0][f"place_{lang}"])) if home else None)
             related = related_block(ui["other_visits"].format(place=trip[f"place_{lang}"]), links, home_link)
@@ -1001,7 +1019,7 @@ def main() -> None:
             sep = " · "
             links = [(f'../../travel/{t["slug"]}/', when(s, e, lang)) for t, _, s, e in visits]
             related = related_block(ui["visits_to"].format(place=home[f"place_{lang}"]), links, None)
-            kicker = (f'{ui["hometown"]}{sep}{home[f"country_{lang}"]}' if home.get("hometown") else
+            kicker = (f'{ui[hometown_key(home)]}{sep}{home[f"country_{lang}"]}' if home.get("hometown") else
                       f'{ui["home_kicker"]}{sep}{home[f"country_{lang}"]}{sep}{years(home, lang)}')
             path = SITE / ("" if lang == "en" else "zh") / "places" / home["key"] / "index.html"
             write_if_changed(path, page(

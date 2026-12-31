@@ -540,7 +540,9 @@ git-ignored `inbox/` as a trip:
 `key` equals the folder name (lower case, hyphens). `from` and `to` are `yyyy`
 or `yyyy-mm`; an empty `to` means "now". For the hometown, replace `from` and
 `to` with `"hometown": true`: its card and globe label read "Hometown" /
-"故乡", it has no timeline band, and it is listed last. `tagline_*` is a short
+"故乡", it has no timeline band, and it is listed after the cities lived in.
+The owner's wife's hometown uses `"hometown": "wife"` instead: "My wife's
+hometown" / "妻子的故乡", no band, listed last. `tagline_*` is a short
 nickname of the city shown on the card, never a job title (the build rejects
 the old `role_*` keys); the years must agree with the CV. Coordinates are the **city centre**,
 never an address. Output: `places/<key>/`, `zh/places/<key>/`, a card in the

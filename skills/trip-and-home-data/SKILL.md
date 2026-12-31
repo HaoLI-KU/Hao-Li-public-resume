@@ -66,7 +66,8 @@ The file is `content/places/<key>/place.json`.
 1. **Key:** the city name in lower-case ASCII (`odense`), the folder name.
 2. **Years:** `from` / `to` as `yyyy` or `yyyy-mm`; they must agree with the CV
    (positions, education). An empty `to` means "now". The hometown has
-   `"hometown": true` and no years.
+   `"hometown": true` and no years; the owner's wife's hometown has
+   `"hometown": "wife"` and no years.
 3. **Tagline:** a short, well-known nickname of the city, never a job title
    ([content.md, Homes](../../guideline/content.md#homes-life-page-02)).
    If the owner has none, propose two or three.

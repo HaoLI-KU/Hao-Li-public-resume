@@ -1,7 +1,8 @@
 # Adding a home
 
 A home is a city the owner has lived in for a long time: Odense and Kyoto,
-plus Shanghai as the **hometown**. Each home gets:
+plus Shanghai as the **hometown** and Yichang as **my wife's hometown**
+(owner decision, 2026-12-31). Each home gets:
 
 - a **hub page** in each language, `places/<key>/` and `zh/places/<key>/`:
   a short intro about life in the city over the whole period, then a grid
@@ -32,7 +33,10 @@ Ask for anything missing before starting.
 
 - [ ] **City and country**, and the **years**: moved in (`yyyy` or
       `yyyy-mm`), moved out (empty = still living there). For the
-      **hometown**, no years: it is marked `"hometown": true`.
+      **hometown**, no years: it is marked `"hometown": true`; for the
+      owner's wife's hometown, `"hometown": "wife"` (label "My wife's
+      hometown" / "妻子的故乡"; the wife and her family are never named, and
+      nothing locates the family home).
 - [ ] **A tagline**: a short, well-known nickname of the city, never a job
       title (the life page is about life beyond work; owner decision
       2026-12-06). Odense is "The fairy-tale city" / "童话之城", Kyoto "The

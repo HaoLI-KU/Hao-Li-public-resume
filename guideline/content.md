@@ -304,7 +304,8 @@ authoritative page, for trips, home intros and moments alike.
 
 ### Homes (life page, 02)
 
-- One card per home, current home first, the hometown (Shanghai) last. Each
+- One card per home, current home first, then the hometown (Shanghai), then
+  the owner's wife's hometown (Yichang) last. Each
   links to the home's hub page: the intro story, the moments grid, then the
   trips to that city ("Visits to …" / "去…的旅行").
 - A home's years must agree with the CV. The card shows a tagline, a short
@@ -313,7 +314,9 @@ authoritative page, for trips, home intros and moments alike.
   2026-12-06), and the roles are on the home, research and publications pages.
 - The intro is about life in the city over the whole period. Dated
   episodes, the first arrival included, are moments.
-  The hometown has no years; it reads "Hometown" / "故乡".
+  The hometown has no years; it reads "Hometown" / "故乡". The wife's
+  hometown reads "My wife's hometown" / "妻子的故乡"; the wife and her family
+  are never named there either.
 - Moments are small dated notes from the owner's own drafts, polished and
   translated, never researched or embellished. Their dates fall within the
   home's years. They appear only on the hub page (not on the globe or the

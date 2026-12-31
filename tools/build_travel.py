@@ -795,7 +795,7 @@ def homes_block(homes, lang) -> str:
     ui = UI[lang]
     cards = []
     for home, photos, moments in homes:
-        cover = photos[home["cover"]]
+        cover = photos[home.get("card") or home["cover"]]      # "card": the card's photo, if not the cover
         place = f'{home[f"place_{lang}"]}{ui["sep"]}{home[f"country_{lang}"]}'
         count = (f'<span class="home-card__moments">{ui["n_moments"](len(moments))}</span>'
                  if moments else "")
@@ -846,6 +846,8 @@ def load_homes() -> list[tuple[dict, dict, dict, dict]]:
             if home.get(field) and not YEAR_MONTH.match(home[field]):
                 die(f"places/{folder.name}/place.json: {field} must be yyyy or yyyy-mm")
         stories, names = load_stories(folder, home["cover"])
+        if home.get("card") and home["card"] not in names:
+            names.append(home["card"])
         moments, moment_names = load_moments(folder, home)
         print(f"-- home {home['key']}")
         photos = make_photos("places", home["key"], names + [n for n in moment_names if n not in names], folder)

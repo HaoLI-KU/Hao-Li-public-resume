@@ -72,7 +72,9 @@ The file is `content/places/<key>/place.json`.
    ([content.md, Homes](../../guideline/content.md#homes-life-page-02)).
    If the owner has none, propose two or three.
 4. **Coordinates:** the city centre, 4 decimals, never an address.
-5. **Cover, alt and teasers,** as for a trip.
+5. **Cover, alt and teasers,** as for a trip. The cover is the photo at the top
+   of the home's page; an optional `card` names a different photo for the
+   life-page card and the globe preview.
 6. **Attach trips** the owner names: set `"place": "<key>"` in their
    `trip.json`.
 

@@ -537,7 +537,10 @@ git-ignored `inbox/` as a trip:
 }
 ```
 
-`key` equals the folder name (lower case, hyphens). `from` and `to` are `yyyy`
+`key` equals the folder name (lower case, hyphens). `cover` is the photo at
+the top of the home's page; an optional `"card": "<photo>.jpg"` shows a
+different photo on the life-page card and in the globe preview (default: the
+cover). `from` and `to` are `yyyy`
 or `yyyy-mm`; an empty `to` means "now". For the hometown, replace `from` and
 `to` with `"hometown": true`: its card and globe label read "Hometown" /
 "故乡", it has no timeline band, and it is listed after the cities lived in.

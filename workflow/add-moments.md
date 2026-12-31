@@ -34,8 +34,10 @@ Ask for anything missing before starting.
       A long moment (the arrival, say) may have chapters, written `###`.
 - [ ] **Photos** in one dated folder per moment,
       `content/places/<key>/inbox/photos/<yyyy-mm-keywords>/` (for example
-      `2026-08-office-decoration/`), zero, one or several per moment
+      `2026-08-office-decoration/`), zero, one or several per moment, and
+      any short videos (at most 60 s; they become click-to-play clips)
       ([folder convention](editing-recipes.md#inbox-photo-folders)).
+- [ ] Optional: which photo each card shows, if not the first.
 - [ ] **People**: a photo of other people that the owner chooses counts as
       approval of that photo. Colleagues may be named when the owner says so;
       friends, neighbours and children are never named; a companion is
@@ -57,7 +59,8 @@ Each step names the skill that does it; follow that skill's steps.
    rule: a photo the owner chose counts as approval of that photo. Nothing that
    locates where the owner lives, no view from the home's windows; blur a
    companion's handwritten name or signature. The first photo of a moment is
-   its card thumbnail. The entry itself follows
+   its card thumbnail unless a cover line names another
+   ([format](editing-recipes.md#home-moments)). The entry itself follows
    [trip-and-home-data](../skills/trip-and-home-data/SKILL.md#steps-a-moment).
 4. ⏸ **Checkpoint 1: texts and photos.** Show both texts, the chosen photos
    with captions, and a table of any links.

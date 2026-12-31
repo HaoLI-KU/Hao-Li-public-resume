@@ -50,7 +50,12 @@ in both languages. The pages themselves are written later by
      data; anything that locates where the owner lives or lived (the home, its
      door, street sign, house number, a view from its windows).
    - Crop a copy or blur name badges, screens and documents; blur a
-     companion's handwritten name or signature.
+     companion's handwritten name or signature. Read every legible word on a
+     label, receipt, form or screen in a chosen photo: a companion's or a
+     child's name there is blurred too (the perfume sheet and bottle, 2026-12).
+   - A video is screened like a photo: look at frames from its start, middle
+     and end (`ffmpeg -ss <t> -i clip.mov -frames:v 1 frame.jpg` into the
+     scratchpad); it is published as a clip (at most 60 s) through a photo line.
    - People, as the calling workflow says:
      - **add-trip:** other identifiable people only in photos the owner
        approved (default: no). A good photo with a person at the edge is

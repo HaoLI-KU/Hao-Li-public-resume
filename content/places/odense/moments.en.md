@@ -1,3 +1,29 @@
+## 2026-12-31 · A little theatre on the shelves
+
+Cover: white-eye-owl.jpg
+
+I brought a few small things back from Shanghai and used them to set up some little scenes at home in Odense, each one a tiny play of its own.
+
+On the bookshelf stands a model triceratops skeleton, and beneath it a pair of ceramic figures from Amsterdam, a present from a friend of ours who worked in the Netherlands for many years. An ancient dinosaur with ceramic figures feels rather avant-garde. To the left stands *Bobby Fischer Teaches Chess*, its cover showing the chess master deep in thought, as if he were studying the dinosaur and the figures. That conversation between them is what I had in mind when I arranged it.
+
+![A triceratops skeleton, Amsterdam ceramic figures and Bobby Fischer Teaches Chess on the bookshelf](triceratops-shelf.jpg)
+
+### Birds that talk
+
+The carved birds come from a woodcraft shop in China. They do not try to be lifelike: the knife's facets are left on them, and then they are painted. On a shelf, beside a row of wine bottles and some dried flowers, a yellow-green white-eye and an owl face each other as if in the middle of a chat.
+
+![A carved white-eye and owl beside wine bottles and dried flowers](white-eye-owl.jpg)
+
+Another scene has two birds and a little wooden dog. The dog was a keepsake from my friend and former colleague in Denmark, Dr Yupeng Sun, when he left Denmark; the two birds, a black-throated bushtit and a superb fairywren, I chose in the same woodcraft shop on this trip, and they too seem to be talking. Below them sit two topology-optimised structures I 3D-printed, one in metal and one in resin. The scene is right above my desk, a small daily pleasure whenever I look up.
+
+![A black-throated bushtit, a superb fairywren, a wooden dog and two 3D-printed topology-optimised structures](bushtit-fairywren-dog.jpg)
+
+### The five coffee heroes
+
+And then there is the coffee corner: a pour-over kettle, a dripper, a drip coffee maker, a grinder and a moka pot. I only started drinking coffee after moving to Denmark, and now I want to explore coffee culture and the craft of making it more deeply, so the "five heroes of coffee" have gathered in their hall. Trying different ways of brewing, I am slowly learning how beans from different origins, and different methods, taste. Coffee deserves a moment of its own, so more on that later.
+
+![Moka pot, grinder, pour-over kettle, dripper and drip coffee maker](coffee-corner.jpg)
+
 ## 2026-02 · Snow
 
 ![Snow on the SDU campus at night](snow-campus-night.jpg)

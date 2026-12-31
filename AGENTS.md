@@ -129,7 +129,7 @@ Hao-Li-public-resume/
 │   ├── update-images.md    logos, journal covers, award photos, portraits: source → approve → publish
 │   └── editing-recipes.md  copy-paste markup for every component, trip.json / place.json schemas, moments, story Markdown
 ├── tools/
-│   ├── check_site.py       validator behind `make check` (all pages, links, anchors, parity, author roles vs LaTeX, privacy, EXIF, no photo outside inbox/, search index up to date, globe detail land matches the pins, no website file outside docs/, doc links and skill coverage, backlog reminder)
+│   ├── check_site.py       validator behind `make check` (all pages, links, anchors, parity, author roles vs LaTeX, privacy, EXIF and clip metadata, no photo outside inbox/, search index up to date, globe detail land matches the pins, no website file outside docs/, doc links and skill coverage, backlog reminder)
 │   ├── build_travel.py     content/travel/ + content/places/ → trip and home pages, web photos,
 │   │                       trip list, home cards, moments; deletes leftovers of renamed trips (`make travel`)
 │   ├── build_globe.py      Natural Earth → assets/data/globe-land*.json (`make globe`; detail layers also by `make travel` when a pin changes)

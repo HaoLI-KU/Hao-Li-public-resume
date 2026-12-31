@@ -25,6 +25,10 @@ two texts the build reads.
 
 1. **Save the owner's words unchanged** in the draft file (append for
    moments). Words sent in chat are copied there verbatim before any editing.
+   Dictated drafts contain homophone slips (生源 for 申园, 4行 for 四行, a
+   word that makes no sense in context) and sometimes a spliced paragraph.
+   Restore the order silently, but list every guessed word or name for the
+   owner at the checkpoint; never fix a proper name without saying so.
 2. **Facts against the CV.** A home's years, a work trip's event and any
    contribution must agree with `../LI-Hao-Resume/CV_EN/CV_HaoLi_EN.tex`. Use
    the CV's wording; report a mismatch instead of guessing. A contribution not
@@ -53,6 +57,9 @@ two texts the build reads.
      tracking parameters;
    - a place the owner only describes ("the modern art museum"): propose the
      official name and link and let the owner confirm;
+   - a place with no official website (a shop, a restaurant) is named, with its
+     own English name if it has one, but not linked; the link counts of both
+     languages still match;
    - check every factual statement in the draft against the linked page and
      write it as the page gives it (the official version replaces the owner's
      memory); list each correction with its source.

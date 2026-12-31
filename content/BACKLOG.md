@@ -47,6 +47,6 @@ Each row disappears by itself once its story has a paragraph of text and
 | `2025-11-fyns-hoved` | trip | 16 November 2025 | 5 | `content/travel/2025-11-fyns-hoved/inbox/draft.zh.md` |
 | `odense/#m-2025-11-15` | moment | 15 November 2025 | 5 | `content/places/odense/inbox/moments-draft.zh.md` |
 | `kyoto` | home intro | 2019 – 2023 | 1 | `content/places/kyoto/inbox/draft.zh.md` |
-| `shanghai` | home intro | Hometown | 1 | `content/places/shanghai/inbox/draft.zh.md` |
+| `shanghai` | home intro | Hometown | 53 | `content/places/shanghai/inbox/draft.zh.md` |
 
 <!-- pending:end -->

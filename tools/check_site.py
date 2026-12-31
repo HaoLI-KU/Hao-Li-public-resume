@@ -17,7 +17,7 @@ and their photos), the same four-page header navigation on every page with the
 right current page, language switches that land on the counterpart page,
 featured publications on the home page identical to the full list,
 first/corresponding flags against the LaTeX `% role:` tags (when
-../LI-Hao-Resume is present), no metadata (EXIF/GPS) in any JPEG under assets/media/, no inbox
+../LI-Hao-Resume is present), no metadata (EXIF/GPS) in any JPEG or MP4 under assets/media/, no inbox
 originals tracked by git, no photo or video under content/ outside an inbox/
 folder, a search button on every page and a site search index
 (assets/data/search.*.json) that matches the pages (else: make search), media
@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
 import sys
 from html.parser import HTMLParser
@@ -209,10 +210,13 @@ def check_page(rel: str, errors: list[str], warnings: list[str]) -> str:
                 if f'id="{frag}"' not in target.read_text(encoding="utf-8"):
                     err(f"broken anchor on another page: {ref}")
 
-    # Videos must be silent inline loops that never take over the screen on iOS.
+    # Videos never take over the screen on iOS: either a silent inline loop (muted), or a
+    # clip with sound that loads nothing until the visitor presses play (controls, preload="none").
     for video in parser.videos:
-        if "muted" not in video or "playsinline" not in video:
-            err(f"<video> without muted and playsinline: {video.get('src', '?')}")
+        clip = "controls" in video and video.get("preload") == "none" and video.get("poster")
+        if "playsinline" not in video or not ("muted" in video or clip):
+            err(f"<video> needs playsinline and either muted, or controls + preload=\"none\" + a poster: "
+                f"{video.get('src') or video.get('poster', '?')}")
 
     # Navigation data-spy targets must exist.
     section_ids = set(re.findall(r'<section[^>]*\bid="([^"]+)"', html))
@@ -626,6 +630,19 @@ def main() -> int:
         if jpeg_has_metadata(jpeg):
             errors.append(f"privacy: {jpeg.relative_to(SITE)} still has EXIF/XMP metadata "
                           f"(re-encode with -strip)")
+    # Published clips carry no capture date, place or device (phone videos store GPS there).
+    clips = sorted((SITE / "assets" / "media").rglob("*.mp4"))
+    if clips and not shutil.which("ffprobe"):
+        warnings.append("ffprobe not found: video metadata not checked")
+    elif clips:
+        for clip in clips:
+            tags = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags:stream_tags",
+                                   "-of", "default=nw=1", str(clip)], capture_output=True, text=True).stdout
+            found = [t for t in ("location", "creation_time", "com.apple", "make=", "model=")
+                     if t in tags.lower()]
+            if found:
+                errors.append(f"privacy: {clip.relative_to(SITE)} still has metadata ({', '.join(found)}); "
+                              f"run make travel or re-encode with -map_metadata -1")
 
     # The website lives in docs/ only (the folder GitHub Pages publishes): a page or
     # asset folder at the repository root would never go online.

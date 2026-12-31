@@ -384,7 +384,7 @@ collaborator cards in home section 10, as plain HTML buttons without a library:
 | `assets/media/journals/` | 1.5 MB | 240 × 320 covers, q82; venue logos as transparent PNG, longest side 400px |
 | `assets/media/awards/` | 600 KB | 800 × 450, q80 |
 | `assets/media/travel/<slug>/` | 4 MB per trip | 1600px q82 + 640px q80 thumbnails |
-| `assets/media/places/<key>/` | 25 MB per home, intro and moments together (`make check` warns) | same sizes as trips |
+| `assets/media/places/<key>/` | 25 MB per home, intro and moments together, clips included (`make check` warns) | same sizes as trips; clips ≤ 60 s, 960 px, about 1–3 MB each |
 | `assets/data/globe-land*.json` | 250 KB in all (now 172 KB) | Coarse layer loads with the page; mid and fine on zoom; local and street (detail around the pins) only on deep zoom |
 
 `make check` warns when a budget is exceeded.

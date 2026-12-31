@@ -49,7 +49,8 @@ The other rules are checked by review.
 
 | Rule | How |
 | --- | --- |
-| **No metadata.** Published images carry no EXIF, GPS, camera or owner data | Every encoder strips it: `make travel`, `tools/encode_media.sh` (`-strip`); `make check` fails otherwise |
+| **No metadata.** Published images and clips carry no EXIF, GPS, camera or owner data (phone videos keep GPS and the capture time in separate metadata tracks) | Every encoder strips it: `make travel` (photos `-strip`; clips keep only the video and sound streams, `-map_metadata -1`), `tools/encode_media.sh`; `make check` fails otherwise |
+| **Names in the picture.** A name printed or written on a label, receipt, form, certificate, badge or screen is part of the photo: a companion's or a child's name is blurred, like a signature | The agent reads every legible word in each chosen photo at the checkpoint (example: the perfume sheet and label, 2026-12) |
 | **Originals stay local.** Drafts and original photos live in `content/**/inbox/` | Git-ignored; `make check` fails if one is tracked |
 | **No other identifiable people** in travel photos, unless the owner approves that photo | The agent views every photo, crops or drops those with faces of companions, hosts or passers-by, and lists borderline cases at the checkpoint. Tiny, unrecognisable figures in the distance are fine |
 | **Companions are never named.** Stories say "we", "my wife", "friends" as the owner writes them | No names, no tags, no faces without approval |
@@ -58,6 +59,7 @@ The other rules are checked by review.
 | **No precise private locations.** Pins sit on the city centre, not on a hotel or a home; stories name no accommodation, address or host, and never link to them (no booking, Airbnb or host pages) | Coordinates with 4 decimals of the city centre; reference links only to public places and events ([content.md](content.md#references-in-stories)) |
 | **Home pages and moments** (cities the owner lived in) give the city and years only: no address, street, building, neighbourhood that pins down the flat, or photo of the home, its door, street sign, house number or a window view that identifies it. Moments name no friends, neighbours or children; colleagues are named only when the owner says so (owner decision, 2026-12-05); a companion is "my wife", never a name, and a companion's handwritten name or signature in a photo is blurred. A photo of other people that the owner chooses counts as the owner's approval of that photo | The agent checks every photo and sentence at the add-home and add-moments checkpoints; the house pin sits on the city centre |
 | **No third-party requests before consent.** YouTube loads only after a click, from `youtube-nocookie.com`; thumbnails are self-hosted | The `.yt` facade in `app.js` |
+| **Clips play only when asked.** A clip in a story or moment loads nothing and plays nothing, sound included, before the visitor presses play; footage of an exhibit or a screen says so in its caption | `<video controls preload="none" playsinline poster>` from `make travel`; `make check` fails otherwise |
 | **No tracking** | No analytics, pixels or embeds that load on page view |
 
 ## The PDFs are not redacted

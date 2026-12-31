@@ -1901,6 +1901,10 @@ html.has-dialog { overflow: hidden; }
 }
 .photo-grid--single img { aspect-ratio: auto; max-height: 560px; }
 .photo-grid a:hover img { transform: scale(1.03); }
+.photo-grid__clip video {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain;
+  border-radius: var(--radius); background: var(--bg-soft);
+}
 .photo-grid figcaption { margin-top: .35rem; font-size: .78rem; color: var(--muted); }
 :lang(zh) .story p { line-height: 1.9; }
 :lang(zh) .trip-kicker { letter-spacing: .06em; text-transform: none; }

@@ -573,6 +573,12 @@ Further paragraphs appear only in the viewer.
 
 The two files must have the same dates in the same order and the same photos
 per moment; a home with `from` / `to` only accepts dates inside that range.
+
+The card shows the moment's first photo. To show another, start the moment
+with a cover line, in both files: `Cover: white-eye-owl.jpg` (EN) and
+`封面：white-eye-owl.jpg` (ZH). It must name one of the moment's own photos;
+the line itself is not shown.
+
 The build sorts moments newest first and renders, after the intro:
 
 ```html
@@ -611,6 +617,14 @@ A single photo line is shown large; two or more form a grid of 4:3 crops (the
 dialog shows the whole photo). Both stories must use the same photos in the
 same order; the build stops otherwise. Never put photos of other identifiable
 people in a story without the owner's approval.
+
+**Clips.** A photo line may name a short video instead (`![Caption](concert.mov)`,
+also `.mp4` / `.m4v`, at most 60 s). `make travel` encodes it to H.264 + AAC
+(≤ 960 px, CRF 28, every metadata track dropped) with a poster frame, and shows
+it as `<video controls preload="none" playsinline>`: nothing loads and nothing
+plays, sound included, until the visitor presses play. A clip can be a moment's
+first item (its poster is the card thumbnail). A clip of an exhibit or a screen
+says so in its caption.
 
 ## Adding or reordering a section
 

@@ -5,7 +5,9 @@ description: Encode research animations, stills and YouTube thumbnails into smal
 
 # Web media
 
-Trip and home photos are encoded by `make travel`; everything else goes
+Trip and home photos and clips (`![caption](clip.mov)` in a story or moment;
+[editing-recipes.md, story Markdown](../../workflow/editing-recipes.md#trip-tripjson-and-story-markdown))
+are encoded by `make travel`; everything else goes
 through this skill. Every output is stripped of metadata.
 
 ## Inputs

@@ -243,6 +243,7 @@ Use these renderings consistently. They come from `CV_HaoLi_CN.tex`.
 | Piano / Homes / Everyday life / Travel (sidebar) | 钢琴 / 家园 / 生活的艺术 / 旅行 |
 | Between Black and White · Chinese pieces · Coming soon | 黑白之间 · 中国作品 · 即将上传 |
 | The art of everyday life · Scenes in a Corner · Time in a Cup · Notes | 生活的艺术 · 一隅成景 · 一盏光阴 · 笔记 |
+| Dr Yupeng Sun (friend and former colleague) | 孙峪鹏博士 (峪 with the mountain radical, not 玉; corrected by the owner) |
 | Places I’ve called home · Home · Hometown · My wife's hometown | 生活过的地方 · 生活 · 故乡 · 妻子的故乡 |
 | Moments · 7 moments · All years · Filter by year | 生活点滴 · 7 个瞬间 · 全部年份 · 按年份筛选 |
 | All themes · Filter by theme · Show all 8 | 全部主题 · 按主题筛选 · 展开全部 8 个 |

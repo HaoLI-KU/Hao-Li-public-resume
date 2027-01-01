@@ -18,7 +18,7 @@
 
 主题：culture, people
 
-这一天，我们和曾在丹麦共事的好友孙玉鹏博士夫妇一起去了松江的[广富林文化遗址](https://www.meet-in-shanghai.net/cn/news/the-public-area-of-guangfulin-cultural-site-will-be-open-to-the-public-free-of-charge-from-tomorrow-291420/)。作为土生土长的上海人，我也是第一次这么完整地了解上海，或者说松江府的历史变迁。
+这一天，我们和曾在丹麦共事的好友孙峪鹏博士夫妇一起去了松江的[广富林文化遗址](https://www.meet-in-shanghai.net/cn/news/the-public-area-of-guangfulin-cultural-site-will-be-open-to-the-public-free-of-charge-from-tomorrow-291420/)。作为土生土长的上海人，我也是第一次这么完整地了解上海，或者说松江府的历史变迁。
 
 ![远古先民搭建草屋的场景](guangfulin-huts.jpg)
 ![日落而息的传统生活场景](guangfulin-diorama.jpg)

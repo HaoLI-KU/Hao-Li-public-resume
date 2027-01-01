@@ -4,7 +4,15 @@ Cover: white-eye-owl.jpg
 
 I brought a few small things back from Shanghai and used them to set up some little scenes at home in Odense, each one a tiny play of its own.
 
-On the bookshelf stands a model triceratops skeleton, and beneath it a pair of ceramic figures from Amsterdam, a present from a friend of ours who worked in the Netherlands for many years. An ancient dinosaur with ceramic figures feels rather avant-garde. To the left stands *Bobby Fischer Teaches Chess*, its cover showing the chess master deep in thought, as if he were studying the dinosaur and the figures. That conversation between them is what I had in mind when I arranged it.
+### Watching, not a word
+
+"A true gentleman watches chess in silence," goes a Chinese saying. For now I call this scene 观其不语. The character for "chess" (棋, *qí*) has given way to one that sounds the same and means "them" (其), so there is more to watch here than chess.
+
+There are four characters on stage. On the left is the chess master on the cover of *Bobby Fischer Teaches Chess*. Chin in hand, he is absorbed in his next move, yet his gaze seems to drift, perhaps by accident, perhaps not, into the distance. There stands the skeleton of a triceratops, its mouth wide open, as if amazed by his chess. But its surprise may have another cause: right under its belly, a pair of ceramic figures from Amsterdam are lost in a kiss.
+
+Do they know they are being watched? They may have known all along; but with a set of ribs to shelter them, they carry on as if nobody were there. So the master gives nothing away, the dinosaur cannot close its mouth, and the couple are too busy to talk: four characters, each with their own thoughts, and nobody says a word. Even the stage beneath them happens to be a copy of Mozart's *The Marriage of Figaro*, a story just as full of love, hiding and spying.
+
+The couple were a present from a friend of ours who worked in the Netherlands for many years.
 
 ![A triceratops skeleton, Amsterdam ceramic figures and Bobby Fischer Teaches Chess on the bookshelf](triceratops-shelf.jpg)
 

@@ -39,8 +39,9 @@ two texts the build reads.
    ([chinese.md §6](../../guideline/chinese.md#6-polishing-and-translating-travel-stories),
    writing conventions [§2](../../guideline/chinese.md#2-writing-conventions)):
    keep the owner's voice, facts, first person, feelings, opinions and humour;
-   fix grammar, flow and punctuation; polish, do not rewrite; add no history,
-   prices, opening hours or anecdotes.
+   fix grammar, flow and punctuation; write in the
+   [voice of the Life pages](../../guideline/chinese.md#voice-of-the-life-pages);
+   add no history, prices, opening hours or anecdotes.
    - **Trip and home intro:** short sections with `##` headings.
    - **Home intro:** life in the city over the whole period; a dated episode
      (the arrival, a festival, a visit) belongs in a moment instead.
@@ -48,7 +49,8 @@ two texts the build reads.
      paragraph stands alone, because the card shows its first two lines; a
      long moment may have `###` chapters.
 4. **Translate** into natural British English, paragraph for paragraph, same
-   headings, same photos in the same order (§6, *Translating into English*).
+   headings, same photos in the same order
+   ([§6, Translating and captions](../../guideline/chinese.md#translating-and-captions)).
 5. **References and facts**
    ([content.md, References in stories](../../guideline/content.md#references-in-stories)):
    - link each named museum, sight, venue, exhibition, conference or
@@ -91,6 +93,8 @@ two texts the build reads.
    - a table of every link: name · URL · why it is the official page (a
      Wikipedia fallback is flagged);
    - every corrected or added fact, with its source;
+   - what was imagined (thoughts of objects, comparisons), so that the owner can
+     strike it;
    - anything flagged in step 6.
 
    Apply the owner's corrections, then continue in the calling workflow.

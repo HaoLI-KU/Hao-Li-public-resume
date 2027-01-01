@@ -1,5 +1,5 @@
-I love arranging small scenes. I rarely design them from scratch; what I enjoy most is giving things a second life. I take objects that already exist, each with some charm and beauty of its own, and put them together in a new way in a corner of daily life, until they form a scene that suits the character of the city around it, be it in Denmark or in Shanghai.
+I love arranging small scenes, but I rarely start from nothing. The things I use all have some charm and beauty of their own, and most of them have never met. I put them together in a new way, invite them into the same corner of daily life, and see whether they have anything to say to each other. A scene should also suit the character of the city around it, be it in Denmark or in Shanghai.
 
-The mood I am after is calm and quiet, a little childlike, close to our own nature, and with something to ponder. There is no right answer: different people, in different moods and at different points in their lives, can each read a scene in their own way.
+The mood I am after is calm and quiet, a little childlike, close to our own nature, and with something to ponder. There is no right answer: seen by someone else, or by the same person in another mood, the same scene can be a different story.
 
-Nor is a scene ever finished. It stays flexible, changes with the mood of the day, and takes on a new meaning each time.
+So these scenes are never finished. When my mood changes, I move something, or swap it for something else. A little bird turns round, and perhaps a new act begins.

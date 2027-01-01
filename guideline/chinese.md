@@ -271,7 +271,7 @@ The agent produces two finished texts from it (see
 **Polishing the Chinese (`story.zh.md`).**
 
 - Keep the owner's voice: first person (`我` / `我们`), their opinions and
-  their sense of humour. Polish, do not rewrite.
+  their sense of humour. Write in the [voice](#voice-of-the-life-pages) below.
 - Keep the owner's experiences, feelings and opinions; add no history,
   prices or opening hours. Facts the draft states from memory (what a place
   is, who built it, when) are checked against the linked official page and
@@ -285,16 +285,44 @@ The agent produces two finished texts from it (see
   sentences; give each part a short `##` heading (4–10 characters).
 - Writing conventions as in §2: full-width punctuation, a space between
   Chinese and Latin text or digits, `2026 年 3 月 27 日`.
-- Register: warm, plain written Chinese (书面语 but not formal); avoid
-  internet slang and stacked four-character idioms.
+- Register: warm written Chinese (书面语 but not formal); avoid internet
+  slang and stacked four-character idioms.
 - Place names: the usual Chinese exonym (格拉茨, 维也纳, 京都); add the local
   name in brackets on first use only when no common exonym exists.
+
+### Voice of the Life pages
+
+Owner decision, 2027-01-01. The model is the scene *观其不语* in
+`content/living/corners/notes.zh.md`. It applies to introductions, homes,
+moments, notes and trips, in both languages.
+
+1. **Find the one idea** of the scene and name it, with wordplay if it comes
+   naturally (观棋不语 → 观其不语). One idea per text.
+2. **Let things be characters.** Objects, animals and buildings may look, wait
+   or keep quiet.
+3. **Show, don't praise.** A detail that is in the photo instead of 非常, 漂亮,
+   优美, 有意思.
+4. **Turn once.** "不过，也许另有来由……": a second look that changes the first.
+5. **Leave something open.** End on a question or an image, not on a summary
+   or a moral.
+6. **Facts stay short and correct.** Who, where, when and links in one plain
+   sentence, outside the scene.
+7. **Mark imagination** (像, 似乎, 也许). Never invent an event, a conversation, a
+   feeling or an opinion of the owner; list what was imagined when showing the
+   text. Look at the photo first: who faces whom, what stands where.
+8. **Know when to be quiet.** War, loss and family memory get plain, calm words
+   and no jokes.
+9. **Only where needed.** A good sentence stays, shorter is usually better, and
+   the same trick is not used on every text.
+
+### Translating and captions
 
 **Translating into English (`story.en.md`).**
 
 - British spelling, as on the rest of the site (`colour`, `centre`).
 - Translate meaning, not words: natural, idiomatic English that keeps the
   owner's tone; same sections, headings and paragraph order; same photos.
+  Wordplay that does not translate is explained in one line.
 - Proper names in their usual English form (Graz, Vienna, Kyoto).
 - Do not soften or sharpen opinions; do not add explanations for foreign
   readers unless the owner agrees.

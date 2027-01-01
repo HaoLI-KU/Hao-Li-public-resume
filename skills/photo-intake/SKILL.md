@@ -100,5 +100,5 @@ in both languages. The pages themselves are written later by
   [Never publish](../../guideline/privacy.md#never-publish) ·
   [When unsure](../../guideline/privacy.md#when-unsure)
 - [content.md §7, Showcase pages](../../guideline/content.md#7-showcase-pages-research-and-life)
-- [chinese.md §6, captions](../../guideline/chinese.md#6-polishing-and-translating-travel-stories)
+- [chinese.md §6, captions](../../guideline/chinese.md#translating-and-captions)
 - [AGENTS.md hard rule 3, Photos and media](../../AGENTS.md#hard-rules)

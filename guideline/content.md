@@ -308,7 +308,8 @@ career, conference or work trip: the other pages already show the researcher
 (owner decision). China is described in the homes introduction, not under
 Travel. Su Dongpo, the owner's guiding spirit, stands in the art of everyday
 life; facts about him are checked (governor of Hangzhou 1089–1091, which was
-not an exile; exiled to Danzhou on Hainan).
+not an exile; exiled to Danzhou on Hainan). All texts of the Life pages follow
+one [voice](chinese.md#voice-of-the-life-pages).
 
 ### Piano (life page)
 

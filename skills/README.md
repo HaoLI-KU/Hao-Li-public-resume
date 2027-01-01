@@ -74,6 +74,8 @@ workflow (see [workflow/README.md](../workflow/README.md#which-workflow)).
 | [chinese §5 Publications and technical terms](../guideline/chinese.md#publications-and-technical-terms) | — | Reference: part of the §5 glossary (research themes too) |
 | [chinese §5 Pages and showcase sections](../guideline/chinese.md#pages-and-showcase-sections) | — | Reference: part of the §5 glossary |
 | [chinese §6 Polishing and translating stories](../guideline/chinese.md#6-polishing-and-translating-travel-stories) | [bilingual-story](bilingual-story/SKILL.md), [photo-intake](photo-intake/SKILL.md) | Captions in photo-intake |
+| [chinese §6 Voice of the Life pages](../guideline/chinese.md#voice-of-the-life-pages) | [bilingual-story](bilingual-story/SKILL.md) | |
+| [chinese §6 Translating and captions](../guideline/chinese.md#translating-and-captions) | [bilingual-story](bilingual-story/SKILL.md), [photo-intake](photo-intake/SKILL.md) | |
 | [content §1 Source of truth](../guideline/content.md#1-source-of-truth) | [bilingual-page-edit](bilingual-page-edit/SKILL.md), [trip-and-home-data](trip-and-home-data/SKILL.md) | update-from-latex 1–2, add-research 1 |
 | [content §2 Section mapping](../guideline/content.md#2-section-mapping) | [bilingual-page-edit](bilingual-page-edit/SKILL.md) | update-from-latex 2 |
 | [content §2a Extras for the web](../guideline/content.md#2a-facts-from-the-latex-extras-for-the-web) | [bilingual-page-edit](bilingual-page-edit/SKILL.md), [third-party-images](third-party-images/SKILL.md) | update-from-latex 2 (the table) |

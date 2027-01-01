@@ -168,3 +168,110 @@ A letter to his wife from Xie Jinyuan, the deputy regimental commander who led t
 ![A reconstruction of Chen Shusheng's leap](sihang-leap-diorama.jpg)
 
 That day the museum was full of young people, and children too, walking round with their parents in an orderly way and talking quietly as they went. That struck me: no generation of Chinese has forgotten the road that brought us here.
+
+## 2025-08-11 · An old friend, a model ship and two days by Dishui Lake
+
+Themes: people, culture
+
+This old friend and I met as master's students, and we have been very close ever since. He now works in Chengdu, and on this visit to Shanghai he came to see us at home.
+
+What we are holding is a model of a Type 052D guided-missile destroyer. He built it himself and gave it to me as a present when I finished my master's degree. When it was new, we had our picture taken with it on campus; bringing it out again after so many years stirred up a great many feelings.
+
+![With my old friend and the model ship he built](friends-ship-model.jpg)
+
+### The great chimney at Yangshupu
+
+We also went to the Huangpu riverside in Yangpu. This great red-and-white chimney most likely belonged to the former [Yangshupu Power Plant](https://www.smartshanghai.com/wire/shanghai-life/yangpu-turned-its-decommissioned-power-plant-into-a-industrial-chic-park). The old factory buildings nearby have become a lively shopping quarter, with restaurants, clothes and all kinds of fashionable things.
+
+![The great chimney and red-brick workshops at Yangshupu](yangshupu-chimney.jpg)
+
+### A guesthouse and seafood near Dishui Lake
+
+Then the four of us, two couples, drove out to the area around [Dishui Lake](https://en.lingang.gov.cn/html/website/lg/English/Services/Leisure/1893966707839528961.html) for two days. Our first guesthouse was in a lovely spot, with open fields all around. The owner is an animal lover and keeps a few cats.
+
+![The tea table in the guesthouse](guesthouse-tea-table.jpg)
+![The owner's cats](guesthouse-cats.jpg)
+
+Dinner that evening was a feast. We went to a seafood market where you choose and scoop out the fresh seafood yourself, tell the chef how you would like it done, and have it cooked on the spot. That is how the squid and the crabs came to our table.
+
+![The tanks at the seafood market](seafood-market-tanks.jpg)
+![The seafood market and its open kitchen](seafood-market-kitchen.jpg)
+![Freshly stir-fried squid](fried-squid.jpg)
+![Steamed crabs](steamed-crabs.jpg)
+
+### Back at the China Maritime Museum
+
+The next day we went to the [China Maritime Museum](https://english.pudong.gov.cn/2017-07/19/c_84793.htm) by the lake. The first time, he and I came here as two bachelors. Now we both have families of our own, and we returned with our wives.
+
+![The sail-shaped roof of the China Maritime Museum](maritime-museum.jpg)
+
+Sadly, I took no photos inside this time. The museum tells the story of China's seafaring culture. In the Song and Ming dynasties its navigation was already very advanced, with the compass and watertight compartments, for example. In the Ming dynasty Zheng He led a fleet of more than twenty thousand people from China's south-east coast as far as East Africa, an enormous distance. I think China's seafaring was without question the best in the world in those days. Sadly, for various reasons, the investment did not continue, China missed the global Age of Discovery, and in modern times its science and technology fell behind.
+
+Today China is back at the forefront of technology. In exploring deep space, the deep sea, the Moon and Mars, this time we really must not be left behind.
+
+### Lunch by the lake, and another guesthouse
+
+We had lunch in a very modern themed restaurant by Dishui Lake, where the desserts were especially good.
+
+![Steak by Dishui Lake](lake-steak.jpg)
+![A salad piled high](lake-salad.jpg)
+![Soufflé pancakes that look like a little bear](lake-souffle-pancakes.jpg)
+
+Our second guesthouse was in a completely different, Western style. Its owner has a real eye for design and has brought together touches from all over the world: Nordic lamps like flying saucers, a pool that makes you think of the Mediterranean, and tropical banana plants.
+
+![The garden with its pool](guesthouse-pool.jpg)
+![A carefully arranged corner of the guesthouse](guesthouse-corner.jpg)
+![Nordic "flying saucer" lamps over the dining table](guesthouse-dining.jpg)
+
+## 2025-08-03 · A city mug, a telephoto phone and Nordic furniture
+
+Themes: life
+
+In every city we visit, we look for the local Starbucks city mug. Of all the cities my wife and I have seen so far, Shanghai's is the one we find the most beautiful and the closest to our taste. The blue glaze inside is especially distinctive, and it captures the character of the city very well.
+
+![The Starbucks Shanghai mug](starbucks-shanghai-mug.jpg)
+
+That day we also tried out a vivo phone in the city, most likely the [X200 Ultra](https://www.vivo.com.cn/vivo/x200ultra/), new that year. You can attach an external telephoto lens to it and photograph things very far away, which amazed us at the time. For the everyday use of ordinary people like us, the pictures from a phone now come very close to those from a professional camera.
+
+![Trying a phone with its telephoto lens attached](phone-telephoto.mov)
+
+### Finding the Nordic countries in Shanghai
+
+We also went to NORHOR, a shop for Nordic-style furniture. I have lived in Denmark for years, so these pieces feel like old friends; it is as if someone had created a little corner of Scandinavia in the greatest city of the Far East. The round paper lamp reminded me at once of my own home in Denmark. And this sofa is exactly the same as our landlord's, which I used to have in my home there.
+
+![The NORHOR furniture shop](norhor-store.jpg)
+![A paper lamp and a sofa in the shop](norhor-paper-lamp.jpg)
+![A black leather sofa just like our landlord's](norhor-leather-sofa.jpg)
+
+## 2025-08-02 · The tastes of an open city
+
+Themes: life
+
+Back in Shanghai, a good meal comes first. This was at a Japanese restaurant in Gubei, in Changning District, and it was delicious. Shanghai is a city that welcomes everything, and you can find a very good restaurant here for almost any cuisine in the world.
+
+![A seafood platter at a Japanese restaurant in Gubei](gubei-seafood-platter.jpg)
+
+Better still, once these cuisines reach Shanghai they are adapted a good deal: they keep the traditions of the place they come from and blend in the local food culture. I think this is also how Chinese food should go out into the world in this new era. In many cities in Europe and America, the restaurants of the old Chinatowns, opened by people who went abroad in the 1980s and 90s, now seem a little dated. But in both Denmark and the United States I have met young people who bring what is happening in Chinese food today to other countries, and they do it very well.
+
+### A cool drink in the summer heat
+
+This is a drinks bar near Xintiandi and the site of the First National Congress of the Communist Party of China. In the fierce heat of summer, lime and all kinds of freshly pressed drinks are wonderfully refreshing, and there is a wide and inventive choice. The drinks themselves may not be very complicated, but the atmosphere of the whole place means that as soon as you step in from the heat, you feel the cool side of summer. The staff made our drinks like bartenders behind a cocktail bar.
+
+![The counter of the green-themed drinks bar](lime-drink-bar.jpg)
+
+People in Shanghai love sweet things. How do you make a dessert that is sweet but not cloying, healthy, refreshing and beautiful too? This little bowl shows how. It looks rather like matcha, but it is actually made from soya beans.
+
+![A green dessert topped with chopped pistachios](pistachio-dessert.jpg)
+
+## 2025-08-01 · Flying home from Copenhagen
+
+Themes: life
+
+This was on the way home from Denmark to Shanghai for a holiday. On the day we left, I came across a life-size Formula One car built from Lego at Copenhagen Airport: McLaren's [MCL38](https://www.lego.com/en-gb/categories/f1/big-builds-world-tour/mclaren). As a Formula One fan of many years, I was of course delighted.
+
+![McLaren's Formula One car, built from Lego](lego-mclaren-side.jpg)
+![The front wing of the car](lego-mclaren-front.jpg)
+
+The next day, with the plane about to land in Shanghai, the screen showed the whole route from Copenhagen.
+
+![The route map just before landing in Shanghai](flight-map-shanghai.jpg)

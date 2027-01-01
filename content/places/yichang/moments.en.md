@@ -2,6 +2,8 @@
 
 Cover: bridge-sunset.jpg
 
+Themes: life, culture
+
 This December we spent a few days in Yichang, my wife's hometown: we saw the old building where her father lived, test-drove a new car, walked along the Yangtze for an afternoon, and ate our way through home cooking and the city's food.
 
 ### The old building where her father lived
@@ -64,3 +66,99 @@ In Yichang we also found truly authentic Cantonese roast meats. This roast goose
 In the middle of winter we brought her parents a bunch of fresh flowers, hoping to bring them a little life and warmth for the season.
 
 ![A bunch of flowers in winter](winter-flowers.jpg)
+
+## 2025-08-09 · Bailihuang, with the mountains at our feet
+
+Themes: nature
+
+We drove up the winding mountain road to [Bailihuang](https://cn.chinadaily.com.cn/a/202008/21/WS5f3f2521a310a859d09df0af.html), which lies at an average of 1,100 metres. It was the height of summer and very hot at the foot of the mountain, yet wonderfully cool at the top.
+
+![The ridges of Bailihuang beneath the clouds](bailihuang-ridges.jpg)
+![Looking out at the distant mountains](bailihuang-viewpoint.jpg)
+
+We had come up by car rather than on foot, but standing at the top and looking out over the distant ranges, I still felt what Du Fu wrote: from the very summit, all other mountains look small. In that moment it struck me that the mountains of China and those of Europe, perhaps because their vegetation and climate differ, convey an entirely different mood. At the age I am now, I suddenly seemed to understand the beauty of the old poems in our schoolbooks, like painting and poetry in one. This is a very Chinese kind of romance.
+
+There is also a long glass suspension bridge up there, joining two hilltops.
+
+![The glass suspension bridge between two hilltops](bailihuang-glass-bridge.jpg)
+
+## 2025-08-08 · Three Gorges Tribe: walking into a landscape painting
+
+Themes: nature, culture
+
+That day we went to [Three Gorges Tribe](https://www.chinadaily.com.cn/a/202306/30/WS649e7e45a310bf8a75d6c923.html) (三峡人家). It lies in the Xiling Gorge, up the Yangtze from the city of Yichang, between the Gezhouba Dam and the Three Gorges Dam. When we drove up to the entrance, a row of traditional old-style buildings was there to greet us.
+
+![Traditional buildings at the entrance](gorge-entrance.jpg)
+
+Then we took a boat along the river. With mountain after mountain on both sides, wrapped in cloud, I could not help thinking of Li Bai's line about [the gibbons calling without end from both banks](https://zh.wikipedia.org/wiki/%E6%97%A9%E7%99%BC%E7%99%BD%E5%B8%9D%E5%9F%8E). It was as if an ink landscape painting were unrolling before our eyes.
+
+![The Xiling Gorge in the clouds](xiling-gorge-boat.jpg)
+
+### Leaves in the sun and a local song
+
+By the path, leaves were spread out to dry. They are most likely for a well-known local drink called linqin tea (林檎茶). It is not a Chinese green tea in the traditional sense, but in the fierce heat of summer it quenches your thirst wonderfully.
+
+![A closer smell of the drying leaves](leaves-drying.jpg)
+
+A local woman was singing a folk tune from her home region, telling of the customs of this place, and we could not help but stop and listen.
+
+![A local woman singing a folk tune](folk-singer.mov)
+
+### Fishing boats, water wheels and a little bridge
+
+Further in there are fishing boats and water wheels. People here probably no longer live by fishing, but these scenes showed us how those who lived in this region in ancient times went about their work.
+
+![A small boat with its fishing net spread](fishing-net-boat.jpg)
+![Water wheels by the stream](water-wheels.jpg)
+
+Under a little stone arch bridge a stream comes rushing through, a scene full of poetry. By the river lie sailing boats in the old Chinese style. You can imagine how busy transport and fishing must once have been on an inland waterway like the Yangtze.
+
+![A stone arch bridge over the stream](stone-arch-bridge.jpg)
+![A sailing boat on the stream](stream-sailing-boat.jpg)
+![Old-style sailing boats on the Yangtze](yangtze-sailing-boats.jpg)
+
+## 2025-08-08 · An old school in the mountains
+
+Themes: culture
+
+Behind this photo of a statue of Chairman Mao is another story. This is a school that was abandoned long ago, and it most likely belonged to a Third Front factory.
+
+![The abandoned school and the statue of Chairman Mao in the mountains](third-front-school.jpg)
+
+In the 1960s and 70s, as part of the [Third Front](https://en.wikipedia.org/wiki/Third_Front_%28China%29) programme, large numbers of young people, engineers and intellectuals moved from the big cities to the interior, many of them deep into the mountains, to build a reserve of technology and industry for the country. Schools and hospitals were built along with the factories. My grandmother was one of those who went; she helped with the construction in Anhui.
+
+After the reform and opening-up, many of these places gradually fell out of use, but this school is still standing. When people of our parents' and grandparents' generations walk past, it must still move them deeply.
+
+This area was also a filming location for [*Under the Hawthorn Tree*](https://en.wikipedia.org/wiki/Under_the_Hawthorn_Tree_%28film%29), and around the time the film came out it was probably quite a popular place to visit. Many years have passed since, and it has returned to silence, still standing among the mountains and telling its story.
+
+## 2025-08-07 · One film and two street snacks
+
+Themes: culture, life
+
+In Yichang we saw [*Dead to Rights*](https://en.wikipedia.org/wiki/Dead_to_Rights_%28film%29) (南京照相馆), a film that was causing a great stir at the time. It is set in Nanjing during the war against Japan, and unrolls the picture of that age through the eyes of an ordinary postman.
+
+![Our tickets for Dead to Rights](cinema-tickets.jpg)
+
+It is a powerful and gripping film that lets you understand those turbulent years from the viewpoint of ordinary people, and I would gladly recommend it to all my friends. When the owner of the photo studio pulled down one backdrop after another, painted with the great landscapes of China, I think every Chinese person in the cinema was deeply moved. The country was once broken, yet its long civilisation has continued without interruption to this day. I felt a surge of love for my country, and heartfelt gratitude to those before us who gave their lives for the peace and progress we have today.
+
+### Stinky tofu and candied hawthorn
+
+In Yichang you must not miss the street snacks. This stall, I believe, makes stinky tofu. It is made differently and tastes different all over China. I can't eat spicy food myself, but the stinky tofu of Sichuan and Wuhan is delicious.
+
+Perhaps I should explain for friends from abroad: stinky tofu does not really stink. It is just that the way it is made gives it a smell you would not expect from something delicious. But it melts in your mouth and is full of flavour.
+
+![A stinky tofu stall on the street](stinky-tofu-stall.jpg)
+
+Then there is tanghulu, candied fruit on a stick, which I have loved since I was a child. The most famous comes from Beijing, and in the Jiangnan region it is not especially common, so I was surprised to find so many tanghulu shops in Yichang, where it is a snack everyone loves.
+
+![Tanghulu sprinkled with sesame](tanghulu.jpg)
+
+## 2025-08-05 · Our first drive with camera-based driver assistance
+
+Themes: life
+
+That year in Yichang we test-drove the P7+, an electric saloon by [XPeng](https://www.xiaopeng.com/) that had come out the previous November. It was the first time we had really tried, in person, a Chinese electric car whose driver assistance relies on cameras rather than lidar.
+
+![The XPeng P7+](xpeng-p7-plus.jpg)
+
+The city proper has only about 900,000 people, so there are hardly any traffic jams and the roads are easy to drive. Even so, for our first try of a camera-based system developed in China, it was a very pleasant surprise.

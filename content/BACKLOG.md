@@ -42,6 +42,6 @@ Each row disappears by itself once its story has a paragraph of text and
 | Page | Kind | Dates | Photos | Owner's draft goes in |
 | --- | --- | --- | --- | --- |
 | `kyoto` | home intro | 2019 – 2023 | 1 | `content/places/kyoto/inbox/draft.zh.md` |
-| `shanghai` | home intro | Hometown | 53 | `content/places/shanghai/inbox/draft.zh.md` |
+| `shanghai` | home intro | Hometown | 79 | `content/places/shanghai/inbox/draft.zh.md` |
 
 <!-- pending:end -->

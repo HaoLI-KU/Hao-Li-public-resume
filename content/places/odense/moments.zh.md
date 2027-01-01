@@ -24,31 +24,80 @@
 
 ![摩卡壶、磨豆机、手冲壶、滤杯和滴滤咖啡机](coffee-corner.jpg)
 
-## 2026-02 · 下雪
+### 远渡重洋的樟木箱
 
-![雪夜的南丹麦大学校园](snow-campus-night.jpg)
+这只樟木箱来自中国香港，当年由丹麦的东亚公司（East Asiatic Company）进口到丹麦，是房东家里珍藏多年的老物件。[香港的樟木箱](https://industrialhistoryhk.org/shanghainese-wood-carvers-and-the-development-of-the-wooden-furniture-industry-in-hong-kong/)曾经远销世界各地，出自许多来自浙江东阳的木雕匠人之手。
+
+箱子表面布满了精美的雕刻。箱盖上是一场中国古代的战斗：城楼上，一位长须的主将正在观战；城下，两员大将骑在马上，长刀相交，身后旌旗招展。我们猜测，这很可能是三国故事里的“战长沙”：在[《三国演义》第五十三回](https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9/%E7%AC%AC053%E5%9B%9E)中，关羽与老将[黄忠](https://zh.wikipedia.org/wiki/%E9%BB%83%E5%BF%A0)在长沙城下交锋，太守韩玄登上城楼观战。
+
+![雕满花叶与人物的樟木箱](camphor-chest.jpg)
+![箱盖上的战斗场面](camphor-chest-lid.jpg)
+
+做工如此精良、保存又如此完好的箱子，如今在中国民间恐怕已经很少见了，相当多的都被香港的商行转运到了海外。据房东说，在丹麦，不少人家里都有这样的箱子，当年似乎也是一种风尚，如今偶尔还能买到。木头非常好，房东这么多年又一直在精心保养，所以表面的光泽到现在依然很漂亮。
+
+## 2026-02 · 大雪与除夕的一堂课
+
+这是丹麦近几年来非常罕见的一场大雪，积雪厚得快要没到小腿。丹麦气象局（DMI）后来统计，这个冬天的积雪天数是[十三年来最多的](https://via.ritzau.dk/pressemeddelelse/14829911/vinteren-2026-bod-pa-markant-mere-sne-end-normalt)。
+
+一月初刚下雪的那个晚上，妻子站在 SDU 校园的雪地里，留下了这张照片。到了二月，河岸上仍是厚厚的积雪，水面上浮着一群海鸥。
+
+![妻子在雪夜的南丹麦大学校园](snow-campus-night.jpg)
 ![雪后河上的海鸥](gulls-river-snow.jpg)
-![南丹麦大学的一堂课](sdu-lecture.jpg)
 
-## 2025-11-15 · 圣诞
+### 除夕的有限元课
 
-![手工木勺和木铲](wooden-spoons.jpg)
-![站在消防车云梯上的圣诞老人](father-christmas-ladder.jpg)
+这一天是 2 月 16 日，正好是中国农历的除夕，而我们在丹麦照常上班、上课。我在给本科生讲有限元，黑板上写着公式推导，旁边的屏幕上是 MATLAB 代码。
+
+![除夕当天，我在南丹麦大学讲有限元](sdu-lecture.jpg)
+
+## 2025-11-15 · 点亮圣诞树的那一天
+
+十一月中旬的这个傍晚，欧登塞市中心的广场上人头攒动，大家都在等着[圣诞树点亮](https://www.visitdenmark.com/denmark/plan-your-trip/switching-on-the-city-christmas-tree-gdk733213)。这是这座城市每年圣诞季的开始。圣诞老人坐在消防车上巡游而来，随后，那棵巨大的圣诞树亮了起来。
+
+![消防车上的圣诞老人](father-christmas-ladder.jpg)
 ![市政厅前的人群](christmas-crowd.jpg)
 ![点亮的圣诞树](christmas-tree-lit.jpg)
+
+晚上，我和妻子，还有在欧登塞一起工作、生活的几位同事朋友，去了当地的一家酒吧，喝新鲜的现酿啤酒。
+
 ![晚上的小酒馆](pub-evening.jpg)
+
+### 房东亲手做的木餐具
+
+这一天还有一份特别的礼物。这些木头餐具都是房东亲手做的，他非常热心，让我和妻子从中挑了几把，作为小礼物送给我们。
+
+它们做工非常精良，表面用很好的中国桐油上过油，光泽度很好，边角也打磨得十分圆润。这些小黄油刀和餐勺是真的可以拿来用的，只是因为纯手工制作，不能放进洗碗机，否则表面可能会受损。
+
+![房东亲手制作的木勺、木铲和黄油刀](wooden-spoons.jpg)
 
 ## 2026-06-07 · 菲英岛农牧展（Det Fynske Dyrskue）
 
-![和一匹白马打招呼](show-white-horse.jpg)
-![马厩里的一匹棕马](show-bay-horse.jpg)
-![展示场上的马](show-horses-ring.jpg)
-![一只公鸡](show-rooster.jpg)
+[菲英岛农牧展（Det Fynske Dyrskue）](https://detfynskedyrskue.dk/)每年夏天都在欧登塞举行。养马的人带着自己饲养的马来参加展示和比赛，还有各种各样的家畜和小动物。
+
+妻子属牛，所以她抚摸这头牛的照片就格外有意思。
+
+![属牛的妻子和一头牛](show-cattle-stall.jpg)
 ![趴在稻草上休息的牛](show-cow-resting.jpg)
 ![正在梳理毛发的海福特牛](show-hereford.jpg)
-![和牛打个招呼](show-cattle-stall.jpg)
-![从马厩里探出头的马](show-horse-stall.jpg)
+
+### 马的游行
+
+有几位骑手骑的马，应该是比较少见的品种。它们好像不太适合长距离奔跑，但是非常好看，蹄子那一圈长着浓密的毛。还有一场颇为盛大的马匹游行，每家都牵着自己的马走进赛场。
+
+![展示场上的马](show-horses-ring.jpg)
 ![小马列队入场](show-pony-parade.jpg)
+![和一匹白马打招呼](show-white-horse.jpg)
+![马厩里的一匹棕马](show-bay-horse.jpg)
+![从马厩里探出头的马](show-horse-stall.jpg)
+
+### 人与动物
+
+场上还有鸡，也有小朋友牵着自家的狗狗参加场地赛。
+
+这里的人和动物相处的方式也很有意思。据说他们在饲养时会尽量给动物一些关怀，比如给它们听音乐。也许正因为这样，这些动物的精神状态看上去都很好。
+
+![一只公鸡](show-rooster.jpg)
+![参加场地赛的狗狗](show-dog-agility.jpg)
 
 ## 2026-08 · 给办公室做软装
 

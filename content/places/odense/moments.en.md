@@ -24,31 +24,80 @@ And then there is the coffee corner: a pour-over kettle, a dripper, a drip coffe
 
 ![Moka pot, grinder, pour-over kettle, dripper and drip coffee maker](coffee-corner.jpg)
 
-## 2026-02 · Snow
+### A camphor chest from across the seas
 
-![Snow on the SDU campus at night](snow-campus-night.jpg)
+This camphor-wood chest came from Hong Kong, brought to Denmark at the time by the Danish East Asiatic Company. It has been treasured in our landlords' family for many years. [Hong Kong's camphor chests](https://industrialhistoryhk.org/shanghainese-wood-carvers-and-the-development-of-the-wooden-furniture-industry-in-hong-kong/) were once exported all over the world, and many of their carvers came from Dongyang in Zhejiang.
+
+The whole surface is covered in exquisite carving. On the lid is a battle from ancient China: a long-bearded commander looks on from the city wall, while below him two generals on horseback cross their long-handled blades, banners flying behind them. Our best guess is that this is the duel at Changsha from the stories of the Three Kingdoms: in [chapter 53 of *Romance of the Three Kingdoms*](https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9/%E7%AC%AC053%E5%9B%9E) (in Chinese), Guan Yu fights the veteran general [Huang Zhong](https://en.wikipedia.org/wiki/Huang_Zhong) beneath the walls of Changsha, while the governor, Han Xuan, watches from above.
+
+![The camphor chest, carved with leaves, flowers and figures](camphor-chest.jpg)
+![The battle scene on the lid](camphor-chest-lid.jpg)
+
+A chest so finely made and so well preserved is probably a rare sight in Chinese homes today, as a good many were shipped overseas by trading firms in Hong Kong. Our landlord says that quite a few Danish families have one; it seems to have been something of a fashion, and now and then one still comes up for sale. The wood is excellent, and he has looked after it carefully all these years, which is why the surface still has such a beautiful sheen.
+
+## 2026-02 · Heavy snow, and a class on New Year's Eve
+
+Denmark had not seen snow like this for years: it lay almost up to our calves. The Danish Meteorological Institute later counted [the most days of snow cover in thirteen years](https://via.ritzau.dk/pressemeddelelse/14829911/vinteren-2026-bod-pa-markant-mere-sne-end-normalt) that winter.
+
+On an evening in early January, when the snow had just begun, my wife stood in the white of the SDU campus for this photo. In February the river bank was still deep in snow, with a flock of gulls afloat on the water.
+
+![My wife on the snowy SDU campus at night](snow-campus-night.jpg)
 ![Gulls on the river after snowfall](gulls-river-snow.jpg)
-![A lecture at SDU](sdu-lecture.jpg)
 
-## 2025-11-15 · Christmas
+### Finite elements on New Year's Eve
 
-![Hand-carved wooden spoons and spatulas](wooden-spoons.jpg)
-![Father Christmas on a fire-engine ladder](father-christmas-ladder.jpg)
+This was 16 February, the eve of the Chinese New Year, and here in Denmark we were working and teaching as usual. I was lecturing undergraduates on finite elements, with the derivation on the blackboard and MATLAB code on the screens beside it.
+
+![Teaching finite elements at SDU on the eve of the Chinese New Year](sdu-lecture.jpg)
+
+## 2025-11-15 · The day the Christmas tree was lit
+
+On this mid-November evening the square in the centre of Odense was packed, everyone waiting for [the Christmas tree to be lit](https://www.visitdenmark.com/denmark/plan-your-trip/switching-on-the-city-christmas-tree-gdk733213). It marks the start of the city's Christmas season each year. Father Christmas came parading in on a fire engine, and then the enormous tree lit up.
+
+![Father Christmas on a fire engine](father-christmas-ladder.jpg)
 ![Crowds in front of the City Hall](christmas-crowd.jpg)
 ![The Christmas tree, lit](christmas-tree-lit.jpg)
+
+Later that evening my wife and I, with a few colleagues and friends with whom we share work and life in Odense, went to a local pub for fresh craft beer.
+
 ![A pub in the evening](pub-evening.jpg)
+
+### Our landlord's wooden cutlery
+
+The day also brought a special present. Our landlord made all these wooden utensils by hand, and he very kindly let my wife and me choose a few as a small gift.
+
+They are beautifully made. The surface is finished with very good Chinese tung oil, which gives it a lovely sheen, and the edges are polished smooth and round. The little butter knives and spoons really can be used at the table. But because they are entirely handmade, they can't go in the dishwasher, which might damage the surface.
+
+![Wooden spoons, spatulas and butter knives made by our landlord](wooden-spoons.jpg)
 
 ## 2026-06-07 · Det Fynske Dyrskue
 
-![Saying hello to a white horse](show-white-horse.jpg)
-![A bay horse in its stall](show-bay-horse.jpg)
-![Horses in the show ring](show-horses-ring.jpg)
-![A rooster](show-rooster.jpg)
+[Det Fynske Dyrskue](https://detfynskedyrskue.dk/), the Funen animal show, takes place in Odense every summer. Horse owners bring the horses they have raised to show and to compete, and there are farm animals and smaller creatures of every kind.
+
+My wife was born in the Year of the Ox, which makes this photo of her stroking a cow all the more fun.
+
+![My wife, born in the Year of the Ox, meets the cattle](show-cattle-stall.jpg)
 ![A cow resting in the straw](show-cow-resting.jpg)
 ![A Hereford heifer being groomed](show-hereford.jpg)
-![Meeting the cattle](show-cattle-stall.jpg)
-![A horse looking over its stall](show-horse-stall.jpg)
+
+### A parade of horses
+
+Some of the riders were on horses of what must be a rather rare breed. They don't seem suited to running long distances, but they are very handsome, with thick hair around their hooves. There was also quite a grand parade, with each family leading its own horse into the ring.
+
+![Horses in the show ring](show-horses-ring.jpg)
 ![A parade of ponies](show-pony-parade.jpg)
+![Saying hello to a white horse](show-white-horse.jpg)
+![A bay horse in its stall](show-bay-horse.jpg)
+![A horse looking over its stall](show-horse-stall.jpg)
+
+### People and animals
+
+There were chickens, too, and children leading their own dogs round an obstacle course.
+
+The way people and animals get along here is interesting as well. I am told that farmers try to give their animals some extra care, such as playing them music. Perhaps that is why they all seemed in such good spirits.
+
+![A rooster](show-rooster.jpg)
+![A dog on the obstacle course](show-dog-agility.jpg)
 
 ## 2026-08 · Soft furnishings for my office
 

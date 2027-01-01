@@ -108,7 +108,7 @@ workflow (see [workflow/README.md](../workflow/README.md#which-workflow)).
 | [privacy: Never publish](../guideline/privacy.md#never-publish) | [photo-intake](photo-intake/SKILL.md), [bilingual-page-edit](bilingual-page-edit/SKILL.md), [third-party-images](third-party-images/SKILL.md), [commit-and-publish](commit-and-publish/SKILL.md) | update-from-latex 1–2 |
 | [privacy: May publish](../guideline/privacy.md#may-publish) | [bilingual-page-edit](bilingual-page-edit/SKILL.md), [third-party-images](third-party-images/SKILL.md) | |
 | [privacy: Photos, videos and embeds](../guideline/privacy.md#photos-videos-and-embeds) | [photo-intake](photo-intake/SKILL.md), [bilingual-story](bilingual-story/SKILL.md), [trip-and-home-data](trip-and-home-data/SKILL.md), [web-media](web-media/SKILL.md), [third-party-images](third-party-images/SKILL.md), [build-and-preview](build-and-preview/SKILL.md), [commit-and-publish](commit-and-publish/SKILL.md) | |
-| [privacy: The PDFs are not redacted](../guideline/privacy.md#the-pdfs-are-not-redacted) | [commit-and-publish](commit-and-publish/SKILL.md) | update-from-latex 6 |
+| [privacy: The PDFs](../guideline/privacy.md#the-pdfs) | [commit-and-publish](commit-and-publish/SKILL.md) | update-from-latex 6 |
 | [privacy: When unsure](../guideline/privacy.md#when-unsure) | [photo-intake](photo-intake/SKILL.md) | workflow/README rule 5 |
 
 ## Where the old workflow text went

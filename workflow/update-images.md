@@ -12,6 +12,10 @@ this workflow only finds, prepares and publishes the pictures.
   needed (new organisation, journal, award with a news page, collaborator).
 - The owner asks to fix or refresh a picture without any LaTeX change: "the
   logo colour is wrong", "use the new LJMU logo", "this journal has no cover".
+- The owner sends a PDF about an award (a newsletter page, a certificate): no
+  picture to prepare; follow *A PDF about the award* in
+  [editing-recipes.md](editing-recipes.md#award-or-pi-grant-card), then steps
+  5 to 7 below.
 
 ## What the owner provides
 

@@ -60,4 +60,4 @@ not carry over to the next change.
 - [AGENTS.md hard rules 2, 3, 7, 9 and 11](../../AGENTS.md#hard-rules)
 - [privacy.md, Never publish](../../guideline/privacy.md#never-publish) ·
   [Photos, videos and embeds](../../guideline/privacy.md#photos-videos-and-embeds) ·
-  [The PDFs are not redacted](../../guideline/privacy.md#the-pdfs-are-not-redacted)
+  [The PDFs](../../guideline/privacy.md#the-pdfs)

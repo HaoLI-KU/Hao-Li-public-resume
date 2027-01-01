@@ -86,7 +86,8 @@ Hao-Li-public-resume/
 │       │   └── places/<key>/   home photos, same sizes (make travel)
 │       ├── files/
 │       │   ├── CV_HaoLi_EN.pdf compiled from the English LaTeX (make tex)
-│       │   └── CV_HaoLi_CN.pdf compiled from the Chinese LaTeX (make tex-cn)
+│       │   ├── CV_HaoLi_CN.pdf compiled from the Chinese LaTeX (make tex-cn)
+│       │   └── ISSMO_Newsletter_2026_HaoLi.pdf newsletter page on the ISSMO / Springer Prize (award card)
 │       └── img/                portrait, favicon, apple-touch icon, 1200×630 social card
 ├── content/
 │   ├── BACKLOG.md          photos placed but stories pending: where we are (by hand) + table (make travel)

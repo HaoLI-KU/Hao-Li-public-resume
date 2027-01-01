@@ -181,6 +181,16 @@ count and the panel title.
 </article>
 ```
 
+**A PDF about the award** (for example a newsletter page): put it in
+`docs/assets/files/`, and add a second button after the news link on both
+pages (`../assets/…` on the Chinese one). Read the whole PDF first
+([privacy](../guideline/privacy.md#the-pdfs)) and log it under *Documents* in
+`content/images/sources.md`.
+
+```html
+<a class="link-btn" href="assets/files/<name>.pdf" download>ISSMO newsletter (PDF)</a>
+```
+
 Grant cards add `<p class="card__amount">€100,000</p>` before `.card__foot`;
 the kicker is `YYYY/MM – YYYY/MM · Funder`. Never show salary amounts
 ([privacy](../guideline/privacy.md)).

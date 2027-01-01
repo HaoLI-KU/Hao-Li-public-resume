@@ -103,3 +103,11 @@ cover).
 | --- | --- | --- | --- | --- | --- |
 | issmo-springer-2025 | The owner in an SDU auditorium | <https://www.sdu.dk/en/forskning/sdumechanicalengineering/sdume-nyheder/issmo-springer-prize-2025> | centre crop to 16:9 | 2026-12-05 | approved 2026-12-05 |
 | itherm-best-paper-2025 | The ITherm 2025 Bar-Cohen Best Paper Award plaque | <https://www.sdu.dk/da/forskning/sdumechanicalengineering/sdume-nyheder/best-paper-award> | centre crop to 16:9 | 2026-12-05 | approved 2026-12-05 |
+
+## Documents (`assets/files/<name>.pdf`)
+
+The two CV PDFs are compiled from the LaTeX and not listed here.
+
+| File | What it is | Source | Processing | Added | Status |
+| --- | --- | --- | --- | --- | --- |
+| ISSMO_Newsletter_2026_HaoLi.pdf | Page 9 of the ISSMO newsletter 2026: the ISSMO / Springer Prize feature | extracted and supplied by the owner | none | 2027-01-01 | approved 2027-01-01 |

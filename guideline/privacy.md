@@ -62,12 +62,18 @@ The other rules are checked by review.
 | **Clips play only when asked.** A clip in a story or moment loads nothing and plays nothing, sound included, before the visitor presses play; footage of an exhibit or a screen says so in its caption | `<video controls preload="none" playsinline poster>` from `make travel`; `make check` fails otherwise |
 | **No tracking** | No analytics, pixels or embeds that load on page view |
 
-## The PDFs are not redacted
+## The PDFs
 
-`assets/files/CV_HaoLi_EN.pdf` and `CV_HaoLi_CN.pdf` are compiled unchanged from
-the LaTeX. They therefore contain the phone number and the salary. The owner
-has accepted this. If that changes, the fix belongs in the
-LaTeX header, followed by `make tex tex-cn`. Do not post-process the PDFs.
+**The two CV PDFs are not redacted.** `assets/files/CV_HaoLi_EN.pdf` and
+`CV_HaoLi_CN.pdf` are compiled unchanged from the LaTeX. They therefore contain
+the phone number and the salary. The owner has accepted this. If that changes,
+the fix belongs in the LaTeX header, followed by `make tex tex-cn`. Do not
+post-process the PDFs.
+
+**Any other PDF** (for example the newsletter page on an award card) is
+published only when the owner supplies it. The agent first reads every page,
+the text layer and the document metadata against the tables above, and reports
+anything doubtful to the owner.
 
 ## When unsure
 

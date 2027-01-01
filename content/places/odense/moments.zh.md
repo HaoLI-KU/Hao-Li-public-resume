@@ -143,6 +143,8 @@
 
 主题：life
 
+封面：great-belt-sunset.jpg
+
 2023 年 10 月，因为申请到了[玛丽居里博士后项目（MSCA Postdoctoral Fellowships）](https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships)，我从京都搬到了欧登塞。
 
 ### 来之前
@@ -160,7 +162,11 @@
 
 到的时候已经是九月底、十月初，马上就是深秋。我又是从东亚相对温暖的地方过来，丹麦的寒冷让我印象很深。刚安顿下来的那几天，正好赶上了好天气的最后一个尾巴，傍晚的天空特别美；之后一下子就进入了漫长的冬天。
 
-### 南丹麦大学
+## 2023-10 · 初到南丹麦大学：走进“奶酪楼”
+
+主题：campus
+
+封面：tek-skylights.jpg
 
 这是我第一次来[南丹麦大学（SDU）](https://www.sdu.dk/en)。
 

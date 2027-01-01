@@ -143,6 +143,8 @@ And finally, the office as it looks today.
 
 Themes: life
 
+Cover: great-belt-sunset.jpg
+
 In October 2023 I moved from Kyoto to Odense, after being awarded a [Marie Skłodowska-Curie postdoctoral fellowship](https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships).
 
 ### Before I came
@@ -160,7 +162,11 @@ This is the first photo I took in Denmark: the plane taxiing at Copenhagen Airpo
 
 It was already the end of September, with late autumn just around the corner, and coming from a much milder part of East Asia, I felt the Danish cold keenly. In my first few days we caught the very last of the fine weather, with beautiful evening skies; then, all at once, the long winter began.
 
-### The University of Southern Denmark
+## 2023-10 · First days at SDU, and the Cheese Building
+
+Themes: campus
+
+Cover: tek-skylights.jpg
 
 This was my first visit to the [University of Southern Denmark (SDU)](https://www.sdu.dk/en).
 

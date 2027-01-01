@@ -86,6 +86,22 @@ description: Rebuild what changed (make travel or make search), validate with ma
    screenshots (light/dark, desktop/phone, EN/ZH as relevant), with anything
    that looked wrong.
 
+## Optional: a private preview before approval
+
+For long stories the owner can read the rendered pages while the site's own
+files stay as they are:
+
+1. Write the texts in `content/`, then copy the repository into the session's
+   scratch folder (`cp -cR` on macOS), with a symlink to `LI-Hao-Resume` beside
+   the copy, because `make check` reads the LaTeX there.
+2. Run `make travel` and `make check` in the copy. Serve its `docs/` on a free
+   port and send the owner the local URLs of both languages.
+3. After approval, build in the real repository (step 1). Delete the copy and
+   stop that server by its process id, never by name.
+
+The copy holds the originals in `inbox/`: never put it in a shared or synced
+folder, and always delete it.
+
 ## Done when
 
 - [ ] `make travel` run twice writes nothing (when content changed)

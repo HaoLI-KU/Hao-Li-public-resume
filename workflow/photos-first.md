@@ -72,6 +72,9 @@ When the owner sends the text (`content/travel/<slug>/inbox/draft.zh.md`, or
 the moments draft), continue with [add-trip.md](add-trip.md) from step 3
 ([bilingual-story](../skills/bilingual-story/SKILL.md): polish, translate,
 references, facts) or with [add-moments.md](add-moments.md).
+The owner may tell several stories in one dictation: save each part unchanged
+in its own draft, and show all texts, links and corrections together at one
+checkpoint.
 Keep or rewrite the captions, recheck the dates and the cover, and add an
 `event` line if it was a work trip. Once a story has a paragraph of text, the
 page is no longer pending: the note disappears, and the next `make travel`

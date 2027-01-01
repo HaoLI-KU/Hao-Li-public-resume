@@ -12,6 +12,15 @@ the owner.
   **October 2025** (updated 2027-01-01). Next: the rest of 2025, with the
   Sorbonne stay in the summer, and earlier.
 - Graz (March 2026) was an early demo and already has its story.
+- Trips of 2025 that the CV lists, as a checklist for the next folders:
+  - `2025-06-paris`: research stay at Sorbonne Université, June to July
+  - `2025-05-dallas`: ITherm, 27–30 May
+  - `2025-05-kobe`: WCSMO, 18–23 May
+
+## Promised on the site
+
+- **Odense:** the introduction promises the landlord a moment of his own. It
+  waits for the owner's words and, if the landlord agrees, photos of his work.
 
 ## When writing a story, also check
 

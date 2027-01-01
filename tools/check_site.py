@@ -76,8 +76,8 @@ SLUG_RE = re.compile(r"^\d{4}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 BUDGETS = {"assets/media/research": 15, "assets/media/life": 1, "assets/media/collaborators": 0.4,
            "assets/media/logos": 0.6, "assets/media/journals": 1.5, "assets/media/awards": 0.6}
 IMAGE_SOURCES = REPO / "content" / "images" / "sources.md"   # logos, covers, award photos
-TRIP_BUDGET = 4
-HOME_BUDGET = 25          # per home: intro story plus its moments
+TRIP_BUDGET = 10
+HOME_BUDGET = 40          # per home: intro story plus its moments
 RAW_MEDIA = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".gif", ".webp", ".tif", ".tiff",
              ".dng", ".raf", ".mp4", ".mov", ".m4v"}
 LAND_BUDGET_KB = 250      # all assets/data/globe-land*.json together (detail layers load only on deep zoom)

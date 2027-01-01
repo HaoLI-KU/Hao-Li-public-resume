@@ -80,7 +80,8 @@ in both languages. The pages themselves are written later by
    what is visible, no final full stop
    ([chinese.md §6](../../guideline/chinese.md#6-polishing-and-translating-travel-stories)).
    Check every proper name (museum, church, square, event) against its official
-   page. Order photos by time; group a multi-day trip by day.
+   page **and** the photo's GPS position: the museum the trip was known for is
+   not always the one in the picture. Order photos by time; group a multi-day trip by day.
 8. **Report for the checkpoint** of the calling workflow: per folder, the sheet
    path, a table *original → name → EN caption → ZH caption*, and what was
    left out, cropped or blurred, and why. Mention **every** photo that shows a

@@ -270,6 +270,11 @@ authoritative page, for trips, home intros and moments alike.
   owner's feelings. Places the owner only describes ("the modern art museum")
   are named once the owner confirms the identification. Every corrected or
   added fact is listed at the texts checkpoint with its source.
+- **Guesses and hearsay are written as such.** An identification nobody can
+  confirm is a guess in the text too ("our best guess is …"); what the owner
+  was told is written as told ("our landlord says …"). A claim that no source
+  supports is left out and reported to the owner. A scene from a novel or a
+  legend is presented as a story, not as history.
 - **Conference and other work trips** carry an `event` in `trip.json`
   ([editing-recipes.md](../workflow/editing-recipes.md#trip-tripjson-and-story-markdown)):
   the kind (conference, workshop, summer school, research stay, visit), the

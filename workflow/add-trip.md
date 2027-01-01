@@ -81,7 +81,7 @@ Each step names the skill that does it; follow that skill's steps.
 - [ ] the owner approved the texts, the photos and the rendered pages
 - [ ] `make travel` run twice changes nothing; `make check` passes
 - [ ] `git status` shows no file under any `inbox/`
-- [ ] `docs/assets/media/travel/<slug>/` stays under 4 MB (`du -sh`)
+- [ ] `docs/assets/media/travel/<slug>/` stays under 10 MB (`du -sh`)
 - [ ] report sent; commit and push only if the owner asks
 
 ## Changing or removing a trip

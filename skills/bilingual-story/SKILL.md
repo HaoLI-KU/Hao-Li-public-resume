@@ -62,10 +62,18 @@ two texts the build reads.
      languages still match;
    - check every factual statement in the draft against the linked page and
      write it as the page gives it (the official version replaces the owner's
-     memory); list each correction with its source.
+     memory); list each correction with its source;
+   - compare the draft with the photos' date, place and content: a "Christmas
+     Eve" turned out to be the tree lighting on 15 November, and "ducks" were
+     gulls. Write what the photos show and list the change;
+   - write guesses and hearsay as such, and leave out what no source supports
+     ([content.md, References in stories](../../guideline/content.md#references-in-stories)).
 6. **People and places in the text**
    ([privacy.md](../../guideline/privacy.md#photos-videos-and-embeds)):
-   - companions are "my wife", "friends", as the owner writes, never a name;
+   - companions and family members are "my wife", "my cousin", "friends", as
+     the owner writes, never a name;
+   - other people's family matters and what their belongings cost are told in
+     general terms;
    - friends, neighbours and children are never named, and colleagues only
      when the owner says so;
    - name no accommodation, address, host or neighbourhood that pins down a

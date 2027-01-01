@@ -9,8 +9,8 @@ the owner.
 ## Where we are
 
 - Photos are placed **newest first**. Placed so far: November 2026 back to
-  **October 2025** (updated 2027-01-01). Next: the rest of 2025, with the
-  Sorbonne stay in the summer, and earlier.
+  **August 2025** (updated 2027-01-01). Next: the rest of 2025, with the
+  Sorbonne stay in June and July, and earlier.
 - Graz (March 2026) was an early demo and already has its story.
 - Trips of 2025 that the CV lists, as a checklist for the next folders:
   - `2025-06-paris`: research stay at Sorbonne Université, June to July

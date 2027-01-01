@@ -167,3 +167,49 @@ The campus is embraced by nature without being cut off from the city. A few step
 This is my first photo in Denmark with my supervisor, Joe Alexandersen, who leads the [Multiphysics Simulation, Optimisation and Experimentation (MSOE) group](https://sdu-multiphysics.github.io/) at SDU.
 
 ![With my supervisor, Joe Alexandersen](with-joe-alexandersen.jpg)
+
+## 2025-08 · A month of farewells, and the Andersen festival
+
+August 2025 was a month of farewells. Two colleagues in our group were about to leave Denmark, one after the other, so the whole group went out for a meal together.
+
+![Our group's farewell meal](group-farewell-meal.jpg)
+
+One was Dr Yupeng Sun, who had finished a year as a postdoc in Denmark and was going home to China to work. We met here in Denmark and became very close friends, and we have since met up again in Shanghai. The other was Takamitsu Sasaki, from Japan.
+
+### Seeing Yupeng off
+
+To see Yupeng off, a few of us cooked a generous lunch together at the home of a good friend we share. She is a woman with a real love of life, and every corner of her home is arranged with care.
+
+![The farewell lunch we cooked together](farewell-lunch.jpg)
+
+She is also an expert on tea, which she studied for her bachelor's degree. These very fine teas and tea things all came from China. She told us a great deal about Chinese tea culture and etiquette, how to brew tea, and how the leaves are pan-fired and made.
+
+![The tea set, brought from China](tea-set.jpg)
+![Tea leaves on a bamboo tray](tea-leaves.jpg)
+
+### Darts after lunch
+
+Throwing darts in the office at SDU is how colleagues in our department unwind together after lunch. Our Danish colleagues started it. It is not a serious contest, yet it is run in a very structured way: each month is a season, scores are kept every day, every day has its winner, and the points add up to a first, second and third place for the month. There are even fun prizes, such as chocolate.
+
+I think even this small thing says something about Danish culture: everything is in good order, and work and life are kept well apart, yet people throw themselves into whatever they do and organise it carefully. That is something I have come to feel for myself.
+
+![Darts in the office after lunch](office-darts.mov)
+
+### The Hans Christian Andersen festival
+
+Odense is Hans Christian Andersen's birthplace, and every August it holds the [Hans Christian Andersen Festivals](https://www.visitodense.com/hans-christian-andersen-festivals-gdk789322): more than 500 events over ten days, with performances all over the city centre, some of them bringing scenes from his fairy tales to life. 2025 was also the 150th anniversary of his death.
+
+![A fire show at nightfall](festival-fire-show.mov)
+![A street show in the city centre](festival-street-show.mov)
+
+A huge crane stood on the square in front of the City Hall, too. My guess is that it was there for that year's big outdoor show, [*The Phoenix*](https://www.visitodense.com/press/odense-announces-the-full-program), which is based on Andersen's tale of the phoenix and takes place mostly in the air.
+
+![The crane in front of the City Hall](crane-city-hall.jpg)
+
+### A farewell talk
+
+Takamitsu Sasaki was a junior labmate of mine at Kyoto University, where he was doing his PhD at the time, and [we have published together](https://doi.org/10.1007/s00158-024-03920-w). He spent three months with our group at SDU as a visiting PhD student. This is the talk he gave to sum up his stay before he returned to Japan.
+
+In those three short months we went to many interesting places together, and we share some very happy memories.
+
+![Takamitsu Sasaki giving his closing talk before leaving Denmark](sasaki-presentation.jpg)

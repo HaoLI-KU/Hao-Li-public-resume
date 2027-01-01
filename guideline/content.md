@@ -300,9 +300,20 @@ authoritative page, for trips, home intros and moments alike.
 - Projects with only stock images are left out.
 - The lead has no outside link. Notion remains a source for new media, not a link target.
 
+### Introductions (life page)
+
+The four section introductions are the owner's own words (dictated 2027-01-01)
+and say how music, people and places changed them. They mention no training,
+career, conference or work trip: the other pages already show the researcher
+(owner decision). China is described in the homes introduction, not under
+Travel. Su Dongpo, the owner's guiding spirit, stands in the art of everyday
+life; facts about him are checked (governor of Hangzhou 1089–1091, which was
+not an exile; exiled to Danzhou on Hainan).
+
 ### Piano (life page)
 
-- The intro is the owner's own text (Notion 钢琴 / Piano).
+- The intro is about what the piano changed in the owner, its highs and lows
+  ([introductions](#introductions-life-page)).
 - The section is called *Between Black and White* / 黑白之间 (owner decision,
   2027-01-01); "Piano" / 钢琴 stays in the sidebar and under the title.
 - Visitors choose a composer first: drawings in order of birth, the Chinese
@@ -389,11 +400,12 @@ One standard for every home (owner decision, 2027-01-01):
 ### Travel (life page)
 
 - The globe shows one pin per place (repeat visits grouped) and one house pin
-  per home; the trip list next to it and the home cards in section 03 are the
+  per home; the trip list next to it and the home cards in section 02 are the
   accessible, no-JavaScript and print fallback and link to each page. The
   timeline under it is built from the same lists: a band per home (none for
   the hometown) and a tile per trip.
-- The intro is the owner's own text (Notion 旅行 / Travelling).
+- The intro is about how meeting people changed the owner's view of the world
+  ([introductions](#introductions-life-page)).
 - Trip pages: kicker (Travel · country · dates), place as the title, a teaser,
   a cover photo, the story with photo grids. Dates come from `trip.json`; the
   build formats them (`27–29 March 2026` / `2026 年 3 月 27–29 日`).

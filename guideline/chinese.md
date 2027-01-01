@@ -21,8 +21,8 @@ on the three subpages). The Chinese trip pages
 | Conference, society and journal proper names in English | English | |
 | Research (02): theme names, project titles, card texts, captions | Chinese | The owner's Notion 研究方向 pages; glossary below |
 | Research citation lines (`Journal article [38], …`) | Chinese label, English venue: `期刊论文 [38]，Struct. Multidiscip. Optim. 2025` | |
-| Piano (12): intro, labels | Chinese; catalogue numbers stay Latin (`Hob. XVI:50`, `Op. 15, D 760`) | The owner's Notion 钢琴 text |
-| Travel (12): intro, trip stories, captions | Chinese | The owner's Notion 旅行 text; `content/travel/<slug>/story.zh.md` |
+| Piano (12): intro, labels | Chinese; catalogue numbers stay Latin (`Hob. XVI:50`, `Op. 15, D 760`) | The owner's dictation |
+| Travel (12): intro, trip stories, captions | Chinese | The owner's dictation; `content/travel/<slug>/story.zh.md` |
 
 Facts (dates, amounts, counts) always follow the **English** LaTeX; see
 [content.md](content.md#1-source-of-truth).

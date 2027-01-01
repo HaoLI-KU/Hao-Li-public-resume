@@ -84,6 +84,7 @@ workflow (see [workflow/README.md](../workflow/README.md#which-workflow)).
 | [content §7 Showcase pages](../guideline/content.md#7-showcase-pages-research-and-life) | [photo-intake](photo-intake/SKILL.md), [bilingual-story](bilingual-story/SKILL.md), [trip-and-home-data](trip-and-home-data/SKILL.md) | |
 | [content §7 References in stories](../guideline/content.md#references-in-stories) | [bilingual-story](bilingual-story/SKILL.md), [trip-and-home-data](trip-and-home-data/SKILL.md) | |
 | [content §7 Research page](../guideline/content.md#research-page) | [web-media](web-media/SKILL.md) | add-research |
+| [content §7 Introductions](../guideline/content.md#introductions-life-page) | [bilingual-story](bilingual-story/SKILL.md) | |
 | [content §7 Piano](../guideline/content.md#piano-life-page) | [web-media](web-media/SKILL.md) | add-piano-video |
 | [content §7 The art of everyday life](../guideline/content.md#the-art-of-everyday-life-life-page) | [trip-and-home-data](trip-and-home-data/SKILL.md) | add-note |
 | [content §7 Homes](../guideline/content.md#homes-life-page) | [bilingual-story](bilingual-story/SKILL.md), [trip-and-home-data](trip-and-home-data/SKILL.md) | add-home, add-moments |

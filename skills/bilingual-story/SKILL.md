@@ -112,6 +112,7 @@ The moments draft may be emptied once the moments are published.
 - [content.md, References in stories](../../guideline/content.md#references-in-stories) ·
   [§4, Editorial conventions](../../guideline/content.md#4-editorial-conventions-both-languages) ·
   [§7, Showcase pages](../../guideline/content.md#7-showcase-pages-research-and-life) ·
+  [Introductions](../../guideline/content.md#introductions-life-page) ·
   [Homes](../../guideline/content.md#homes-life-page)
 - [privacy.md, Photos, videos and embeds](../../guideline/privacy.md#photos-videos-and-embeds)
 - [AGENTS.md hard rule 1, Each section has one source](../../AGENTS.md#hard-rules)

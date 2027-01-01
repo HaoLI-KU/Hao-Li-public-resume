@@ -240,15 +240,15 @@ Use these renderings consistently. They come from `CV_HaoLi_CN.tex`.
 | Selected publications · All publications and talks | 代表性论文 · 查看全部成果与报告 |
 | Overview · Browse the record (publications page) | 成果概览 · 浏览全部成果 |
 | Research lines in the sidebar: Multi-scale, Time-dependent, Density-based, Level-set, Cooling channels | 多尺度、瞬态、密度法、水平集法、液冷通道 |
-| Piano / Homes / Travel (sidebar) | 钢琴 / 生活 / 旅行 |
-| The art of everyday life · Rooms and objects · Coffee · Notes | 生活的艺术 · 房间与物件 · 咖啡 · 笔记 |
+| Piano / Homes / Everyday life / Travel (sidebar) | 钢琴 / 家园 / 生活的艺术 / 旅行 |
+| Between Black and White · Chinese pieces · Coming soon | 黑白之间 · 中国作品 · 即将上传 |
+| The art of everyday life · Scenes in a Corner · Time in a Cup · Notes | 生活的艺术 · 一隅成景 · 一盏光阴 · 笔记 |
 | Places I’ve called home · Home · Hometown · My wife's hometown | 生活过的地方 · 生活 · 故乡 · 妻子的故乡 |
 | Moments · 7 moments · All years · Filter by year | 生活点滴 · 7 个瞬间 · 全部年份 · 按年份筛选 |
 | All themes · Filter by theme · Show all 8 | 全部主题 · 按主题筛选 · 展开全部 8 个 |
 | Culture · Friends and family · University · Nature · Everyday life (moment themes) | 文化 · 亲友 · 校园 · 自然 · 日常 |
 | Visits to Kyoto · More about Shanghai, my hometown | 去京都的旅行 · 关于我的故乡上海 |
 | More about Yichang, my wife's hometown · Gateway to the Three Gorges | 关于妻子的故乡宜昌 · 三峡门户 |
-| Featured | 精选 |
 | Movement I / II / III / IV | 第一乐章 / 第二乐章 / 第三乐章 / 第四乐章 |
 | 3 movements | 3 个乐章 |
 | Show details / 3 media | 查看详情 / 3 项媒体 |

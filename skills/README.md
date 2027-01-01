@@ -44,7 +44,7 @@ files, the frontmatter, this index, the matrix and the coverage table below.
 | [add-note](../workflow/add-note.md) | ✓ | ✓ | ✓ | | | | ✓ | ✓ |
 | [photos-first](../workflow/photos-first.md) | ✓ | ✓ | ✓ | | | | ✓ | ✓ |
 | [add-research](../workflow/add-research.md) | | | | ✓ | ✓ | | ✓ | ✓ |
-| [add-piano-video](../workflow/add-piano-video.md) | | | | ✓ | ✓ | | ✓ | ✓ |
+| [add-piano-video](../workflow/add-piano-video.md) | | | | | ✓ | | ✓ | ✓ |
 | [update-images](../workflow/update-images.md) | | | | ✓ | | ✓ | ✓ | ✓ |
 
 (photos-first uses bilingual-story when the story comes later.)
@@ -77,7 +77,7 @@ workflow (see [workflow/README.md](../workflow/README.md#which-workflow)).
 | [content §1 Source of truth](../guideline/content.md#1-source-of-truth) | [bilingual-page-edit](bilingual-page-edit/SKILL.md), [trip-and-home-data](trip-and-home-data/SKILL.md) | update-from-latex 1–2, add-research 1 |
 | [content §2 Section mapping](../guideline/content.md#2-section-mapping) | [bilingual-page-edit](bilingual-page-edit/SKILL.md) | update-from-latex 2 |
 | [content §2a Extras for the web](../guideline/content.md#2a-facts-from-the-latex-extras-for-the-web) | [bilingual-page-edit](bilingual-page-edit/SKILL.md), [third-party-images](third-party-images/SKILL.md) | update-from-latex 2 (the table) |
-| [content §3 Numbers kept in sync](../guideline/content.md#3-numbers-that-must-be-kept-in-sync-by-hand) | [bilingual-page-edit](bilingual-page-edit/SKILL.md), [build-and-preview](build-and-preview/SKILL.md) | update-from-latex 5, add-research 6, add-piano-video 5 |
+| [content §3 Numbers kept in sync](../guideline/content.md#3-numbers-that-must-be-kept-in-sync-by-hand) | [bilingual-page-edit](bilingual-page-edit/SKILL.md), [build-and-preview](build-and-preview/SKILL.md) | update-from-latex 5, add-research 6 |
 | [content §4 Editorial conventions](../guideline/content.md#4-editorial-conventions-both-languages) | [bilingual-page-edit](bilingual-page-edit/SKILL.md), [bilingual-story](bilingual-story/SKILL.md) | |
 | [content §5 Web-only content](../guideline/content.md#5-web-only-content-that-is-allowed) | [bilingual-page-edit](bilingual-page-edit/SKILL.md) | |
 | [content §6 Metadata](../guideline/content.md#6-metadata-to-keep-in-step-with-content) | [bilingual-page-edit](bilingual-page-edit/SKILL.md) | |

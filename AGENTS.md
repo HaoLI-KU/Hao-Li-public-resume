@@ -32,7 +32,7 @@ the sections of the current page):
 | Home | `index.html` | `zh/index.html` | hero, 01 Profile … 05 Selected publications … 11 Contact |
 | Research | `research/index.html` | `zh/research/index.html` | one section per research line |
 | Publications | `publications/index.html` | `zh/publications/index.html` | 01 Overview, 02 Browse the record |
-| Life | `life/index.html` | `zh/life/index.html` | 01 Piano, 02 The art of everyday life, 03 Homes, 04 Travel |
+| Life | `life/index.html` | `zh/life/index.html` | 01 Piano, 02 Homes, 03 The art of everyday life, 04 Travel |
 
 The content has three sources:
 
@@ -42,8 +42,8 @@ The content has three sources:
   - `CV_CN/CV_HaoLi_CN.tex`: Chinese CV (XeLaTeX, ctex). Wording for the Chinese pages.
 - **Research page** comes from the owner's public Notion homepage or from media
   and text the owner supplies.
-- **Life page** comes from the owner: YouTube links (piano), topic folders in
-  `content/living/` (decorating, coffee, …, with their notes), home folders
+- **Life page** comes from the owner: YouTube links (`content/piano/pieces.json`), topic folders in
+  `content/living/` (small scenes, coffee and tea, …, with their notes), home folders
   in `content/places/` (home cards and hub pages with moments) and trip folders
   in `content/travel/` (travel globe, timeline and trip pages).
 
@@ -56,7 +56,7 @@ Hao-Li-public-resume/
 │   ├── index.html              English home page: hero + 11 numbered <section> blocks (05 = selected publications)
 │   ├── research/index.html     English research page: project cards, one section per research line
 │   ├── publications/index.html English publications page: metrics, tabs, search and filters
-│   ├── life/index.html         English life page: piano, home cards, travel globe + timeline + trip list
+│   ├── life/index.html         English life page: piano composers, home cards, topics, travel globe + timeline + trip list
 │   ├── zh/
 │   │   ├── index.html          Chinese home page: same structure, Chinese text, ../ asset paths
 │   │   ├── research/, publications/, life/   Chinese counterparts (../../ asset paths)
@@ -92,7 +92,7 @@ Hao-Li-public-resume/
 │       │   ├── CV_HaoLi_EN.pdf compiled from the English LaTeX (make tex)
 │       │   ├── CV_HaoLi_CN.pdf compiled from the Chinese LaTeX (make tex-cn)
 │       │   └── ISSMO_Newsletter_2026_HaoLi.pdf newsletter page on the ISSMO / Springer Prize (award card)
-│       └── img/                portrait, favicon, apple-touch icon, 1200×630 social card
+│       └── img/                portrait, favicon, apple-touch icon, 1200×630 social card; composers/<key>.svg marker drawings (piano)
 ├── content/
 │   ├── BACKLOG.md          photos placed but stories pending: where we are (by hand) + table (make travel)
 │   ├── travel/<slug>/      one folder per visit (yyyy-mm-place): trip.json, story.en.md, story.zh.md
@@ -101,12 +101,15 @@ Hao-Li-public-resume/
 │   │   └── inbox/          GIT-IGNORED: draft and original photos
 │   ├── places/<key>/       one folder per home city: place.json, story.{en,zh}.md, optional moments.{en,zh}.md
 │   │   └── inbox/          GIT-IGNORED: draft and original photos
+│   ├── piano/
+│   │   ├── pieces.json     composers, pieces, movements, YouTube ids → section 01 of the life page
+│   │   └── inbox/          GIT-IGNORED: stroke lists and script of the composer drawings
 │   ├── research/inbox/     GIT-IGNORED: original research GIFs/videos/stills
 │   ├── collaborators/
 │   │   ├── sources.md      where each collaborator portrait came from, and owner approval
 │   │   └── inbox/          GIT-IGNORED: original portraits, crops awaiting approval
 │   └── images/
-│       ├── sources.md      source and owner approval of every logo, journal cover, award photo
+│       ├── sources.md      source and owner approval of every logo, cover, award photo, composer drawing
 │       └── inbox/          GIT-IGNORED: originals, review sheets
 ├── guideline/              rules: what the site must look like and say
 │   ├── README.md           index + precedence of the rules
@@ -133,7 +136,7 @@ Hao-Li-public-resume/
 │   ├── add-note.md         a note or a new topic in "The art of everyday life"
 │   ├── photos-first.md     photos now, story later: photo-only pages with "Story to follow", tracked in content/BACKLOG.md
 │   ├── add-research.md     new research outcome: media → encode → card on both research pages
-│   ├── add-piano-video.md  new YouTube performance → piano tile on both life pages
+│   ├── add-piano-video.md  new YouTube performance → content/piano/pieces.json → make travel
 │   ├── update-images.md    logos, journal covers, award photos, portraits: source → approve → publish
 │   └── editing-recipes.md  copy-paste markup for every component, trip.json / place.json schemas, moments, story Markdown
 ├── tools/
@@ -218,7 +221,7 @@ make check          # validate every page; must pass
 make tex            # compile English LaTeX → docs/assets/files/CV_HaoLi_EN.pdf (via .cache/)
 make tex-cn         # compile Chinese LaTeX → docs/assets/files/CV_HaoLi_CN.pdf (via .cache/)
 make pdf            # copy already-compiled PDFs instead
-make travel         # trip and home pages + web photos + lists from content/travel/, content/places/ and content/living/, then make search
+make travel         # trip and home pages + web photos + lists from content/travel/, places/, living/ and piano/, then make search
 make search         # site search index (docs/assets/data/search.*.json) from the published pages
 make globe          # globe land dots (rarely; needs network once)
 make print          # A4 print previews of the home and publications pages, both languages

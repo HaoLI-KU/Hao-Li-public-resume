@@ -411,36 +411,36 @@ short label; see "Adding or reordering a section"):
 </section>
 ```
 
-## Piano tile (`.yt`)
+## Piano: `pieces.json`
 
-Thumbnail first: `assets/media/life/yt-ID.jpg` (see
-[add-piano-video.md](add-piano-video.md)). A movement inside a group:
+`content/piano/pieces.json` fills section 01 of both life pages
+([add-piano-video.md](add-piano-video.md)). One entry per composer, in the order
+of the row; each piece has either one `video` or a list of `movements`:
 
-```html
-<figure class="piano-item">
-  <a class="yt yt--small" href="https://www.youtube.com/watch?v=ID" data-yt="ID"
-     data-title="Haydn, Sonata in C major, Hob. XVI:50, Movement II"
-     aria-label="Play video: Haydn, Sonata in C major, Hob. XVI:50, Movement II"
-     target="_blank" rel="noopener"><img src="assets/media/life/yt-ID.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span></a>
-  <figcaption><strong>Movement II</strong></figcaption>
-</figure>
+```json
+{
+  "channel": "https://www.youtube.com/@…",
+  "open": "chopin",
+  "composers": [
+    { "key": "haydn", "name_en": "Haydn", "name_zh": "海顿",
+      "full_en": "Joseph Haydn", "full_zh": "约瑟夫·海顿", "dates": "1732–1809",
+      "pieces": [
+        { "title_en": "Piano Sonata in C major, Hob. XVI:50",
+          "title_zh": "C 大调钢琴奏鸣曲，Hob. XVI:50",
+          "movements": [ { "movement": 1, "video": "B3X6fgCiUC0" } ] } ] },
+    { "key": "chopin", "…": "…",
+      "pieces": [
+        { "title_en": "Scherzo No. 2 in B-flat minor, Op. 31",
+          "title_zh": "降 b 小调第二谐谑曲，Op. 31", "video": "HIwpHL1ZsTg" } ] }
+  ]
+}
 ```
 
-A new work is a new group after the existing ones:
-
-```html
-<div class="piano-group">
-  <h4 class="piano-group__title">Composer · Work, catalogue number <span>3 movements</span></h4>
-  <div class="piano-grid">…tiles…</div>
-</div>
-```
-
-The featured video is the large tile (class `yt` without `yt--small`) inside
-`.piano-intro`, with the caption
-`<strong>Composer</strong> · Work <span class="chip chip--accent">Featured</span>`.
-Chinese page: `../assets/…`, `aria-label="播放视频：…"`, `第二乐章`, `3 个乐章`, `精选`.
-The link works without JavaScript (it opens YouTube); with JavaScript the
-player loads in place, from `youtube-nocookie.com`, only after the click.
+`open` names the composer shown first. An empty `pieces` list shows the
+drawing paler, with "Coming soon" / 即将上传, and no link. Each `key` needs
+`docs/assets/img/composers/<key>.svg` and each video
+`docs/assets/media/life/yt-<ID>.jpg`; `make travel` stops if one is missing.
+Without JavaScript every panel is visible and the tiles open YouTube.
 
 ## Trip: `trip.json` and story Markdown
 
@@ -634,9 +634,9 @@ One folder per interest, `content/living/<key>/`:
 
 ```json
 {
-  "key": "coffee", "order": 2, "home": "odense",
-  "title_en": "Coffee", "title_zh": "咖啡",
-  "tagline_en": "Different beans, different brews", "tagline_zh": "不同的豆子，不同的冲煮",
+  "key": "coffee-tea", "order": 2, "home": "odense",
+  "title_en": "Time in a Cup", "title_zh": "一盏光阴",
+  "tagline_en": "Coffee and tea, and letting time slow down", "tagline_zh": "一杯咖啡，一盏茶，让时间慢下来",
   "teaser_en": "One sentence under the title.", "teaser_zh": "标题下的一句话。",
   "cover": "coffee-corner.jpg", "cover_alt_en": "…", "cover_alt_zh": "…"
 }

@@ -1421,21 +1421,40 @@ blockquote.media-dialog__text { padding-left: .9rem; border-left: 3px solid var(
 html.has-dialog { overflow: hidden; }
 
 /* ---------- Life: piano ---------- */
-.piano-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 1.5rem; align-items: center;
+.section__sub { margin: -1.5rem 0 1.2rem; font-size: .85rem; color: var(--muted); }
+.piano-channel { margin-top: .9rem; font-size: .9rem; }
+.piano-channel a { display: inline-flex; align-items: center; gap: .4rem; }
+.piano-channel svg { width: 14px; height: 14px; }
+
+/* Six marker drawings in a row; each opens its composer's panel below (app.js). */
+.composer-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .75rem; margin-top: 1.5rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
+.composer {
+  display: grid; justify-items: center; align-content: start; height: 100%;
+  padding: .7rem .4rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink); text-align: center; text-decoration: none;
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), transform .2s var(--ease);
 }
-.piano-intro .lead { font-size: .95rem; }
-.piano-group { margin-top: 1.5rem; }
-.piano-group__title {
-  margin-bottom: .7rem;
-  font-family: var(--font-serif); font-size: 1rem; font-weight: 600;
-}
-.piano-group__title span { font-family: var(--font-sans); font-size: .8rem; font-weight: 400; color: var(--muted); }
-.piano-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+a.composer:hover { border-color: var(--accent); transform: translateY(-2px); }
+.composer[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.composer img { width: 100%; max-width: 128px; height: auto; }
+:root[data-theme="dark"] .composer img { filter: brightness(0) invert(1); opacity: .92; }
+.composer__name { margin-top: .45rem; font-family: var(--font-serif); font-size: .98rem; font-weight: 600; line-height: 1.25; }
+.composer__count { margin-top: .15rem; font-size: .74rem; color: var(--muted); }
+.composer--soon { border-style: dashed; background: none; }
+.composer--soon img, :root[data-theme="dark"] .composer--soon img { opacity: .38; }
+.composer--soon .composer__name { color: var(--muted); }
+
+.piano-panel { margin-top: 1.6rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
+.piano-panel__name { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; }
+.piano-panel__name span { margin-left: .4rem; font-family: var(--font-mono); font-size: .74rem; font-weight: 400; color: var(--muted); }
+.piano-panel__work { margin-top: .9rem; font-size: .95rem; font-weight: 600; }
+.piano-panel__work span { margin-left: .3rem; font-size: .8rem; font-weight: 400; color: var(--muted); }
+.piano-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin-top: .7rem; }
+.piano-grid > :only-child { grid-column: span 2; }
 .piano-item figcaption { margin-top: .45rem; font-size: .8rem; color: var(--ink-soft); line-height: 1.45; }
-.piano-item figcaption strong { color: var(--ink); font-weight: 600; }
 .yt {
   position: relative; display: block;
   aspect-ratio: 16 / 9; overflow: hidden;
@@ -1457,14 +1476,17 @@ html.has-dialog { overflow: hidden; }
 }
 .yt__play svg { width: 22px; height: 22px; margin-left: 3px; fill: currentColor; stroke: none; }
 .yt:hover .yt__play { transform: translate(-50%, -50%) scale(1.08); background: #fff; }
-.yt--small .yt__play { width: 42px; height: 42px; }
-.yt--small .yt__play svg { width: 17px; height: 17px; }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @media (max-width: 820px) {
-  .piano-intro { grid-template-columns: minmax(0, 1fr); }
+  .composer-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .piano-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 480px) { .piano-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) {
+  .composer-row { gap: .5rem; }
+  .piano-grid { grid-template-columns: minmax(0, 1fr); }
+  .piano-grid > :only-child { grid-column: auto; }
+}
+@media print { .piano-panel[hidden] { display: block; } }
 
 /* ---------- Life: travel globe ---------- */
 /* The intro runs across the section; below it the globe takes the wider
@@ -1592,7 +1614,7 @@ html.has-dialog { overflow: hidden; }
 .trip-list__visits a:hover, .trip-list__visits a:focus-visible { border-color: var(--accent); color: var(--accent); }
 .trip-list.is-filtered .trip-place[hidden] { display: none; }
 
-/* Section 02 Homes (life page): one card per city lived in. */
+/* Homes (life page, section 02) and topics (03): one card per city lived in. */
 .home-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.3rem; }
 .home-card {
   display: flex; flex-direction: column; height: 100%;

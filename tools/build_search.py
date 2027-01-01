@@ -225,12 +225,14 @@ def life_entries(base: str) -> list[dict]:
     for sec in sections(page):
         sid = sec.attrs["id"]
         title = first_text(sec, "section__title")
-        skip = [cls("trip-list"), cls("home-list"), cls("yt"), cls("piano-group")]
+        skip = [cls("trip-list"), cls("home-list"), cls("composer-row"), cls("piano-panel"), cls("piano-channel")]
         out.append(entry("life", title, first_text(sec, "section__note"),
                          f"{base}life/#{sid}", sec.text(exclude=skip)))
-        for video in sec.find_all(lambda n: n.tag == "a" and n.has("yt") and n.attrs.get("data-title")):
-            out.append(entry("life", video.attrs["data-title"], title, f"{base}life/#{sid}",
-                             video.attrs["data-title"]))
+        sub = first_text(sec, "section__sub")
+        for panel in sec.find_all(cls("piano-panel")):       # the link opens that composer's panel
+            for video in panel.find_all(lambda n: n.tag == "a" and n.has("yt") and n.attrs.get("data-title")):
+                out.append(entry("life", video.attrs["data-title"], f"{title} · {sub}",
+                                 f"{base}life/#{panel.attrs['id']}", video.attrs["data-title"]))
     for section in ("living", "travel", "places"):
         for path in sorted((SITE / base / section).glob("*/index.html"), reverse=True):
             slug = path.parent.name

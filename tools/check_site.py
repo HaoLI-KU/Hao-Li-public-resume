@@ -485,6 +485,18 @@ def main() -> int:
             if a != b:
                 errors.append(f"{label} differ between {en} and {zh}: {a} vs {b}")
 
+    # Piano: the same composers and videos in both languages, each with its drawing and thumbnail
+    # (the drawings are logged in content/images/sources.md).
+    piano = [(re.findall(r'assets/img/composers/([^"]+)\.svg"', pages[rel]),
+              re.findall(r'data-yt="([^"]+)"', pages[rel])) for rel in ("life/index.html", "zh/life/index.html")]
+    if piano[0] != piano[1]:
+        errors.append("piano: composers or videos differ between life/ and zh/life/ (run make travel)")
+    drawings = {f.stem for f in (SITE / "assets/img/composers").glob("*")}
+    for key in sorted(drawings ^ set(piano[0][0])):
+        errors.append(f"assets/img/composers/{key}.svg: missing, or no longer used by the piano section")
+    for video in sorted({f.stem[3:] for f in (SITE / "assets/media/life").glob("yt-*.jpg")} ^ set(piano[0][1])):
+        errors.append(f"assets/media/life/yt-{video}.jpg: missing, or no longer used by the piano section")
+
     # Header: every page links the four pages of its language in the same order, marks
     # the current one (trip and home pages belong to Life), and its language switch
     # opens the same page in the other language.
@@ -595,8 +607,8 @@ def main() -> int:
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             if len(cells) > 2 and line.startswith("|"):
                 approved[cells[0]] = cells[-1].startswith("approved")
-    for folder in ("logos", "journals", "awards"):
-        for image in sorted((SITE / "assets" / "media" / folder).glob("*.*")):
+    for folder in ("media/logos", "media/journals", "media/awards", "img/composers"):
+        for image in sorted((SITE / "assets" / folder).glob("*.*")):
             if not approved.get(image.stem):
                 errors.append(f"{image.relative_to(SITE)} is not logged as approved in "
                               f"content/images/sources.md")

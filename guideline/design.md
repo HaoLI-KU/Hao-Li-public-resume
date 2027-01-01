@@ -128,7 +128,7 @@ Rules:
 | ≤ 640px | Narrower page gutters |
 | ≤ 620px | Entry date column stacks above the entry |
 | ≤ 560px | Research grid becomes one column |
-| ≤ 480px | Tighter stat padding; piano and moment grids become one column |
+| ≤ 480px | Tighter stat padding; piano and moment grids become one column (composers: three per line from 820px down) |
 
 ### Shadows
 
@@ -182,7 +182,7 @@ markup.
 | Project card | `article.project` (`button.project__media[data-video]`, `.project__count`, `.project__meta`, `.project__title`, `.project__text`, `.project__links`, `template.project__more`) | One research project; 16:10 media box, `object-fit: contain` on `--surface-2` |
 | Site search | `#searchBtn` in the header; `dialog.search-dialog` built by `search.js` (`__bar`, `__input`, `__results`, `__group-title`, `a.search-hit` with `__title`, `__context`, `__snippet` and `<mark>`, `__hint`) | One box for every page: index `assets/data/search.<lang>.json`, fetched on first open; `/` or Ctrl/⌘ K; groups ordered by best hit; full width below 600px; hidden in print |
 | Media dialog | `dialog.media-dialog#mediaDialog` (`.media-grid`, `.media-dialog__text`, `.media-dialog__sub` for `###` chapters in a moment, `.media-dialog__meta`; `--photo` modifier) | Project media and trip photos; one per page, filled by `app.js` |
-| Piano | `.piano-intro`, `.piano-group`, `.piano-grid > figure.piano-item > a.yt[data-yt]` (`.yt--small`, `.yt__play`) | YouTube tiles, 16:9 |
+| Piano | `.section__sub`, `.piano-channel`, `ul.composer-row > li > a.composer` (`.composer--soon`, `__name`, `__count`), `.piano-panel#piano-<key>`, `.piano-grid > figure.piano-item > a.yt[data-yt]` (`.yt__play`) | Six marker drawings (white in the dark theme) that open a panel of 16:9 YouTube tiles; generated |
 | Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom`, `.globe__tip`, `.globe__legend` (added by `globe.js`), `.globe__card` (`--list`, `--visits`, `.globe__card-list`), `p.lead.travel__intro` (the intro, across the full width above the globe), `ul.trip-list > li.trip-place > a.trip-list__item` (+ `ul.trip-list__visits` for repeat visits; beside the globe the list fills a narrower column exactly as tall as the globe and scrolls; stacked on narrow screens it scrolls in a 24rem box; in full without JavaScript and in print), `.timeline` (added by `timeline.js`) | Globe, trip list and timeline in `#travel` on the life page |
 | Homes | `ul.home-list > li > a.home-card` (`.home-card__cover`, `__place`, `__years`, `__tagline`, `__moments`; `data-hometown` on the hometown) | Home cards in `#homes` on the life page |
 | Trip / home page | `.trip-main`, `.trip-back`, `.trip-head` (`.trip-kicker`, `.trip-title`, `.trip-teaser`, `.trip-event` with `.trip-event__kind`: the mono kind label, the linked event name ↗ and the contribution, only with a trip.json `event`; `.trip-pending`: the muted mono "Story to follow" / "文字待补" label of a photo-only page, also on a pending moment card), `.trip-cover`, `article.story`, `.photo-grid` (`--single`), `nav.trip-related` (`.trip-related__list` chips, `.trip-related__home`) | Generated `travel/<slug>/` and `places/<key>/` pages; 760px reading column, 1000px cover |
@@ -244,12 +244,12 @@ library:
 
 ### Homes, moments and repeat visits
 
-- **The art of everyday life** (life section 02): a lead sentence and the same
+- **The art of everyday life** (life section 03): a short lead and the same
   cards as the homes, without years: cover, title, tagline, number of notes in
   gold. They carry no `data-*` attributes, which the globe and the timeline read
   from home cards. A topic page (`living/<key>/`) is a home page with "Notes" /
   "笔记" (`data-unit="note"`) grouped by year, and links to the other topics.
-- **Places I've called home** (life section 03): a lead sentence and a grid
+- **Places I've called home** (life section 02): a lead sentence and a grid
   of cards (`auto-fill, minmax(220px, 1fr)`, gap 1rem): 16:9 cover, place,
   years in mono (or "Hometown"), the city's tagline, and the number of moments in gold;
   gold top border, gold border on hover. Until the first home exists

@@ -811,6 +811,55 @@
     cardMedia.forEach(function (box) { videoObserver.observe(box); });
   }
 
+  /* ------------------------------------------------------ piano composers */
+
+  /* The composers work as buttons: each opens its panel of pieces, one at a time.
+     Without JavaScript they are plain links and every panel is visible. */
+  var composers = $$('a.composer').map(function (button) {
+    var panel = document.getElementById(button.getAttribute('href').slice(1));
+    button.setAttribute('role', 'button');
+    button.setAttribute('aria-controls', panel.id);
+    return { button: button, panel: panel };
+  });
+
+  function showComposer(id) {
+    composers.forEach(function (c) {
+      var open = c.panel.id === id;
+      /* A closing panel stops its music: the player gives way to its thumbnail. */
+      if (!open && !c.panel.hidden) $$('.yt iframe', c.panel).forEach(function (frame) {
+        frame.parentNode.parentNode.replaceChild(frame.parentNode.ytLink, frame.parentNode);
+      });
+      c.panel.hidden = !open;
+      c.button.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  function composerFromHash() {
+    var linked = composers.filter(function (c) { return '#' + c.panel.id === location.hash; })[0];
+    if (!linked) return false;
+    showComposer(linked.panel.id);
+    /* Stop at the row of drawings, so the choice and its videos are both in view. */
+    $('.composer-row').scrollIntoView({ block: 'start' });
+    return true;
+  }
+
+  if (composers.length) {
+    composers.forEach(function (c) {
+      c.button.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        var open = c.panel.hidden;
+        showComposer(open ? c.panel.id : '');
+        history.replaceState(null, '', open ? '#' + c.panel.id : location.pathname + location.search);
+      });
+      c.button.addEventListener('keydown', function (event) {
+        if (event.key === ' ') { event.preventDefault(); c.button.click(); }
+      });
+    });
+    window.addEventListener('hashchange', composerFromHash);
+    if (!composerFromHash()) showComposer($('a.composer[data-open]').getAttribute('href').slice(1));
+  }
+
   /* --------------------------------------------------- YouTube on click */
 
   /* Nothing is requested from YouTube until the visitor presses play. */
@@ -827,6 +876,7 @@
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
       var box = document.createElement('div');
       box.className = link.className;
+      box.ytLink = link;
       box.appendChild(frame);
       link.parentNode.replaceChild(box, link);
       frame.focus();

@@ -1,0 +1,14 @@
+{
+  "key": "coffee-tea",
+  "order": 2,
+  "home": "odense",
+  "title_en": "Time in a Cup",
+  "title_zh": "一盏光阴",
+  "tagline_en": "Coffee and tea, and letting time slow down",
+  "tagline_zh": "一杯咖啡，一盏茶，让时间慢下来",
+  "teaser_en": "A small trial field for coffee and tea, and a search for the cultures behind them.",
+  "teaser_zh": "咖啡与茶的一块试验田，也是对背后文化的一点求索。",
+  "cover": "coffee-corner.jpg",
+  "cover_alt_en": "Moka pot, grinder, pour-over kettle, dripper and drip coffee maker",
+  "cover_alt_zh": "摩卡壶、磨豆机、手冲壶、滤杯和滴滤咖啡机"
+}

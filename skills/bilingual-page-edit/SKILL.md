@@ -46,7 +46,7 @@ through `content/` and `make travel`, never here.
    - hero stats (`data-count` **and** the visible text) and section notes;
    - metrics and their "as of" month, tab counts, panel titles, the initial
      `#pubCount` text and talk-year labels;
-   - research "N projects" and piano movement counts;
+   - research "N projects";
    - the footer's "Last updated" month on all eight pages.
 
    Also keep the head metadata in step

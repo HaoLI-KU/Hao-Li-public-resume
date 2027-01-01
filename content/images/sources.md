@@ -104,6 +104,24 @@ cover).
 | issmo-springer-2025 | The owner in an SDU auditorium | <https://www.sdu.dk/en/forskning/sdumechanicalengineering/sdume-nyheder/issmo-springer-prize-2025> | centre crop to 16:9 | 2026-12-05 | approved 2026-12-05 |
 | itherm-best-paper-2025 | The ITherm 2025 Bar-Cohen Best Paper Award plaque | <https://www.sdu.dk/da/forskning/sdumechanicalengineering/sdume-nyheder/best-paper-award> | centre crop to 16:9 | 2026-12-05 | approved 2026-12-05 |
 
+## Composer drawings (`assets/img/composers/<key>.svg`, 600 × 600 units)
+
+Line drawings made for this site, in the loose marker style of the drawing the
+owner's wife made of them. Each composer was drawn over a public-domain
+portrait; the portraits themselves are not published. The stroke lists and the
+script that draws them stay in `content/piano/inbox/drawings/`. The Chinese
+pieces have clouds and the moon (after 彩云追月) instead of a person, because
+photographs of modern Chinese composers are under copyright.
+
+| Key | Shows | Drawn over | Added | Status |
+| --- | --- | --- | --- | --- |
+| haydn | Joseph Haydn | Thomas Hardy, oil, 1791, <https://commons.wikimedia.org/wiki/File:Joseph_Haydn.jpg> | 2027-01-01 | approved 2027-01-01 |
+| mozart | Wolfgang Amadeus Mozart | Barbara Krafft, oil, 1819, <https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg> | 2027-01-01 | approved 2027-01-01 |
+| beethoven | Ludwig van Beethoven | Joseph Karl Stieler, oil, 1820, <https://commons.wikimedia.org/wiki/File:Beethoven.jpg> | 2027-01-01 | approved 2027-01-01 |
+| schubert | Franz Schubert | Wilhelm August Rieder, oil, 1875, <https://commons.wikimedia.org/wiki/File:Franz_Schubert_by_Wilhelm_August_Rieder_1875.jpg> | 2027-01-01 | approved 2027-01-01 |
+| chopin | Frédéric Chopin | Louis-Auguste Bisson, photograph, 1849, <https://commons.wikimedia.org/wiki/File:Frederic_Chopin_photo.jpeg> | 2027-01-01 | approved 2027-01-01 |
+| chinese | Clouds and the moon | own design, no model | 2027-01-01 | approved 2027-01-01 |
+
 ## Documents (`assets/files/<name>.pdf`)
 
 The two CV PDFs are compiled from the LaTeX and not listed here.

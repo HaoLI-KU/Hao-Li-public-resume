@@ -1,0 +1,104 @@
+{
+  "channel": "https://www.youtube.com/@HLi-nw4ut",
+  "open": "chopin",
+  "composers": [
+    {
+      "key": "haydn",
+      "name_en": "Haydn",
+      "name_zh": "海顿",
+      "full_en": "Joseph Haydn",
+      "full_zh": "约瑟夫·海顿",
+      "dates": "1732–1809",
+      "pieces": [
+        {
+          "title_en": "Piano Sonata in C major, Hob. XVI:50",
+          "title_zh": "C 大调钢琴奏鸣曲，Hob. XVI:50",
+          "movements": [
+            {
+              "movement": 1,
+              "video": "B3X6fgCiUC0"
+            },
+            {
+              "movement": 2,
+              "video": "M7gr_2V-lDU"
+            },
+            {
+              "movement": 3,
+              "video": "KME5XJrdkUQ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mozart",
+      "name_en": "Mozart",
+      "name_zh": "莫扎特",
+      "full_en": "Wolfgang Amadeus Mozart",
+      "full_zh": "沃尔夫冈·阿马德乌斯·莫扎特",
+      "dates": "1756–1791",
+      "pieces": []
+    },
+    {
+      "key": "beethoven",
+      "name_en": "Beethoven",
+      "name_zh": "贝多芬",
+      "full_en": "Ludwig van Beethoven",
+      "full_zh": "路德维希·范·贝多芬",
+      "dates": "1770–1827",
+      "pieces": []
+    },
+    {
+      "key": "schubert",
+      "name_en": "Schubert",
+      "name_zh": "舒伯特",
+      "full_en": "Franz Schubert",
+      "full_zh": "弗朗茨·舒伯特",
+      "dates": "1797–1828",
+      "pieces": [
+        {
+          "title_en": "Fantasie in C major, Op. 15, D 760",
+          "title_zh": "C 大调幻想曲，Op. 15, D 760",
+          "movements": [
+            {
+              "movement": 1,
+              "video": "FZ9M8bagdZ4"
+            },
+            {
+              "movement": 2,
+              "video": "X9qhrhuk9lk"
+            },
+            {
+              "movement": 4,
+              "video": "zSFIJ_KPpYM"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "chopin",
+      "name_en": "Chopin",
+      "name_zh": "肖邦",
+      "full_en": "Frédéric Chopin",
+      "full_zh": "弗雷德里克·肖邦",
+      "dates": "1810–1849",
+      "pieces": [
+        {
+          "title_en": "Scherzo No. 2 in B-flat minor, Op. 31",
+          "title_zh": "降 b 小调第二谐谑曲，Op. 31",
+          "video": "HIwpHL1ZsTg"
+        }
+      ]
+    },
+    {
+      "key": "chinese",
+      "name_en": "Chinese pieces",
+      "name_zh": "中国作品",
+      "full_en": "Chinese pieces",
+      "full_zh": "中国作品",
+      "dates": "",
+      "pieces": []
+    }
+  ]
+}

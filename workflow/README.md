@@ -62,7 +62,7 @@ Rules for the agent:
 | [add-note.md](add-note.md) | A note or a new topic in "The art of everyday life": draft + photos → topic page, card on the life page |
 | [photos-first.md](photos-first.md) | Photos now, story later: photo-only trip pages and moments with a "Story to follow" note, tracked in `content/BACKLOG.md` |
 | [add-research.md](add-research.md) | A new research outcome: animations → research card + details dialog on both research pages |
-| [add-piano-video.md](add-piano-video.md) | A new YouTube performance → piano tile on both life pages |
+| [add-piano-video.md](add-piano-video.md) | A new YouTube performance → `content/piano/pieces.json` → composer panel on both life pages |
 | [update-images.md](update-images.md) | Logos, journal covers, award photos, portraits: official source → prepared file → owner approval → published, log updated |
 | [editing-recipes.md](editing-recipes.md) | Copy-paste markup for every component, the `trip.json`, `place.json` and `topic.json` schemas, the moments format and the story Markdown subset |
 

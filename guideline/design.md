@@ -244,12 +244,17 @@ library:
 
 ### Homes, moments and repeat visits
 
-- **Places I've called home** (life section 02): a lead sentence and a grid
+- **The art of everyday life** (life section 02): a lead sentence and the same
+  cards as the homes, without years: cover, title, tagline, number of notes in
+  gold. They carry no `data-*` attributes, which the globe and the timeline read
+  from home cards. A topic page (`living/<key>/`) is a home page with "Notes" /
+  "笔记" (`data-unit="note"`) grouped by year, and links to the other topics.
+- **Places I've called home** (life section 03): a lead sentence and a grid
   of cards (`auto-fill, minmax(220px, 1fr)`, gap 1rem): 16:9 cover, place,
   years in mono (or "Hometown"), the city's tagline, and the number of moments in gold;
   gold top border, gold border on hover. Until the first home exists
   (`content/places/`), `make travel` hides the section and its sidebar link
-  and numbers Travel 02; the section rail and scroll-spy skip hidden sections.
+  and numbers Travel 03; the section rail and scroll-spy skip hidden sections.
 - **Moments grid** (home pages, after the intro): heading "Moments" /
   "生活点滴" with a mono count on the right, then up to two rows of filter chips
   (pill buttons like the timeline's, hidden in print): years ("All years"
@@ -393,6 +398,7 @@ collaborator cards in home section 10, as plain HTML buttons without a library:
 | `assets/media/journals/` | 1.5 MB | 240 × 320 covers, q82; venue logos as transparent PNG, longest side 400px |
 | `assets/media/awards/` | 600 KB | 800 × 450, q80 |
 | `assets/media/travel/<slug>/` | 10 MB per trip | 1600px q82 + 640px q80 thumbnails |
+| `assets/media/living/<key>/` | 40 MB per topic (`make check` warns) | same as homes |
 | `assets/media/places/<key>/` | 40 MB per home, intro and moments together, clips included (`make check` warns) | same sizes as trips; clips ≤ 60 s, 960 px, about 1–3 MB each |
 | `assets/data/globe-land*.json` | 250 KB in all (now 172 KB) | Coarse layer loads with the page; mid and fine on zoom; local and street (detail around the pins) only on deep zoom |
 

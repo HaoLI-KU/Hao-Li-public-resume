@@ -50,7 +50,7 @@ The other rules are checked by review.
 | Rule | How |
 | --- | --- |
 | **No metadata.** Published images and clips carry no EXIF, GPS, camera or owner data (phone videos keep GPS and the capture time in separate metadata tracks) | Every encoder strips it: `make travel` (photos `-strip`; clips keep only the video and sound streams, `-map_metadata -1`), `tools/encode_media.sh`; `make check` fails otherwise |
-| **Names in the picture.** A name printed or written on a label, receipt, form, certificate, badge or screen is part of the photo: a companion's or a child's name is blurred, like a signature | The agent reads every legible word in each chosen photo at the checkpoint (example: the perfume sheet and label, 2026-12) |
+| **Names in the picture.** A name printed or written on a label, receipt, form, certificate, badge or screen is part of the photo: a companion's or a child's name is blurred, like a signature. One exception by owner decision (2027-01-01): the name plate in the "Five guys" office shelf photo stays readable | The agent reads every legible word in each chosen photo at the checkpoint (example: the perfume sheet and label, 2026-12) |
 | **Originals stay local.** Drafts and original photos live in `content/**/inbox/` | Git-ignored; `make check` fails if one is tracked |
 | **No other identifiable people** in travel photos, unless the owner approves that photo | The agent views every photo, crops or drops those with faces of companions, hosts or passers-by, and lists borderline cases at the checkpoint. Tiny, unrecognisable figures in the distance are fine |
 | **Companions are never named.** Stories say "we", "my wife", "friends" as the owner writes them | No names, no tags, no faces without approval |

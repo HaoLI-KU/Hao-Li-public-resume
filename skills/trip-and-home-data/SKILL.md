@@ -69,7 +69,7 @@ The file is `content/places/<key>/place.json`.
    `"hometown": true` and no years; the owner's wife's hometown has
    `"hometown": "wife"` and no years.
 3. **Tagline:** a short, well-known nickname of the city, never a job title
-   ([content.md, Homes](../../guideline/content.md#homes-life-page-02)).
+   ([content.md, Homes](../../guideline/content.md#homes-life-page)).
    If the owner has none, propose two or three.
 4. **Coordinates:** the city centre, 4 decimals, never an address.
 5. **Cover, alt and teasers,** as for a trip. The cover is the photo at the top
@@ -99,6 +99,16 @@ The files are `content/places/<key>/moments.zh.md` and `moments.en.md`.
 5. Photo-only moment (photos-first): a short placeholder title and photo lines
    only.
 
+## Steps: a topic or note
+
+The files are `content/living/<key>/topic.json`, `notes.zh.md` and `notes.en.md`.
+
+1. Check that it belongs here and not in a home
+   ([rule](../../guideline/content.md#the-art-of-everyday-life-life-page)).
+2. A new topic: fill in `topic.json`
+   ([schema](../../workflow/editing-recipes.md#living-topic-topicjson-and-notes)).
+3. A note is written like a moment (above), without a `Themes:` line.
+
 ## Steps: the backlog
 
 - After placing photos-first pages, update **Where we are** in
@@ -117,7 +127,8 @@ The files are `content/places/<key>/moments.zh.md` and `moments.en.md`.
 - [content.md §1, Source of truth](../../guideline/content.md#1-source-of-truth) ·
   [§7, Showcase pages](../../guideline/content.md#7-showcase-pages-research-and-life) ·
   [References in stories (work trips)](../../guideline/content.md#references-in-stories) ·
-  [Homes](../../guideline/content.md#homes-life-page-02) ·
-  [Travel](../../guideline/content.md#travel-life-page-03)
+  [The art of everyday life](../../guideline/content.md#the-art-of-everyday-life-life-page) ·
+  [Homes](../../guideline/content.md#homes-life-page) ·
+  [Travel](../../guideline/content.md#travel-life-page)
 - [privacy.md, Photos, videos and embeds (no precise private locations)](../../guideline/privacy.md#photos-videos-and-embeds)
 - [design.md, Homes, moments and repeat visits](../../guideline/design.md#homes-moments-and-repeat-visits)

@@ -11,6 +11,7 @@ Chinese under `zh/`) and three content sources. Each section has exactly one:
 | Research page (animations, project texts) | The owner's public Notion page, or media and text the owner supplies | [add-research.md](../workflow/add-research.md) |
 | Life page: piano videos | The owner's YouTube links | [add-piano-video.md](../workflow/add-piano-video.md) |
 | Life page: travel globe and trip pages | `content/travel/<slug>/`, written from the owner's drafts and photos | [add-trip.md](../workflow/add-trip.md) |
+| Life page: the art of everyday life (topics and their notes) | `content/living/<key>/`, from the owner's drafts and photos | [add-note.md](../workflow/add-note.md) |
 | Life page: homes (cities lived in, the hometown) and their moments | `content/places/<key>/`, from the owner's drafts and photos; years checked against the CV | [add-home.md](../workflow/add-home.md), [add-moments.md](../workflow/add-moments.md) |
 
 The showcase pages (research, life) follow [§7](#7-showcase-pages-research-and-life).
@@ -300,14 +301,33 @@ authoritative page, for trips, home intros and moments alike.
 - Projects with only stock images are left out.
 - The lead has no outside link. Notion remains a source for new media, not a link target.
 
-### Piano (life page, 01)
+### Piano (life page)
 
 - The intro is the owner's own text (Notion 钢琴 / Piano).
 - One featured performance, then one group per work, movements in order.
 - Labels use standard repertoire names: composer, work, key, catalogue number
   (`Hob. XVI:50`, `Op. 15, D 760`), movement as a Roman numeral.
 
-### Homes (life page, 02)
+### The art of everyday life (life page)
+
+Section 02, added 2027-01-01 (owner decision): what the owner does themselves to
+make life more enjoyable and peaceful. One topic per interest, one card and one
+page (`living/<key>/`) each; the first two are *Rooms and objects* / 房间与物件 and
+*Coffee* / 咖啡. A new interest is a new folder in `content/living/`.
+
+- **Where a story belongs.** Something that happened in a city is a moment of
+  that city. Something the owner makes, arranges or tries out is a note here,
+  wherever it took place. Each story stands in one place only; the topic's
+  `home` links it from the home page.
+- The introduction is the owner's philosophy of the topic, in their own words;
+  dated episodes are notes. Notes are called "Notes" / "笔记", never "Moments".
+- What is one note: the [one-moment rule](#what-is-one-moment), with a method, a
+  room or a project in place of the outing. Notes carry no themes.
+- Recipes and results (beans, grind, ratio, time, taste) are the owner's own;
+  never fill a gap from elsewhere.
+- No prices of other people's belongings, and nothing that locates the home.
+
+### Homes (life page)
 
 - One card per home, current home first, then the hometown (Shanghai), then
   the owner's wife's hometown (Yichang) last. Each
@@ -355,10 +375,10 @@ One standard for every home (owner decision, 2027-01-01):
    when it is not the first photo.
 7. **The owner's wish wins.** A split or a cover they ask for is kept as it is.
 
-### Travel (life page, 03)
+### Travel (life page)
 
 - The globe shows one pin per place (repeat visits grouped) and one house pin
-  per home; the trip list next to it and the home cards in section 02 are the
+  per home; the trip list next to it and the home cards in section 03 are the
   accessible, no-JavaScript and print fallback and link to each page. The
   timeline under it is built from the same lists: a band per home (none for
   the hometown) and a tile per trip.

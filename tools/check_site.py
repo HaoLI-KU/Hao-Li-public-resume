@@ -62,14 +62,16 @@ def _pages(pattern: str) -> list[str]:
     return sorted(str(p.relative_to(SITE)) for p in SITE.glob(pattern))
 
 
-# Generated pages: trips (travel/) and homes (places/). There are no redirect
+# Generated pages: trips (travel/), homes (places/) and topics (living/). There are no redirect
 # pages: a renamed or removed trip leaves nothing behind (AGENTS.md, "No legacy files").
 TRIP_PAGES = _pages("travel/*/index.html")
 ZH_TRIP_PAGES = _pages("zh/travel/*/index.html")
 HOME_PAGES = _pages("places/*/index.html")
 ZH_HOME_PAGES = _pages("zh/places/*/index.html")
-PAGES = MAIN_PAGES + TRIP_PAGES + ZH_TRIP_PAGES + HOME_PAGES + ZH_HOME_PAGES
-STRAY_SITE_DIRS = {"site", "assets", "zh", "travel", "places", "research", "publications", "life"}
+TOPIC_PAGES = _pages("living/*/index.html")
+ZH_TOPIC_PAGES = _pages("zh/living/*/index.html")
+PAGES = MAIN_PAGES + TRIP_PAGES + ZH_TRIP_PAGES + HOME_PAGES + ZH_HOME_PAGES + TOPIC_PAGES + ZH_TOPIC_PAGES
+STRAY_SITE_DIRS = {"site", "assets", "zh", "travel", "places", "living", "research", "publications", "life"}
 SLUG_RE = re.compile(r"^\d{4}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 # Media budgets in MB (guideline/design.md); exceeding one is a warning.
@@ -77,7 +79,7 @@ BUDGETS = {"assets/media/research": 15, "assets/media/life": 1, "assets/media/co
            "assets/media/logos": 0.6, "assets/media/journals": 1.5, "assets/media/awards": 0.6}
 IMAGE_SOURCES = REPO / "content" / "images" / "sources.md"   # logos, covers, award photos
 TRIP_BUDGET = 10
-HOME_BUDGET = 40          # per home: intro story plus its moments
+HOME_BUDGET = 40          # per home or living topic: intro plus its moments or notes
 RAW_MEDIA = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".gif", ".webp", ".tif", ".tiff",
              ".dng", ".raf", ".mp4", ".mov", ".m4v"}
 LAND_BUDGET_KB = 250      # all assets/data/globe-land*.json together (detail layers load only on deep zoom)
@@ -599,26 +601,29 @@ def main() -> int:
                 errors.append(f"{image.relative_to(SITE)} is not logged as approved in "
                               f"content/images/sources.md")
 
-    # Every home page exists in both languages, from content/places/<key>/place.json.
-    en_keys = {Path(rel).parent.name for rel in HOME_PAGES}
-    zh_keys = {Path(rel).parent.name for rel in ZH_HOME_PAGES}
-    for key in sorted(en_keys ^ zh_keys):
-        errors.append(f"home '{key}' exists in only one language (run make travel)")
-    for key in sorted(en_keys & zh_keys):
-        if results[f"places/{key}/index.html"][1] != results[f"zh/places/{key}/index.html"][1]:
-            errors.append(f"home '{key}': EN and ZH pages show different photos")
-        moment_ids = [re.findall(r'<li class="moment" id="([^"]+)"', results[rel][0])
-                      for rel in (f"places/{key}/index.html", f"zh/places/{key}/index.html")]
-        if moment_ids[0] != moment_ids[1]:
-            errors.append(f"home '{key}': EN and ZH pages have different moments (run make travel)")
-        if not (REPO / "content" / "places" / key / "place.json").is_file():
-            errors.append(f"home '{key}': content/places/{key}/place.json is missing")
+    # Every home and topic page exists in both languages, from its content folder.
+    for kind, section, source, en_pages, zh_pages in (
+            ("home", "places", "place.json", HOME_PAGES, ZH_HOME_PAGES),
+            ("topic", "living", "topic.json", TOPIC_PAGES, ZH_TOPIC_PAGES)):
+        en_keys = {Path(rel).parent.name for rel in en_pages}
+        zh_keys = {Path(rel).parent.name for rel in zh_pages}
+        for key in sorted(en_keys ^ zh_keys):
+            errors.append(f"{kind} '{key}' exists in only one language (run make travel)")
+        for key in sorted(en_keys & zh_keys):
+            pair = (f"{section}/{key}/index.html", f"zh/{section}/{key}/index.html")
+            if results[pair[0]][1] != results[pair[1]][1]:
+                errors.append(f"{kind} '{key}': EN and ZH pages show different photos")
+            moment_ids = [re.findall(r'<li class="moment" id="([^"]+)"', results[rel][0]) for rel in pair]
+            if moment_ids[0] != moment_ids[1]:
+                errors.append(f"{kind} '{key}': EN and ZH pages have different moments or notes (run make travel)")
+            if not (REPO / "content" / section / key / source).is_file():
+                errors.append(f"{kind} '{key}': content/{section}/{key}/{source} is missing")
 
     # Trip folders follow yyyy-mm-<place>; no leftover folders of renamed or removed trips and homes.
     for folder in sorted((REPO / "content" / "travel").glob("*/trip.json")):
         if not SLUG_RE.match(folder.parent.name):
             errors.append(f"content/travel/{folder.parent.name}: folder name must be yyyy-mm-<place>")
-    for section, source in (("travel", "trip.json"), ("places", "place.json")):
+    for section, source in (("travel", "trip.json"), ("places", "place.json"), ("living", "topic.json")):
         for base in (SITE / section, SITE / "zh" / section, SITE / "assets" / "media" / section):
             for folder in sorted(p for p in base.glob("*") if p.is_dir()):
                 if not (REPO / "content" / section / folder.name / source).is_file():
@@ -675,7 +680,7 @@ def main() -> int:
         rel = str(trip.relative_to(SITE))
         if trip.is_dir() and folder_mb(rel) > TRIP_BUDGET:
             warnings.append(f"{rel} is {folder_mb(rel):.1f} MB (budget {TRIP_BUDGET} MB)")
-    for home in sorted((SITE / "assets" / "media" / "places").glob("*")):
+    for home in sorted(f for s in ("places", "living") for f in (SITE / "assets" / "media" / s).glob("*")):
         rel = str(home.relative_to(SITE))
         if home.is_dir() and folder_mb(rel) > HOME_BUDGET:
             warnings.append(f"{rel} is {folder_mb(rel):.1f} MB (budget {HOME_BUDGET} MB)")
@@ -707,7 +712,7 @@ def main() -> int:
             print(f"  - {item}")
         return 1
 
-    print(f"✓ {len(PAGES)} pages ({len(MAIN_PAGES)} main pages, {len(TRIP_PAGES)} trip(s) and {len(HOME_PAGES)} home(s) × 2 languages) "
+    print(f"✓ {len(PAGES)} pages ({len(MAIN_PAGES)} main pages, {len(TRIP_PAGES)} trip(s), {len(HOME_PAGES)} home(s) and {len(TOPIC_PAGES)} topic(s) × 2 languages) "
           f"— all local links and anchors resolve, privacy checks pass")
     if warnings:
         print(f"  {len(warnings)} warning(s):")

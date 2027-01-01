@@ -34,6 +34,7 @@
       allThemes: 'All themes',
       filterTheme: 'Filter by theme',
       nMoments: function (n) { return n + (n === 1 ? ' moment' : ' moments'); },
+      nNotes: function (n) { return n + (n === 1 ? ' note' : ' notes'); },
       showAll: function (n) { return 'Show all ' + n; },
       filterYear: 'Filter by year',
       showing: function (shown, total, label) { return 'Showing ' + shown + ' of ' + total + ' · ' + label; },
@@ -59,6 +60,7 @@
       allThemes: '全部主题',
       filterTheme: '按主题筛选',
       nMoments: function (n) { return n + ' 个瞬间'; },
+      nNotes: function (n) { return n + ' 篇笔记'; },
       showAll: function (n) { return '展开全部 ' + n + ' 个'; },
       filterYear: '按年份筛选',
       showing: function (shown, total, label) { return '显示 ' + shown + ' / ' + total + ' · ' + label; },
@@ -658,7 +660,7 @@
   /* ------------------------------------------------------- home moments */
 
   /*
-   * Home pages (places/<key>/): a grid of dated moments, li.moment >
+   * Home pages (places/<key>/), and living pages with their notes: a grid of dated moments, li.moment >
    * button.moment__card + template.moment__more. A card opens the dialog with
    * the full text and photos; ← / → step through the visible moments; a link
    * to #m-<date> opens that moment; chips (built here) filter the cards.
@@ -689,6 +691,7 @@
    * a filter opens it. */
   var FOLD = 3;
   var momentBox = $('.moments');
+  var momentCount = momentBox && momentBox.getAttribute('data-unit') === 'note' ? T.nNotes : T.nMoments;
   var momentGroups = $$('.moment-group').map(function (box) {
     return { box: box, items: $$('li.moment', box), count: $('.moment-group__count', box), open: true };
   });
@@ -704,7 +707,7 @@
     momentGroups.forEach(function (group) {
       var shown = group.items.filter(function (li) { return !li.hidden; }).length;
       group.box.hidden = !shown;
-      if (group.count) group.count.textContent = T.nMoments(shown);
+      if (group.count) group.count.textContent = momentCount(shown);
       group.box.classList.toggle('is-folded', !group.open && !momentPick.year && !momentPick.theme);
     });
     $$('.moments__chips .moments__chip').forEach(function (chip) {

@@ -14,7 +14,8 @@ in both languages. The pages themselves are written later by
 ## Inputs
 
 - One or more folders: a trip `content/travel/<slug>/` or a home's
-  `content/places/<key>/inbox/photos/<yyyy-mm[-dd]-keywords>/`.
+  `content/places/<key>/inbox/photos/<yyyy-mm[-dd]-keywords>/` (a topic:
+  `content/living/<key>/inbox/photos/…`).
 - The calling workflow says which people rule applies (step 4) and whether to
   pick a subset (step 5).
 

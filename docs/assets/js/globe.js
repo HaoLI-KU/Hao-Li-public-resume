@@ -5,7 +5,7 @@
    and print fallback: one pin per place (li.trip-place data-key / data-lat /
    data-lon, holding one visit link or several in .trip-list__visits; each
    visit is an a[data-start] with data-when / data-teaser / data-cover) and
-   one house pin per home (a.home-card, in section 02 Homes, anywhere on the
+   one house pin per home (a.home-card, in section 03 Homes, anywhere on the
    page; data-hometown marks the hometown). Trips whose place is a home key are
    attached to the home. Hovering a pin or a list item sends 'travel:hover'
    ({key}) on document; 'travel:focus' ({key}) turns the globe to that pin

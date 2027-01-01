@@ -19,6 +19,10 @@ the owner.
 
 ## Promised on the site
 
+- **The art of everyday life** went online on 2027-01-01 with the stories moved
+  from Odense; the owner adds to it step by step. Still to come: their
+  philosophy of rooms, and for coffee why it began, each method (moka pot, drip,
+  pour-over) and favourite beans, with photos.
 - **Odense:** the introduction promises the landlord a moment of his own. It
   waits for the owner's words and, if the landlord agrees, photos of his work.
 
@@ -43,5 +47,7 @@ Each row disappears by itself once its story has a paragraph of text and
 | --- | --- | --- | --- | --- |
 | `kyoto` | home intro | 2019 – 2023 | 1 | `content/places/kyoto/inbox/draft.zh.md` |
 | `shanghai` | home intro | Hometown | 79 | `content/places/shanghai/inbox/draft.zh.md` |
+| `living/rooms` | topic intro | – | 11 | `content/living/rooms/inbox/draft.zh.md` |
+| `living/coffee` | topic intro | – | 1 | `content/living/coffee/inbox/draft.zh.md` |
 
 <!-- pending:end -->

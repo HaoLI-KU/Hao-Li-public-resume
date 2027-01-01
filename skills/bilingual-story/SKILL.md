@@ -19,6 +19,8 @@ two texts the build reads.
 | --- | --- | --- |
 | Trip | `content/travel/<slug>/inbox/draft.zh.md` | `story.zh.md`, `story.en.md` |
 | Home intro | `content/places/<key>/inbox/draft.zh.md` | `story.zh.md`, `story.en.md` |
+| Topic intro | `content/living/<key>/inbox/draft.zh.md` | `story.zh.md`, `story.en.md` |
+| Note | `content/living/<key>/inbox/notes-draft.zh.md` | an entry in `notes.zh.md` and `notes.en.md` |
 | Moment | `content/places/<key>/inbox/moments-draft.zh.md`, one `## yyyy-mm-dd · title` per moment | an entry in `moments.zh.md` and `moments.en.md` |
 
 ## Steps
@@ -110,6 +112,6 @@ The moments draft may be emptied once the moments are published.
 - [content.md, References in stories](../../guideline/content.md#references-in-stories) ·
   [§4, Editorial conventions](../../guideline/content.md#4-editorial-conventions-both-languages) ·
   [§7, Showcase pages](../../guideline/content.md#7-showcase-pages-research-and-life) ·
-  [Homes](../../guideline/content.md#homes-life-page-02)
+  [Homes](../../guideline/content.md#homes-life-page)
 - [privacy.md, Photos, videos and embeds](../../guideline/privacy.md#photos-videos-and-embeds)
 - [AGENTS.md hard rule 1, Each section has one source](../../AGENTS.md#hard-rules)

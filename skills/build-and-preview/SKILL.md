@@ -7,7 +7,7 @@ description: Rebuild what changed (make travel or make search), validate with ma
 
 ## Inputs
 
-- What changed: `content/travel/` or `content/places/` (generated pages), or
+- What changed: `content/travel/`, `content/places/` or `content/living/` (generated pages), or
   hand-written page text, CSS or JS.
 - The pages and components to look at, as the calling workflow lists them.
 

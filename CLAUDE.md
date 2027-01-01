@@ -21,9 +21,9 @@
   owner which pages still wait for their story and which month the photos
   have reached (`workflow/photos-first.md`). Photos dropped at the top of a
   `content/` folder go into its `inbox/photos/` first: they carry GPS data.
-- Trip and home pages and the `<!-- trips:start -->` /
+- Trip, home and topic pages and the `<!-- topics:start -->`, `<!-- trips:start -->` /
   `<!-- homes:start -->` blocks are generated: edit `content/travel/` or
-  `content/places/`, then run `make travel`. Never hand-edit the output.
+  `content/places/` or `content/living/`, then run `make travel`. Never hand-edit the output.
   Trip slugs are `yyyy-mm-place`; a new home city follows `workflow/add-home.md`.
 - No legacy files: whatever a change renames, replaces or stops using is
   deleted, with no redirects or stubs (AGENTS.md hard rule 11).

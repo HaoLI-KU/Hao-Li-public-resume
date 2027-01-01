@@ -52,4 +52,4 @@ through this skill. Every output is stripped of metadata.
 - [privacy.md, Photos, videos and embeds](../../guideline/privacy.md#photos-videos-and-embeds)
   (no metadata, originals stay local, YouTube only after a click)
 - [content.md, Research page](../../guideline/content.md#research-page) ·
-  [Piano](../../guideline/content.md#piano-life-page-01)
+  [Piano](../../guideline/content.md#piano-life-page)

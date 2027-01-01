@@ -241,6 +241,7 @@ Use these renderings consistently. They come from `CV_HaoLi_CN.tex`.
 | Overview · Browse the record (publications page) | 成果概览 · 浏览全部成果 |
 | Research lines in the sidebar: Multi-scale, Time-dependent, Density-based, Level-set, Cooling channels | 多尺度、瞬态、密度法、水平集法、液冷通道 |
 | Piano / Homes / Travel (sidebar) | 钢琴 / 生活 / 旅行 |
+| The art of everyday life · Rooms and objects · Coffee · Notes | 生活的艺术 · 房间与物件 · 咖啡 · 笔记 |
 | Places I’ve called home · Home · Hometown · My wife's hometown | 生活过的地方 · 生活 · 故乡 · 妻子的故乡 |
 | Moments · 7 moments · All years · Filter by year | 生活点滴 · 7 个瞬间 · 全部年份 · 按年份筛选 |
 | All themes · Filter by theme · Show all 8 | 全部主题 · 按主题筛选 · 展开全部 8 个 |

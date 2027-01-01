@@ -1,0 +1,14 @@
+{
+  "key": "coffee",
+  "order": 2,
+  "home": "odense",
+  "title_en": "Coffee",
+  "title_zh": "咖啡",
+  "tagline_en": "Different beans, different brews",
+  "tagline_zh": "不同的豆子，不同的冲煮",
+  "teaser_en": "Trying different beans and different ways of brewing, one cup at a time.",
+  "teaser_zh": "尝试不同的豆子和不同的冲煮方式，一杯一杯慢慢体会。",
+  "cover": "coffee-corner.jpg",
+  "cover_alt_en": "Moka pot, grinder, pour-over kettle, dripper and drip coffee maker",
+  "cover_alt_zh": "摩卡壶、磨豆机、手冲壶、滤杯和滴滤咖啡机"
+}

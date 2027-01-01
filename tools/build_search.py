@@ -11,7 +11,7 @@ One entry per findable thing, in page order:
 groups: home (CV sections and their items; the selected publications are left
 out, they copy the publications page), research (sections and projects),
 publications (every paper and talk; the URL opens the page filtered to it),
-life (sections, piano videos, trip pages, home pages and their moments).
+life (sections, piano videos, trip pages, home pages and their moments, living pages and their notes).
 
 Hidden elements, aria-hidden decoration, scripts, styles, SVG and HTML comments
 never reach the index. Run with `make search` (also run by `make travel`);
@@ -231,7 +231,7 @@ def life_entries(base: str) -> list[dict]:
         for video in sec.find_all(lambda n: n.tag == "a" and n.has("yt") and n.attrs.get("data-title")):
             out.append(entry("life", video.attrs["data-title"], title, f"{base}life/#{sid}",
                              video.attrs["data-title"]))
-    for section, kind in (("travel", "trip"), ("places", "home")):
+    for section in ("living", "travel", "places"):
         for path in sorted((SITE / base / section).glob("*/index.html"), reverse=True):
             slug = path.parent.name
             page = parse(path)

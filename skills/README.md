@@ -26,7 +26,7 @@ files, the frontmatter, this index, the matrix and the coverage table below.
 | --- | --- |
 | [photo-intake](photo-intake/SKILL.md) | Originals secured in `inbox/`, contact sheets and EXIF, every photo viewed and screened, chosen photos named and captioned in both languages |
 | [bilingual-story](bilingual-story/SKILL.md) | The owner's words saved, polished Chinese, British English translation, official reference links, facts checked, people flagged |
-| [trip-and-home-data](trip-and-home-data/SKILL.md) | `trip.json`, `place.json` and moment entries: slug, place, coordinates, dates, cover, teaser, event; the backlog line |
+| [trip-and-home-data](trip-and-home-data/SKILL.md) | `trip.json`, `place.json`, `topic.json`, moment and note entries: slug, place, coordinates, dates, cover, teaser, event; the backlog line |
 | [bilingual-page-edit](bilingual-page-edit/SKILL.md) | One change to a hand-written page in English and Chinese, with ids, tabs, counts and the search index in step |
 | [web-media](web-media/SKILL.md) | Research animations, stills and YouTube thumbnails encoded, stripped and within budget |
 | [third-party-images](third-party-images/SKILL.md) | Logos, journal covers, award photos and collaborator portraits: official source, prepared file, owner approval, log |
@@ -41,6 +41,7 @@ files, the frontmatter, this index, the matrix and the coverage table below.
 | [add-trip](../workflow/add-trip.md) | ✓ | ✓ | ✓ | | | | ✓ | ✓ |
 | [add-home](../workflow/add-home.md) | ✓ | ✓ | ✓ | | | | ✓ | ✓ |
 | [add-moments](../workflow/add-moments.md) | ✓ | ✓ | ✓ | | | | ✓ | ✓ |
+| [add-note](../workflow/add-note.md) | ✓ | ✓ | ✓ | | | | ✓ | ✓ |
 | [photos-first](../workflow/photos-first.md) | ✓ | ✓ | ✓ | | | | ✓ | ✓ |
 | [add-research](../workflow/add-research.md) | | | | ✓ | ✓ | | ✓ | ✓ |
 | [add-piano-video](../workflow/add-piano-video.md) | | | | ✓ | ✓ | | ✓ | ✓ |
@@ -83,9 +84,10 @@ workflow (see [workflow/README.md](../workflow/README.md#which-workflow)).
 | [content §7 Showcase pages](../guideline/content.md#7-showcase-pages-research-and-life) | [photo-intake](photo-intake/SKILL.md), [bilingual-story](bilingual-story/SKILL.md), [trip-and-home-data](trip-and-home-data/SKILL.md) | |
 | [content §7 References in stories](../guideline/content.md#references-in-stories) | [bilingual-story](bilingual-story/SKILL.md), [trip-and-home-data](trip-and-home-data/SKILL.md) | |
 | [content §7 Research page](../guideline/content.md#research-page) | [web-media](web-media/SKILL.md) | add-research |
-| [content §7 Piano](../guideline/content.md#piano-life-page-01) | [web-media](web-media/SKILL.md) | add-piano-video |
-| [content §7 Homes](../guideline/content.md#homes-life-page-02) | [bilingual-story](bilingual-story/SKILL.md), [trip-and-home-data](trip-and-home-data/SKILL.md) | add-home, add-moments |
-| [content §7 Travel](../guideline/content.md#travel-life-page-03) | [trip-and-home-data](trip-and-home-data/SKILL.md) | add-trip, photos-first |
+| [content §7 Piano](../guideline/content.md#piano-life-page) | [web-media](web-media/SKILL.md) | add-piano-video |
+| [content §7 The art of everyday life](../guideline/content.md#the-art-of-everyday-life-life-page) | [trip-and-home-data](trip-and-home-data/SKILL.md) | add-note |
+| [content §7 Homes](../guideline/content.md#homes-life-page) | [bilingual-story](bilingual-story/SKILL.md), [trip-and-home-data](trip-and-home-data/SKILL.md) | add-home, add-moments |
+| [content §7 Travel](../guideline/content.md#travel-life-page) | [trip-and-home-data](trip-and-home-data/SKILL.md) | add-trip, photos-first |
 | [design §1 Principles](../guideline/design.md#1-principles) | [bilingual-page-edit](bilingual-page-edit/SKILL.md) | |
 | [design §2 Colour tokens](../guideline/design.md#2-colour-tokens) | — | Reference only: CSS changes (no workflow) |
 | [design §3 Typography](../guideline/design.md#3-typography) | — | Reference only: CSS changes |

@@ -560,7 +560,7 @@ nickname of the city shown on the card, never a job title (the build rejects
 the old `role_*` keys); the years must agree with the CV. Coordinates are the **city centre**,
 never an address. Output: `places/<key>/`, `zh/places/<key>/`, a card in the
 "Places I've called home" row (between `<!-- homes:start -->` and
-`<!-- homes:end -->` in life section 02), a house pin and a band on the
+`<!-- homes:end -->` in life section 03), a house pin and a band on the
 timeline.
 
 ## Home moments
@@ -627,6 +627,25 @@ The build sorts moments newest first, groups them by year (a home with `from` /
 ```
 
 `app.js` adds the year and theme chips, folds long older groups, opens the viewer and handles `#m-<date>` links.
+
+### Living topic (topic.json) and notes
+
+One folder per interest, `content/living/<key>/`:
+
+```json
+{
+  "key": "coffee", "order": 2, "home": "odense",
+  "title_en": "Coffee", "title_zh": "咖啡",
+  "tagline_en": "Different beans, different brews", "tagline_zh": "不同的豆子，不同的冲煮",
+  "teaser_en": "One sentence under the title.", "teaser_zh": "标题下的一句话。",
+  "cover": "coffee-corner.jpg", "cover_alt_en": "…", "cover_alt_zh": "…"
+}
+```
+
+`order` sorts the cards; `home` (optional) is the home whose page links to the
+topic. `story.en.md` and `story.zh.md` hold the introduction (both may be empty:
+the page then says "Story to follow"). `notes.en.md` and `notes.zh.md` use the
+format of [home moments](#home-moments), cover line included, without themes.
 
 Story Markdown (the subset `tools/build_travel.py` understands). Blocks are
 separated by a blank line:

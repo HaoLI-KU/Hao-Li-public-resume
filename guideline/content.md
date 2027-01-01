@@ -327,6 +327,24 @@ authoritative page, for trips, home intros and moments alike.
   home's years. They appear only on the hub page (not on the globe or the
   timeline).
 
+#### What is one moment
+
+One standard for every home (owner decision, 2027-01-01):
+
+1. **One outing or occasion is one moment:** a day trip, a museum, a walk, a
+   workshop, a wedding, a festival. Test: one place or event can name it in the
+   title. Several stops on the same trip are its chapters (`###`), and a stay
+   of several days in one place is still one moment.
+2. **Two separate destinations are two moments**, even on the same day.
+3. **Small things share one collection per visit:** a meal, a shop, a test
+   drive, a film, the flight home. Each gets a short chapter, in order of time.
+   The collection is dated by month (`yyyy-mm`), so it stands last under its
+   month, and is titled "Everyday <city> in <month>" / "八月的上海日常". In a city the
+   owner lives in, there is at most one collection per month.
+4. **Fewer than three photos or clips: normally a chapter**, not a card of its
+   own. The exception is a real occasion, such as a wedding.
+5. **The owner's wish wins.** A split they ask for is kept as it is.
+
 ### Travel (life page, 03)
 
 - The globe shows one pin per place (repeat visits grouped) and one house pin

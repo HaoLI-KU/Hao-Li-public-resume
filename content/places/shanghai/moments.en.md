@@ -223,29 +223,26 @@ Our second guesthouse was in a completely different, Western style. Its owner ha
 ![A carefully arranged corner of the guesthouse](guesthouse-corner.jpg)
 ![Nordic "flying saucer" lamps over the dining table](guesthouse-dining.jpg)
 
-## 2025-08-03 · A city mug, a telephoto phone and Nordic furniture
+## 2025-08 · Everyday Shanghai in August
+
+Cover: starbucks-shanghai-mug.jpg
 
 Themes: life
 
-In every city we visit, we look for the local Starbucks city mug. Of all the cities my wife and I have seen so far, Shanghai's is the one we find the most beautiful and the closest to our taste. The blue glaze inside is especially distinctive, and it captures the character of the city very well.
+Small things from our holiday in Shanghai that August: the flight home from Copenhagen, some very good food, and a few shops in the city.
 
-![The Starbucks Shanghai mug](starbucks-shanghai-mug.jpg)
+### Flying home from Copenhagen
 
-That day we also tried out a vivo phone in the city, most likely the [X200 Ultra](https://www.vivo.com.cn/vivo/x200ultra/), new that year. You can attach an external telephoto lens to it and photograph things very far away, which amazed us at the time. For the everyday use of ordinary people like us, the pictures from a phone now come very close to those from a professional camera.
+This was on the way home from Denmark to Shanghai for a holiday. On the day we left, I came across a life-size Formula One car built from Lego at Copenhagen Airport: McLaren's [MCL38](https://www.lego.com/en-gb/categories/f1/big-builds-world-tour/mclaren). As a Formula One fan of many years, I was of course delighted.
 
-![Trying a phone with its telephoto lens attached](phone-telephoto.mov)
+![McLaren's Formula One car, built from Lego](lego-mclaren-side.jpg)
+![The front wing of the car](lego-mclaren-front.jpg)
 
-### Finding the Nordic countries in Shanghai
+The next day, with the plane about to land in Shanghai, the screen showed the whole route from Copenhagen.
 
-We also went to NORHOR, a shop for Nordic-style furniture. I have lived in Denmark for years, so these pieces feel like old friends; it is as if someone had created a little corner of Scandinavia in the greatest city of the Far East. The round paper lamp reminded me at once of my own home in Denmark. And this sofa is exactly the same as our landlord's, which I used to have in my home there.
+![The route map just before landing in Shanghai](flight-map-shanghai.jpg)
 
-![The NORHOR furniture shop](norhor-store.jpg)
-![A paper lamp and a sofa in the shop](norhor-paper-lamp.jpg)
-![A black leather sofa just like our landlord's](norhor-leather-sofa.jpg)
-
-## 2025-08-02 · The tastes of an open city
-
-Themes: life
+### The tastes of an open city
 
 Back in Shanghai, a good meal comes first. This was at a Japanese restaurant in Gubei, in Changning District, and it was delicious. Shanghai is a city that welcomes everything, and you can find a very good restaurant here for almost any cuisine in the world.
 
@@ -263,15 +260,20 @@ People in Shanghai love sweet things. How do you make a dessert that is sweet bu
 
 ![A green dessert topped with chopped pistachios](pistachio-dessert.jpg)
 
-## 2025-08-01 · Flying home from Copenhagen
+### A city mug and a telephoto phone
 
-Themes: life
+In every city we visit, we look for the local Starbucks city mug. Of all the cities my wife and I have seen so far, Shanghai's is the one we find the most beautiful and the closest to our taste. The blue glaze inside is especially distinctive, and it captures the character of the city very well.
 
-This was on the way home from Denmark to Shanghai for a holiday. On the day we left, I came across a life-size Formula One car built from Lego at Copenhagen Airport: McLaren's [MCL38](https://www.lego.com/en-gb/categories/f1/big-builds-world-tour/mclaren). As a Formula One fan of many years, I was of course delighted.
+![The Starbucks Shanghai mug](starbucks-shanghai-mug.jpg)
 
-![McLaren's Formula One car, built from Lego](lego-mclaren-side.jpg)
-![The front wing of the car](lego-mclaren-front.jpg)
+We also tried out a vivo phone in the city, most likely the [X200 Ultra](https://www.vivo.com.cn/vivo/x200ultra/), new that year. You can attach an external telephoto lens to it and photograph things very far away, which amazed us at the time. For the everyday use of ordinary people like us, the pictures from a phone now come very close to those from a professional camera.
 
-The next day, with the plane about to land in Shanghai, the screen showed the whole route from Copenhagen.
+![Trying a phone with its telephoto lens attached](phone-telephoto.mov)
 
-![The route map just before landing in Shanghai](flight-map-shanghai.jpg)
+### Finding the Nordic countries in Shanghai
+
+We also went to NORHOR, a shop for Nordic-style furniture. I have lived in Denmark for years, so these pieces feel like old friends; it is as if someone had created a little corner of Scandinavia in the greatest city of the Far East. The round paper lamp reminded me at once of my own home in Denmark. And this sofa is exactly the same as our landlord's, which I used to have in my home there.
+
+![The NORHOR furniture shop](norhor-store.jpg)
+![A paper lamp and a sofa in the shop](norhor-paper-lamp.jpg)
+![A black leather sofa just like our landlord's](norhor-leather-sofa.jpg)

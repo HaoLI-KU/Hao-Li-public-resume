@@ -1,31 +1,10 @@
-## 2026-12 · Yichang in December
+## 2026-12-21 · An afternoon by the Yangtze
 
 Cover: bridge-sunset.jpg
 
-Themes: life, culture
+Themes: nature, culture
 
-This December we spent a few days in Yichang, my wife's hometown: we saw the old building where her father lived, test-drove a new car, walked along the Yangtze for an afternoon, and ate our way through home cooking and the city's food.
-
-### The old building where her father lived
-
-My wife and I stood in front of an old building; the flat she is pointing at is where her father lived in the last century, now abandoned. It holds memories of her father and his family.
-
-![My wife pointing at the old building where her father once lived](old-building.jpg)
-
-By the roadside there was a dog, too, which we caught on camera, very sweet.
-
-![A little dog on the steps](dog-on-steps.jpg)
-
-### Test-driving the BYD Dahan
-
-Every year in Yichang we make a point of trying the latest electric cars, including their automated and assisted driving. This year we went to BYD's Dynasty showroom and drove the [Dahan](https://www.byd.com/cn/dynasty-home/models/han/da-han-ev), launched only this October. The streamlined body and its length of more than 5.2 metres give it real presence; for a Chinese-made luxury D-segment electric saloon, a starting price of 235,900 yuan in China is astonishing. The luxury equipment and the chassis tuning are both very good.
-
-Still, from our point of view, I hope BYD will refine the details further, especially the interior design, and learn the art of leaving things out. I think that is a lesson every Chinese brand must learn on its way to the world.
-
-![The BYD Dahan](byd-han-showroom.jpg)
-![The BYD Dahan from the side](byd-han-side.jpg)
-
-### An afternoon by the Yangtze
+This December in Yichang we spent an afternoon walking along the Yangtze: from the memorial park on the riverbank, over the bridge and up the hill on the far side.
 
 On the riverbank lies the [Yichang Great Evacuation Memorial Park](https://wlt.hubei.gov.cn/bmdt/ztzl/zshb/201912/t20191226_1799430.shtml), with a sculpture of the numerals "1938·10·11" and an anchor, and the inscription to the Yichang Evacuation. During the War of Resistance against Japan, great numbers of soldiers, civilians and supplies retreated west from the eastern front, and Yichang became the transit hub: after Wuhan fell in October 1938, more than 30,000 people and some 100,000 tonnes of war-industry equipment were stranded here, and Lu Zuofu's Minsheng Company carried them upriver into Sichuan in about forty days. Time was desperately short; the people of Yichang worked with the army side by side, giving and sacrificing in the nation's darkest hour, until the great strategic transfer was complete. It makes you remember those who came before us.
 
@@ -53,6 +32,33 @@ Across the bridge we climbed [Moji Hill](https://zjt.hubei.gov.cn/bmdt/dtyw/szsm
 ![Yichang seen from the hilltop (black and white)](city-from-hill-bw.jpg)
 ![Steps down the hill](hill-steps.jpg)
 ![The footbridge to the reading room in the hills](library-footbridge.jpg)
+
+## 2026-12 · Everyday Yichang in December
+
+Cover: roast-goose.jpg
+
+Themes: life
+
+This December we spent a few days in Yichang, my wife's hometown. Besides our afternoon by the Yangtze, we saw the old building where her father lived, test-drove a new car, and ate our way through home cooking and the city's food.
+
+### The old building where her father lived
+
+My wife and I stood in front of an old building; the flat she is pointing at is where her father lived in the last century, now abandoned. It holds memories of her father and his family.
+
+![My wife pointing at the old building where her father once lived](old-building.jpg)
+
+By the roadside there was a dog, too, which we caught on camera, very sweet.
+
+![A little dog on the steps](dog-on-steps.jpg)
+
+### Test-driving the BYD Dahan
+
+Every year in Yichang we make a point of trying the latest electric cars, including their automated and assisted driving. This year we went to BYD's Dynasty showroom and drove the [Dahan](https://www.byd.com/cn/dynasty-home/models/han/da-han-ev), launched only this October. The streamlined body and its length of more than 5.2 metres give it real presence; for a Chinese-made luxury D-segment electric saloon, a starting price of 235,900 yuan in China is astonishing. The luxury equipment and the chassis tuning are both very good.
+
+Still, from our point of view, I hope BYD will refine the details further, especially the interior design, and learn the art of leaving things out. I think that is a lesson every Chinese brand must learn on its way to the world.
+
+![The BYD Dahan](byd-han-showroom.jpg)
+![The BYD Dahan from the side](byd-han-side.jpg)
 
 ### A taste of my grandmother's family
 
@@ -117,9 +123,7 @@ Under a little stone arch bridge a stream comes rushing through, a scene full of
 ![A sailing boat on the stream](stream-sailing-boat.jpg)
 ![Old-style sailing boats on the Yangtze](yangtze-sailing-boats.jpg)
 
-## 2025-08-08 · An old school in the mountains
-
-Themes: culture
+### An old school in the mountains
 
 Behind this photo of a statue of Chairman Mao is another story. This is a school that was abandoned long ago, and it most likely belonged to a Third Front factory.
 
@@ -131,9 +135,23 @@ After the reform and opening-up, many of these places gradually fell out of use,
 
 This area was also a filming location for [*Under the Hawthorn Tree*](https://en.wikipedia.org/wiki/Under_the_Hawthorn_Tree_%28film%29), and around the time the film came out it was probably quite a popular place to visit. Many years have passed since, and it has returned to silence, still standing among the mountains and telling its story.
 
-## 2025-08-07 · One film and two street snacks
+## 2025-08 · Everyday Yichang in August
 
-Themes: culture, life
+Cover: tanghulu.jpg
+
+Themes: life, culture
+
+That August in Yichang, besides our trips into the mountains, we test-drove a new car, saw a film and tried the street snacks.
+
+### Our first drive with camera-based driver assistance
+
+That year in Yichang we test-drove the P7+, an electric saloon by [XPeng](https://www.xiaopeng.com/) that had come out the previous November. It was the first time we had really tried, in person, a Chinese electric car whose driver assistance relies on cameras rather than lidar.
+
+![The XPeng P7+](xpeng-p7-plus.jpg)
+
+The city proper has only about 900,000 people, so there are hardly any traffic jams and the roads are easy to drive. Even so, for our first try of a camera-based system developed in China, it was a very pleasant surprise.
+
+### A powerful film
 
 In Yichang we saw [*Dead to Rights*](https://en.wikipedia.org/wiki/Dead_to_Rights_%28film%29) (南京照相馆), a film that was causing a great stir at the time. It is set in Nanjing during the war against Japan, and unrolls the picture of that age through the eyes of an ordinary postman.
 
@@ -152,13 +170,3 @@ Perhaps I should explain for friends from abroad: stinky tofu does not really st
 Then there is tanghulu, candied fruit on a stick, which I have loved since I was a child. The most famous comes from Beijing, and in the Jiangnan region it is not especially common, so I was surprised to find so many tanghulu shops in Yichang, where it is a snack everyone loves.
 
 ![Tanghulu sprinkled with sesame](tanghulu.jpg)
-
-## 2025-08-05 · Our first drive with camera-based driver assistance
-
-Themes: life
-
-That year in Yichang we test-drove the P7+, an electric saloon by [XPeng](https://www.xiaopeng.com/) that had come out the previous November. It was the first time we had really tried, in person, a Chinese electric car whose driver assistance relies on cameras rather than lidar.
-
-![The XPeng P7+](xpeng-p7-plus.jpg)
-
-The city proper has only about 900,000 people, so there are hardly any traffic jams and the roads are easy to drive. Even so, for our first try of a camera-based system developed in China, it was a very pleasant surprise.

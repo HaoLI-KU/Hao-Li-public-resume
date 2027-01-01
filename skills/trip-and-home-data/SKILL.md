@@ -82,8 +82,10 @@ The file is `content/places/<key>/place.json`.
 
 The files are `content/places/<key>/moments.zh.md` and `moments.en.md`.
 
-1. Write the heading `## yyyy-mm-dd · Title`, or `## yyyy-mm · Title` when the
-   day does not matter (a middle dot with a space on each side), in **both**
+1. Decide what is one moment and what is a chapter
+   ([rule](../../guideline/content.md#what-is-one-moment)). Write the heading
+   `## yyyy-mm-dd · Title`, or `## yyyy-mm · Title` for a collection of small
+   things or when the day does not matter (a middle dot with a space on each side), in **both**
    files.
 2. For a home with `from` / `to`, the date must fall inside them; the build
    fails otherwise.

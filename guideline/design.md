@@ -259,8 +259,8 @@ library:
 - **Period headings:** the cards stand in groups, newest first, each under a
   serif heading with a mono count and a hairline: a year for a home with
   `from` / `to`, a month (one visit) for a hometown; none when the page has a
-  single moment. An older group with more than three moments starts folded
-  ("Show all N"); a filter opens it. Time is the main order and themes only
+  single moment. An older group with five or more moments starts folded
+  to three ("Show all N"); a filter opens it. Time is the main order and themes only
   filter. Without JavaScript everything is shown.
 - **Moment cards:** 3 columns (2 at ≤ 820px, 1 at ≤ 480px). A card is a
   button: 4:3 thumbnail (a plain tinted tile when the moment has no photo),

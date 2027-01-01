@@ -51,7 +51,7 @@ Each step names the skill that does it; follow that skill's steps.
    inside them (the build fails otherwise). The hometown has no range.
 2. ⏸ **Checkpoint 1: the split.** Sort the draft and photos into moments by the
    [one-moment rule](../guideline/content.md#what-is-one-moment) and show the
-   owner a table: each moment with its title, date, number of photos and the
+   owner a table: each moment with its title, date, number of photos, cover photo and the
    reason it stands alone or is a chapter. Skip this for a single event.
 3. **Texts:** [bilingual-story](../skills/bilingual-story/SKILL.md), from
    `inbox/moments-draft.zh.md` into `moments.zh.md` and `moments.en.md`: a

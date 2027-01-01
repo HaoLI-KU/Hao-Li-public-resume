@@ -75,6 +75,8 @@ In the middle of winter we brought her parents a bunch of fresh flowers, hoping 
 
 ## 2025-08-09 · Bailihuang, with the mountains at our feet
 
+Cover: bailihuang-viewpoint.jpg
+
 Themes: nature
 
 We drove up the winding mountain road to [Bailihuang](https://cn.chinadaily.com.cn/a/202008/21/WS5f3f2521a310a859d09df0af.html), which lies at an average of 1,100 metres. It was the height of summer and very hot at the foot of the mountain, yet wonderfully cool at the top.
@@ -89,6 +91,8 @@ There is also a long glass suspension bridge up there, joining two hilltops.
 ![The glass suspension bridge between two hilltops](bailihuang-glass-bridge.jpg)
 
 ## 2025-08-08 · Three Gorges Tribe: walking into a landscape painting
+
+Cover: xiling-gorge-boat.jpg
 
 Themes: nature, culture
 
@@ -123,7 +127,9 @@ Under a little stone arch bridge a stream comes rushing through, a scene full of
 ![A sailing boat on the stream](stream-sailing-boat.jpg)
 ![Old-style sailing boats on the Yangtze](yangtze-sailing-boats.jpg)
 
-### An old school in the mountains
+## 2025-08-08 · An old school in the mountains
+
+Themes: culture
 
 Behind this photo of a statue of Chairman Mao is another story. This is a school that was abandoned long ago, and it most likely belonged to a Third Front factory.
 

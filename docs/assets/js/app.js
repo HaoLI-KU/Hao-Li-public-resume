@@ -685,7 +685,8 @@
   /* Filters: a row of year chips and, when the build lists themes
    * (data-themes="key:label|…"), a row of theme chips. Both apply together; a
    * chip that would leave nothing is disabled. Cards stand in period groups: an
-   * older group with more than FOLD moments starts folded, and a filter opens it. */
+   * older group starts folded to FOLD moments when that hides at least two, and
+   * a filter opens it. */
   var FOLD = 3;
   var momentBox = $('.moments');
   var momentGroups = $$('.moment-group').map(function (box) {
@@ -753,7 +754,7 @@
       })));
     }
     momentGroups.forEach(function (group, index) {
-      if (!index || group.items.length <= FOLD) return;
+      if (!index || group.items.length <= FOLD + 1) return;
       group.open = false;
       var more = document.createElement('button');
       more.type = 'button';

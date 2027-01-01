@@ -333,17 +333,27 @@ One standard for every home (owner decision, 2027-01-01):
 
 1. **One outing or occasion is one moment:** a day trip, a museum, a walk, a
    workshop, a wedding, a festival. Test: one place or event can name it in the
-   title. Several stops on the same trip are its chapters (`###`), and a stay
-   of several days in one place is still one moment.
+   title. Its ordinary stops are its chapters (`###`), and a stay of several
+   days in one place is still one moment.
 2. **Two separate destinations are two moments**, even on the same day.
-3. **Small things share one collection per visit:** a meal, a shop, a test
-   drive, a film, the flight home. Each gets a short chapter, in order of time.
+3. **A place with a story of its own is a moment of its own**, even when it was
+   a stop on a trip or has only one photo. Test: it is one particular place, and
+   the text is about more than the visit: its history, or what it means to the
+   owner. Examples: the old school near Yichang (the Third Front, the owner's
+   grandmother), the Nordic furniture shop in Shanghai (the owner's home in
+   Denmark). A place with only a sentence or two stays a chapter.
+4. **Small things share one collection per visit:** things eaten, bought, tried
+   or watched, and the flight home. Each gets a short chapter, in order of time.
    The collection is dated by month (`yyyy-mm`), so it stands last under its
    month, and is titled "Everyday <city> in <month>" / "八月的上海日常". In a city the
    owner lives in, there is at most one collection per month.
-4. **Fewer than three photos or clips: normally a chapter**, not a card of its
-   own. The exception is a real occasion, such as a wedding.
-5. **The owner's wish wins.** A split they ask for is kept as it is.
+5. **Fewer than three photos or clips: normally a chapter**, not a card of its
+   own. The exceptions are a real occasion, such as a wedding, and a place
+   under rule 3.
+6. **The cover shows the place or its mood at a glance:** a wide view or a
+   lively scene rather than an object or an entrance. Name it with a cover line
+   when it is not the first photo.
+7. **The owner's wish wins.** A split or a cover they ask for is kept as it is.
 
 ### Travel (life page, 03)
 

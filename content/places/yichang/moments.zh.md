@@ -75,6 +75,8 @@
 
 ## 2025-08-09 · 百里荒：一览众山小
 
+封面：bailihuang-viewpoint.jpg
+
 主题：nature
 
 我们驱车盘山而上，来到[百里荒](https://cn.chinadaily.com.cn/a/202008/21/WS5f3f2521a310a859d09df0af.html)。这里平均海拔有 1100 米。那段时间正值酷暑，山脚下非常炎热，山顶上却十分凉爽。
@@ -89,6 +91,8 @@
 ![连接两座山头的玻璃索桥](bailihuang-glass-bridge.jpg)
 
 ## 2025-08-08 · 三峡人家：走进山水画里
+
+封面：xiling-gorge-boat.jpg
 
 主题：nature, culture
 
@@ -123,7 +127,9 @@
 ![溪上的帆船](stream-sailing-boat.jpg)
 ![江边的古帆船](yangtze-sailing-boats.jpg)
 
-### 群山之中的旧校舍
+## 2025-08-08 · 群山之中的旧校舍
+
+主题：culture
 
 这张毛主席像的照片，背后是另外一段故事。这里是一所早已废弃的学校，应该属于当年的一座三线工厂。
 

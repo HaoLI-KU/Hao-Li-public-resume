@@ -76,6 +76,11 @@ SLUG = re.compile(r"^(\d{4})-(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)$")
 KEY = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 YEAR_MONTH = re.compile(r"^\d{4}(-\d{2})?$")
 # Optional first line of a moment: the photo its card shows (default: the first photo).
+# Optional line before a moment's text: its themes, for the filter buttons ("Themes: culture, people").
+MOMENT_THEMES = re.compile(r"^(?:Themes:|主题：)\s*([a-z, ]+)$")
+THEMES = {"culture": ("Culture", "文化"), "people": ("Friends and family", "亲友"), "campus": ("University", "校园"),
+          "nature": ("Nature", "自然"), "life": ("Everyday life", "日常")}      # key: (EN, ZH), in button order
+THEMES_FROM = 6                  # theme buttons appear on pages with at least this many moments
 MOMENT_COVER = re.compile(r"^(?:Cover:|封面：)\s*(\S+)$")
 IMAGE_LINE = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+)\)$")
 MOMENT_HEAD = re.compile(r"^(\d{4}-\d{2}(?:-\d{2})?) · (.+)$")      # "## 2026-03-14 · Title"
@@ -421,6 +426,12 @@ def load_moments(folder: Path, home: dict) -> tuple[dict, list[str]]:
                 die(f"{path.relative_to(ROOT)}: start with a '## yyyy-mm-dd · Title' heading")
             elif kind == "p" and MOMENT_COVER.match(value) and not current["blocks"]:
                 current["cover"] = MOMENT_COVER.match(value).group(1)
+            elif kind == "p" and MOMENT_THEMES.match(value) and not current["blocks"]:
+                current["themes"] = [t.strip() for t in MOMENT_THEMES.match(value).group(1).split(",")]
+                unknown = [t for t in current["themes"] if t not in THEMES]
+                if unknown:
+                    die(f"{path.relative_to(ROOT)}: unknown theme '{unknown[0]}' of {current['date']}; "
+                        f"use {', '.join(THEMES)}")
             else:
                 current["blocks"].append((kind, value))
         moments.sort(key=lambda mo: mo["date"], reverse=True)      # newest first, stable for ties
@@ -432,10 +443,10 @@ def load_moments(folder: Path, home: dict) -> tuple[dict, list[str]]:
             if mo.get("cover") and mo["cover"] not in mo["photos"]:
                 die(f"{path.relative_to(ROOT)}: cover '{mo['cover']}' of {mo['date']} is not one of its photos")
         out[lang] = moments
-    sig = {lang: [(mo["id"], mo["photos"], mo.get("cover")) for mo in moments] for lang, moments in out.items()}
+    sig = {lang: [(mo["id"], mo["photos"], mo.get("cover"), mo.get("themes")) for mo in moments] for lang, moments in out.items()}
     if sig["en"] != sig["zh"]:
         die(f"{folder.name}: moments.en.md and moments.zh.md must have the same dates, in the same "
-            f"order, with the same photos and covers")
+            f"order, with the same photos, covers and themes")
     names = []
     for mo in out["en"]:
         names += [n for n in mo["photos"] if n not in names]
@@ -489,13 +500,14 @@ def story_html(blocks, photos, prefix, lang) -> str:
     return "\n".join(parts)
 
 
-def moments_html(moments, photos, prefix, lang) -> str:
-    """The moments grid of a home page: one card per moment; the card opens the media
+def moments_html(moments, photos, prefix, lang, by_year) -> str:
+    """The moments of a home page, newest first, under period headings: a year for a
+    home with from/to, a month (one visit) for a hometown. One card per moment; it opens the media
     dialog (assets/js/app.js) with the full text and photos from its <template>."""
     if not moments:
         return ""
     ui = UI[lang]
-    items = []
+    groups: dict[str, list[str]] = {}
     for mo in moments:
         date, title = moment_date(mo["date"], lang), mo["title"]
         first = next((v for k, v in mo["blocks"] if k == "p"), "")
@@ -524,8 +536,9 @@ def moments_html(moments, photos, prefix, lang) -> str:
                     + (f'<figcaption>{esc(cap)}</figcaption>' if cap else "") + '</figure>'
                     for cap, name in value)
                 more.append(f'            <div class="media-grid">{figs}</div>')
-        items.append(
-            f'        <li class="moment" id="{mo["id"]}" data-year="{mo["year"]}">\n'
+        themes = f' data-themes="{" ".join(mo["themes"])}"' if mo.get("themes") else ""
+        groups.setdefault(mo["year"] if by_year else mo["date"][:7], []).append(
+            f'        <li class="moment" id="{mo["id"]}" data-year="{mo["year"]}"{themes}>\n'
             f'          <button class="moment__card" type="button" aria-haspopup="dialog" '
             f'aria-label="{ui["show_moment"]}: {esc(title)}, {date}">{art}'
             f'<span class="moment__body"><time class="moment__date" datetime="{mo["date"]}">{date}</time>'
@@ -535,12 +548,26 @@ def moments_html(moments, photos, prefix, lang) -> str:
             + '</span></button>\n'
             f'          <template class="moment__more">\n' + "\n".join(more) + '\n          </template>\n'
             f'        </li>')
-    return (f'\n    <section class="moments" id="moments" aria-labelledby="moments-title">\n'
+    body = ""
+    for period, items in groups.items():
+        label = period if by_year else moment_date(period, lang)
+        if by_year and lang == "zh":
+            label += " 年"
+        head = (f'        <h3 class="moment-group__title">{label} '
+                f'<span class="moment-group__count">{ui["n_moments"](len(items))}</span></h3>\n'
+                if len(moments) > 1 else "")
+        body += (f'      <div class="moment-group">\n{head}'
+                 f'      <ul class="moment-grid">\n' + "\n".join(items) + '\n      </ul>\n      </div>\n')
+    used = {t for mo in moments for t in mo.get("themes", [])}
+    labels = (" data-themes=\"" + esc("|".join(f"{key}:{names[lang == 'zh']}" for key, names in THEMES.items()
+                                              if key in used)) + '"'
+              if len(moments) >= THEMES_FROM and len(used) > 1 else "")
+    return (f'\n    <section class="moments" id="moments" aria-labelledby="moments-title"{labels}>\n'
             f'      <div class="moments__head">\n'
             f'        <h2 class="moments__title" id="moments-title">{ui["moments"]}</h2>\n'
             f'        <p class="moments__count">{ui["n_moments"](len(moments))}</p>\n'
             f'      </div>\n'
-            f'      <ul class="moment-grid">\n' + "\n".join(items) + '\n      </ul>\n'
+            + body +
             f'    </section>\n')
 
 
@@ -690,7 +717,7 @@ def page(entry, lang, *, section, slug, blocks, photos, title, kicker, related, 
     <article class="story">
 {story_html(blocks, photos, prefix, lang)}
     </article>
-{moments_html(moments, photos, prefix, lang)}{related}  </div>
+{moments_html(moments, photos, prefix, lang, bool(entry.get("from")))}{related}  </div>
 </main>
 
 <footer class="site-footer">

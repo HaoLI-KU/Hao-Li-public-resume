@@ -1,5 +1,7 @@
 ## 2026-12-31 · A little theatre on the shelves
 
+Themes: life
+
 Cover: white-eye-owl.jpg
 
 I brought a few small things back from Shanghai and used them to set up some little scenes at home in Odense, each one a tiny play of its own.
@@ -37,6 +39,8 @@ A chest so finely made and so well preserved is probably a rare sight in Chinese
 
 ## 2026-02 · Heavy snow, and a class on New Year's Eve
 
+Themes: campus, nature
+
 Denmark had not seen snow like this for years: it lay almost up to our calves. The Danish Meteorological Institute later counted [the most days of snow cover in thirteen years](https://via.ritzau.dk/pressemeddelelse/14829911/vinteren-2026-bod-pa-markant-mere-sne-end-normalt) that winter.
 
 On an evening in early January, when the snow had just begun, my wife stood in the white of the SDU campus for this photo. In February the river bank was still deep in snow, with a flock of gulls afloat on the water.
@@ -51,6 +55,8 @@ This was 16 February, the eve of the Chinese New Year, and here in Denmark we we
 ![Teaching finite elements at SDU on the eve of the Chinese New Year](sdu-lecture.jpg)
 
 ## 2025-11-15 · The day the Christmas tree was lit
+
+Themes: culture, people
 
 On this mid-November evening the square in the centre of Odense was packed, everyone waiting for [the Christmas tree to be lit](https://www.visitdenmark.com/denmark/plan-your-trip/switching-on-the-city-christmas-tree-gdk733213). It marks the start of the city's Christmas season each year. Father Christmas came parading in on a fire engine, and then the enormous tree lit up.
 
@@ -71,6 +77,8 @@ They are beautifully made. The surface is finished with very good Chinese tung o
 ![Wooden spoons, spatulas and butter knives made by our landlord](wooden-spoons.jpg)
 
 ## 2026-06-07 · Det Fynske Dyrskue
+
+Themes: nature
 
 [Det Fynske Dyrskue](https://detfynskedyrskue.dk/), the Funen animal show, takes place in Odense every summer. Horse owners bring the horses they have raised to show and to compete, and there are farm animals and smaller creatures of every kind.
 
@@ -101,6 +109,8 @@ The way people and animals get along here is interesting as well. I am told that
 
 ## 2026-08 · Soft furnishings for my office
 
+Themes: campus
+
 From May 2026, over about three months, I slowly furnished my office at SDU. Some of the pieces came from second-hand shops, some from old friends, some were made by my wife, and some by colleagues.
 
 **Five guys.** This shelf is called "Five guys · 五条人": five carved wooden elephants around a 3D-printed Notre-Dame de Paris. My wife and I designed it, and my colleagues Søren and Julien printed the cathedral. The name plays on a mismatch between two cultures: abroad, Five Guys is a burger chain; in China, Wu Tiao Ren (五条人, literally "five people") is a well-known band with only two core members. The deeper idea is animals walking through refined, historic human architecture: animals colliding with human society, the present and the future crashing absurdly into each other, with a hint of metaphor.
@@ -130,6 +140,8 @@ And finally, the office as it looks today.
 ![The whole office](office-full-view.jpg)
 
 ## 2023-10 · Arriving in Odense
+
+Themes: life
 
 In October 2023 I moved from Kyoto to Odense, after being awarded a [Marie Skłodowska-Curie postdoctoral fellowship](https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships).
 
@@ -169,6 +181,8 @@ This is my first photo in Denmark with my supervisor, Joe Alexandersen, who lead
 ![With my supervisor, Joe Alexandersen](with-joe-alexandersen.jpg)
 
 ## 2025-08 · A month of farewells, and the Andersen festival
+
+Themes: people, culture
 
 August 2025 was a month of farewells. Two colleagues in our group were about to leave Denmark, one after the other, so the whole group went out for a meal together.
 

@@ -1846,7 +1846,8 @@ html.has-dialog { overflow: hidden; }
 .story a, .media-dialog__text a { color: var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 
 /* Home pages: the moments grid. Each card opens the media dialog (app.js) with
-   the moment's full text and photos; app.js adds the year chips. */
+   the moment's full text and photos. Cards stand under period headings;
+   app.js adds the year and theme chips and folds long older periods. */
 .moments { max-width: 1000px; margin: 3.2rem auto 0; }
 .moments__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .moments__title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; }
@@ -1861,6 +1862,19 @@ html.has-dialog { overflow: hidden; }
 }
 .moments__chip:hover { border-color: var(--accent); color: var(--accent); }
 .moments__chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.moments__chips + .moments__chips { margin-top: .45rem; }
+.moments__chip:disabled { opacity: .4; cursor: default; border-color: var(--line); color: var(--muted); }
+.moment-group { margin-top: 1.9rem; }
+.moment-group[hidden] { display: none; }
+.moment-group__title {
+  display: flex; align-items: baseline; gap: .7rem;
+  font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600;
+}
+.moment-group__title::after { content: ""; flex: 1; height: 1px; background: var(--line); align-self: center; }
+.moment-group__count { font-family: var(--font-mono); font-size: .7rem; font-weight: 400; color: var(--muted); }
+.moment-group__title + .moment-grid { margin-top: .8rem; }
+.moment-group__more { display: block; margin: .9rem auto 0; }
+@media screen { .moment-group.is-folded .moment:nth-child(n + 4) { display: none; } }
 .moment-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.1rem; }
 .moment[hidden] { display: none; }
 .moment__card {
@@ -2062,7 +2076,7 @@ html.has-dialog { overflow: hidden; }
   .talk-year { break-inside: avoid; }
 
   /* Showcase sections are web-only: the A4 print stays the LaTeX CV. */
-  .media-dialog, .search-dialog, .more-link, .moments__chips { display: none !important; }
+  .media-dialog, .search-dialog, .more-link, .moments__chips, .moment-group__more { display: none !important; }
   /* Trip pages print as text plus photos. */
   .trip-cover img { box-shadow: none; max-height: 120mm; }
   .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

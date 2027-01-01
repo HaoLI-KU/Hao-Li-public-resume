@@ -90,7 +90,11 @@ The files are `content/places/<key>/moments.zh.md` and `moments.en.md`.
 3. The two files need the same dates in the same order and the same photos per
    moment; the build sorts them newest first. Two moments on one date get the
    ids `m-<date>` and `m-<date>-2`.
-4. Photo-only moment (photos-first): a short placeholder title and photo lines
+4. Give the moment one or two themes with a `Themes:` / `主题：` line, the same
+   keys in both files
+   ([keys](../../workflow/editing-recipes.md#home-moments)); show the choice to
+   the owner with the texts.
+5. Photo-only moment (photos-first): a short placeholder title and photo lines
    only.
 
 ## Steps: the backlog

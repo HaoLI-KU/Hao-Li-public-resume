@@ -243,6 +243,8 @@ Use these renderings consistently. They come from `CV_HaoLi_CN.tex`.
 | Piano / Homes / Travel (sidebar) | 钢琴 / 生活 / 旅行 |
 | Places I’ve called home · Home · Hometown · My wife's hometown | 生活过的地方 · 生活 · 故乡 · 妻子的故乡 |
 | Moments · 7 moments · All years · Filter by year | 生活点滴 · 7 个瞬间 · 全部年份 · 按年份筛选 |
+| All themes · Filter by theme · Show all 8 | 全部主题 · 按主题筛选 · 展开全部 8 个 |
+| Culture · Friends and family · University · Nature · Everyday life (moment themes) | 文化 · 亲友 · 校园 · 自然 · 日常 |
 | Visits to Kyoto · More about Shanghai, my hometown | 去京都的旅行 · 关于我的故乡上海 |
 | More about Yichang, my wife's hometown · Gateway to the Three Gorges | 关于妻子的故乡宜昌 · 三峡门户 |
 | Featured | 精选 |

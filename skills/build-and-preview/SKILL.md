@@ -55,7 +55,7 @@ description: Rebuild what changed (make travel or make search), validate with ma
    entries), in both languages, plus the EN ⇄ 中文 switch. Typical things to look at:
    - a trip: the page, the globe (pin, hover preview, visits card, list item)
      and the timeline (photo tile, magnification, tooltip, year chip);
-   - a home: the hub page (intro, moments grid, year chips, viewer with ← / →),
+   - a home: the hub page (intro, moments grid, year and theme chips, viewer with ← / →),
      the card in `life/#homes`, the house pin, the legend and the timeline
      band (none for the hometown);
    - CV changes: tabs, search, year filter, "First / corresponding" toggle, print previews;

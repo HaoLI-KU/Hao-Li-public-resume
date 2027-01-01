@@ -186,7 +186,7 @@ markup.
 | Travel | `.travel` (`.has-globe` set by `globe.js`), `.globe > .globe__stage > canvas`, `.globe__zoom`, `.globe__tip`, `.globe__legend` (added by `globe.js`), `.globe__card` (`--list`, `--visits`, `.globe__card-list`), `p.lead.travel__intro` (the intro, across the full width above the globe), `ul.trip-list > li.trip-place > a.trip-list__item` (+ `ul.trip-list__visits` for repeat visits; beside the globe the list fills a narrower column exactly as tall as the globe and scrolls; stacked on narrow screens it scrolls in a 24rem box; in full without JavaScript and in print), `.timeline` (added by `timeline.js`) | Globe, trip list and timeline in `#travel` on the life page |
 | Homes | `ul.home-list > li > a.home-card` (`.home-card__cover`, `__place`, `__years`, `__tagline`, `__moments`; `data-hometown` on the hometown) | Home cards in `#homes` on the life page |
 | Trip / home page | `.trip-main`, `.trip-back`, `.trip-head` (`.trip-kicker`, `.trip-title`, `.trip-teaser`, `.trip-event` with `.trip-event__kind`: the mono kind label, the linked event name ↗ and the contribution, only with a trip.json `event`; `.trip-pending`: the muted mono "Story to follow" / "文字待补" label of a photo-only page, also on a pending moment card), `.trip-cover`, `article.story`, `.photo-grid` (`--single`), `nav.trip-related` (`.trip-related__list` chips, `.trip-related__home`) | Generated `travel/<slug>/` and `places/<key>/` pages; 760px reading column, 1000px cover |
-| Moments | `section.moments` (`.moments__head`, `.moments__title`, `.moments__count`, `.moments__chips > button.moments__chip[aria-pressed]` added by `app.js`), `ul.moment-grid > li.moment#m-<date>[data-year] > button.moment__card` (`img` or `.moment__tile`, `.moment__body`, `.moment__date`, `.moment__title`, `.moment__text`) + `template.moment__more` | Moments grid on a home page, 1000px wide; the card opens `#mediaDialog` |
+| Moments | `section.moments` (`.moments__head`, `.moments__title`, `.moments__count`, `.moments__chips > button.moments__chip[aria-pressed]` added by `app.js`), `.moment-group` (`h3.moment-group__title`, `.moment-group__count`, `button.moment-group__more`, `.is-folded`) `> ul.moment-grid > li.moment#m-<date>[data-year][data-themes] > button.moment__card` (`img` or `.moment__tile`, `.moment__body`, `.moment__date`, `.moment__title`, `.moment__text`) + `template.moment__more` | Moments grid on a home page, 1000px wide; the card opens `#mediaDialog` |
 
 ### Travel globe
 
@@ -251,9 +251,18 @@ library:
   (`content/places/`), `make travel` hides the section and its sidebar link
   and numbers Travel 02; the section rail and scroll-spy skip hidden sections.
 - **Moments grid** (home pages, after the intro): heading "Moments" /
-  "生活点滴" with a mono count on the right, then year chips (pill buttons like
-  the timeline's, "All years" first; only with more than one year, hidden in
-  print), then cards in 3 columns (2 at ≤ 820px, 1 at ≤ 480px). A card is a
+  "生活点滴" with a mono count on the right, then up to two rows of filter chips
+  (pill buttons like the timeline's, hidden in print): years ("All years"
+  first; only with more than one year) and themes ("All themes" first; from six
+  moments, `THEMES_FROM` in `build_travel.py`). Year and theme apply together; a
+  chip that would leave nothing is disabled.
+- **Period headings:** the cards stand in groups, newest first, each under a
+  serif heading with a mono count and a hairline: a year for a home with
+  `from` / `to`, a month (one visit) for a hometown; none when the page has a
+  single moment. An older group with more than three moments starts folded
+  ("Show all N"); a filter opens it. Time is the main order and themes only
+  filter. Without JavaScript everything is shown.
+- **Moment cards:** 3 columns (2 at ≤ 820px, 1 at ≤ 480px). A card is a
   button: 4:3 thumbnail (a plain tinted tile when the moment has no photo),
   mono date, title, first paragraph clamped to two lines; it lifts slightly on
   hover. Without JavaScript the cards still show all of that.

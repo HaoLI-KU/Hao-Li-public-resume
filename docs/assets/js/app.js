@@ -31,6 +31,10 @@
       menuOpen: 'Open menu',
       menuClose: 'Close menu',
       allYears: 'All years',
+      allThemes: 'All themes',
+      filterTheme: 'Filter by theme',
+      nMoments: function (n) { return n + (n === 1 ? ' moment' : ' moments'); },
+      showAll: function (n) { return 'Show all ' + n; },
       filterYear: 'Filter by year',
       showing: function (shown, total, label) { return 'Showing ' + shown + ' of ' + total + ' · ' + label; },
       copied: function (email) { return 'Email address copied: ' + email; },
@@ -52,6 +56,10 @@
       menuOpen: '打开菜单',
       menuClose: '关闭菜单',
       allYears: '全部年份',
+      allThemes: '全部主题',
+      filterTheme: '按主题筛选',
+      nMoments: function (n) { return n + ' 个瞬间'; },
+      showAll: function (n) { return '展开全部 ' + n + ' 个'; },
       filterYear: '按年份筛选',
       showing: function (shown, total, label) { return '显示 ' + shown + ' / ' + total + ' · ' + label; },
       copied: function (email) { return '邮箱地址已复制：' + email; },
@@ -653,7 +661,7 @@
    * Home pages (places/<key>/): a grid of dated moments, li.moment >
    * button.moment__card + template.moment__more. A card opens the dialog with
    * the full text and photos; ← / → step through the visible moments; a link
-   * to #m-<date> opens that moment; year chips (built here) filter the grid.
+   * to #m-<date> opens that moment; chips (built here) filter the cards.
    */
   var moments = $$('li.moment');
 
@@ -674,32 +682,92 @@
     if (card) card.addEventListener('click', function () { openMoment(li); });
   });
 
-  var momentGrid = $('.moment-grid');
-  var momentYears = [];
-  moments.forEach(function (li) {
-    var year = li.getAttribute('data-year');
-    if (momentYears.indexOf(year) < 0) momentYears.push(year);
+  /* Filters: a row of year chips and, when the build lists themes
+   * (data-themes="key:label|…"), a row of theme chips. Both apply together; a
+   * chip that would leave nothing is disabled. Cards stand in period groups: an
+   * older group with more than FOLD moments starts folded, and a filter opens it. */
+  var FOLD = 3;
+  var momentBox = $('.moments');
+  var momentGroups = $$('.moment-group').map(function (box) {
+    return { box: box, items: $$('li.moment', box), count: $('.moment-group__count', box), open: true };
   });
-  if (momentGrid && momentYears.length > 1) {
-    momentYears.sort(function (a, b) { return Number(b) - Number(a); });
-    var chipBox = document.createElement('div');
-    chipBox.className = 'moments__chips';
-    chipBox.setAttribute('role', 'group');
-    chipBox.setAttribute('aria-label', T.filterYear);
-    var chipButtons = [null].concat(momentYears).map(function (year) {
+  var momentPick = { year: '', theme: '' };
+
+  function momentFits(li, year, theme) {
+    return (!year || li.getAttribute('data-year') === year) &&
+      (!theme || (li.getAttribute('data-themes') || '').split(' ').indexOf(theme) >= 0);
+  }
+
+  function showMoments() {
+    moments.forEach(function (li) { li.hidden = !momentFits(li, momentPick.year, momentPick.theme); });
+    momentGroups.forEach(function (group) {
+      var shown = group.items.filter(function (li) { return !li.hidden; }).length;
+      group.box.hidden = !shown;
+      if (group.count) group.count.textContent = T.nMoments(shown);
+      group.box.classList.toggle('is-folded', !group.open && !momentPick.year && !momentPick.theme);
+    });
+    $$('.moments__chips .moments__chip').forEach(function (chip) {
+      var kind = chip.getAttribute('data-kind');
+      var value = chip.getAttribute('data-value');
+      chip.setAttribute('aria-pressed', String(momentPick[kind] === value));
+      chip.disabled = !moments.some(function (li) {
+        return kind === 'year' ? momentFits(li, value, momentPick.theme) : momentFits(li, momentPick.year, value);
+      });
+    });
+  }
+
+  function momentChips(kind, label, options) {
+    var row = document.createElement('div');
+    row.className = 'moments__chips';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', label);
+    options.forEach(function (option) {
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'moments__chip';
-      button.textContent = year || T.allYears;
-      button.setAttribute('aria-pressed', year ? 'false' : 'true');
+      button.textContent = option[1];
+      button.setAttribute('data-kind', kind);
+      button.setAttribute('data-value', option[0]);
       button.addEventListener('click', function () {
-        moments.forEach(function (li) { li.hidden = !!year && li.getAttribute('data-year') !== year; });
-        chipButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+        momentPick[kind] = option[0];
+        showMoments();
       });
-      chipBox.appendChild(button);
-      return button;
+      row.appendChild(button);
     });
-    momentGrid.parentNode.insertBefore(chipBox, momentGrid);
+    momentBox.insertBefore(row, momentGroups[0].box);
+  }
+
+  if (momentBox && momentGroups.length) {
+    var momentYears = [];
+    moments.forEach(function (li) {
+      var year = li.getAttribute('data-year');
+      if (momentYears.indexOf(year) < 0) momentYears.push(year);
+    });
+    if (momentYears.length > 1) {
+      momentChips('year', T.filterYear, [['', T.allYears]].concat(momentYears.map(function (y) { return [y, y]; })));
+    }
+    var momentThemes = momentBox.getAttribute('data-themes');
+    if (momentThemes) {
+      momentChips('theme', T.filterTheme, [['', T.allThemes]].concat(momentThemes.split('|').map(function (t) {
+        return t.split(':');
+      })));
+    }
+    momentGroups.forEach(function (group, index) {
+      if (!index || group.items.length <= FOLD) return;
+      group.open = false;
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'moments__chip moment-group__more';
+      more.textContent = T.showAll(group.items.length);
+      more.addEventListener('click', function () {
+        group.open = true;
+        more.remove();
+        showMoments();
+        $('.moment__card', group.items[FOLD]).focus();
+      });
+      group.box.appendChild(more);
+    });
+    showMoments();
   }
 
   if (location.hash.indexOf('#m-') === 0) {

@@ -1,5 +1,7 @@
 ## 2026-12-31 · 书架上的小剧场
 
+主题：life
+
 封面：white-eye-owl.jpg
 
 从上海带回几样小东西，给欧登塞的家添了几处小景，每一处都像一出小小的戏。
@@ -37,6 +39,8 @@
 
 ## 2026-02 · 大雪与除夕的一堂课
 
+主题：campus, nature
+
 这是丹麦近几年来非常罕见的一场大雪，积雪厚得快要没到小腿。丹麦气象局（DMI）后来统计，这个冬天的积雪天数是[十三年来最多的](https://via.ritzau.dk/pressemeddelelse/14829911/vinteren-2026-bod-pa-markant-mere-sne-end-normalt)。
 
 一月初刚下雪的那个晚上，妻子站在 SDU 校园的雪地里，留下了这张照片。到了二月，河岸上仍是厚厚的积雪，水面上浮着一群海鸥。
@@ -51,6 +55,8 @@
 ![除夕当天，我在南丹麦大学讲有限元](sdu-lecture.jpg)
 
 ## 2025-11-15 · 点亮圣诞树的那一天
+
+主题：culture, people
 
 十一月中旬的这个傍晚，欧登塞市中心的广场上人头攒动，大家都在等着[圣诞树点亮](https://www.visitdenmark.com/denmark/plan-your-trip/switching-on-the-city-christmas-tree-gdk733213)。这是这座城市每年圣诞季的开始。圣诞老人坐在消防车上巡游而来，随后，那棵巨大的圣诞树亮了起来。
 
@@ -71,6 +77,8 @@
 ![房东亲手制作的木勺、木铲和黄油刀](wooden-spoons.jpg)
 
 ## 2026-06-07 · 菲英岛农牧展（Det Fynske Dyrskue）
+
+主题：nature
 
 [菲英岛农牧展（Det Fynske Dyrskue）](https://detfynskedyrskue.dk/)每年夏天都在欧登塞举行。养马的人带着自己饲养的马来参加展示和比赛，还有各种各样的家畜和小动物。
 
@@ -101,6 +109,8 @@
 
 ## 2026-08 · 给办公室做软装
 
+主题：campus
+
 从 2026 年 5 月起，我花了大约三个月，一点一点给自己在 SDU 的办公室做了软装。这些小物件有的淘自二手店，有的来自老朋友，有的是妻子的作品，还有的出自同事之手。
 
 **五条人。** 书架上的这一格叫“Five guys · 五条人”：五头木雕大象，围着一座 3D 打印的巴黎圣母院。它由我和妻子设计，同事 Søren 和 Julien 帮忙打印。名字玩的是两种文化之间的错位：在国外，Five Guys 是一家汉堡连锁店；在中国，五条人是一支很有名的乐队，核心成员却只有两个人。更深一层的想法是：动物从精致而有历史的人类建筑中穿行而过，动物与人类社会相撞，当下与未来荒诞地碰在一起，带着一点隐喻。
@@ -130,6 +140,8 @@
 ![办公室的全貌](office-full-view.jpg)
 
 ## 2023-10 · 初到欧登塞
+
+主题：life
 
 2023 年 10 月，因为申请到了[玛丽居里博士后项目（MSCA Postdoctoral Fellowships）](https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships)，我从京都搬到了欧登塞。
 
@@ -169,6 +181,8 @@
 ![我和导师 Joe Alexandersen](with-joe-alexandersen.jpg)
 
 ## 2025-08 · 送别的八月与安徒生节
+
+主题：people, culture
 
 2025 年的八月是一个送别的月份。组里有两位同事要先后离开丹麦，我们课题组一起聚了一次餐。
 

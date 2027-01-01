@@ -594,22 +594,39 @@ with a cover line, in both files: `Cover: white-eye-owl.jpg` (EN) and
 `封面：white-eye-owl.jpg` (ZH). It must name one of the moment's own photos;
 the line itself is not shown.
 
-The build sorts moments newest first and renders, after the intro:
+A theme line, also directly under the heading, puts the moment behind one or two
+of the theme buttons. The keys are the same in both files: `Themes: culture,
+people` (EN) and `主题：culture, people` (ZH). Leave an empty line between it and
+a cover line.
+
+| Key | Button | For |
+| --- | --- | --- |
+| `culture` | Culture / 文化 | museums, festivals, history, architecture, the arts |
+| `people` | Friends and family / 亲友 | days with friends, family or colleagues, weddings, farewells |
+| `campus` | University / 校园 | campus, office, teaching |
+| `nature` | Nature / 自然 | landscapes, snow, animals, gardens |
+| `life` | Everyday life / 日常 | home, food, shopping, small pleasures |
+
+The build sorts moments newest first, groups them by year (a home with `from` /
+`to`) or by month (a hometown) and renders, after the intro:
 
 ```html
 <section class="moments" id="moments" aria-labelledby="moments-title">
   <div class="moments__head"><h2 class="moments__title" id="moments-title">Moments</h2>
     <span class="moments__count">7 moments</span></div>
+  <div class="moment-group">
+  <h3 class="moment-group__title">2026 <span class="moment-group__count">4 moments</span></h3>
   <ul class="moment-grid">
-    <li class="moment" id="m-2026-03-14" data-year="2026">
+    <li class="moment" id="m-2026-03-14" data-year="2026" data-themes="nature">
       <button class="moment__card" type="button">…thumb, date, title, first paragraph…</button>
       <template class="moment__more">…date, all paragraphs, photo grid…</template>
     </li>
   </ul>
+  </div>
 </section>
 ```
 
-`app.js` adds the year chips, opens the viewer and handles `#m-<date>` links.
+`app.js` adds the year and theme chips, folds long older groups, opens the viewer and handles `#m-<date>` links.
 
 Story Markdown (the subset `tools/build_travel.py` understands). Blocks are
 separated by a blank line:

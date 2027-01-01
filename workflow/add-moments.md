@@ -3,7 +3,7 @@
 A moment is a small, dated piece of everyday life in one of the owner's homes
 (see [add-home.md](add-home.md)): a short text and usually one or more photos.
 Each home's hub page (`places/<key>/`) shows its moments as a grid of cards,
-newest first, with year chips above it. A card opens a viewer with the full
+newest first under year or visit headings, with year and theme chips above it. A card opens a viewer with the full
 text and all the photos; ← / → step to the neighbouring moments, and a link to
 `places/<key>/#m-<date>` opens that moment directly. Moments are not shown on
 the globe or the year bar; the card in `life/#homes` shows only their number.
@@ -68,7 +68,7 @@ Each step names the skill that does it; follow that skill's steps.
    `make travel` (twice), then `make check`. Both fail if the two languages
    differ in dates, order or photos.
 6. **Look:** open `/places/<key>/` and `/zh/places/<key>/`, click the new
-   card, step with ← / →, try a year chip.
+   card, step with ← / →, try a year and a theme chip.
 7. ⏸ **Checkpoint 2: rendered page.** Send screenshots or the local URL.
 8. **Publish** only when the owner asks:
    [commit-and-publish](../skills/commit-and-publish/SKILL.md).

@@ -1,5 +1,7 @@
 ## 2026-12-29 · Huawei and a new kind of tea house at Longemont
 
+Themes: life
+
 No trip to Shanghai is complete without a big shopping centre. At the Huawei store in the Longemont mall at Zhongshan Park, I could see how well made the products of a company that has been through some very hard years now are.
 
 Clip a [modular camera](https://consumer.huawei.com/cn/accessories/xmage-z10-modular-camera/) onto the latest flagship phone and it takes superb photos; many journalists no longer carry the professional SLR we picture, but a phone like this with a camera attached. Then there is Huawei's new [foldable large-screen computer](https://consumer.huawei.com/cn/harmonyos-computer/matebook-fold-ultimate-design/). Before I saw one, I wondered what such a product was for and how practical it could be; it seemed a form for a period of transition. Having held it, I see it as a cutting-edge experiment in craftsmanship and in making hardware and software work together, and that spirit of taking on a challenge deserves encouragement, and is worth learning from. China's technology industry is booming: not only phones and computers, but cars, electric vehicles and embodied AI are at the forefront of the world.
@@ -13,6 +15,8 @@ In the same mall is a new kind of tea shop that brings traditional Chinese tea c
 ![Choosing tea in a modern tea shop](tea-shop.jpg)
 
 ## 2026-12-27 · Guangfulin, the roots of Shanghai
+
+Themes: culture, people
 
 That day we went to the [Guangfulin Cultural Site](https://english.shanghai.gov.cn/en-Parks/20240531/4574dec641a74faea2bba41381471b50.html) in Songjiang with my friend and former colleague in Denmark, Dr Yupeng Sun, and his wife. Born and bred in Shanghai, I had never before followed the history of Shanghai, or of the old Songjiang prefecture, so completely.
 
@@ -35,6 +39,8 @@ The great roof of the Guangfulin Cultural Exhibition Hall copies the structure o
 
 ## 2026-12-26 · Expo Culture Park: Shen Garden, the Grand Opera House and the Greenhouse Garden
 
+Themes: culture, people
+
 That day we went to Expo Culture Park with a lifelong friend of my wife's from secondary school. Like the friend at the wedding, this friend has worked and studied all over the world, and the bond has lasted to this day.
 
 We began in [Shen Garden](https://lhsr.sh.gov.cn/zz202106/20220117/c50a7038cbf74340b7d78a93aa1edac9.html). Behind its classical Jiangnan courtyards rise brand-new towers, proof again that Shanghai is a city where the ancient, the modern and the present meet. Its depth of history is not the purely Chinese kind of Beijing or Xi'an, but rather a cultural openness. In a pavilion two residents were playing Go; life in Shanghai has an ease and a calm of its own.
@@ -56,6 +62,8 @@ Then the [Greenhouse Garden](https://english.shanghai.gov.cn/en-Latest-WhatsNew/
 
 ## 2026-12-25 · Blending perfume at Narratus
 
+Themes: life
+
 That day my wife and I went to Narratus (叙室) on Yuyuan Road to blend our own perfume, my first time in a perfumer's studio. It is rather like the chemistry lab you might imagine, with glassware, measuring cylinders, scales, pipettes and even a microscope.
 
 ![The door of Narratus](narratus-studio-door.jpg)
@@ -73,6 +81,8 @@ We named the perfumes and designed their labels ourselves, too. If you visit Sha
 
 ## 2026-12-24 · A wedding, and plane trees in the rain
 
+Themes: people
+
 That day we went to the wedding of a good friend of mine; we have known each other since secondary school. He has lived and worked in North America for more than ten years and travelled all over the world, and at last he and his wife have found each other. We are truly happy for them and wish them every blessing. From secondary school to our own families, we have stayed in touch across the world, and we have managed to meet at the most important moments of each other's lives in North America, Japan and Europe; that is a rare bond in a lifetime.
 
 ![A Polaroid from the wedding](wedding-polaroid.jpg)
@@ -82,6 +92,8 @@ We took a little of the wedding's luck home with us: a beautiful bouquet from th
 ![The bouquet on a rainy street of plane trees](bouquet-rainy-night.jpg)
 
 ## 2026-12-24 · Back at my alma mater: 120 years in the history museum
+
+Themes: campus, culture
 
 The [University of Shanghai for Science and Technology](https://en.usst.edu.cn/About_USST2.htm) (USST) is where I did my bachelor's and master's degrees. This year the university turns 120, and my advisor, Prof. Xiaohong Ding, showed us round its history museum.
 
@@ -119,6 +131,8 @@ What moved me most was a film from 1933 of the University of Shanghai's women st
 
 ## 2026-12-17 · The Shanghai Postal Museum
 
+Themes: culture
+
 From the Sihang Warehouse we went on to the [Shanghai Postal Museum](https://english.shanghai.gov.cn/en-MuseumsGalleries/20241203/6209dcae678c4c1382372f79209be2ac.html) on Suzhou Creek. Its public hall still keeps the counters and windows as they were, and the building itself, completed in 1924, has real style.
 
 ![The public hall of the Postal Museum](postal-museum-hall.jpg)
@@ -138,6 +152,8 @@ From the museum's back door you look out over the modern skyline of the Bund and
 ![The Shanghai Postal Museum building](postal-museum-building.jpg)
 
 ## 2026-12-17 · The Sihang Warehouse
+
+Themes: culture
 
 On this trip home we went first to the [Sihang Warehouse Battle Memorial](https://english.shanghai.gov.cn/en-ScenicSpots/20250220/48accefa828c45bd908dab51fdd77bcc.html), one of the most moving memorials of the Battle of Shanghai, part of China's war against Japan in the Second World War. The bullet and shell holes in its outer wall are still preserved, a silent account of how, when the nation's survival was at stake, those who fell rose up to resist.
 

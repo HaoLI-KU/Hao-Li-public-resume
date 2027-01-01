@@ -1,39 +1,8 @@
-## 2026-12-29 · Huawei and a new kind of tea house at Longemont
+## 2026-12-26 · The end of the year in Shanghai: Expo Culture Park, Guangfulin and Longemont
 
-No trip to Shanghai is complete without a big shopping centre. At the Huawei store in the Longemont mall at Zhongshan Park, I could see how well made the products of a company that has been through some very hard years now are.
+Three days in Shanghai at the end of the year: Expo Culture Park with an old friend, Guangfulin out in Songjiang, and the Huawei store and a new kind of tea house at Longemont.
 
-Clip a [modular camera](https://consumer.huawei.com/cn/accessories/xmage-z10-modular-camera/) onto the latest flagship phone and it takes superb photos; many journalists no longer carry the professional SLR we picture, but a phone like this with a camera attached. Then there is Huawei's new [foldable large-screen computer](https://consumer.huawei.com/cn/harmonyos-computer/matebook-fold-ultimate-design/). Before I saw one, I wondered what such a product was for and how practical it could be; it seemed a form for a period of transition. Having held it, I see it as a cutting-edge experiment in craftsmanship and in making hardware and software work together, and that spirit of taking on a challenge deserves encouragement, and is worth learning from. China's technology industry is booming: not only phones and computers, but cars, electric vehicles and embodied AI are at the forefront of the world.
-
-![A modular camera that clips onto a Huawei phone](huawei-lens.jpg)
-![Trying Huawei's foldable large-screen computer](huawei-fold.mov)
-![The Huawei store](huawei-store.jpg)
-
-In the same mall is a new kind of tea shop that brings traditional Chinese tea craft together with the Western café. The teas draw on many traditional Chinese leaves and ingredients, and in the picture my wife is choosing hers with care, but the shop itself is thoroughly modern, much like a coffee house. I think it is a very good business model: it lets young people find their way into Chinese tea culture and, in such a fast-paced age, take a quiet moment to sit down with a cup of Chinese tea.
-
-![Choosing tea in a modern tea shop](tea-shop.jpg)
-
-## 2026-12-27 · Guangfulin, the roots of Shanghai
-
-That day we went to the [Guangfulin Cultural Site](https://english.shanghai.gov.cn/en-Parks/20240531/4574dec641a74faea2bba41381471b50.html) in Songjiang with my friend and former colleague in Denmark, Dr Yupeng Sun, and his wife. Born and bred in Shanghai, I had never before followed the history of Shanghai, or of the old Songjiang prefecture, so completely.
-
-![Early settlers building thatched huts](guangfulin-huts.jpg)
-![A scene of traditional daily life](guangfulin-diorama.jpg)
-
-The exhibition starts in prehistory, with early settlers building thatched huts. By the Ming and Qing dynasties this was a thriving economic centre, and many tableaux recreate the rhythm of traditional life, working from sunrise and resting at sunset. By the Republican era Shanghai had become the greatest city of the Far East: railway timetables list trains to cities inland and in the north, and textiles were one of Shanghai's most important industries. Then come the film posters, *Woman Basketball Player No. 5* (1957) and *Romance on Lushan Mountain* (1980), painted entirely by hand by the artists of the day and still beautiful today.
-
-![A railway timetable](railway-timetable.jpg)
-![A textile loom](loom.jpg)
-![The poster for Woman Basketball Player No. 5](poster-woman-basketball.jpg)
-![The poster for Romance on Lushan Mountain](poster-romance-lushan.jpg)
-
-The great roof of the Guangfulin Cultural Exhibition Hall copies the structure of prehistoric houses and floats on Fulin Lake, while the whole exhibition lies below the water, a lovely idea. Around it are many elegant buildings; we had dinner at One Step Garden (一尺花园), where, looking straight up, an antique timber frame outlines the sky. In the late afternoon we walked along a dirt path between the fields, and as the sun went down we caught black swans on the water, a moving sight.
-
-![The roof of the Guangfulin Cultural Exhibition Hall floating on the lake](guangfulin-roofs.jpg)
-![Looking up at the timber roof of One Step Garden](restaurant-ceiling.jpg)
-![A dirt path through the fields at sunset](field-sunset.jpg)
-![Black swans at sunset](black-swans.jpg)
-
-## 2026-12-26 · Expo Culture Park: Shen Garden, the Grand Opera House and the Greenhouse Garden
+### 26 December · Expo Culture Park: Shen Garden, the Grand Opera House and the Greenhouse Garden
 
 That day we went to Expo Culture Park with a lifelong friend of my wife's from secondary school. Like the friend at the wedding, this friend has worked and studied all over the world, and the bond has lasted to this day.
 
@@ -54,7 +23,56 @@ Then the [Greenhouse Garden](https://english.shanghai.gov.cn/en-Latest-WhatsNew/
 ![A great banyan tree in the greenhouse](greenhouse-banyan.jpg)
 ![An arowana in the greenhouse aquarium](arowana.jpg)
 
-## 2026-12-25 · Blending perfume at Narratus
+### 27 December · Guangfulin, the roots of Shanghai
+
+That day we went to the [Guangfulin Cultural Site](https://english.shanghai.gov.cn/en-Parks/20240531/4574dec641a74faea2bba41381471b50.html) in Songjiang with my friend and former colleague in Denmark, Dr Yupeng Sun, and his wife. Born and bred in Shanghai, I had never before followed the history of Shanghai, or of the old Songjiang prefecture, so completely.
+
+![Early settlers building thatched huts](guangfulin-huts.jpg)
+![A scene of traditional daily life](guangfulin-diorama.jpg)
+
+The exhibition starts in prehistory, with early settlers building thatched huts. By the Ming and Qing dynasties this was a thriving economic centre, and many tableaux recreate the rhythm of traditional life, working from sunrise and resting at sunset. By the Republican era Shanghai had become the greatest city of the Far East: railway timetables list trains to cities inland and in the north, and textiles were one of Shanghai's most important industries. Then come the film posters, *Woman Basketball Player No. 5* (1957) and *Romance on Lushan Mountain* (1980), painted entirely by hand by the artists of the day and still beautiful today.
+
+![A railway timetable](railway-timetable.jpg)
+![A textile loom](loom.jpg)
+![The poster for Woman Basketball Player No. 5](poster-woman-basketball.jpg)
+![The poster for Romance on Lushan Mountain](poster-romance-lushan.jpg)
+
+The great roof of the Guangfulin Cultural Exhibition Hall copies the structure of prehistoric houses and floats on Fulin Lake, while the whole exhibition lies below the water, a lovely idea. Around it are many elegant buildings; we had dinner at One Step Garden (一尺花园), where, looking straight up, an antique timber frame outlines the sky. In the late afternoon we walked along a dirt path between the fields, and as the sun went down we caught black swans on the water, a moving sight.
+
+![The roof of the Guangfulin Cultural Exhibition Hall floating on the lake](guangfulin-roofs.jpg)
+![Looking up at the timber roof of One Step Garden](restaurant-ceiling.jpg)
+![A dirt path through the fields at sunset](field-sunset.jpg)
+![Black swans at sunset](black-swans.jpg)
+
+### 29 December · Huawei and a new kind of tea house at Longemont
+
+No trip to Shanghai is complete without a big shopping centre. At the Huawei store in the Longemont mall at Zhongshan Park, I could see how well made the products of a company that has been through some very hard years now are.
+
+Clip a [modular camera](https://consumer.huawei.com/cn/accessories/xmage-z10-modular-camera/) onto the latest flagship phone and it takes superb photos; many journalists no longer carry the professional SLR we picture, but a phone like this with a camera attached. Then there is Huawei's new [foldable large-screen computer](https://consumer.huawei.com/cn/harmonyos-computer/matebook-fold-ultimate-design/). Before I saw one, I wondered what such a product was for and how practical it could be; it seemed a form for a period of transition. Having held it, I see it as a cutting-edge experiment in craftsmanship and in making hardware and software work together, and that spirit of taking on a challenge deserves encouragement, and is worth learning from. China's technology industry is booming: not only phones and computers, but cars, electric vehicles and embodied AI are at the forefront of the world.
+
+![A modular camera that clips onto a Huawei phone](huawei-lens.jpg)
+![Trying Huawei's foldable large-screen computer](huawei-fold.mov)
+![The Huawei store](huawei-store.jpg)
+
+In the same mall is a new kind of tea shop that brings traditional Chinese tea craft together with the Western café. The teas draw on many traditional Chinese leaves and ingredients, and in the picture my wife is choosing hers with care, but the shop itself is thoroughly modern, much like a coffee house. I think it is a very good business model: it lets young people find their way into Chinese tea culture and, in such a fast-paced age, take a quiet moment to sit down with a cup of Chinese tea.
+
+![Choosing tea in a modern tea shop](tea-shop.jpg)
+
+## 2026-12-24 · A wedding, plane trees in the rain, and blending perfume
+
+A good friend's wedding on Christmas Eve, and blending perfume with my wife on Christmas Day.
+
+### 24 December · A wedding, and plane trees in the rain
+
+That day we went to the wedding of a good friend of mine; we have known each other since secondary school. He has lived and worked in North America for more than ten years and travelled all over the world, and at last he and his wife have found each other. We are truly happy for them and wish them every blessing. From secondary school to our own families, we have stayed in touch across the world, and we have managed to meet at the most important moments of each other's lives in North America, Japan and Europe; that is a rare bond in a lifetime.
+
+![A Polaroid from the wedding](wedding-polaroid.jpg)
+
+We took a little of the wedding's luck home with us: a beautiful bouquet from the celebration. On a rainy night my wife held it up for this photo among the plane trees around South Shaanxi Road and Fuxing Road. In the misty rain I could hardly tell whether I was in Shanghai or in Paris. We always call Shanghai the Paris of the East; I wonder whether Paris might be the Shanghai of the West, with the same openness of culture and the same refined beauty.
+
+![The bouquet on a rainy street of plane trees](bouquet-rainy-night.jpg)
+
+### 25 December · Blending perfume at Narratus
 
 That day my wife and I went to Narratus (叙室) on Yuyuan Road to blend our own perfume, my first time in a perfumer's studio. It is rather like the chemistry lab you might imagine, with glassware, measuring cylinders, scales, pipettes and even a microscope.
 
@@ -70,16 +88,6 @@ We named the perfumes and designed their labels ourselves, too. If you visit Sha
 
 ![Designing the perfume label on the computer](designing-label.jpg)
 ![The finished perfume and its formula sheet](finished-perfume.jpg)
-
-## 2026-12-24 · A wedding, and plane trees in the rain
-
-That day we went to the wedding of a good friend of mine; we have known each other since secondary school. He has lived and worked in North America for more than ten years and travelled all over the world, and at last he and his wife have found each other. We are truly happy for them and wish them every blessing. From secondary school to our own families, we have stayed in touch across the world, and we have managed to meet at the most important moments of each other's lives in North America, Japan and Europe; that is a rare bond in a lifetime.
-
-![A Polaroid from the wedding](wedding-polaroid.jpg)
-
-We took a little of the wedding's luck home with us: a beautiful bouquet from the celebration. On a rainy night my wife held it up for this photo among the plane trees around South Shaanxi Road and Fuxing Road. In the misty rain I could hardly tell whether I was in Shanghai or in Paris. We always call Shanghai the Paris of the East; I wonder whether Paris might be the Shanghai of the West, with the same openness of culture and the same refined beauty.
-
-![The bouquet on a rainy street of plane trees](bouquet-rainy-night.jpg)
 
 ## 2026-12-24 · Back at my alma mater: 120 years in the history museum
 
@@ -117,7 +125,24 @@ What moved me most was a film from 1933 of the University of Shanghai's women st
 
 ![The 1933 kitchenware concert by women students of the University of Shanghai, a film shown in the history museum](hujiang-1933-concert.mov)
 
-## 2026-12-17 · The Shanghai Postal Museum
+## 2026-12-17 · Along Suzhou Creek: the Sihang Warehouse and the Shanghai Postal Museum
+
+### The Sihang Warehouse
+
+On this trip home we went first to the [Sihang Warehouse Battle Memorial](https://english.shanghai.gov.cn/en-ScenicSpots/20250220/48accefa828c45bd908dab51fdd77bcc.html), one of the most moving memorials of the Battle of Shanghai, part of China's war against Japan in the Second World War. The bullet and shell holes in its outer wall are still preserved, a silent account of how, when the nation's survival was at stake, those who fell rose up to resist.
+
+![Bullet and shell holes preserved in the warehouse wall](sihang-west-wall.jpg)
+
+During the Battle of Shanghai, troops from every part of the country set aside their differences. Many were very young and poorly equipped, yet they came from far inland, from Sichuan and Hubei, walking more than a thousand kilometres in straw sandals and carrying outdated weapons to defend their homeland, and they paid a heavy price. The defence of the Sihang Warehouse was one of its most heroic episodes, and many of its defenders came from Hubei, my wife's home province.
+
+A letter to his wife from Xie Jinyuan, the deputy regimental commander who led the defence, is written in a strong, upright hand, and its resolve and love of country moved us deeply. Another scene recreates the leap of Chen Shusheng, aged 21: with grenades strapped to his body he jumped from a window onto Japanese soldiers who, sheltering behind steel plates, were about to blast through the wall, and died taking them with him, a sacrifice both resolute and tragic.
+
+![Xie Jinyuan's letter to his wife](xie-jinyuan-letter.jpg)
+![A reconstruction of Chen Shusheng's leap](sihang-leap-diorama.jpg)
+
+That day the museum was full of young people, and children too, walking round with their parents in an orderly way and talking quietly as they went. That struck me: no generation of Chinese has forgotten the road that brought us here.
+
+### The Shanghai Postal Museum
 
 From the Sihang Warehouse we went on to the [Shanghai Postal Museum](https://english.shanghai.gov.cn/en-MuseumsGalleries/20241203/6209dcae678c4c1382372f79209be2ac.html) on Suzhou Creek. Its public hall still keeps the counters and windows as they were, and the building itself, completed in 1924, has real style.
 
@@ -136,19 +161,3 @@ From the museum's back door you look out over the modern skyline of the Bund and
 
 ![Looking towards Pudong from the back door of the Postal Museum](postal-museum-view-pudong.jpg)
 ![The Shanghai Postal Museum building](postal-museum-building.jpg)
-
-## 2026-12-17 · The Sihang Warehouse
-
-On this trip home we went first to the [Sihang Warehouse Battle Memorial](https://english.shanghai.gov.cn/en-ScenicSpots/20250220/48accefa828c45bd908dab51fdd77bcc.html), one of the most moving memorials of the Battle of Shanghai, part of China's war against Japan in the Second World War. The bullet and shell holes in its outer wall are still preserved, a silent account of how, when the nation's survival was at stake, those who fell rose up to resist.
-
-![Bullet and shell holes preserved in the warehouse wall](sihang-west-wall.jpg)
-
-During the Battle of Shanghai, troops from every part of the country set aside their differences. Many were very young and poorly equipped, yet they came from far inland, from Sichuan and Hubei, walking more than a thousand kilometres in straw sandals and carrying outdated weapons to defend their homeland, and they paid a heavy price. The defence of the Sihang Warehouse was one of its most heroic episodes, and many of its defenders came from Hubei, my wife's home province.
-
-
-A letter to his wife from Xie Jinyuan, the deputy regimental commander who led the defence, is written in a strong, upright hand, and its resolve and love of country moved us deeply. Another scene recreates the leap of Chen Shusheng, aged 21: with grenades strapped to his body he jumped from a window onto Japanese soldiers who, sheltering behind steel plates, were about to blast through the wall, and died taking them with him, a sacrifice both resolute and tragic.
-
-![Xie Jinyuan's letter to his wife](xie-jinyuan-letter.jpg)
-![A reconstruction of Chen Shusheng's leap](sihang-leap-diorama.jpg)
-
-That day the museum was full of young people, and children too, walking round with their parents in an orderly way and talking quietly as they went. That struck me: no generation of Chinese has forgotten the road that brought us here.

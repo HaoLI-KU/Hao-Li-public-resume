@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "docs"                  # the published website
 OUT = SITE / "assets" / "data"
 LANGS = (("en", ""), ("zh", "zh/"))
-CAP = 1500                       # characters of text kept per entry
+CAP = 12000                      # characters of text kept per entry: whole stories and moments
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
         "source", "track", "wbr"}
 SKIP = {"script", "style", "svg", "noscript", "head"}

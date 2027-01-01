@@ -9,7 +9,8 @@ the owner.
 ## Where we are
 
 - Photos are placed **newest first**. Placed so far: November 2026 back to
-  **November 2025** (updated 2026-12-12). Next: **October 2025** and earlier.
+  **October 2025** (updated 2027-01-01). Next: the rest of 2025, with the
+  Sorbonne stay in the summer, and earlier.
 - Graz (March 2026) was an early demo and already has its story.
 
 ## When writing a story, also check
@@ -31,20 +32,8 @@ Each row disappears by itself once its story has a paragraph of text and
 
 | Page | Kind | Dates | Photos | Owner's draft goes in |
 | --- | --- | --- | --- | --- |
-| `2026-10-kerteminde` | trip | 31 October 2026 | 16 | `content/travel/2026-10-kerteminde/inbox/draft.zh.md` |
-| `2026-07-munich` | trip | 20–24 July 2026 | 18 | `content/travel/2026-07-munich/inbox/draft.zh.md` |
-| `2026-06-kuchl` | trip | 27 June 2026 | 5 | `content/travel/2026-06-kuchl/inbox/draft.zh.md` |
-| `2026-06-salzburg` | trip | 27–28 June 2026 | 14 | `content/travel/2026-06-salzburg/inbox/draft.zh.md` |
-| `2026-06-vienna` | trip | 24 June 2026 | 5 | `content/travel/2026-06-vienna/inbox/draft.zh.md` |
 | `odense/#m-2026-06-07` | moment | 7 June 2026 | 9 | `content/places/odense/inbox/moments-draft.zh.md` |
-| `2026-06-copenhagen` | trip | 5–6 June 2026 | 7 | `content/travel/2026-06-copenhagen/inbox/draft.zh.md` |
-| `2026-04-vienna` | trip | 3 April 2026 | 6 | `content/travel/2026-04-vienna/inbox/draft.zh.md` |
-| `2026-03-viborg` | trip | 11–13 March 2026 | 4 | `content/travel/2026-03-viborg/inbox/draft.zh.md` |
-| `2026-03-maastricht` | trip | 7 March 2026 | 6 | `content/travel/2026-03-maastricht/inbox/draft.zh.md` |
-| `2026-03-eindhoven` | trip | 4–7 March 2026 | 8 | `content/travel/2026-03-eindhoven/inbox/draft.zh.md` |
 | `odense/#m-2026-02` | moment | February 2026 | 3 | `content/places/odense/inbox/moments-draft.zh.md` |
-| `2025-12-paris` | trip | 18–23 December 2025 | 16 | `content/travel/2025-12-paris/inbox/draft.zh.md` |
-| `2025-11-fyns-hoved` | trip | 16 November 2025 | 5 | `content/travel/2025-11-fyns-hoved/inbox/draft.zh.md` |
 | `odense/#m-2025-11-15` | moment | 15 November 2025 | 5 | `content/places/odense/inbox/moments-draft.zh.md` |
 | `kyoto` | home intro | 2019 – 2023 | 1 | `content/places/kyoto/inbox/draft.zh.md` |
 | `shanghai` | home intro | Hometown | 53 | `content/places/shanghai/inbox/draft.zh.md` |

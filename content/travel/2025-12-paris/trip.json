@@ -11,8 +11,8 @@
   "cover": "notre-dame-rose.jpg",
   "cover_alt_en": "The south rose window of Notre-Dame de Paris",
   "cover_alt_zh": "巴黎圣母院南侧的玫瑰花窗",
-  "teaser_en": "Photos from Paris, December 2025, around FreeFEM Days 2025.",
-  "teaser_zh": "2025 年 12 月，在巴黎参加 FreeFEM Days 2025 前后的照片。",
+  "teaser_en": "A few days in Paris after FreeFEM Days 2025: shopfronts, Notre-Dame, a stop called Lagrange and a nap in a church.",
+  "teaser_zh": "FreeFEM Days 2025 之后的巴黎：街边小店、圣母院、拉格朗日车站，还有教堂里的一个瞌睡。",
   "event": {
     "kind": "conference",
     "name_en": "FreeFEM Days 2025",
